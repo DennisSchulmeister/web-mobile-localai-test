@@ -134,6 +134,7 @@ export default {
         temperature:       "Temperatur",
         repetitionPenalty: "Keine Wdh.",
         sampling:          "Sampling",
+        answer:            "Antwort",
     },
     modelSelector: {
         title: "Sprachmodell",

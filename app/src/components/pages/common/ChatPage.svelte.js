@@ -94,7 +94,7 @@ class ChatPageState {
                 id:        randomId(),
                 role:      "assistant",
                 content:   "",
-                stopWatch: new StopWatchState().start("Antwort", "bi-pen"),
+                stopWatch: new StopWatchState().start(i18n.text.chatPage?.answer, "bi-pen"),
                 stats:     new TextGenerationStatsState().start()
             });
 
