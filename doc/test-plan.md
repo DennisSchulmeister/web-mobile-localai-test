@@ -146,8 +146,8 @@ backend. Default parameters are used unless stated otherwise.
 
 ### Semantic Search
 
-Reopen the browser or app and start a new test run for each model.
-Remark: `Semantic Search: modelid`.
+Reopen the browser or app and start a new test run for each model. <br>
+Remark: `Semantic Search: modelid  (dtype), Inference Library`.
 
 Perform the following queries, searching keywords only:
 
@@ -166,8 +166,8 @@ Repeat questions two to seven with the "full-text search option" enabled.
 
 ### Context-Free Chat
 
-Reopen the browser or app and start a new test run for each model.
-Remark: `Context-Free Chat: modelid`
+Reopen the browser or app and start a new test run for each model. <br>
+Remark: `Context-Free Chat: modelid  (dtype), Inference Library`
 
 In the first chat, ask the following questions about web development:
 
@@ -192,8 +192,8 @@ Notice all the hallucinations and nonsense the models will output.
 
 ### Chat With Page
 
-Reopen the browser or app and start a new test run for each model.
-Remark: `Chat with Page: modelid`
+Reopen the browser or app and start a new test run for each model. <br>
+Remark: `Chat with Page: modelid  (dtype), Inference Library`
 
 Visit the following text pages, start a new chat ask the following questions:
 
@@ -212,7 +212,8 @@ Visit the following text pages, start a new chat ask the following questions:
 
 ### Switching Models
 
-Reopen the browser or app and start a new test run. Remark: `Memory Leaks`
+Reopen the browser or app and start a new test run. <br>
+Remark: `Memory Leaks`
 
 The purpose of this test is to measure the performance degradation due to memory leaks
 and memory consumption by loading and unloading different models in the same session.
