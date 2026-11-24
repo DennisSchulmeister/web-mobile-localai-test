@@ -8,7 +8,8 @@ procedure and evaluation steps.
 1. [Data Collection](#data-collection)
 2. [Quality Evaluation](#quality-evaluation)
 3. [Performance Evaluation](#performance-evaluation)
-4. [Test Cases](#test-cases)
+4. [Tested models](#tested-models)
+5. [Test cases](#test-cases)
 
 ## Data Collection
 
@@ -137,7 +138,23 @@ Useful reporting (which currently is not automated) can cluster the language mod
 e.g., by device type and runtime, showing the minimum, maximum and average of each
 measurement value recorded with the relevant test events.
 
-## Test Cases
+## Tested models
+
+On personal computers all models are tested to acquire a broad dataset for quality
+evaluation. On mobile devices only the following models are tested:
+
+* onnx-community/SmolLM2-135M-Instruct-ONNX: Smallest model as a baseline.
+
+* LiquidAI/LFM2.5-1.2B-Instruct-ONNX: Good compromise between size and quality.
+  The quality of the responses is not satisfying but better than all other
+  same-sized models.
+
+On higher-end devices onnx-community/gemma-4-E2B-it-ONNX can be tested to see, if
+it is loading and if the performance is better than on the development laptop.
+Because it seems like this model would provide the best responses but the performance
+is very slow on the development machine.
+
+## Test cases
 
 Only semantic search and chat-based interactions are tested, as the specialized
 language models for summarization, question answering and translation perform
