@@ -31,37 +31,46 @@ class TestStep(models.Model):
         LOAD_MODEL       = "LOAD_MODEL",       _("Load Model")
         SEMANTIC_SEARCH  = "SEMANTIC_SEARCH",  _("Semantic Search")
         START_CHAT       = "START_CHAT",       _("Start Chat")
+        CHAT_MESSAGE     = "CHAT_MESSAGE",     _("Chat Message")
         CHAT_CATALOGUE   = "CHAT_CATALOGUE",   _("Chat Catalogue")
 
-    test_plan       = models.ForeignKey(TestPlan, on_delete=models.CASCADE, related_name="steps")
-    seqnr           = models.IntegerField(_("Sequence Number"))
-    step_type       = models.CharField(_("Step Type"), max_length=30, choices=StepType)
+    test_plan           = models.ForeignKey(TestPlan, on_delete=models.CASCADE, related_name="steps")
+    seqnr               = models.IntegerField(_("Sequence Number"))
+    step_type           = models.CharField(_("Step Type"), max_length=30, choices=StepType)
 
     # Start Test Run
-    st_manual_start = models.BooleanField(_("Must be manually started"), default=False, help_text=_("Enable this to allow manually restarting the app between test runs."))
-    st_remarks      = models.CharField(_("Test Run Remarks"), max_length=255, blank=True, default="")
-    st_backend_info = models.BooleanField(_("Record AI backend information"), default=False)
+    st_manual_start     = models.BooleanField(_("Must be manually started"), default=False, help_text=_("Enable this to allow manually restarting the app between test runs."))
+    st_remarks          = models.CharField(_("Test Run Remarks"), max_length=255, blank=True, default="")
+    st_backend_info     = models.BooleanField(_("Record AI backend information"), default=False)
 
     # Page Navigation
-    pn_page_url     = models.CharField(_("Page URL"), max_length=50, blank=True, default="")
+    pn_page_url         = models.CharField(_("Page URL"), max_length=50, blank=True, default="")
 
     # Load Model
-    lm_engine_id    = models.CharField(_("Engine ID"), max_length=25, blank=True, default="")
-    lm_model_id     = models.CharField(_("Model ID"), max_length=100, blank=True, default="")
-    lm_dtype        = models.CharField(_("Quantization"), max_length=10, blank=True, default="")
-    lm_device       = models.CharField(_("Device"), max_length=20, blank=True, default="")
+    lm_engine_id        = models.CharField(_("Engine ID"), max_length=25, blank=True, default="")
+    lm_model_id         = models.CharField(_("Model ID"), max_length=100, blank=True, default="")
+    lm_dtype            = models.CharField(_("Quantization"), max_length=10, blank=True, default="")
+    lm_device           = models.CharField(_("Device"), max_length=20, blank=True, default="")
 
     # Semantic Search
-    ss_query        = models.CharField(_("Query"), max_length=255, blank=True, default="")
-    ss_search_all   = models.BooleanField(_("Full-text Search"), default=False)
-    ss_match_text   = models.BooleanField(_("Direct String Comparison"), default=False)
+    ss_query            = models.CharField(_("Query"), max_length=255, blank=True, default="")
+    ss_search_all       = models.BooleanField(_("Full-text Search"), default=False)
+    ss_match_text       = models.BooleanField(_("Direct String Comparison"), default=False)
+
+    # Chat Message
+    cm_user_message     = models.TextField(_("User Message"), blank=True, default="")
+    cm_example_response = models.TextField(_("Example Response"), blank=True, default="")
+    cm_max_tokens       = models.IntegerField(_("Max Tokens"), blank=True, null=True)
+    cm_sampling         = models.BooleanField(_("Sampling"), default=False)
+    cm_delay            = models.DurationField(_("Message Delay"), blank=True, null=True)
+    cm_timeout          = models.DurationField(_("Response Timeout"), blank=True, null=True)
 
     # Chat Catalogue
-    cc_catalogue    = models.ForeignKey("MessageCatalogue", on_delete=models.CASCADE, related_name="test_steps", blank=True, null=True)
-    cc_max_tokens   = models.IntegerField(_("Max Tokens"), blank=True, null=True)
-    cc_sampling     = models.BooleanField(_("Sampling"), default=False)
-    cc_delay        = models.DurationField(_("Message Delay"), blank=True, null=True)
-    cc_timeout      = models.DurationField(_("Response Timeout"), blank=True, null=True)
+    cc_catalogue        = models.ForeignKey("MessageCatalogue", on_delete=models.CASCADE, related_name="test_steps", blank=True, null=True)
+    cc_max_tokens       = models.IntegerField(_("Max Tokens"), blank=True, null=True)
+    cc_sampling         = models.BooleanField(_("Sampling"), default=False)
+    cc_delay            = models.DurationField(_("Message Delay"), blank=True, null=True)
+    cc_timeout          = models.DurationField(_("Response Timeout"), blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Test Step")
