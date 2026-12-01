@@ -31,6 +31,7 @@ INSTALLED_APPS = [
 
     "wmlt.auth",
     "wmlt.ai",
+    "wmlt.testplans",
     "wmlt.testlogs",
 
     "rest_framework",

@@ -66,8 +66,8 @@ class TestRun(models.Model):
 class Event(models.Model):
     """Actions performed during a single test run"""
     class EventType(models.TextChoices):
-        START_TESTRUN    = "START_TESTRUN",    _("Start Testrun")
-        STOP_TESTRUN     = "STOP_TESTRUN",     _("Stop Testrun")
+        START_TESTRUN    = "START_TESTRUN",    _("Start Test Run")
+        STOP_TESTRUN     = "STOP_TESTRUN",     _("Stop Test Run")
         PAGE_NAVIGATION  = "PAGE_NAVIGATION",  _("Page Navigation")
         GET_INFORMATION  = "GET_INFORMATION",  _("Get Information")
         LOAD_MODEL       = "LOAD_MODEL",       _("Load Model")
@@ -137,8 +137,8 @@ class EventException(models.Model):
 class StartTestRunEvent(EventMixin, Event):
     """Event: Start Testrun"""
     class Meta:
-        verbose_name        = _("Start Testrun Event")
-        verbose_name_plural = _("Start Testrun Events")
+        verbose_name        = _("Start Test Run Event")
+        verbose_name_plural = _("Start Test Run Events")
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.START_TESTRUN, *args, **kwargs)
@@ -146,8 +146,8 @@ class StartTestRunEvent(EventMixin, Event):
 class StopTestRunEvent(EventMixin, Event):
     """Event: Stop Testrun"""
     class Meta:
-        verbose_name        = _("Stop Testrun Event")
-        verbose_name_plural = _("Stop Testrun Events")
+        verbose_name        = _("Stop Test Run Event")
+        verbose_name_plural = _("Stop Test Run Events")
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.STOP_TESTRUN, *args, **kwargs)

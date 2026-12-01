@@ -660,11 +660,11 @@ msgid "Test Runs"
 msgstr "Testläufe"
 
 #: wmlt/testlogs/models.py:69
-msgid "Start Testrun"
+msgid "Start Test Run"
 msgstr "Testlauf starten"
 
 #: wmlt/testlogs/models.py:70
-msgid "Stop Testrun"
+msgid "Stop Test Run"
 msgstr "Testlauf beenden"
 
 #: wmlt/testlogs/models.py:71
@@ -712,19 +712,19 @@ msgid "Exceptions"
 msgstr "Ausnahmen"
 
 #: wmlt/testlogs/models.py:140
-msgid "Start Testrun Event"
+msgid "Start Test Run Event"
 msgstr "Ereignis: Testlauf starten"
 
 #: wmlt/testlogs/models.py:141
-msgid "Start Testrun Events"
+msgid "Start Test Run Events"
 msgstr "Ereignisse: Testlauf starten"
 
 #: wmlt/testlogs/models.py:149
-msgid "Stop Testrun Event"
+msgid "Stop Test Run Event"
 msgstr "Ereignis: Testlauf beenden"
 
 #: wmlt/testlogs/models.py:150
-msgid "Stop Testrun Events"
+msgid "Stop Test Run Events"
 msgstr "Ereignisse: Testlauf beenden"
 
 #: wmlt/testlogs/models.py:157
