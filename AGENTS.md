@@ -1,6 +1,7 @@
 # AI Coding Agents
 
-* Before using `poetry` or any other Python command, `cd` into `server/`.
+* Use `poetry run` to run commands that need an active Python environment.
+* But before using `poetry` or any other Python command, `cd` into `server/`.
 * When working on the frontend web app, `cd` into `app/`.
 * When working on the Capacitor Android app, `cd` into `android/`.
 * Don't change existing Django migrations. Use `./manage.py makemigrations`, instead.

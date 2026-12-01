@@ -4,22 +4,23 @@
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
 
+from django.core.exceptions   import ValidationError
 from django.db                import models
 from django.utils             import timezone
 from django.utils.translation import gettext_lazy as _
 
 class TestPlan(models.Model):
     """Test plan: Collection of automated test steps"""
-    description = models.CharField(_("Description"), max_length=255, blank=True, unique=True)
-    explanation = models.TextField(_("Explanation"), blank=True, null=True)
+    description = models.CharField(_("Description"), max_length=255, unique=True)
+    explanation = models.TextField(_("Explanation"), blank=True, default="")
 
     class Meta:
         verbose_name        = _("Test Plan")
         verbose_name_plural = _("Test Plans")
-        ordering            = ["name"]
+        ordering            = ["description"]
 
     def __str__(self):
-        return self.name
+        return self.description
 
 class TestStep(models.Model):
     """A single test step within a test plan"""
@@ -37,41 +38,45 @@ class TestStep(models.Model):
     step_type       = models.CharField(_("Step Type"), max_length=30, choices=StepType)
 
     # Start Test Run
-    st_manual_start = models.BooleanField(_("Must be manually started"), help_text=_("Enable this to allow manually restarting the app between test runs."))
-    st_remarks      = models.CharField(_("Test Run Remarks"), max_length=255, blank=True)
-    st_backend_info = models.BooleanField(_("Record information about the available AI backends"))
+    st_manual_start = models.BooleanField(_("Must be manually started"), default=False, help_text=_("Enable this to allow manually restarting the app between test runs."))
+    st_remarks      = models.CharField(_("Test Run Remarks"), max_length=255, blank=True, default="")
+    st_backend_info = models.BooleanField(_("Record AI backend information"), default=False)
 
     # Page Navigation
-    pn_page_url     = models.CharField(_("Page URL"), max_length=50)
+    pn_page_url     = models.CharField(_("Page URL"), max_length=50, blank=True, default="")
 
     # Load Model
-    lm_engine_id    = models.CharField(_("Engine ID"), max_length=25)
-    lm_model_id     = models.CharField(_("Model ID"), max_length=100)
-    lm_dtype        = models.CharField(_("Quantization"), max_length=10, blank=True)
-    lm_device       = models.CharField(_("Device"), max_length=20, blank=True)
+    lm_engine_id    = models.CharField(_("Engine ID"), max_length=25, blank=True, default="")
+    lm_model_id     = models.CharField(_("Model ID"), max_length=100, blank=True, default="")
+    lm_dtype        = models.CharField(_("Quantization"), max_length=10, blank=True, default="")
+    lm_device       = models.CharField(_("Device"), max_length=20, blank=True, default="")
 
     # Semantic Search
-    ss_query        = models.CharField(_("Query"), max_length=255, blank=True)
-    ss_search_all   = models.BooleanField(_("Full-text Search"))
-    ss_match_text   = models.BooleanField(_("Direct String Comparison"))
+    ss_query        = models.CharField(_("Query"), max_length=255, blank=True, default="")
+    ss_search_all   = models.BooleanField(_("Full-text Search"), default=False)
+    ss_match_text   = models.BooleanField(_("Direct String Comparison"), default=False)
 
     # Chat Catalogue
-    cc_catalogue    = models.ForeignKey("MessageCatalogue", on_delete=models.Cascade, related_name="test_steps")
+    cc_catalogue    = models.ForeignKey("MessageCatalogue", on_delete=models.CASCADE, related_name="test_steps", blank=True, null=True)
     cc_max_tokens   = models.IntegerField(_("Max Tokens"), blank=True, null=True)
-    cc_sampling     = models.BooleanField(_("Sampling"))
-    cc_delay        = models.DurationField(_("Message Delay"), blank=True)
-    cc_timeout      = models.DurationField(_("Response Timeout"), blank=True)
+    cc_sampling     = models.BooleanField(_("Sampling"), default=False)
+    cc_delay        = models.DurationField(_("Message Delay"), blank=True, null=True)
+    cc_timeout      = models.DurationField(_("Response Timeout"), blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Test Step")
         verbose_name_plural = _("Test Steps")
         ordering            = ["test_plan", "seqnr"]
 
+        constraints = [
+            models.UniqueConstraint(fields=["test_plan", "seqnr"], name="unique_test_step_seqnr")
+        ]
+
     def __str__(self):
-        return f"{self.testplan} / {self.seqnr} / {self.step_type}"
+        return f"{self.test_plan} / {self.seqnr} / {self.step_type}"
 
 class TestStatus(models.Model):
-    """Execution status of a test plan started with a given access code."""
+    """Current execution status of a test plan started with a given access code."""
     class Status(models.TextChoices):
         RUNNING  = "RUNNING",  _("Running")
         PAUSED   = "PAUSED",   _("Paused")
@@ -84,6 +89,18 @@ class TestStatus(models.Model):
     status       = models.CharField(_("Status"), max_length=15, choices=Status)
     current_step = models.ForeignKey(TestStep, on_delete=models.SET_NULL, null=True)
 
+    def clean(self):
+        super().clean()
+
+        if (
+            self.current_step_id is not None
+            and self.test_plan_id is not None
+            and self.current_step.test_plan_id != self.test_plan_id
+        ):
+            raise ValidationError({
+                "current_step": _("The current step must belong to the selected test plan.")
+            })
+
     class Meta:
         verbose_name        = _("Test Status")
         verbose_name_plural = _("Test Status")
@@ -91,7 +108,7 @@ class TestStatus(models.Model):
         get_latest_by       = "timestamp"
 
         constraints = [
-            models.UniqueConstraint(fields=["access_code", "test_plan"])
+            models.UniqueConstraint(fields=["access_code", "test_plan"], name="single_status_only")
         ]
 
     def __str__(self):
@@ -99,8 +116,8 @@ class TestStatus(models.Model):
 
 class MessageCatalogue(models.Model):
     """Message catalogue: A set of automatically sent chat messages"""
-    description = models.CharField(_("Description"), max_length=255, blank=True, unique=True)
-    explanation = models.TextField(_("Explanation"), blank=True, null=True)
+    description = models.CharField(_("Description"), max_length=255, unique=True)
+    explanation = models.TextField(_("Explanation"), blank=True, default="")
 
     class Meta:
         verbose_name        = _("Message Catalogue")
@@ -112,16 +129,20 @@ class MessageCatalogue(models.Model):
 
 class ChatMessage(models.Model):
     """A single chat message within a chat message catalogue"""
-    catalogue        = models.ForeignKey(MessageCatalogue, related_name="messages")
+    catalogue        = models.ForeignKey(MessageCatalogue, on_delete=models.CASCADE, related_name="messages")
     seqnr            = models.IntegerField(_("Sequence Number"))
-    user_message     = models.TextField(_("User Message"), blank=True, null=True)
-    example_response = models.TextField(_("Example Response"), blank=True, null=True)
-    explanation      = models.TextField(_("Explanation"), blank=True, null=True)
+    user_message     = models.TextField(_("User Message"), blank=True, default="")
+    example_response = models.TextField(_("Example Response"), blank=True, default="")
+    explanation      = models.TextField(_("Explanation"), blank=True, default="")
 
     class Meta:
         verbose_name        = _("Chat Message")
         verbose_name_plural = _("Chat Messages")
         ordering            = ["catalogue", "seqnr"]
+
+        constraints = [
+            models.UniqueConstraint(fields=["catalogue", "seqnr"], name="unique_chat_message_seqnr")
+        ]
 
     def __str__(self):
         return f"{self.catalogue} / {self.user_message}"

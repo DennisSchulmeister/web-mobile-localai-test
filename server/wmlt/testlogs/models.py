@@ -131,6 +131,10 @@ class EventException(models.Model):
         verbose_name        = _("Exception")
         verbose_name_plural = _("Exceptions")
 
+        constraints = [
+            models.UniqueConstraint(fields=["event", "seqnr"], name="unique_event_exception_seqnr")
+        ]
+
     def __str__(self):
         return self.name
 
@@ -196,6 +200,10 @@ class GetInformationLine(models.Model):
         ordering            = ["parent", "seqnr"]
         get_latest_by       = ["parent__timestamp", "seqnr"]
 
+        constraints = [
+            models.UniqueConstraint(fields=["parent", "seqnr"], name="unique_get_information_line_seqnr")
+        ]
+
     def __str__(self):
         return f"{self.label}: {self.value}"
 
@@ -240,10 +248,10 @@ class SemanticSearchEvent(EventMixin, Event):
     """Event: Semantic Search"""
     model                = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
     query                = models.CharField(_("Query"), max_length=255, blank=True)
-    include_keywords     = models.BooleanField(_("Include Keywords"))
-    include_sentences    = models.BooleanField(_("Include Sentences"))
-    compare_embeddings   = models.BooleanField(_("Compare Embeddings"))
-    compare_strings      = models.BooleanField(_("Compare Strings"))
+    include_keywords     = models.BooleanField(_("Include Keywords"), default=False)
+    include_sentences    = models.BooleanField(_("Include Sentences"), default=False)
+    compare_embeddings   = models.BooleanField(_("Compare Embeddings"), default=False)
+    compare_strings      = models.BooleanField(_("Compare Strings"), default=False)
     download             = models.DurationField(_("Download Duration"), blank=True, null=True)
     embedding            = models.DurationField(_("Embedding Duration"), blank=True, null=True)
     search               = models.DurationField(_("Search Duration"), blank=True, null=True)
@@ -277,6 +285,10 @@ class SemanticSearchResult(models.Model):
         verbose_name_plural = _("Result Lines")
         ordering            = ["parent", "seqnr"]
         get_latest_by       = ["parent__timestamp", "seqnr"]
+
+        constraints = [
+            models.UniqueConstraint(fields=["parent", "seqnr"], name="unique_semantic_search_result_seqnr")
+        ]
 
     def __str__(self):
         return f"{self.title}: {self.text} ({self.fit}%)"
@@ -322,11 +334,11 @@ class ChatMessageEvent(EventMixin, Event):
     """Event: Chat Message"""
     chat              = models.ForeignKey(StartChatEvent, on_delete=models.CASCADE)
     model             = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
-    user_message      = models.TextField(_("User Message"), blank=True, null=True)
-    context           = models.TextField(_("Context"), blank=True, null=True)
+    user_message      = models.TextField(_("User Message"), blank=True, default="")
+    context           = models.TextField(_("Context"), blank=True, default="")
     max_tokens        = models.IntegerField(_("Max Tokens"), blank=True, null=True)
-    sampling          = models.BooleanField(_("Sampling"))
-    assistant_message = models.TextField(_("Assistant Message"), blank=True, null=True)
+    sampling          = models.BooleanField(_("Sampling"), default=False)
+    assistant_message = models.TextField(_("Assistant Message"), blank=True, default="")
     first_token       = models.DurationField(_("First Token"), blank=True)
     runtime           = models.DurationField(_("Run Time"), blank=True)
     tokens            = models.IntegerField(_("Number of Tokens"), blank=True, null=True)
