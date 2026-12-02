@@ -13,9 +13,10 @@ from django.utils.translation import gettext_lazy as _
 
 class TestPlan(models.Model):
     """Test plan: Collection of automated test steps"""
-    name    = models.CharField(_("Name"),  max_length=255, unique=True)
-    notes   = models.TextField(_("Notes"), blank=True, default="")
-    protect = models.BooleanField(_("Test plan can only be started as a step within another test plan"), default=False)
+    name       = models.CharField(_("Name"),  max_length=255, unique=True)
+    notes      = models.TextField(_("Notes"), blank=True, default="")
+    protect    = models.BooleanField(_("Test plan can only be started as a step within another test plan"), default=False)
+    engine_ids = models.CharField(_("Inference Backends"), help_text=_("Comma-separated list of AI inference backends that must be available"), max_length=100, blank=True, default="")
 
     class Meta:
         verbose_name        = _("Test Plan")

@@ -33,9 +33,9 @@ class TestStepInline(TabularInline):
 
 class TestPlanAdmin(admin.CustomModelAdmin):
     model              = models.TestPlan
-    list_display       = ["name", "protect"]
-    list_display_links = ["name", "protect"]
-    ordering           = ["name"]
+    list_display       = ["name", "protect", "engine_ids"]
+    list_display_links = ["name", "protect", "engine_ids"]
+    ordering           = ["protect", "name"]
     list_filter        = ["protect"]
     inlines            = [TestStepInline]
 
@@ -48,6 +48,7 @@ class TestPlanAdmin(admin.CustomModelAdmin):
         }),
         (_("Options"), {
             "fields": (
+                "engine_ids",
                 "protect",
             ),
         }),
