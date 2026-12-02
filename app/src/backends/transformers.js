@@ -36,11 +36,6 @@ export default class TransformersBackend extends BaseBackend {
     #model = null;
 
     /**
-     * Configuration of the currently loaded model.
-     */
-    #modelConfig = null;
-
-    /**
      * Helper object for stopping the current text generation.
      */
     #stoppingCriteria = new InterruptableStoppingCriteria();
@@ -269,13 +264,13 @@ export default class TransformersBackend extends BaseBackend {
     }
 
     async loadModel({task, modelId, dtype, device, config} = {}) {
+        await super.loadModel({task, modelId, dtype, device, config})
+
         this.#model = await transformers.pipeline(task, modelId, {
             dtype:  dtype,
             device: device,
             session_options: { ...this.#sessionOptions },
         });
-
-        this.#modelConfig = config;
     }
 
     async runEmbeddingPipeline(input) {
@@ -283,12 +278,12 @@ export default class TransformersBackend extends BaseBackend {
     }
 
     async runQuestionAnsweringPipeline({question, context} = {}) {
-        if (this.#modelConfig.prefix?.question) {
-            question = `${this.#modelConfig.prefix.question} ${question}`;
+        if (this.modelConfig.prefix?.question) {
+            question = `${this.modelConfig.prefix.question} ${question}`;
         }
 
-        if (this.#modelConfig?.prefix?.context) {
-            context = `${this.#modelConfig.prefix.context} ${context}`;
+        if (this.modelConfig?.prefix?.context) {
+            context = `${this.modelConfig.prefix.context} ${context}`;
         }
 
         let output = await this.#model(question, context);
@@ -303,8 +298,8 @@ export default class TransformersBackend extends BaseBackend {
     }
 
     async runSummaryPipeline({input, maxNewTokens} = {}) {
-        if (this.#modelConfig.prefix) {
-            input = `${this.#modelConfig.prefix} ${input}`;
+        if (this.modelConfig.prefix) {
+            input = `${this.modelConfig.prefix} ${input}`;
         }
 
         let output = await this.#model(input, {
@@ -350,12 +345,12 @@ export default class TransformersBackend extends BaseBackend {
             this.#stoppingCriteria.reset();
             this.#running = true;
 
-            if (this.#modelConfig.prefix?.question) {
-                question = `${this.#modelConfig.prefix.question} ${question}`;
+            if (this.modelConfig.prefix?.question) {
+                question = `${this.modelConfig.prefix.question} ${question}`;
             }
 
-            if (this.#modelConfig.prefix?.context) {
-                context = `${this.#modelConfig.prefix.context} ${context}`;
+            if (this.modelConfig.prefix?.context) {
+                context = `${this.modelConfig.prefix.context} ${context}`;
             }
 
             let input  = null;
@@ -368,7 +363,7 @@ export default class TransformersBackend extends BaseBackend {
                 callback_function:       textCallback  || null,
             });
 
-            if (this.#modelConfig.instructionTuned) {
+            if (this.modelConfig.instructionTuned) {
                 // Chat models often end in `-instruct` because they are instruction-tuned.
                 // This means they do not simply complete an input text; the input must
                 // have a specific format to represent a chat structure. The model
@@ -378,7 +373,7 @@ export default class TransformersBackend extends BaseBackend {
                 // These are usually CausalLM (decoder-only) models, such as the GPT family.
                 // Seq2Seq models such as the T5 family are generally not instruction-tuned.
                 input = [
-                    {role: "system", content: this.#modelConfig.systemPrompt || i18n.text.backend?.transformers?.defaultPrompt},
+                    {role: "system", content: this.getSystemPrompt()},
                     {role: "user",   content: question}
                 ];
 
@@ -392,7 +387,7 @@ export default class TransformersBackend extends BaseBackend {
             }
 
             output = await this.#model(input, {
-                tokenizer_encode_kwargs: this.#modelConfig.tokenizerArgs || null,
+                tokenizer_encode_kwargs: this.modelConfig.tokenizerArgs || null,
                 max_new_tokens:          maxNewTokens || null,
                 max_length:              maxLength    || null,
                 do_sample:               doSample,

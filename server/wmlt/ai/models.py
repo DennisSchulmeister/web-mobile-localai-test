@@ -6,6 +6,8 @@
 
 from django.core.exceptions   import ValidationError
 from django.db                import models
+from django.template          import Context
+from django.template          import Template
 from django.utils             import timezone
 from django.utils.formats     import date_format
 from django.utils.translation import gettext_lazy as _
@@ -75,7 +77,7 @@ class PromptTemplate(models.Model):
     seqnr       = models.IntegerField(_("Sequence Number"))
     description = models.CharField(_("Description"), max_length=255, blank=True)
     role        = models.CharField(_("Role"), max_length=25)
-    content     = models.TextField(_("Content"), blank=True, help_text=_("Placeholders: {user_message}, {assistant_message}"))
+    content     = models.TextField(_("Content"), blank=True, help_text=_("Django template syntax: Use {{ msg }} to access the chat message event, e.g. {{ msg.user_message }}"))
 
     class Meta:
         verbose_name        = _("Prompt Template")
@@ -85,17 +87,19 @@ class PromptTemplate(models.Model):
     def __str__(self):
         return self.description
 
-    def apply_template(self, placeholders):
-        """Insert placeholders and return the template as a ``{"role": "", "content": ""}`` dictionary."""
-        content = self.content
-        content = content.replace("{user_message}", placeholders.get("user_message", ""))
-        content = content.replace("{assistant_message}", placeholders.get("assistant_message", ""))
-        return {"role": self.role, "content": content}
+    def apply_template(self, context):
+        """Use the Django template engine to build the LLM message: ``{"role": "", "content": ""}``"""
+        template = Template(self.content)
+        
+        return {
+            "role":    self.role,
+            "content": template.render(Context(context)),
+        }
 
 class Trace(models.Model):
     """Logged message traces"""
     timestamp         = models.DateTimeField(_("Timestamp"), default=timezone.now)
-    model             = models.ForeignKey(AIModel, on_delete=models.CASCADE)
+    model             = models.ForeignKey(AIModel, verbose_name=_("AI Model"), on_delete=models.CASCADE)
     description       = models.CharField(_("Description"), max_length=255, blank=True)
     prompt_tokens     = models.IntegerField(_("Prompt Tokens"), null=True)
     reasoning_tokens  = models.IntegerField(_("Reasoning Tokens"), null=True)
@@ -113,7 +117,7 @@ class Trace(models.Model):
 
 class Message(models.Model):
     """Logged messages"""
-    trace   = models.ForeignKey(Trace, on_delete=models.CASCADE)
+    trace   = models.ForeignKey(Trace, verbose_name=_("Message Trace"), on_delete=models.CASCADE)
     flownr  = models.IntegerField(_("Flow Number"), help_text=_("One request/response exchange"))
     msgnr   = models.IntegerField(_("Message Number"), help_text=_("Message number within a flow"))
     role    = models.CharField(_("Role"), max_length=25)

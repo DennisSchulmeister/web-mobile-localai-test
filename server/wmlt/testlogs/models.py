@@ -44,7 +44,7 @@ class TestRun(models.Model):
         OTHER   = "OTHER",   _("Other")
 
     start_date      = models.DateTimeField(_("Started at"), default=timezone.now)
-    access_code     = models.ForeignKey("wmlt_auth.AccessCode", on_delete=models.CASCADE, null=True)
+    access_code     = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, null=True)
     app_type        = models.CharField(_("App Type"), max_length=25, choices=AppType)
     device_type     = models.CharField(_("Device Type"), max_length=25, choices=DeviceType)
     device_model    = models.CharField(_("Device Model"), max_length=100)
@@ -82,7 +82,7 @@ class Event(models.Model):
         SUCCESS = "SUCCESS", _("Success")
         ERROR   = "ERROR",   _("Error")
 
-    testrun    = models.ForeignKey(TestRun, on_delete=models.CASCADE)
+    testrun    = models.ForeignKey(TestRun, verbose_name=_("Test Run"), on_delete=models.CASCADE)
     timestamp  = models.DateTimeField(_("Timestamp"), default=timezone.now)
     event_type = models.CharField(_("Event Type"), max_length=30, choices=EventType, editable=False)
     status     = models.CharField(_("Status"), max_length=10, choices=Status)
@@ -104,7 +104,7 @@ class Event(models.Model):
 
 class EventMixin:
     """Mixin-class for events to hard-code the event type during saving in those cases
-    where Django's ''save()'' method is actually being called (no bulk updates etc.)."""
+    where Django's ``save()`` method is actually being called (no bulk updates etc.)."""
     def save(self, event_type, *args, **kwargs):
         self.event_type = event_type
 
@@ -123,7 +123,7 @@ class EventMixin:
 class EventException(models.Model):
     """Catched exception. This is not an event in itself, but rather for any event
     a number of exceptions can be logged."""
-    event   = models.ForeignKey(Event, on_delete=models.CASCADE)
+    event   = models.ForeignKey(Event, verbose_name=_("Event"), on_delete=models.CASCADE)
     seqnr   = models.IntegerField(_("Sequence Number"))
     name    = models.CharField(_("Name"), max_length=50)
     message = models.TextField(_("Message"), blank=True)
@@ -185,7 +185,7 @@ class GetInformationEvent(EventMixin, Event):
 
 class GetInformationLine(models.Model):
     """Event: Get engine information (lines)"""
-    parent = models.ForeignKey(GetInformationEvent, on_delete=models.CASCADE, related_name="lines")
+    parent = models.ForeignKey(GetInformationEvent, verbose_name=_("Parent"), on_delete=models.CASCADE, related_name="lines")
     seqnr  = models.IntegerField(_("Sequence Number"))
     field  = models.CharField(_("Field"), max_length=50)
     icon   = models.CharField(_("Icon"), max_length=20)
@@ -232,7 +232,8 @@ class LoadModelEvent(EventMixin, Event):
 
 class SemanticSearchEvent(EventMixin, Event):
     """Event: Semantic Search"""
-    model              = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
+    test_step          = models.ForeignKey("wmlt_testplans.SemanticSearchStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
+    model              = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
     query              = models.CharField(_("Query"), max_length=255, blank=True)
     include_keywords   = models.BooleanField(_("Include Keywords"), default=False)
     include_sentences  = models.BooleanField(_("Include Sentences"), default=False)
@@ -258,7 +259,7 @@ class SemanticSearchResult(models.Model):
         KEYWORD  = "KEYWORD",  _("Keyword")
         SENTENCE = "SENTENCE", _("Sentence")
 
-    parent = models.ForeignKey(SemanticSearchEvent, on_delete=models.CASCADE, related_name="results")
+    parent = models.ForeignKey(SemanticSearchEvent, verbose_name=_("Parent"), on_delete=models.CASCADE, related_name="results")
     seqnr  = models.IntegerField(_("Sequence Number"))
     file   = models.CharField(_("Page File"), max_length=50)
     title  = models.CharField(_("Page Title"), max_length=255)
@@ -277,8 +278,9 @@ class SemanticSearchResult(models.Model):
 
 class RunPipelineEvent(EventMixin, Event):
     """Event: Run pipeline (not chat) event"""
+    test_step       = models.ForeignKey("wmlt_testplans.RunPipelineStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
     page_file       = models.CharField(_("Page File"), max_length=50)
-    model           = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
+    model           = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
     query           = models.CharField(_("Query"), max_length=255, blank=True)
     context         = models.TextField(_("Context"), blank=True)
     max_tokens      = models.IntegerField(_("Max Tokens"), blank=True, null=True)
@@ -314,9 +316,11 @@ class StartChatEvent(EventMixin, Event):
 
 class ChatMessageEvent(EventMixin, Event):
     """Event: Chat Message"""
-    chat              = models.ForeignKey(StartChatEvent, on_delete=models.CASCADE)
-    model             = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
+    test_step         = models.ForeignKey("wmlt_testplans.ChatMessageStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
+    chat              = models.ForeignKey(StartChatEvent, verbose_name=_("Chat"), on_delete=models.CASCADE)
+    model             = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
     user_message      = models.TextField(_("User Message"), blank=True, default="")
+    system_prompt     = models.TextField(_("System Prompt"), blank=True, default="")
     context           = models.TextField(_("Context"), blank=True, default="")
     max_tokens        = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     sampling          = models.BooleanField(_("Sampling"), default=False)
@@ -359,11 +363,11 @@ class QualityAssessment(models.Model):
         TOO_LONG     = 2, _("Too long, more than what was asked")
         PERFECT_SIZE = 3, _("Perfect size to answer the question")
 
-    message                  = models.ForeignKey(ChatMessageEvent, on_delete=models.CASCADE)
+    message                  = models.ForeignKey(ChatMessageEvent, verbose_name=_("Chat Message"), on_delete=models.CASCADE)
     timestamp                = models.DateTimeField(_("Timestamp"), default=timezone.now)
     judge_type               = models.CharField(_("Judge Type"), max_length=15, choices=JudgeType)
     judge_name               = models.CharField(_("Judge Name"), max_length=50, blank=True)
-    ai_trace                 = models.ForeignKey("wmlt_ai.Trace", on_delete=models.SET_NULL, null=True, blank=True)
+    ai_trace                 = models.ForeignKey("wmlt_ai.Trace", verbose_name=_("Message Trace"), on_delete=models.SET_NULL, null=True, blank=True)
     correct_syntax_grade     = models.SmallIntegerField(_("Correct Syntax"), blank=True, null=True, choices=Correctness)
     correct_syntax_note      = models.CharField(_("Explanation"), max_length=100, blank=True)
     correct_lingua_grade     = models.SmallIntegerField(_("Correct Lingua"), blank=True, null=True, choices=Correctness)

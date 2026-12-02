@@ -38,7 +38,7 @@ class TestStep(models.Model):
         START_CHAT        = "START_CHAT",        _("Start Chat")
         CHAT_MESSAGE      = "CHAT_MESSAGE",      _("Chat Message")
 
-    testplan  = models.ForeignKey(TestPlan, on_delete=models.CASCADE, related_name="steps")
+    testplan  = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="steps")
     seqnr     = models.IntegerField(_("Sequence Number"))
     step_type = models.CharField(_("Step Type"), max_length=30, choices=StepType)
     notes     = models.TextField(_("Notes"), blank=True, default="")
@@ -57,7 +57,7 @@ class TestStep(models.Model):
 
 class TestStepMixin:
     """Mixin-class for test steps to hard-code the step type during saving in those cases
-    where Django's ''save()'' method is actually being called (no bulk updates etc.)."""
+    where Django's ``save()`` method is actually being called (no bulk updates etc.)."""
     def save(self, step_type, *args, **kwargs):
         self.step_type = step_type
 
@@ -100,7 +100,7 @@ class StopTestRunStep(TestStepMixin, TestStep):
 
 class RunTestPlanStep(TestStepMixin, TestStep):
     """Steps – Run Test Plan"""
-    callee     = models.ForeignKey(TestPlan, on_delete=models.PROTECT, related_name="+", null=True, blank=True)
+    callee     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.PROTECT, related_name="+", null=True, blank=True)
     override   = models.BooleanField(_("Override pipeline or chat message options"), default=False)
     max_tokens = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     sampling   = models.BooleanField(_("Sampling"), default=False)
@@ -233,11 +233,11 @@ class TestStatus(models.Model):
         FINISHED = "FINISHED", _("Finished")
         ABORTED  = "ABORTED",  _("Aborted")
 
-    access_code  = models.ForeignKey("wmlt_auth.AccessCode", on_delete=models.CASCADE, related_name="test_status")
-    testplan     = models.ForeignKey(TestPlan, on_delete=models.CASCADE, related_name="test_status")
+    access_code  = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
+    testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="test_status")
     timestamp    = models.DateTimeField(_("Timestamp"), default=timezone.now)
     status       = models.CharField(_("Status"), max_length=15, choices=Status)
-    current_step = models.ForeignKey(TestStep, on_delete=models.SET_NULL, null=True)
+    current_step = models.ForeignKey(TestStep, verbose_name=_("Current Step"), on_delete=models.SET_NULL, null=True)
 
     def clean(self):
         super().clean()

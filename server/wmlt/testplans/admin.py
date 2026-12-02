@@ -358,6 +358,7 @@ class TestStatusAdmin(admin.CustomModelAdmin):
 admin.admin_site.register(models.TestPlan,             TestPlanAdmin)
 admin.admin_site.register(models.StartTestRunStep,     StartTestRunStepAdmin)
 admin.admin_site.register(models.StopTestRunStep,      StopTestRunStepAdmin)
+admin.admin_site.register(models.RunTestPlanStep,      RunTestPlanStepAdmin)
 admin.admin_site.register(models.PageNavigationStep,   PageNavigationStepAdmin)
 admin.admin_site.register(models.LoadModelStep,        LoadModelStepAdmin)
 admin.admin_site.register(models.SemanticSearchStep,   SemanticSearchStepAdmin)

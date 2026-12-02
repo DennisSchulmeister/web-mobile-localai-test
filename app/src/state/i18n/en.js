@@ -168,7 +168,6 @@ export default {
             alreadyRunning: "Text generation is already running.",
             invalidAnswer:  "Invalid response from model",
             noTextOutput:   "The model didn't produce any text",
-            defaultPrompt:  "You are a helpful assistant.",
             info: {
                 notAvailable:                "Not available",
                 noWebGpuSupport:             "Not available (WebGPU not supported)",

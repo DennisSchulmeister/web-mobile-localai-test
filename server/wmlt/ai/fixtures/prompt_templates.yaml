@@ -27,12 +27,47 @@
     description: 'User prompt: Question and response in XML format'
     role: user
     content: |
-        The following XML tags contain the user question and LLM-generated answer to be assessed.
+        The following XML tags contain the LLM input and output to be assessed.
 
-        <question>
-        {user_message}
-        </question>
+        {% if msg.system_prompt %}* `<system-prompt>...</system-prompt>`: System prompt of the LLM{% endif %}
+        {% if msg.context %}* `<context>...</context>`: Context window of the LLM{% endif %}
+        {% if msg.user_message %}* `<user-message>...</user-message>`: Question provided by the user{% endif %}
+        {% if msg.assistant_message %}* `<assistant-message>...</assistant-message>`: Answer produced by the LLM{% endif %}
+        {% if msg.test_step.example_response %}* `<example-response>...</example-response>`: Example of an expected LLM answer{% endif %}
+        {% if msg.test_step.notes %}* `<additional-notes>...</additional-notes>`: Additional information for you to consider{% endif %}
 
-        <llm-answer>
-        {assistant_message}
-        </llm-answer>
+        {% if msg.system_prompt %}
+        <system-prompt>
+        {{ msg.system_prompt }}
+        </system-prompt>
+        {% endif %}
+
+        {% if msg.context %}
+        <context>
+        {{ msg.context }}
+        </context>
+        {% endif %}
+
+        {% if msg.user_message %}
+        <user-message>
+        {{ msg.user_message }}
+        </user-message>
+        {% endif %}
+
+        {% if msg.assistant_message %}
+        <assistant-message>
+        {{ msg.assistant_message }}
+        </assistant-message>
+        {% endif %}
+
+        {% if msg.test_step.example_response %}
+        <example-response>
+        {{ msg.test_step.example_response }}
+        </example-response>
+        {% endif %}
+
+        {% if msg.test_step.notes %}
+        <additional-notes>
+        {{ msg.test_step.notes }}
+        </additional-notes>
+        {% endif %}

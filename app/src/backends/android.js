@@ -72,6 +72,8 @@ export default class AndroidBackend extends BaseBackend {
     }
 
     async loadModel({task, modelId, dtype, device, config} = {}) {
+        await super.loadModel({task, modelId, dtype, device, config})
+        
         await nativeInference.loadModel({
             task:        task,
             modelId:     modelId,

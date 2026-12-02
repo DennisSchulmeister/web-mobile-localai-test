@@ -28,6 +28,11 @@ export default class BaseBackend {
      * Configuration of all available models.
      */
     models = {};
+    
+    /**
+     * Configuration of the currently loaded model.
+     */
+    modelConfig = null;
 
     /**
      * Get the backend's technical ID.
@@ -119,7 +124,19 @@ export default class BaseBackend {
      * @param {object} config Model configuration
      */
     async loadModel({task, modelId, dtype, device, config} = {}) {
-        throw new Error(i18n.text.backend?.base?.notImplemented);
+        this.modelConfig = config;
+    }
+
+    /**
+     * Get the system prompt for the currently loaded model, if the model uses the
+     * text generation or text to text pipeline. Returns either the system prompt
+     * from the model configuration of an empty string. Returns an empty string for
+     * all other pipelines, as they don't use a system prompt.
+     * 
+     * @returns {string} System prompt for the current model
+     */
+    getSystemPrompt() {
+        return this.modelConfig?.systemPrompt || "";
     }
 
     /**

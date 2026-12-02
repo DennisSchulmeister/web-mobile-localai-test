@@ -154,6 +154,7 @@ class ChatPageState {
             chat:              this.#startChatEventId,
             model:             modelState.loadedModel.event?.id || 0,
             user_message:      question,
+            system_prompt:     modelState.loadedModel.backend.getSystemPrompt(),
             context:           context,
             max_tokens:        this.maxNewTokens,
             sampling:          this.doSample,

@@ -137,18 +137,13 @@ def iter_ai_quality_assessment(queryset):
                     % {"chat_message": chat_message}
                 )
 
-                placeholders = {
-                    "user_message":      chat_message.user_message,
-                    "assistant_message": chat_message.assistant_message,
-                }
-
                 templates = PromptTemplate.objects.for_use_case(
                     model_id = ai_client.model_id,
                     use_case = PromptTemplate.UseCase.QUALITY_ASSESSMENT
                 )
                 
                 response = ai_client.create(
-                    messages       = [template.apply_template(placeholders) for template in templates],
+                    messages       = [template.apply_template({"msg": chat_message}) for template in templates],
                     response_model = QualityAssessment,
                 )
 

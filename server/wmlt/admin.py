@@ -86,10 +86,10 @@ class CustomAdminSite(AdminSite):
         return app_list
 
 class CustomModelAdmin(ModelAdmin):
-    """Additions to Django's base ''ModelAdmin'' class."""
+    """Additions to Django's base ``ModelAdmin`` class."""
 
     def get_fieldsets(self, request, obj=None):
-        """Allow to choose a fieldsets called ''fieldsets_add'' on the add form."""
+        """Allow to choose a fieldsets called ``fieldsets_add`` on the add form."""
         if obj is None and hasattr(self, "fieldsets_add"):
             return self.fieldsets_add
         return super().get_fieldsets(request, obj)

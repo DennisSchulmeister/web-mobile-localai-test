@@ -256,7 +256,17 @@ event_fieldsets = [
     }),
 ]
 
+event_teststep_fieldsets = [
+    (_("Event"), {
+        "fields": (
+            ("timestamp", "test_step"),
+            ("event_type", "status"),
+        ),
+    }),
+]
+
 event_fieldsets_add = event_fieldsets
+event_teststep_fieldsets_add = event_teststep_fieldsets
 
 class EventExceptionAdmin(admin.CustomModelAdmin):
     model              = models.EventException
@@ -566,7 +576,7 @@ class SemanticSearchEventAdmin(EventAdmin):
 
     fieldsets = [
         *testrun_fieldsets,
-        *event_fieldsets,
+        *event_teststep_fieldsets,
         (_("Model"), {
             "fields": (
                 "model__pipeline_display",
@@ -589,7 +599,7 @@ class SemanticSearchEventAdmin(EventAdmin):
 
     fieldsets_add = [
         *testrun_fieldsets_add,
-        *event_fieldsets_add,
+        *event_teststep_fieldsets_add,
         (_("Model"), {
             "fields": (
                 "model",
@@ -655,7 +665,7 @@ class RunPipelineEventAdmin(EventAdmin):
 
     fieldsets = [
         *testrun_fieldsets,
-        *event_fieldsets,
+        *event_teststep_fieldsets,
         (_("Model"), {
             "fields": (
                 "model__pipeline_display",
@@ -689,7 +699,7 @@ class RunPipelineEventAdmin(EventAdmin):
 
     fieldsets_add = [
         *testrun_fieldsets_add,
-        *event_fieldsets_add,
+        *event_teststep_fieldsets_add,
         (_("Model and Context"), {
             "fields": (
                 ("model", "page_file"),
@@ -816,7 +826,7 @@ class ChatMessageEventAdmin(EventAdmin):
 
     fieldsets = [
         *testrun_fieldsets,
-        *event_fieldsets,
+        *event_teststep_fieldsets,
         (_("Chat"), {
             "fields": (
                 ("chat__page_file", "chat__timestamp_display"),
@@ -831,7 +841,8 @@ class ChatMessageEventAdmin(EventAdmin):
         }),
         (_("Model Input"), {
             "fields": (
-                ("user_message", "context"),
+                ("user_message", "system_prompt"),
+                "context",
                 ("max_tokens", "sampling"),
             ),
         }),
@@ -850,7 +861,7 @@ class ChatMessageEventAdmin(EventAdmin):
 
     fieldsets_add = [
         *testrun_fieldsets_add,
-        *event_fieldsets_add,
+        *event_teststep_fieldsets_add,
         (_("Chat and Model"), {
             "fields": (
                 ("chat", "model"),
@@ -858,7 +869,8 @@ class ChatMessageEventAdmin(EventAdmin):
         }),
         (_("Model Input"), {
             "fields": (
-                ("user_message", "context"),
+                ("user_message", "system_prompt"),
+                "context",
                 ("max_tokens", "sampling"),
             ),
         }),
