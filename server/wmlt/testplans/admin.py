@@ -4,7 +4,7 @@
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
 
-from .                        import models
+from .                        import forms, models
 from ..                       import admin
 
 from django.contrib.admin     import display
@@ -110,6 +110,7 @@ def _test_step_admin_url(admin_site, obj):
 
 class TestStepInline(TabularInline):
     model           = models.TestStep
+    form            = forms.TestStepInlineAdminForm
     fields          = ["seqnr", "step_type", "step_type_link"]
     readonly_fields = ["step_type_link"]
     ordering        = ["seqnr"]
@@ -117,6 +118,12 @@ class TestStepInline(TabularInline):
 
     @display(description=_("Step Type"))
     def step_type_link(self, obj):
+        if obj.pk:
+            model = models.TEST_STEP_MODELS_BY_TYPE.get(obj.step_type)
+
+            if model:
+                obj = model.objects.get(pk=obj.pk)
+
         if obj.pk:
             url = _test_step_admin_url(self.admin_site, obj)
             msg = str(obj) if obj else _("** Click to edit test step **")
