@@ -138,10 +138,10 @@ class StopTestRunStepAdmin(TestStepAdmin):
 
 class RunTestPlanStepAdmin(TestStepAdmin):
     model              = models.RunTestPlanStep
-    list_display       = [*testplan_display, "callee"]
-    list_display_links = [*testplan_display, "callee"]
+    list_display       = [*testplan_display, "callee", "override", "max_tokens", "sampling", "delay", "timeout"]
+    list_display_links = [*testplan_display, "callee", "override", "max_tokens", "sampling", "delay", "timeout"]
     ordering           = [*testplan_ordering]
-    list_filter        = [*testplan_filter]
+    list_filter        = [*testplan_filter, "override"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -270,8 +270,8 @@ class SemanticSearchStepAdmin(TestStepAdmin):
 
 class RunPipelineStepAdmin(TestStepAdmin):
     model              = models.RunPipelineStep
-    list_display       = [*testplan_display]
-    list_display_links = [*testplan_display]
+    list_display       = [*testplan_display, "query", "max_tokens", "source_language", "target_language"]
+    list_display_links = [*testplan_display, "query", "max_tokens", "source_language", "target_language"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
