@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:21+0000\n"
-"PO-Revision-Date: 2026-11-06 22:31+0100\n"
+"POT-Creation-Date: 2026-12-02 02:24+0000\n"
+"PO-Revision-Date: 2026-12-02 03:24+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -54,14 +54,9 @@ msgstr "Ausgewählte KI-Modelle testen"
 #: wmlt/ai/admin.py:88
 #, python-format
 msgid "The AI Model was successfully tested. Its response is: %(last_text)s"
-msgid_plural ""
-"%(count)d AI Models were successfully tested. The last response is: "
-"%(last_text)s"
-msgstr[0] ""
-"Das KI-Modell wurde erfolgreich getestet. Seine Antwort lautet: %(last_text)s"
-msgstr[1] ""
-"%(count)d KI-Modelle wurden erfolgreich getestet. Die letzte Antwort lautet: "
-"%(last_text)s"
+msgid_plural "%(count)d AI Models were successfully tested. The last response is: %(last_text)s"
+msgstr[0] "Das KI-Modell wurde erfolgreich getestet. Seine Antwort lautet: %(last_text)s"
+msgstr[1] "%(count)d KI-Modelle wurden erfolgreich getestet. Die letzte Antwort lautet: %(last_text)s"
 
 #: wmlt/ai/admin.py:95
 msgid "Test failed. No response was generated."
@@ -81,11 +76,8 @@ msgid "Assigned AI Models"
 msgstr "Zugeordnete KI-Modelle"
 
 #: wmlt/ai/admin.py:127
-msgid ""
-"Make sure to assign each use case and role at most once to each AI Model."
-msgstr ""
-"Weisen Sie jedem KI-Modell jeden Anwendungsfall und jede Rolle höchstens "
-"einmal zu."
+msgid "Make sure to assign each use case and role at most once to each AI Model."
+msgstr "Weisen Sie jedem KI-Modell jeden Anwendungsfall und jede Rolle höchstens einmal zu."
 
 #: wmlt/ai/admin.py:131 wmlt/ai/models.py:54
 msgid "AI Models"
@@ -108,12 +100,8 @@ msgid "Leave blank to keep the existing API Key."
 msgstr "Leer lassen, um den vorhandenen API-Schlüssel beizubehalten."
 
 #: wmlt/ai/forms.py:53
-msgid ""
-"Each AI model can be assigned at most one prompt template for the same use "
-"case and role."
-msgstr ""
-"Jedem KI-Modell kann für denselben Anwendungsfall und dieselbe Rolle "
-"höchstens eine Prompt-Vorlage zugeordnet werden."
+msgid "Each AI model can be assigned at most one prompt template for the same use case and role."
+msgstr "Jedem KI-Modell kann für denselben Anwendungsfall und dieselbe Rolle höchstens eine Prompt-Vorlage zugeordnet werden."
 
 #: wmlt/ai/models.py:16
 msgid "The field must be empty or a JSON object."
@@ -148,9 +136,7 @@ msgstr "Modell-ID"
 
 #: wmlt/ai/models.py:27
 msgid "See https://python.useinstructor.com/integrations/#getting-started"
-msgstr ""
-"Weitere Informationen: https://python.useinstructor.com/integrations/"
-"#getting-started"
+msgstr "Weitere Informationen: https://python.useinstructor.com/integrations/#getting-started"
 
 #: wmlt/ai/models.py:28
 msgid "API Key"
@@ -178,8 +164,7 @@ msgstr "Größe des Antwort-Caches"
 
 #: wmlt/ai/models.py:31
 msgid "Setting this value enables the built-in response cache."
-msgstr ""
-"Wenn Sie diesen Wert festlegen, wird der integrierte Antwort-Cache aktiviert."
+msgstr "Wenn Sie diesen Wert festlegen, wird der integrierte Antwort-Cache aktiviert."
 
 #: wmlt/ai/models.py:32
 msgid "Maximum Retries"
@@ -208,7 +193,7 @@ msgid "Sequence Number"
 msgstr "Reihenfolge"
 
 #: wmlt/ai/models.py:76 wmlt/ai/models.py:99 wmlt/testplans/admin.py:92
-#: wmlt/testplans/admin.py:185 wmlt/testplans/admin.py:391
+#: wmlt/testplans/admin.py:171 wmlt/testplans/admin.py:377
 #: wmlt/testplans/models.py:14 wmlt/testplans/models.py:47
 msgid "Description"
 msgstr "Beschreibung"
@@ -300,12 +285,8 @@ msgid "Groups"
 msgstr "Gruppen"
 
 #: wmlt/auth/models.py:39
-msgid ""
-"The groups this user belongs to. A user will get all permissions granted to "
-"each of their groups."
-msgstr ""
-"Die Gruppen, denen dieser Benutzer angehört. Benutzer erhalten alle "
-"Berechtigungen, die ihren Gruppen gewährt wurden."
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Die Gruppen, denen dieser Benutzer angehört. Benutzer erhalten alle Berechtigungen, die ihren Gruppen gewährt wurden."
 
 #: wmlt/auth/models.py:46 wmlt/auth/models.py:52 wmlt/testlogs/admin.py:175
 #: wmlt/testlogs/admin.py:339
@@ -342,12 +323,8 @@ msgid "No access code received."
 msgstr "Kein Zugangscode empfangen."
 
 #: wmlt/auth/serializers.py:35
-msgid ""
-"The access code in the request header must match the access code for the "
-"requested object."
-msgstr ""
-"Der Zugangscode im Anfrage-Header muss mit dem Zugangscode des angeforderten "
-"Objekts übereinstimmen."
+msgid "The access code in the request header must match the access code for the requested object."
+msgstr "Der Zugangscode im Anfrage-Header muss mit dem Zugangscode des angeforderten Objekts übereinstimmen."
 
 #: wmlt/settings.py:133
 msgid "English"
@@ -384,7 +361,7 @@ msgstr "Sonstiges"
 #: wmlt/testlogs/admin.py:111 wmlt/testlogs/admin.py:124
 #: wmlt/testlogs/admin.py:288 wmlt/testlogs/admin.py:327
 #: wmlt/testlogs/models.py:58 wmlt/testlogs/models.py:99
-#: wmlt/testplans/admin.py:203 wmlt/testplans/admin.py:213
+#: wmlt/testplans/admin.py:189 wmlt/testplans/admin.py:199
 msgid "Test Run"
 msgstr "Testlauf"
 
@@ -437,7 +414,7 @@ msgid "Exception"
 msgstr "Ausnahme"
 
 #: wmlt/testlogs/admin.py:435 wmlt/testlogs/admin.py:445
-#: wmlt/testplans/admin.py:241 wmlt/testplans/admin.py:250
+#: wmlt/testplans/admin.py:227 wmlt/testplans/admin.py:236
 msgid "Navigation"
 msgstr "Navigation"
 
@@ -447,8 +424,8 @@ msgid "Get Information"
 msgstr "Informationen abrufen"
 
 #: wmlt/testlogs/admin.py:513 wmlt/testlogs/admin.py:530
-#: wmlt/testlogs/models.py:73 wmlt/testplans/admin.py:267
-#: wmlt/testplans/admin.py:277 wmlt/testplans/models.py:64
+#: wmlt/testlogs/models.py:73 wmlt/testplans/admin.py:253
+#: wmlt/testplans/admin.py:263 wmlt/testplans/models.py:64
 msgid "Load Model"
 msgstr "Modell laden"
 
@@ -465,7 +442,7 @@ msgid "Model"
 msgstr "Modell"
 
 #: wmlt/testlogs/admin.py:577 wmlt/testlogs/admin.py:598
-#: wmlt/testplans/admin.py:295 wmlt/testplans/admin.py:305
+#: wmlt/testplans/admin.py:281 wmlt/testplans/admin.py:291
 msgid "Search Request"
 msgstr "Suchanfrage"
 
@@ -692,8 +669,8 @@ msgid "Run Pipeline"
 msgstr "Pipeline ausführen"
 
 #: wmlt/testlogs/models.py:77 wmlt/testplans/admin.py:70
-#: wmlt/testplans/admin.py:84 wmlt/testplans/admin.py:333
-#: wmlt/testplans/admin.py:345 wmlt/testplans/admin.py:382
+#: wmlt/testplans/admin.py:84 wmlt/testplans/admin.py:319
+#: wmlt/testplans/admin.py:331 wmlt/testplans/admin.py:368
 #: wmlt/testplans/models.py:34 wmlt/testplans/models.py:67
 msgid "Chat Message"
 msgstr "Chat-Nachricht"
@@ -1005,7 +982,7 @@ msgstr "Korrekte Syntax"
 #: wmlt/testlogs/models.py:374 wmlt/testlogs/models.py:376
 #: wmlt/testlogs/models.py:378 wmlt/testlogs/models.py:380
 #: wmlt/testlogs/models.py:382 wmlt/testplans/admin.py:96
-#: wmlt/testplans/admin.py:189 wmlt/testplans/admin.py:395
+#: wmlt/testplans/admin.py:175 wmlt/testplans/admin.py:381
 #: wmlt/testplans/models.py:15 wmlt/testplans/models.py:31
 #: wmlt/testplans/models.py:48 wmlt/testplans/models.py:199
 msgid "Explanation"
@@ -1037,10 +1014,9 @@ msgstr "** Zum Bearbeiten der Nachricht klicken **"
 
 #: wmlt/testplans/admin.py:32
 msgid "** Save message catalogue and then click here to edit the message **"
-msgstr ""
-"** Nachrichtenkatalog speichern und dann hier zum Bearbeiten klicken **"
+msgstr "** Nachrichtenkatalog speichern und dann hier zum Bearbeiten klicken **"
 
-#: wmlt/testplans/admin.py:42 wmlt/testplans/admin.py:153
+#: wmlt/testplans/admin.py:42 wmlt/testplans/admin.py:139
 msgid "Documentation"
 msgstr "Dokumentation"
 
@@ -1049,28 +1025,20 @@ msgstr "Dokumentation"
 msgid "Message Catalogue"
 msgstr "Nachrichtenkatalog"
 
-#: wmlt/testplans/admin.py:120 wmlt/testplans/models.py:72
-msgid "Step Type"
-msgstr "Schritttyp"
-
-#: wmlt/testplans/admin.py:132
-msgid "Save test plan"
-msgstr "Testplan speichern"
-
-#: wmlt/testplans/admin.py:134
+#: wmlt/testplans/admin.py:120
 msgid "Parameters"
 msgstr "Parameter"
 
-#: wmlt/testplans/admin.py:167 wmlt/testplans/admin.py:177
+#: wmlt/testplans/admin.py:153 wmlt/testplans/admin.py:163
 #: wmlt/testplans/models.py:51
 msgid "Test Plan"
 msgstr "Testplan"
 
-#: wmlt/testplans/admin.py:370 wmlt/testplans/models.py:35
+#: wmlt/testplans/admin.py:356 wmlt/testplans/models.py:35
 msgid "Chat Messages"
 msgstr "Chat-Nachrichten"
 
-#: wmlt/testplans/admin.py:406 wmlt/testplans/models.py:260
+#: wmlt/testplans/admin.py:392 wmlt/testplans/models.py:260
 #: wmlt/testplans/models.py:261
 msgid "Test Status"
 msgstr "Teststatus"
@@ -1087,6 +1055,10 @@ msgstr "Nachrichtenkataloge"
 msgid "Example Response"
 msgstr "Beispielantwort"
 
+#: wmlt/testplans/models.py:72
+msgid "Step Type"
+msgstr "Schritttyp"
+
 #: wmlt/testplans/models.py:75
 msgid "Test Step"
 msgstr "Testschritt"
@@ -1101,9 +1073,7 @@ msgstr "Muss manuell gestartet werden"
 
 #: wmlt/testplans/models.py:106
 msgid "Enable this to allow manually restarting the app between test runs."
-msgstr ""
-"Aktivieren Sie dies, um das Neustarten der App zwischen Testläufen manuell "
-"zu ermöglichen."
+msgstr "Aktivieren Sie dies, um das Neustarten der App zwischen Testläufen manuell zu ermöglichen."
 
 #: wmlt/testplans/models.py:107
 msgid "Record AI backend information"
@@ -1180,66 +1150,3 @@ msgstr "Abgebrochen"
 #: wmlt/testplans/models.py:256
 msgid "The current step must belong to the selected test plan."
 msgstr "Der aktuelle Schritt muss zum ausgewählten Testplan gehören."
-
-#~ msgid "Start Test Run Event"
-#~ msgstr "Ereignis: Testlauf starten"
-
-#~ msgid "Start Test Run Events"
-#~ msgstr "Ereignisse: Testlauf starten"
-
-#~ msgid "Stop Test Run Event"
-#~ msgstr "Ereignis: Testlauf beenden"
-
-#~ msgid "Stop Test Run Events"
-#~ msgstr "Ereignisse: Testlauf beenden"
-
-#~ msgid "Page Navigation Event"
-#~ msgstr "Ereignis: Seitennavigation"
-
-#~ msgid "Page Navigation Events"
-#~ msgstr "Ereignisse: Seitennavigation"
-
-#~ msgid "Get Information Event"
-#~ msgstr "Ereignis: Informationen abrufen"
-
-#~ msgid "Get Information Events"
-#~ msgstr "Ereignisse: Informationen abrufen"
-
-#~ msgid "Load Model Event"
-#~ msgstr "Ereignis: Modell laden"
-
-#~ msgid "Load Model Events"
-#~ msgstr "Ereignisse: Modell laden"
-
-#~ msgid "Semantic Search Event"
-#~ msgstr "Ereignis: Semantische Suche"
-
-#~ msgid "Semantic Search Events"
-#~ msgstr "Ereignisse: Semantische Suche"
-
-#~ msgid "Result Line"
-#~ msgstr "Ergebniszeile"
-
-#~ msgid "Result Lines"
-#~ msgstr "Ergebniszeilen"
-
-#~ msgid "Run Pipeline Event"
-#~ msgstr "Ereignis: Pipeline ausführen"
-
-#~ msgid "Run Pipeline Events"
-#~ msgstr "Ereignisse: Pipeline ausführen"
-
-#~ msgid "Start Chat Event"
-#~ msgstr "Ereignis: Chat starten"
-
-#~ msgid "Start Chat Events"
-#~ msgstr "Ereignisse: Chat starten"
-
-#~ msgid "Chat Message Event"
-#~ msgstr "Ereignis: Chat-Nachricht"
-
-#~ msgid "Chat Message Events"
-#~ msgstr "Ereignisse: Chat-Nachricht"
-
-#~ msgid "Installation"
-#~ msgstr "Installation"
