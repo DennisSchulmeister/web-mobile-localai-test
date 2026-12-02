@@ -15,7 +15,7 @@ import java.util.Map;
  * to the {@code device} values reported by {@code getDevices()} to the web interface.
  */
 public enum InferenceDevice {
-    /** Standard-CPU-Provider von ONNX Runtime */
+    /** Default CPU provider by ONNX Runtime */
     CPU("cpu", "CPU"),
 
     /** XNNPACK provider optimized for ARM and x86 CPUs */

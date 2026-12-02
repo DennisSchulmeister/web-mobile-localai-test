@@ -48,8 +48,8 @@ final class NativeSystemInformation {
         try {
             add(information, "executionProviders", "bi-gpu-card", "Execution Provider", OrtEnvironment.getAvailableProviders().toString());
         } catch (Throwable throwable) {
-            Log.w(TAG, "Execution Provider konnten nicht ermittelt werden.", throwable);
-            add(information, "executionProviders", "bi-gpu-card", "Execution Provider", "Nicht ermittelbar: " + throwable.getMessage());
+            Log.w(TAG, "Unable to determine execution providers.", throwable);
+            add(information, "executionProviders", "bi-gpu-card", "Execution Providers", "Unavailable: " + throwable.getMessage());
         }
 
         StringBuilder devices = new StringBuilder();
@@ -59,7 +59,7 @@ final class NativeSystemInformation {
             devices.append(device.label);
         }
 
-        add(information, "inferenceDevices", "bi-cpu", "Native Inferenz-Geräte", devices.toString());
+        add(information, "inferenceDevices", "bi-cpu", "Native Inference Devices", devices.toString());
     }
 
     /**
@@ -75,9 +75,9 @@ final class NativeSystemInformation {
         JSArray information = new JSArray();
 
         // Backend and device hardware.
-        add(information, "backendType",    "bi-terminal",    "Backend-Typ",         "Android (Native)");
+        add(information, "backendType",    "bi-terminal",    "Backend Type",         "Android (Native)");
         addRuntimeInformation(information);
-        add(information, "manufacturerModel", "bi-phone", "Hersteller / Modell", Build.MANUFACTURER + " / " + Build.MODEL);
+        add(information, "manufacturerModel", "bi-phone", "Manufacturer / Model", Build.MANUFACTURER + " / " + Build.MODEL);
         add(information, "hardwareBoard",      "bi-cpu",   "Hardware / Board",    Build.HARDWARE + " / " + Build.BOARD);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -85,45 +85,45 @@ final class NativeSystemInformation {
         }
 
         // Operating system and process architecture.
-        add(information, "androidVersion",       "bi-display",     "Android-Version",          Build.VERSION.RELEASE);
-        add(information, "androidApiLevel",      "bi-info-circle", "Android API-Level",        String.valueOf(Build.VERSION.SDK_INT));
-        add(information, "androidSecurityPatch", "bi-info-circle", "Android Security Patch",   Build.VERSION.SECURITY_PATCH);
-        add(information, "supportedAbis",        "bi-cpu",         "Unterstützte ABIs",        TextUtils.join(", ", Build.SUPPORTED_ABIS));
-        add(information, "processArchitecture",  "bi-cpu",         "Prozessarchitektur",       Process.is64Bit() ? "64 Bit" : "32 Bit");
-        add(information, "hardwareConcurrency",  "bi-cpu",         "Hardware-Nebenläufigkeit", Runtime.getRuntime().availableProcessors() + " für den Prozess verfügbare CPU-Kerne");
+        add(information, "androidVersion",       "bi-display",     "Android Version",        Build.VERSION.RELEASE);
+        add(information, "androidApiLevel",      "bi-info-circle", "Android API-Level",      String.valueOf(Build.VERSION.SDK_INT));
+        add(information, "androidSecurityPatch", "bi-info-circle", "Android Security Patch", Build.VERSION.SECURITY_PATCH);
+        add(information, "supportedAbis",        "bi-cpu",         "Supported ABIs",         TextUtils.join(", ", Build.SUPPORTED_ABIS));
+        add(information, "processArchitecture",  "bi-cpu",         "Process Architecture",   Process.is64Bit() ? "64 Bit" : "32 Bit");
+        add(information, "hardwareConcurrency",  "bi-cpu",         "Hardware Concurrency",   Runtime.getRuntime().availableProcessors() + " CPU cores available to this process");
 
         // System memory and low-memory status.
         ActivityManager manager = context.getSystemService(ActivityManager.class);
 
         if (manager == null) {
-            throw new IllegalStateException("ActivityManager nicht verfügbar.");
+            throw new IllegalStateException("ActivityManager unavailable.");
         }
 
         ActivityManager.MemoryInfo memory = new ActivityManager.MemoryInfo();
         manager.getMemoryInfo(memory);
 
-        add(information, "totalSystemRam",     "bi-memory", "System-RAM gesamt",    formatBytes(memory.totalMem));
-        add(information, "availableSystemRam", "bi-memory", "System-RAM verfügbar", formatBytes(memory.availMem));
-        add(information, "lowMemoryThreshold", "bi-memory", "Low-Memory-Schwelle",  formatBytes(memory.threshold));
-        add(information, "lowMemory",          "bi-memory", "Low-Memory-Zustand",   memory.lowMemory ? "Ja" : "Nein");
-        add(information, "lowRamDevice",       "bi-memory", "Low-RAM-Gerät",        manager.isLowRamDevice() ? "Ja" : "Nein");
+        add(information, "totalSystemRam",     "bi-memory", "System RAM Total",     formatBytes(memory.totalMem));
+        add(information, "availableSystemRam", "bi-memory", "System RAM Available", formatBytes(memory.availMem));
+        add(information, "lowMemoryThreshold", "bi-memory", "Low-Memory Threshold", formatBytes(memory.threshold));
+        add(information, "lowMemory",          "bi-memory", "Low-Memory Condition", memory.lowMemory ? "Yes" : "No");
+        add(information, "lowRamDevice",       "bi-memory", "Low-RAM Device",       manager.isLowRamDevice() ? "Yes" : "No");
 
         // Heap limits and current allocations of the app process.
         add(information, "javaHeapMemoryClass", "bi-memory", "Android Memory Class (Java-Heap)", manager.getMemoryClass() + " MiB");
         add(information, "javaHeapMaximum",     "bi-memory", "Java-Heap Maximum",                formatBytes(Runtime.getRuntime().maxMemory()));
-        add(information, "javaHeapAllocated",   "bi-memory", "Java-Heap belegt",                 formatBytes(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()));
-        add(information, "nativeHeapAllocated", "bi-memory", "Nativer Heap belegt",              formatBytes(Debug.getNativeHeapAllocatedSize()));
+        add(information, "javaHeapAllocated",   "bi-memory", "Java-Heap Allocated",              formatBytes(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()));
+        add(information, "nativeHeapAllocated", "bi-memory", "Native Heap Allocated",            formatBytes(Debug.getNativeHeapAllocatedSize()));
 
         // PSS counts shared memory pages proportionally.
         Debug.MemoryInfo processMemory = new Debug.MemoryInfo();
         Debug.getMemoryInfo(processMemory);
 
-        add(information, "processRamPss", "bi-memory", "Prozess-RAM PSS", formatBytes(processMemory.getTotalPss() * 1024L));
+        add(information, "processRamPss", "bi-memory", "Process RAM PSS", formatBytes(processMemory.getTotalPss() * 1024L));
 
         // WebView version for comparison with browser execution.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             PackageInfo webView = WebView.getCurrentWebViewPackage();
-            add(information, "androidWebView", "bi-info-circle", "Android WebView", webView == null ? "Nicht verfügbar (noch nicht geladen)" : webView.packageName + " / " + webView.versionName);
+            add(information, "androidWebView", "bi-info-circle", "Android WebView", webView == null ? "Unavailable (not loaded)" : webView.packageName + " / " + webView.versionName);
         }
 
         // Graphics diagnostics in a separate temporary context.
@@ -171,7 +171,7 @@ final class NativeSystemInformation {
      */
     private static void requireEgl(boolean success, String operation) {
         if (!success) {
-            throw new IllegalStateException(operation + ": EGL-Fehler 0x" + Integer.toHexString(EGL14.eglGetError()));
+            throw new IllegalStateException(operation + ": EGL Error 0x" + Integer.toHexString(EGL14.eglGetError()));
         }
     }
 
@@ -183,7 +183,7 @@ final class NativeSystemInformation {
      */
     private static void checkCleanup(boolean success, String operation) {
         if (!success) {
-            Log.w(TAG, operation + ": EGL-Fehler 0x" + Integer.toHexString(EGL14.eglGetError()));
+            Log.w(TAG, operation + ": EGL Error 0x" + Integer.toHexString(EGL14.eglGetError()));
         }
     }
 
@@ -230,7 +230,7 @@ final class NativeSystemInformation {
             requireEgl(EGL14.eglChooseConfig(display, attributes, 0, configs, 0, 1, count, 0), "eglChooseConfig");
 
             if (count[0] == 0) {
-                throw new IllegalStateException("Keine EGL-Konfiguration für OpenGL ES 2 verfügbar.");
+                throw new IllegalStateException("No EGL configuration for OpenGL ES 2 available.");
             }
 
             // A pbuffer allows queries without a visible Android surface.
@@ -253,24 +253,24 @@ final class NativeSystemInformation {
 
             int error = GLES20.glGetError();
             if (error != GLES20.GL_NO_ERROR || vendor == null || renderer == null || glVersion == null) {
-                throw new IllegalStateException("OpenGL-ES-Abfrage fehlgeschlagen: 0x" + Integer.toHexString(error));
+                throw new IllegalStateException("OpenGL ES query failed: 0x" + Integer.toHexString(error));
             }
 
-            add(information, "gpuVendor",      "bi-gpu-card", "GPU-Anbieter",      vendor);
-            add(information, "gpuRenderer",    "bi-gpu-card", "GPU-Renderer",      renderer);
-            add(information, "openGlEsVersion", "bi-gpu-card", "OpenGL-ES-Version", glVersion);
-            add(information, "maxTextureSize", "bi-gpu-card", "Max Texture Size",  maxTextureSize[0] + " Pixel pro Dimension");
+            add(information, "gpuVendor",      "bi-gpu-card", "GPU Vendor",         vendor);
+            add(information, "gpuRenderer",    "bi-gpu-card", "GPU Renderer" ,      renderer);
+            add(information, "openGlEsVersion", "bi-gpu-card", "OpenGL ES Version", glVersion);
+            add(information, "maxTextureSize", "bi-gpu-card", "Max Texture Size",   maxTextureSize[0] + " Pixels per dimension");
         } catch (RuntimeException exception) {
             // Keep the remaining system diagnostics available if graphics queries fail.
-            Log.w(TAG, "GPU-Informationen konnten nicht ermittelt werden.", exception);
-            add(information, "gpuInformation", "bi-gpu-card", "GPU-Informationen", "Nicht verfügbar: " + exception.getMessage());
+            Log.w(TAG, "Unable to determine GPU information.", exception);
+            add(information, "gpuInformation", "bi-gpu-card", "GPU Information", "Unavailable: " + exception.getMessage());
         } finally {
             // First restore the previous context or unbind the current one.
             if (current) {
                 if (!previousContext.equals(EGL14.EGL_NO_CONTEXT)) {
-                    checkCleanup(EGL14.eglMakeCurrent(previousDisplay, previousDraw, previousRead, previousContext), "EGL-Kontext wiederherstellen");
+                    checkCleanup(EGL14.eglMakeCurrent(previousDisplay, previousDraw, previousRead, previousContext), "REstore EGL context");
                 } else {
-                    checkCleanup(EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT), "EGL-Kontext freigeben");
+                    checkCleanup(EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT), "Free EGL context");
                 }
             }
 

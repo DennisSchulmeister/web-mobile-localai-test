@@ -71,7 +71,7 @@ public class NativeInferencePlugin extends Plugin {
         try {
             GenAI.setTelemetry(false);
         } catch (Throwable throwable) {
-            Log.w(TAG, "Telemetrie von ONNX Runtime GenAI konnte nicht deaktiviert werden.", throwable);
+            Log.w(TAG, "Unable to disable telemetry of ONNX Runtime GenAI.", throwable);
         }
     }
 
@@ -156,8 +156,8 @@ public class NativeInferencePlugin extends Plugin {
             result.put("information", NativeSystemInformation.collect(getContext()));
             call.resolve(result);
         } catch (RuntimeException exception) {
-            Log.e(TAG, "Systeminformationen konnten nicht ermittelt werden.", exception);
-            call.reject("Systeminformationen konnten nicht ermittelt werden.", exception);
+            Log.e(TAG, "Unable to determine system information.", exception);
+            call.reject("Unable to determine system information.", exception);
         }
     }
 
@@ -191,12 +191,12 @@ public class NativeInferencePlugin extends Plugin {
         String modelId = call.getString("modelId");
 
         if (task == null || modelId == null || modelId.isEmpty()) {
-            call.reject("task und modelId müssen angegeben werden.");
+            call.reject("task anf modelId must be provided.");
             return;
         }
 
         if (!isSupportedTask(task)) {
-            call.reject("Die Modellart " + task + " wird von der nativen Inferenz nicht unterstützt.");
+            call.reject("The model type " + task + " is not supported by the Android native inference backend.");
             return;
         }
 
@@ -242,8 +242,8 @@ public class NativeInferencePlugin extends Plugin {
                 call.resolve();
             } catch (Throwable throwable) {
                 unloadModel();
-                Log.e(TAG, "Modell " + modelId + " konnte nicht geladen werden.", throwable);
-                call.reject("Modell " + modelId + " konnte nicht geladen werden: " + describe(throwable), toException(throwable));
+                Log.e(TAG, "Unable to load model: " + modelId, throwable);
+                call.reject("Unable to load model: " + modelId + describe(throwable), toException(throwable));
             }
         });
     }
@@ -262,7 +262,7 @@ public class NativeInferencePlugin extends Plugin {
 
         executor.execute(() -> {
             if (embeddingPipeline == null) {
-                call.reject("Es ist kein Modell für feature-extraction geladen.");
+                call.reject("No model loaded for feature-extraction.");
                 return;
             }
 
@@ -275,8 +275,8 @@ public class NativeInferencePlugin extends Plugin {
                 result.put("embedding", values);
                 call.resolve(result);
             } catch (Throwable throwable) {
-                Log.e(TAG, "Fehler bei der Berechnung des Embeddings.", throwable);
-                call.reject("Fehler bei der Berechnung des Embeddings: " + describe(throwable), toException(throwable));
+                Log.e(TAG, "Error during calculation of the embedding.", throwable);
+                call.reject("Error during calculation of the embedding: " + describe(throwable), toException(throwable));
             }
         });
     }
@@ -359,7 +359,7 @@ public class NativeInferencePlugin extends Plugin {
 
         synchronized (this) {
             if (runningRequestId != null) {
-                call.reject("Textgenerierung läuft bereits.");
+                call.reject("Text generation is already running.");
                 return;
             }
 
@@ -370,7 +370,7 @@ public class NativeInferencePlugin extends Plugin {
         executor.execute(() -> {
             try {
                 if (textGenerationPipeline == null) {
-                    call.reject("Es ist kein Modell für text-generation geladen.");
+                    call.reject("No model loaded for text-generation.");
                     return;
                 }
 
@@ -386,8 +386,8 @@ public class NativeInferencePlugin extends Plugin {
                 result.put("text", text);
                 call.resolve(result);
             } catch (Throwable throwable) {
-                Log.e(TAG, "Fehler bei der Textgenerierung.", throwable);
-                call.reject("Fehler bei der Textgenerierung: " + describe(throwable), toException(throwable));
+                Log.e(TAG, "Error during text generation.", throwable);
+                call.reject("Error during text generation: " + describe(throwable), toException(throwable));
             } finally {
                 synchronized (this) {
                     runningRequestId = null;
@@ -423,7 +423,7 @@ public class NativeInferencePlugin extends Plugin {
      * @param call Capacitor call to reject with an UNIMPLEMENTED error
      */
     private void rejectInference(PluginCall call) {
-        call.unimplemented("Diese Modellart wird von der nativen Inferenz nicht unterstützt.");
+        call.unimplemented("Unsupported model type");
     }
 
     /**

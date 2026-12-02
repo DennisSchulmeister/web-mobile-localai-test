@@ -190,7 +190,7 @@ public final class EmbeddingPipeline implements AutoCloseable {
                 }
 
                 if (outputShape.length != 3) {
-                    throw new IllegalStateException("Unerwartete Form der Modellausgabe: " + java.util.Arrays.toString(outputShape));
+                    throw new IllegalStateException("Unexpected type of model output: " + java.util.Arrays.toString(outputShape));
                 }
 
                 int tokens     = (int) outputShape[1];
@@ -215,7 +215,7 @@ public final class EmbeddingPipeline implements AutoCloseable {
 
         OnnxValue first = result.get(0);
         if (first instanceof OnnxTensor) return (OnnxTensor) first;
-        throw new IllegalStateException("Das Modell liefert keinen Tensor als Ausgabe.");
+        throw new IllegalStateException("Model output is no tensor.");
     }
 
     private static float[] toArray(FloatBuffer buffer) {

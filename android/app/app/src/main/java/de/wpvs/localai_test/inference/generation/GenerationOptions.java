@@ -43,8 +43,8 @@ final class GenerationOptions {
                                      Integer maxNewTokens, Integer maxLength, Boolean doSample,
                                      Double temperature, Double repetitionPenalty) {
         if (promptLength >= contextLength) {
-            throw new IllegalArgumentException("Der Prompt ist mit " + promptLength
-                + " Tokens zu lang für das Kontextfenster des Modells (" + contextLength + " Tokens).");
+            throw new IllegalArgumentException("This prompt with " + promptLength
+                + " tokes exceeds the model's content window (" + contextLength + " tokens).");
         }
 
         int length;

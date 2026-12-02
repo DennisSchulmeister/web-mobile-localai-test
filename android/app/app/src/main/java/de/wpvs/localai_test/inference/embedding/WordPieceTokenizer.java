@@ -114,7 +114,7 @@ final class WordPieceTokenizer implements EmbeddingPipeline.TextTokenizer {
      */
     WordPieceTokenizer(JSONObject tokenizerJson, JSONObject tokenizerConfig) throws JSONException {
         if (!supports(tokenizerJson)) {
-            throw new IllegalArgumentException("Tokenizer wird nicht unterstützt (nur BERT/WordPiece).");
+            throw new IllegalArgumentException("Unsupported tokenizer (only BERT/WordPiece are supported).");
         }
 
         // WordPiece model.
@@ -422,7 +422,7 @@ final class WordPieceTokenizer implements EmbeddingPipeline.TextTokenizer {
     private long tokenToId(String token) {
         Integer id = vocab.get(token);
         if (id == null) id = vocab.get(unkToken);
-        if (id == null) throw new IllegalStateException("Unbekanntes Token ohne [UNK]-Token: " + token);
+        if (id == null) throw new IllegalStateException("Unknown token without [UNK]: " + token);
         return id;
     }
 

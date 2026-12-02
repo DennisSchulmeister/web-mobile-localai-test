@@ -80,7 +80,7 @@ public final class ModelFiles {
             case "q4":    return "_q4";
             case "q4f16": return "_q4f16";
             case "bnb4":  return "_bnb4";
-            default:      throw new IllegalArgumentException("Unbekannter Datentyp: " + dtype);
+            default:      throw new IllegalArgumentException("Unknown data type: " + dtype);
         }
     }
 
@@ -133,7 +133,7 @@ public final class ModelFiles {
      */
     File modelDir(String modelId) {
         if (modelId == null || modelId.isEmpty() || modelId.startsWith("/") || modelId.contains("..") || modelId.contains("\\")) {
-            throw new IllegalArgumentException("Ungültige Modell-ID: " + modelId);
+            throw new IllegalArgumentException("Invalid model ID: " + modelId);
         }
 
         return new File(new File(context.getNoBackupFilesDir(), "models"), modelId);
@@ -152,7 +152,7 @@ public final class ModelFiles {
         File dir = modelDir(modelId);
 
         if (!dir.isDirectory() && !dir.mkdirs()) {
-            throw new IOException("Verzeichnis konnte nicht angelegt werden: " + dir);
+            throw new IOException("Unable to create directory: " + dir);
         }
 
         File stampFile = new File(dir, STAMP_FILE);
@@ -202,7 +202,7 @@ public final class ModelFiles {
         File parent = target.getParentFile();
 
         if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
-            throw new IOException("Verzeichnis konnte nicht angelegt werden: " + parent);
+            throw new IOException("Unable to create directory: " + parent);
         }
 
         String assetPath = ASSET_ROOT + "/" + assetDir + "/" + modelId + "/" + file;
@@ -211,7 +211,7 @@ public final class ModelFiles {
         if (target.isFile() && target.length() == uncompressedAssetLength(assets, assetPath)) return;
 
         try (InputStream input = assets.open(assetPath, AssetManager.ACCESS_STREAMING)) {
-            Log.i(TAG, "Kopiere Modelldatei aus der App: " + assetPath);
+            Log.i(TAG, "Copying model file from app: " + assetPath);
             copy(input, target);
             return;
         } catch (FileNotFoundException ignored) {
@@ -233,10 +233,10 @@ public final class ModelFiles {
 
             if (status != HttpURLConnection.HTTP_OK) {
                 throw new IOException(String.format(Locale.ROOT,
-                    "Modelldatei %s konnte nicht geladen werden (HTTP %d): %s", file, status, url));
+                    "Unable to load model file %s (HTTP %d): %s", file, status, url));
             }
 
-            Log.i(TAG, "Lade Modelldatei herunter: " + url);
+            Log.i(TAG, "Downloading model file: " + url);
 
             try (InputStream input = connection.getInputStream()) {
                 copy(input, target);
@@ -267,11 +267,11 @@ public final class ModelFiles {
         }
 
         if (target.exists() && !target.delete()) {
-            throw new IOException("Datei konnte nicht ersetzt werden: " + target);
+            throw new IOException("Unable to replace file: " + target);
         }
 
         if (!part.renameTo(target)) {
-            throw new IOException("Datei konnte nicht umbenannt werden: " + part);
+            throw new IOException("Unable to rename file: " + part);
         }
     }
 
