@@ -113,7 +113,7 @@
             "modelId": "onnx-community/SmolLM2-135M-Instruct-ONNX",
             "dtypes": ["q4"],
             "instructionTuned": true,
-            "systemPrompt": "You are a helpful assistant.",
+            "systemPrompt": "You are a helpful assistant. Answer briefly with at most three paragraphs.",
             "engines": {
                 "transformers.js": {
                     "supported": true
@@ -128,7 +128,7 @@
             "modelId": "onnx-community/Qwen3-0.6B-ONNX",
             "dtypes": ["q4"],
             "instructionTuned": true,
-            "systemPrompt": "You are a helpful assistant.",
+            "systemPrompt": "You are a helpful assistant. Answer briefly with at most three paragraphs.",
             "tokenizerArgs": {
                 "enable_thinking": false
             },
@@ -147,7 +147,7 @@
             "modelId": "onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX",
             "dtypes": ["q4"],
             "instructionTuned": true,
-            "systemPrompt": "You are a helpful assistant.",
+            "systemPrompt": "You are a helpful assistant. Answer briefly with at most three paragraphs.",
             "engines": {
                 "transformers.js": {
                     "supported": true
@@ -162,7 +162,7 @@
             "modelId": "onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX",
             "dtypes": ["q4"],
             "instructionTuned": true,
-            "systemPrompt": "You are a helpful assistant.",
+            "systemPrompt": "You are a helpful assistant. Answer briefly with at most three paragraphs.",
             "engines": {
                 "transformers.js": {
                     "supported": true
@@ -177,7 +177,7 @@
             "modelId": "LiquidAI/LFM2.5-1.2B-Instruct-ONNX",
             "dtypes": ["q4"],
             "instructionTuned": true,
-            "systemPrompt": "You are a helpful assistant.",
+            "systemPrompt": "You are a helpful assistant. Answer briefly with at most three paragraphs.",
             "engines": {
                 "transformers.js": {
                     "supported": true
@@ -192,7 +192,7 @@
             "modelId": "onnx-community/gemma-4-E2B-it-ONNX",
             "dtypes": ["q4"],
             "instructionTuned": true,
-            "systemPrompt": "You are a helpful assistant.",
+            "systemPrompt": "You are a helpful assistant. Answer briefly with at most three paragraphs.",
             "engines": {
                 "transformers.js": {
                     "supported": true
