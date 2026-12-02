@@ -102,7 +102,13 @@ class TestRunAPI {
      */
     async connect(accessCode) {
         // Check access code exists and is valid (actually checked by the server)
-        this.#apiUrl = await (await fetch("api.url")).text();
+        let urlFile = "api.url";
+        
+        if (["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
+            urlFile = "api-localhost.url";
+        }
+
+        this.#apiUrl = await (await fetch(urlFile)).text();
         let response = await this.#fetch("GET", "auth/access_codes/", null, accessCode);
 
         if (response.status !== 200) {
