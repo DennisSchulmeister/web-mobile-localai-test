@@ -146,10 +146,11 @@ class LoadModelStep(TestStepMixin, TestStep):
 
     def parameters_str(self):
         result = [
-            self.pipeline if self.pipeline else "",
-            self.model_id if self.model_id else "",
-            self.dtype    if self.dtype    else "",
-            self.device   if self.device   else "",
+            self.engine_id if self.engine_id else "",
+            self.pipeline  if self.pipeline  else "",
+            self.model_id  if self.model_id  else "",
+            self.dtype     if self.dtype     else "",
+            self.device    if self.device    else "",
         ]
 
         result = filter(lambda i: i != "", result)
