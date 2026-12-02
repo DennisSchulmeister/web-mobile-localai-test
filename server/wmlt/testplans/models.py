@@ -9,6 +9,36 @@ from django.db                import models
 from django.utils             import timezone
 from django.utils.translation import gettext_lazy as _
 
+class QueryCatalogue(models.Model):
+    """Query catalogue: A set of automatically sent search queries"""
+    description = models.CharField(_("Description"), max_length=255, unique=True)
+    explanation = models.TextField(_("Explanation"), blank=True, default="")
+
+    class Meta:
+        verbose_name        = _("Query Catalogue")
+        verbose_name_plural = _("Query Catalogues")
+        ordering            = ["description"]
+
+    def __str__(self):
+        return self.description
+
+class SearchQuery(models.Model):
+    """A single search query within a query catalogue"""
+    catalogue = models.ForeignKey(QueryCatalogue, on_delete=models.CASCADE, related_name="queries")
+    seqnr     = models.IntegerField(_("Sequence Number"))
+    query     = models.CharField(_("Query"), max_length=255, blank=True, default="")
+
+    class Meta:
+        verbose_name        = _("Search Query")
+        verbose_name_plural = _("Search Queries")
+        ordering            = ["catalogue", "seqnr"]
+
+    def __str__(self):
+        if self.query:
+            return f"{self.catalogue} / {self.query}"
+        else:
+            return str(self.catalogue)
+    
 class MessageCatalogue(models.Model):
     """Message catalogue: A set of automatically sent chat messages"""
     description = models.CharField(_("Description"), max_length=255, unique=True)
@@ -35,12 +65,11 @@ class ChatMessage(models.Model):
         verbose_name_plural = _("Chat Messages")
         ordering            = ["catalogue", "seqnr"]
 
-        constraints = [
-            models.UniqueConstraint(fields=["catalogue", "seqnr"], name="unique_chat_message_seqnr")
-        ]
-
     def __str__(self):
-        return f"{self.catalogue} / {self.user_message}"
+        if self.user_message:
+            return f"{self.catalogue} / {self.user_message}"
+        else:
+            return str(self.catalogue)
 
 class TestPlan(models.Model):
     """Test plan: Collection of automated test steps"""
@@ -63,9 +92,10 @@ class TestStep(models.Model):
         PAGE_NAVIGATION   = "PAGE_NAVIGATION",   _("Page Navigation")
         LOAD_MODEL        = "LOAD_MODEL",        _("Load Model")
         SEMANTIC_SEARCH   = "SEMANTIC_SEARCH",   _("Semantic Search")
+        QUERY_CATALOGUE   = "QUERY_CATALOGUE",   _("Search Query Catalogue")
         START_CHAT        = "START_CHAT",        _("Start Chat")
         CHAT_MESSAGE      = "CHAT_MESSAGE",      _("Chat Message")
-        MESSAGE_CATALOGUE = "MESSAGE_CATALOGUE", _("Message Catalogue")
+        MESSAGE_CATALOGUE = "MESSAGE_CATALOGUE", _("Chat Message Catalogue")
 
     testplan  = models.ForeignKey(TestPlan, on_delete=models.CASCADE, related_name="steps")
     seqnr     = models.IntegerField(_("Sequence Number"))
@@ -183,6 +213,22 @@ class SemanticSearchStep(TestStepMixin, TestStep):
     def save(self, *args, **kwargs):
         return super().save(self.StepType.SEMANTIC_SEARCH, *args, **kwargs)
 
+class QueryCatalogueStep(TestStepMixin, TestStep):
+    """Steps – Search Query Catalogue"""
+    catalogue  = models.ForeignKey(QueryCatalogue, on_delete=models.CASCADE, related_name="test_steps", blank=True, null=True)
+    search_all = models.BooleanField(_("Full-text Search"), default=False)
+    match_text = models.BooleanField(_("Direct String Comparison"), default=False)
+
+    class Meta:
+        verbose_name        = _("Steps – Search Query Catalogue")
+        verbose_name_plural = _("Steps – Search Query Catalogue")
+
+    def parameters_str(self):
+        return str(self.catalogue)
+
+    def save(self, *args, **kwargs):
+        return super().save(self.StepType.MESSAGE_CATALOGUE, *args, **kwargs)
+
 class StartChatStep(TestStepMixin, TestStep):
     """Steps – Start Chat"""
     class Meta:
@@ -221,8 +267,8 @@ class MessageCatalogueStep(TestStepMixin, TestStep):
     timeout    = models.DurationField(_("Response Timeout"), blank=True, null=True)
 
     class Meta:
-        verbose_name        = _("Steps – Message Catalogue")
-        verbose_name_plural = _("Steps – Message Catalogue")
+        verbose_name        = _("Steps – Chat Message Catalogue")
+        verbose_name_plural = _("Steps – Chat Message Catalogue")
 
     def parameters_str(self):
         return str(self.catalogue)
@@ -275,6 +321,7 @@ TEST_STEP_MODELS_BY_TYPE = {
     TestStep.StepType.PAGE_NAVIGATION:   PageNavigationStep,
     TestStep.StepType.LOAD_MODEL:        LoadModelStep,
     TestStep.StepType.SEMANTIC_SEARCH:   SemanticSearchStep,
+    TestStep.StepType.QUERY_CATALOGUE:   QueryCatalogueStep,
     TestStep.StepType.START_CHAT:        StartChatStep,
     TestStep.StepType.CHAT_MESSAGE:      ChatMessageStep,
     TestStep.StepType.MESSAGE_CATALOGUE: MessageCatalogueStep,

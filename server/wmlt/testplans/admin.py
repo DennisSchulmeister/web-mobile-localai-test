@@ -13,6 +13,88 @@ from django.urls              import reverse
 from django.utils.html        import format_html
 from django.utils.translation import gettext_lazy as _
 
+class SearchQueryInline(TabularInline):
+    model           = models.SearchQuery
+    fields          = ["seqnr", "query_link"]
+    readonly_fields = ["query_link"]
+    ordering        = ["seqnr"]
+    extra           = 0
+
+    @display(description=_("Query"))
+    def query_link(self, obj):
+        model = models.SearchQuery
+
+        if obj.pk:
+            url = reverse(f"{self.admin_site.name}:{model._meta.app_label}_{model._meta.model_name}_change", args=[obj.pk])
+            msg = str(obj) if obj else _("** Click to edit query **")
+            return format_html('<a href="{}">➡️ &nbsp; {}</a>', url, msg)
+        else:
+            return _("** Save query catalogue and then click here to edit the query **")
+
+class QueryCatalogueAdmin(admin.CustomModelAdmin):
+    model              = models.QueryCatalogue
+    list_display       = ["description"]
+    list_display_links = ["description"]
+    ordering           = ["description"]
+    inlines            = [SearchQueryInline]
+
+    fieldsets = [
+        (_("Documentation"), {
+            "fields": (
+                "description",
+                "explanation",
+            ),
+        }),
+    ]
+
+class SearchQueryAdmin(admin.CustomModelAdmin):
+    model              = models.SearchQuery
+    list_display       = ["catalogue", "seqnr", "query"]
+    list_display_links = ["catalogue", "seqnr"]
+    ordering           = ["catalogue", "seqnr"]
+    list_filter        = ["catalogue"]
+
+    readonly_fields = [
+        "catalogue__description",
+        "catalogue__explanation",
+    ]
+
+    fieldsets = [
+        (_("Message Catalogue"), {
+            "fields": (
+                "catalogue__description",
+                "catalogue__explanation",
+                "seqnr",
+            ),
+        }),
+        (_("Search Query"), {
+            "fields": (
+                "query",
+            ),
+        }),
+    ]
+
+    fieldsets_add = [
+        (_("Message Catalogue"), {
+            "fields": (
+                ("catalogue", "seqnr"),
+            ),
+        }),
+        (_("Search Query"), {
+            "fields": (
+                "query"
+            ),
+        }),
+    ]
+
+    @display(description=_("Description"))
+    def catalogue__description(self, obj):
+        return obj.catalogue.description
+
+    @display(description=_("Explanation"))
+    def catalogue__explanation(self, obj):
+        return obj.catalogue.explanation
+
 class ChatMessageInline(TabularInline):
     model           = models.ChatMessage
     fields          = ["seqnr", "user_message_link"]
@@ -285,6 +367,48 @@ class SemanticSearchStepAdmin(TestStepAdmin):
         }),
     ]
 
+class QueryCatalogueStepAdmin(TestStepAdmin):
+    model              = models.QueryCatalogueStep
+    list_display       = [*testplan_display, "catalogue", "search_all", "match_text"]
+    list_display_links = [*testplan_display, "catalogue", "search_all", "match_text"]
+    ordering           = [*testplan_ordering]
+    list_filter        = [*testplan_filter]
+    
+    readonly_fields = [
+        *testplan_readonly,
+        "catalogue__description",
+        "catalogue__explanation"
+    ]
+
+    fieldsets = [
+        *testplan_fieldsets,
+        (_("Chat Messages"), {
+            "fields": (
+                "catalogue__description",
+                "catalogue__explanation",
+                ("search_all", "match_text"),
+            ),
+        }),
+    ]
+
+    fieldsets_add = [
+        *testplan_fieldsets_add,
+        (_("Chat Message"), {
+            "fields": (
+                "catalogue",
+                ("search_all", "match_text"),
+            ),
+        }),
+    ]
+
+    @display(description=_("Description"))
+    def catalogue__description(self, obj):
+        return obj.catalogue.description
+
+    @display(description=_("Explanation"))
+    def catalogue__explanation(self, obj):
+        return obj.catalogue.explanation
+    
 class StartChatStepAdmin(TestStepAdmin):
     model              = models.StartChatStep
     list_display       = [*testplan_display]
@@ -387,6 +511,8 @@ class TestStatusAdmin(admin.CustomModelAdmin):
         }),
     ]
 
+admin.admin_site.register(models.QueryCatalogue,       QueryCatalogueAdmin)
+admin.admin_site.register(models.SearchQuery,          SearchQueryAdmin)
 admin.admin_site.register(models.MessageCatalogue,     MessageCatalogueAdmin)
 admin.admin_site.register(models.ChatMessage,          ChatMessageAdmin)
 admin.admin_site.register(models.TestPlan,             TestPlanAdmin)
@@ -395,6 +521,7 @@ admin.admin_site.register(models.StopTestRunStep,      StopTestRunStepAdmin)
 admin.admin_site.register(models.PageNavigationStep,   PageNavigationStepAdmin)
 admin.admin_site.register(models.LoadModelStep,        LoadModelStepAdmin)
 admin.admin_site.register(models.SemanticSearchStep,   SemanticSearchStepAdmin)
+admin.admin_site.register(models.QueryCatalogueStep,   QueryCatalogueStepAdmin)
 admin.admin_site.register(models.StartChatStep,        StartChatStepAdmin)
 admin.admin_site.register(models.ChatMessageStep,      ChatMessageStepAdmin)
 admin.admin_site.register(models.MessageCatalogueStep, MessageCatalogueStepAdmin)

@@ -1,3 +1,54 @@
+- model: wmlt_testplans.querycatalogue
+  pk: 1
+  fields:
+    description: Semantic Search
+    explanation: "This query bank contains a few basic search queries that cannot
+      be answered by simple string matching. Instead, semantically similar content
+      needs to be found via the text embeddings. Queries are in English and German
+      to test the multi-language capabilities of the LLMs.\r\n\r\nThe first query
+      is sent twice to compare cold-start and hot-start performance."
+- model: wmlt_testplans.searchquery
+  pk: 1
+  fields:
+    catalogue: 1
+    seqnr: 1
+    query: Wie funktioniert ein Computer?
+- model: wmlt_testplans.searchquery
+  pk: 2
+  fields:
+    catalogue: 1
+    seqnr: 2
+    query: Wie funktioniert ein Computer?
+- model: wmlt_testplans.searchquery
+  pk: 3
+  fields:
+    catalogue: 1
+    seqnr: 3
+    query: How does a computer work?
+- model: wmlt_testplans.searchquery
+  pk: 4
+  fields:
+    catalogue: 1
+    seqnr: 4
+    query: Was ist das WWW?
+- model: wmlt_testplans.searchquery
+  pk: 5
+  fields:
+    catalogue: 1
+    seqnr: 5
+    query: What is the WWW?
+- model: wmlt_testplans.searchquery
+  pk: 6
+  fields:
+    catalogue: 1
+    seqnr: 6
+    query: Was ist das World Wide Web?
+- model: wmlt_testplans.searchquery
+  pk: 7
+  fields:
+    catalogue: 1
+    seqnr: 7
+    query: What is the world wide web?
 - model: wmlt_testplans.messagecatalogue
   pk: 1
   fields:
@@ -6,7 +57,7 @@
       course on web development. The questions prompt for simple explanations of basic
       web technology, which should be well-covered in the training data of medium-sized
       LLMs.\r\n\r\nThe first question is asked twice to compare cold-start and hot-start
-      runtime."
+      performance."
 - model: wmlt_testplans.chatmessage
   pk: 1
   fields:
