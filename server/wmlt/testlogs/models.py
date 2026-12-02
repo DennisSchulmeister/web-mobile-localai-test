@@ -172,8 +172,8 @@ class GetInformationEvent(EventMixin, Event):
     engine_name = models.CharField(_("Name"), max_length=25)
 
     class Meta:
-        verbose_name        = _("Events – Get Information")
-        verbose_name_plural = _("Events – Get Information")
+        verbose_name        = _("Events – Information")
+        verbose_name_plural = _("Events – Information")
 
     def __str__(self):
         return self.engine_name
@@ -191,8 +191,8 @@ class GetInformationLine(models.Model):
     value  = models.CharField(_("Value"), max_length=100)
 
     class Meta:
-        verbose_name        = _("Events – Get Information – Information Line")
-        verbose_name_plural = _("Events – Get Information – Information Lines")
+        verbose_name        = _("Events – Information – Line")
+        verbose_name_plural = _("Events – Information – Lines")
         ordering            = ["parent", "seqnr"]
         get_latest_by       = ["parent__timestamp", "seqnr"]
 

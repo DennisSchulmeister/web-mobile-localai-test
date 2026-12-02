@@ -8,11 +8,12 @@ from django import forms as django_forms
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory
 from django.test import TestCase
+from django.urls import reverse
 
 from wmlt.admin import admin_site
 from wmlt.testplans import models
 from wmlt.testplans.admin import TestStepInline
-from wmlt.testplans.forms import ReadOnlySelectWidget
+from wmlt.testplans.forms import StepTypeWidget
 
 class TestStepInlineTests(TestCase):
     def test_step_type_is_read_only_for_saved_steps(self):
@@ -34,8 +35,16 @@ class TestStepInlineTests(TestCase):
         new_step_type = new_form.fields["step_type"]
 
         self.assertTrue(saved_step_type.disabled)
-        self.assertIsInstance(saved_step_type.widget, ReadOnlySelectWidget)
+        self.assertIsInstance(saved_step_type.widget, StepTypeWidget)
         self.assertFalse(new_step_type.disabled)
         self.assertIsInstance(new_step_type.widget, django_forms.Select)
-        self.assertEqual(formset.forms[0]["step_type"].as_widget(), "<div>Start Test Run</div>")
+        rendered_step_type = formset.forms[0]["step_type"].as_widget()
+        step_model = models.TEST_STEP_MODELS_BY_TYPE[formset.forms[0].instance.step_type]
+        step_url = reverse(
+            f"{admin_site.name}:{step_model._meta.app_label}_{step_model._meta.model_name}_change",
+            args=[formset.forms[0].instance.pk],
+        )
+        self.assertIn(f'href="{step_url}"', rendered_step_type)
+        self.assertIn(str(formset.forms[0].instance), rendered_step_type)
+        self.assertNotIn("<p>", rendered_step_type)
         self.assertIn("Save test plan", str(inline.step_type_link(models.TestStep())))

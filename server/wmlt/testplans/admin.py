@@ -111,25 +111,22 @@ def _test_step_admin_url(admin_site, obj):
 class TestStepInline(TabularInline):
     model           = models.TestStep
     form            = forms.TestStepInlineAdminForm
-    fields          = ["seqnr", "step_type", "step_type_link"]
-    readonly_fields = ["step_type_link"]
+    formset         = forms.TestStepInlineAdminFormSet
+    fields          = ["seqnr", "step_type", "parameters"]
+    readonly_fields = ["parameters"]
     ordering        = ["seqnr"]
     extra           = 0
-
-    @display(description=_("Step Type"))
-    def step_type_link(self, obj):
+    
+    @display(description=_("Parameters"))
+    def parameters(self, obj):
         if obj.pk:
             model = models.TEST_STEP_MODELS_BY_TYPE.get(obj.step_type)
 
             if model:
                 obj = model.objects.get(pk=obj.pk)
+                return obj.parameters_str()
 
-        if obj.pk:
-            url = _test_step_admin_url(self.admin_site, obj)
-            msg = str(obj) if obj else _("** Click to edit test step **")
-            return format_html('<a href="{}">➡️ &nbsp; {}</a>', url, msg)
-        else:
-            return _("** Save test plan and then click here to edit the step **")
+        return ""
 
 class TestPlanAdmin(admin.CustomModelAdmin):
     model              = models.TestPlan

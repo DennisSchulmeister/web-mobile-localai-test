@@ -77,7 +77,11 @@ class TestStep(models.Model):
         ordering            = ["testplan", "seqnr"]
 
     def __str__(self):
-        return self.get_step_type_display()
+        return f"{self.seqnr} / {self.get_step_type_display()}"
+
+    def parameters_str(self):
+        """Return parameters for display in the Django admin."""
+        return ""
 
 class TestStepMixin:
     """Mixin-class for test steps to hard-code the step type during saving in those cases
@@ -107,6 +111,9 @@ class StartTestRunStep(TestStepMixin, TestStep):
         verbose_name        = _("Steps – Start Test Run")
         verbose_name_plural = _("Steps – Start Test Run")
 
+    def parameters_str(self):
+        return self.remarks
+
     def save(self, *args, **kwargs):
         return super().save(self.StepType.START_TESTRUN, *args, **kwargs)
 
@@ -127,7 +134,7 @@ class PageNavigationStep(TestStepMixin, TestStep):
         verbose_name        = _("Steps – Page Navigation")
         verbose_name_plural = _("Steps – Page Navigation")
 
-    def __str__(self):
+    def parameters_str(self):
         return self.page_url
 
     def save(self, *args, **kwargs):
@@ -144,7 +151,7 @@ class LoadModelStep(TestStepMixin, TestStep):
         verbose_name        = _("Steps – Load Model")
         verbose_name_plural = _("Steps – Load Model")
 
-    def __str__(self):
+    def parameters_str(self):
         result     = f"{self.model_id}"
         additional = ""
 
@@ -170,7 +177,7 @@ class SemanticSearchStep(TestStepMixin, TestStep):
         verbose_name        = _("Steps – Semantic Search")
         verbose_name_plural = _("Steps – Semantic Search")
 
-    def __str__(self):
+    def parameters_str(self):
         return self.query
 
     def save(self, *args, **kwargs):
@@ -199,6 +206,9 @@ class ChatMessageStep(TestStepMixin, TestStep):
         verbose_name        = _("Steps – Chat Message")
         verbose_name_plural = _("Steps – Chat Message")
 
+    def parameters_str(self):
+        return self.user_message
+
     def save(self, *args, **kwargs):
         return super().save(self.StepType.CHAT_MESSAGE, *args, **kwargs)
 
@@ -213,6 +223,9 @@ class MessageCatalogueStep(TestStepMixin, TestStep):
     class Meta:
         verbose_name        = _("Steps – Message Catalogue")
         verbose_name_plural = _("Steps – Message Catalogue")
+
+    def parameters_str(self):
+        return str(self.catalogue)
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.MESSAGE_CATALOGUE, *args, **kwargs)

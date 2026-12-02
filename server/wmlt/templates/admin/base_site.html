@@ -132,5 +132,21 @@
             width: 5em;
         }
     }
+
+    /* Model-specific:Testplans -> Test Plan -> Test Step Inline */
+    tr.dynamic-steps {
+        & > td.original > p {
+            display: none;
+        }
+
+        & > td {
+            padding-top: 0.5em !important;
+            vertical-align: middle !important;
+        }
+
+        & > td.field-seqnr {
+            width: 5em;
+        }
+    }
 </style>
 {% endblock %}
