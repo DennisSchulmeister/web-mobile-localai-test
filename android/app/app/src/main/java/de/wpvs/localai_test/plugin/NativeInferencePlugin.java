@@ -332,6 +332,7 @@ public class NativeInferencePlugin extends Plugin {
      *   <li>{@code requestId} (String): ID of the generation and its streaming events</li>
      *   <li>{@code question} (String): Question</li>
      *   <li>{@code context} (String): Text context</li>
+     *   <li>{@code systemPrompt} (String): System prompt for chat models</li>
      *   <li>{@code maxNewTokens} (Number): Maximum number of tokens to generate</li>
      *   <li>{@code maxLength} (Number): Maximum length of the prompt and answer in tokens</li>
      *   <li>{@code doSample} (Boolean): Whether to use sampling</li>
@@ -349,6 +350,7 @@ public class NativeInferencePlugin extends Plugin {
         TextGenerationPipeline.Request request = new TextGenerationPipeline.Request();
         request.question          = call.getString("question", "");
         request.context           = call.getString("context");
+        request.systemPrompt      = call.getString("systemPrompt");
         request.maxNewTokens      = optPositiveInt(call.getData(), "maxNewTokens");
         request.maxLength         = optPositiveInt(call.getData(), "maxLength");
         request.doSample          = call.getData().opt("doSample") instanceof Boolean ? call.getBoolean("doSample") : null;

@@ -363,6 +363,8 @@ export default class TransformersBackend extends BaseBackend {
                 callback_function:       textCallback  || null,
             });
 
+            let systemPrompt = this.getSystemPrompt();
+
             if (this.modelConfig.instructionTuned) {
                 // Chat models often end in `-instruct` because they are instruction-tuned.
                 // This means they do not simply complete an input text; the input must
@@ -373,19 +375,20 @@ export default class TransformersBackend extends BaseBackend {
                 // These are usually CausalLM (decoder-only) models, such as the GPT family.
                 // Seq2Seq models such as the T5 family are generally not instruction-tuned.
                 input = [
-                    {role: "system", content: this.getSystemPrompt()},
+                    {role: "system", content: systemPrompt},
                     {role: "user",   content: question}
                 ];
 
                 if (context) {
                     input[0].content += `\n\n${context}`;
                 }
-            } else if (context) {
-                input = `${context}\n\n${question}`;
             } else {
                 input = question;
-            }
 
+                if (context)      input = `${context}\n\n${input}`;
+                if (systemPrompt) input = `${systemPrompt}\n\n${input}`;
+            } 
+            
             output = await this.#model(input, {
                 tokenizer_encode_kwargs: this.modelConfig.tokenizerArgs || null,
                 max_new_tokens:          maxNewTokens || null,

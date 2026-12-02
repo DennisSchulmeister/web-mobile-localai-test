@@ -130,6 +130,7 @@ export default class AndroidBackend extends BaseBackend {
             this.#generationStarted = true;
             const {text} = await nativeInference.runTextGenerationPipeline({
                 requestId, question, context, maxNewTokens, maxLength,
+                systemPrompt: this.getSystemPrompt(),
                 doSample, temperature, repetitionPenalty,
             });
 

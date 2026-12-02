@@ -85,14 +85,13 @@ public final class TextGenerationPipeline implements AutoCloseable {
     public static final class Request {
         public String question = "";
         public String context;
+        public String systemPrompt;
         public Integer maxNewTokens;
         public Integer maxLength;
         public Boolean doSample;
         public Double temperature;
         public Double repetitionPenalty;
     }
-
-    private static final String DEFAULT_SYSTEM_PROMPT = "Du bist ein hilfreicher Assistent.";
 
     private final Config config;
     private final Model model;
@@ -162,7 +161,7 @@ public final class TextGenerationPipeline implements AutoCloseable {
         if (settings.questionPrefix != null) question = settings.questionPrefix + " " + question;
         if (settings.contextPrefix != null && context != null && !context.isEmpty()) context = settings.contextPrefix + " " + context;
 
-        int[] promptIds = encodePrompt(question, context);
+        int[] promptIds = encodePrompt(question, context, request.systemPrompt);
 
         GenerationOptions options = GenerationOptions.resolve(
             generationConfig, promptIds.length, contextLength,
@@ -212,17 +211,22 @@ public final class TextGenerationPipeline implements AutoCloseable {
     /**
      * Build and tokenize the prompt.
      */
-    private int[] encodePrompt(String question, String context) throws GenAIException, JSONException {
+    private int[] encodePrompt(String question, String context, String systemPrompt) throws GenAIException, JSONException {
         String prompt;
         boolean specialTokens;
 
         if (settings.instructionTuned) {
-            String system = settings.systemPrompt != null ? settings.systemPrompt : DEFAULT_SYSTEM_PROMPT;
-            if (context != null && !context.isEmpty()) system += "\n\n" + context;
+            String system = (systemPrompt != null && !systemPrompt.isEmpty()) ? systemPrompt : "";
 
-            JSONArray messages = new JSONArray()
-                .put(new JSONObject().put("role", "system").put("content", system))
-                .put(new JSONObject().put("role", "user").put("content", question));
+            JSONArray messages = new JSONArray();
+
+            if (context != null && !context.isEmpty()) {
+                messages.put(new JSONObject().put("role", "system").put("content", system + "\n\n" + context));
+            } else {
+                messages.put(new JSONObject().put("role", "system").put("content", system));
+            }
+
+            messages.put(new JSONObject().put("role", "user").put("content", question));
 
             if (settings.tokenizerArgs != null) {
                 Map<String, String> templateOptions = new HashMap<>();
@@ -235,7 +239,10 @@ public final class TextGenerationPipeline implements AutoCloseable {
             prompt        = tokenizer.applyChatTemplate("", messages.toString(), null, true);
             specialTokens = false;
         } else {
-            prompt        = context != null && !context.isEmpty() ? context + "\n\n" + question : question;
+            prompt = question;
+            if (context != null && !context.isEmpty()) prompt = context + "\n\n" + prompt;
+            if (systemPrompt != null && !systemPrompt.isEmpty()) prompt = systemPrompt + "\n\n" + prompt;
+
             specialTokens = addSpecialTokens;
         }
 
