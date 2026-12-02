@@ -128,12 +128,8 @@ class EventException(models.Model):
     stack   = models.TextField(_("Stack Trace"), blank=True)
 
     class Meta:
-        verbose_name        = _("Exception")
-        verbose_name_plural = _("Exceptions")
-
-        constraints = [
-            models.UniqueConstraint(fields=["event", "seqnr"], name="unique_event_exception_seqnr")
-        ]
+        verbose_name        = _("Events – Exception")
+        verbose_name_plural = _("Events – Exceptions")
 
     def __str__(self):
         return self.name
@@ -141,8 +137,8 @@ class EventException(models.Model):
 class StartTestRunEvent(EventMixin, Event):
     """Event: Start Testrun"""
     class Meta:
-        verbose_name        = _("Start Test Run Event")
-        verbose_name_plural = _("Start Test Run Events")
+        verbose_name        = _("Events – Start Test Run")
+        verbose_name_plural = _("Events – Start Test Run")
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.START_TESTRUN, *args, **kwargs)
@@ -150,8 +146,8 @@ class StartTestRunEvent(EventMixin, Event):
 class StopTestRunEvent(EventMixin, Event):
     """Event: Stop Testrun"""
     class Meta:
-        verbose_name        = _("Stop Test Run Event")
-        verbose_name_plural = _("Stop Test Run Events")
+        verbose_name        = _("Events – Stop Test Run")
+        verbose_name_plural = _("Events – Stop Test Run")
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.STOP_TESTRUN, *args, **kwargs)
@@ -161,8 +157,8 @@ class PageNavigationEvent(EventMixin, Event):
     page_url = models.CharField(_("Page URL"), max_length=50)
 
     class Meta:
-        verbose_name        = _("Page Navigation Event")
-        verbose_name_plural = _("Page Navigation Events")
+        verbose_name        = _("Events – Page Navigation")
+        verbose_name_plural = _("Events – Page Navigation")
 
     def __str__(self):
         return self.page_url
@@ -176,8 +172,8 @@ class GetInformationEvent(EventMixin, Event):
     engine_name = models.CharField(_("Name"), max_length=25)
 
     class Meta:
-        verbose_name        = _("Get Information Event")
-        verbose_name_plural = _("Get Information Events")
+        verbose_name        = _("Events – Get Information")
+        verbose_name_plural = _("Events – Get Information")
 
     def __str__(self):
         return self.engine_name
@@ -195,14 +191,10 @@ class GetInformationLine(models.Model):
     value  = models.CharField(_("Value"), max_length=100)
 
     class Meta:
-        verbose_name        = _("Information Line")
-        verbose_name_plural = _("Information Lines")
+        verbose_name        = _("Events – Get Information – Information Line")
+        verbose_name_plural = _("Events – Get Information – Information Lines")
         ordering            = ["parent", "seqnr"]
         get_latest_by       = ["parent__timestamp", "seqnr"]
-
-        constraints = [
-            models.UniqueConstraint(fields=["parent", "seqnr"], name="unique_get_information_line_seqnr")
-        ]
 
     def __str__(self):
         return f"{self.label}: {self.value}"
@@ -225,8 +217,8 @@ class LoadModelEvent(EventMixin, Event):
     loadtime  = models.DurationField(_("Loading Duration"), blank=True)
 
     class Meta:
-        verbose_name        = _("Load Model Event")
-        verbose_name_plural = _("Load Model Events")
+        verbose_name        = _("Events – Load Model")
+        verbose_name_plural = _("Events – Load Model")
 
     def __str__(self):
         result     = f"{self.pipeline}: {self.model_id}"
@@ -257,8 +249,8 @@ class SemanticSearchEvent(EventMixin, Event):
     search               = models.DurationField(_("Search Duration"), blank=True, null=True)
 
     class Meta:
-        verbose_name        = _("Semantic Search Event")
-        verbose_name_plural = _("Semantic Search Events")
+        verbose_name        = _("Events – Semantic Search")
+        verbose_name_plural = _("Events – Semantic Search")
 
     def __str__(self):
         return self.query
@@ -281,14 +273,10 @@ class SemanticSearchResult(models.Model):
     fit    = models.SmallIntegerField(_("Similarity in %"), validators=[MinValueValidator(0), MaxValueValidator(100)], blank=True, null=True)
 
     class Meta:
-        verbose_name        = _("Result Line")
-        verbose_name_plural = _("Result Lines")
+        verbose_name        = _("Events – Semantic Search – Result Line")
+        verbose_name_plural = _("Events – Semantic Search – Result Lines")
         ordering            = ["parent", "seqnr"]
         get_latest_by       = ["parent__timestamp", "seqnr"]
-
-        constraints = [
-            models.UniqueConstraint(fields=["parent", "seqnr"], name="unique_semantic_search_result_seqnr")
-        ]
 
     def __str__(self):
         return f"{self.title}: {self.text} ({self.fit}%)"
@@ -306,8 +294,8 @@ class RunPipelineEvent(EventMixin, Event):
     runtime         = models.DurationField(_("Run Time"), blank=True)
 
     class Meta:
-        verbose_name        = _("Run Pipeline Event")
-        verbose_name_plural = _("Run Pipeline Events")
+        verbose_name        = _("Events – Run Pipeline")
+        verbose_name_plural = _("Events – Run Pipeline")
 
     def __str__(self):
         return f"{self.page_file}: {self.model.pipeline if self.model else ''}"
@@ -320,8 +308,8 @@ class StartChatEvent(EventMixin, Event):
     page_file = models.CharField(_("Page File"), max_length=50, blank=True)
 
     class Meta:
-        verbose_name        = _("Start Chat Event")
-        verbose_name_plural = _("Start Chat Events")
+        verbose_name        = _("Events – Start Chat")
+        verbose_name_plural = _("Events – Start Chat")
 
     def __str__(self):
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
@@ -345,8 +333,8 @@ class ChatMessageEvent(EventMixin, Event):
     tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
 
     class Meta:
-        verbose_name        = _("Chat Message Event")
-        verbose_name_plural = _("Chat Message Events")
+        verbose_name        = _("Events – Chat Message")
+        verbose_name_plural = _("Events – Chat Message")
 
     def __str__(self):
         return f"{self.chat} / {self.model} / {self.user_message}"

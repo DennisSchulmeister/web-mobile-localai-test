@@ -2,7 +2,6 @@
 {# % extends 'admin/base.html' % #}
 
 {% block extrastyle %}{{ block.super }}
-<!-- DES TEST -->
 <style>
     /* Less tiny font size */
     html {
@@ -90,6 +89,47 @@
     
         .calendarbox {
             width: 30em !important;
+        }
+    }
+
+    /* Model-specific: Testlogs -> Testrun -> Event Inline */
+    tr.dynamic-event_set {
+        & > td.original > p {
+            display: none;
+        }
+
+        & > td {
+            padding-top: 0.5em !important;
+            vertical-align: middle !important;
+        }
+
+        & > td.field-timestamp {
+            width: 15em;
+        }
+    }
+
+    /* Model-specific:Testplans -> Message Catalogue */
+    #result_list .field-catalogue {
+        width: 20em !important;
+    }
+
+    #result_list .field-seqnr {
+        width: 12em !important;
+    }
+
+    /* Model-specific:Testplans -> Message Catalogue -> Chat Message Inline */
+    tr.dynamic-messages {
+        & > td.original > p {
+            display: none;
+        }
+
+        & > td {
+            padding-top: 0.5em !important;
+            vertical-align: middle !important;
+        }
+
+        & > td.field-seqnr {
+            width: 5em;
         }
     }
 </style>
