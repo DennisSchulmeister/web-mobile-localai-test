@@ -155,6 +155,24 @@ MAILERS = {
     },
 }
 
+# Logging
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "wmlt": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
+
 # Import deployment-specific local settings which can override single values here
 try:
     from .local_settings import * # type: ignore

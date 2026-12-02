@@ -309,7 +309,11 @@ class StartChatEvent(EventMixin, Event):
 
     def __str__(self):
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
-        return f"{self.page_file}: {timestamp}"
+        
+        if self.page_file:
+            return f"{self.page_file}: {timestamp}"
+        else:
+            return timestamp
     
     def save(self, *args, **kwargs):
         return super().save(self.EventType.START_CHAT, *args, **kwargs)

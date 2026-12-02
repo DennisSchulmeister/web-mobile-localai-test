@@ -932,6 +932,13 @@ class ChatMessageEventAdmin(EventAdmin):
     def run_ai_quality_assessment(self, request, queryset):
         """Add missing AI quality assessments for the selected chat messages."""
         try:
+            if len(queryset):
+                logger.info(
+                    _("Running AI quality assessments for the following chat messages:") + "\n - %s" % "\n - ".join([
+                        str(msg) for msg in queryset.all()
+                    ])
+                )
+
             result = actions.run_ai_quality_assessment(queryset)
             self.message_user(
                 request,

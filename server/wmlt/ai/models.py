@@ -26,7 +26,7 @@ class AIModel(models.Model):
         PARALLEL_TOOLS = str(ModeInspector.PARALLEL_TOOLS),  _("Parallel Tool Calling")
         RESPONSE_TOOLS = str(ModeInspector.RESPONSES_TOOLS), _("OpenAI Responses API Tools")
 
-    model_id    = models.CharField(_("Model ID"), max_length=100, unique=True, help_text=_("See https://python.useinstructor.com/integrations/#getting-started"))
+    model_id    = models.CharField(_("Model ID"), max_length=100, unique=True, help_text=_("See https://python.useinstructor.com/integrations/model-selection/"))
     api_key     = models.CharField(_("API Key"), max_length=255, blank=True)
     base_url    = models.URLField(_("Base URL"), blank=True, help_text=_("When different from the default base URL."))
     mode        = models.CharField(_("Call Mode"), max_length=25, blank=True, choices=Mode, help_text=_("Normally you shouldn't need to set this value."))
@@ -93,7 +93,7 @@ class PromptTemplate(models.Model):
         
         return {
             "role":    self.role,
-            "content": template.render(Context(context)),
+            "content": template.render(Context(context)).strip(),
         }
 
 class Trace(models.Model):

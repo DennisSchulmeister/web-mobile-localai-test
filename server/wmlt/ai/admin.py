@@ -15,6 +15,8 @@ from django.contrib.admin     import ActionLocation
 from django.contrib.admin     import display
 from django.contrib.admin     import StackedInline
 from django.contrib.admin     import TabularInline
+from django.utils.html        import format_html
+from django.utils.html        import format_html_join
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 
@@ -64,10 +66,20 @@ class AIModelAdmin(admin.CustomModelAdmin):
             return _("No prompt templates assigned.")
 
         prompt_templates = obj.prompt_templates.order_by("use_case", "seqnr", "role")
-        return ", ".join(
-            f"{template.get_use_case_display()} / {template.seqnr} / {template.role} / {template.description}"
-            for template in prompt_templates
-        ) or _("No prompt templates assigned.")
+
+        if len(prompt_templates):
+            items = format_html_join(
+                "\n",
+                "<li>{}</li>",
+                (
+                    (f"{template.get_use_case_display()} / {template.seqnr} / {template.role} / {template.description}",)
+                    for template in prompt_templates
+                ),
+            )
+
+            return format_html("<ul>{}</ul>", items)
+        else:
+            return _("No prompt templates assigned.");
 
     @action(
         permissions        = ["change"],
@@ -78,6 +90,12 @@ class AIModelAdmin(admin.CustomModelAdmin):
     def test_model(self, request, queryset):
         """Send and trace a test message to check if the model connection works."""
         try:
+            logger.info(
+                _("Testing the following AI models:") + "\n - %s" % "\n - ".join([
+                    str(model) for model in queryset.all()
+                ])
+            )
+
             result = actions.test_ai_models(queryset)
             count  = len(result)
 

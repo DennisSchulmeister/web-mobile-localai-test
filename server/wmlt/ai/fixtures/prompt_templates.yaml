@@ -20,6 +20,8 @@
 
         Be fair and proportionate. Do not penalize valid alternative approaches or stylistic preferences. Do not assume facts beyond the provided information.
 
+        When judging the length of the response, consider only the message length in relation to the meaningfulness of its content.
+
 - model: wmlt_ai.prompttemplate
   fields:
     use_case: QUALITY_ASSESSMENT
@@ -27,15 +29,21 @@
     description: 'User prompt: Question and response in XML format'
     role: user
     content: |
-        The following XML tags contain the LLM input and output to be assessed.
+        {% load wmlt %}
+        The following XML tags contain the LLM input and output to be assessed:
 
+        {% noempty %}
         {% if msg.system_prompt %}* `<system-prompt>...</system-prompt>`: System prompt of the LLM{% endif %}
         {% if msg.context %}* `<context>...</context>`: Context window of the LLM{% endif %}
         {% if msg.user_message %}* `<user-message>...</user-message>`: Question provided by the user{% endif %}
         {% if msg.assistant_message %}* `<assistant-message>...</assistant-message>`: Answer produced by the LLM{% endif %}
         {% if msg.test_step.example_response %}* `<example-response>...</example-response>`: Example of an expected LLM answer{% endif %}
         {% if msg.test_step.notes %}* `<additional-notes>...</additional-notes>`: Additional information for you to consider{% endif %}
+        {% endnoempty %}
 
+        Note, that the content of the XML tags has been escaped, to avoid confusion with LLM generated HTML or XML tags.
+
+        {% condense %}
         {% if msg.system_prompt %}
         <system-prompt>
         {{ msg.system_prompt }}
@@ -71,3 +79,4 @@
         {{ msg.test_step.notes }}
         </additional-notes>
         {% endif %}
+        {% endcondense %}
