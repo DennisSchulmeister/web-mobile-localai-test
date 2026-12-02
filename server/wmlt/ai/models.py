@@ -113,7 +113,7 @@ class Trace(models.Model):
 
     def __str__(self):
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
-        return f"{timestamp}: {self.description}"
+        return f"{timestamp} | {self.description}"
 
 class Message(models.Model):
     """Logged messages"""
@@ -129,4 +129,4 @@ class Message(models.Model):
         ordering            = ["trace", "flownr", "msgnr"]
 
     def __str__(self):
-        return f"{self.trace}: {self.flownr}-{self.msgnr}"
+        return f"{self.trace} | {self.flownr}-{self.msgnr}"

@@ -49,7 +49,7 @@ class TestStep(models.Model):
         ordering            = ["testplan", "seqnr"]
 
     def __str__(self):
-        return f"{self.seqnr} / {self.get_step_type_display()}"
+        return f"{self.seqnr} | {self.get_step_type_display()}"
 
     def parameters_str(self):
         """Return parameters for display in the Django admin."""
@@ -144,17 +144,15 @@ class LoadModelStep(TestStepMixin, TestStep):
         verbose_name_plural = _("Steps – Load Model")
 
     def parameters_str(self):
-        result     = f"{self.model_id}"
-        additional = ""
+        result = [
+            self.pipeline if self.pipeline else "",
+            self.model_id if self.model_id else "",
+            self.dtype    if self.dtype    else "",
+            self.device   if self.device   else "",
+        ]
 
-        if self.dtype:
-            additional += f" {self.dtype}"
-
-        if self.device:
-            additional += f" {self.device}"
-
-        additional = additional.strip();
-        return f"{result} ({additional})" if additional else result
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.LOAD_MODEL, *args, **kwargs)
@@ -190,7 +188,7 @@ class RunPipelineStep(TestStepMixin, TestStep):
         if self.query:
             return self.query
         elif self.source_language and self.target_language:
-            return f"{self.source_language} → {self.target_language}"
+            return f"{self.source_language} | {self.target_language}"
         else:
             return ""
     
@@ -262,7 +260,7 @@ class TestStatus(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.access_code} / {self.testplan}"
+        return f"{self.access_code} | {self.testplan}"
 
 TEST_STEP_MODELS_BY_TYPE = {
     TestStep.StepType.START_TESTRUN:   StartTestRunStep,

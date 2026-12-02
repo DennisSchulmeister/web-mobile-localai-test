@@ -35,8 +35,8 @@ def _event_admin_url(admin_site, obj):
 
 class TestRunEventInline(TabularInline):
     model           = models.Event
-    fields          = ["timestamp", "event_type_link"]
-    readonly_fields = ["timestamp", "event_type_link"]
+    fields          = ["timestamp", "event_type_link", "parameters"]
+    readonly_fields = ["timestamp", "event_type_link", "parameters"]
     ordering        = ["timestamp", "id"]
     extra           = 0
 
@@ -44,6 +44,17 @@ class TestRunEventInline(TabularInline):
     def event_type_link(self, obj):
         url = _event_admin_url(self.admin_site, obj)
         return format_html('<a href="{}">➡️ &nbsp; {}</a>', url, obj.get_event_type_display()) if url else ""
+
+    @display(description=_("Parameters"))
+    def parameters(self, obj):
+        if obj.pk:
+            model = models.EVENT_MODELS_BY_TYPE.get(obj.event_type)
+
+            if model:
+                obj = model.objects.get(pk=obj.pk)
+                return obj.parameters_str()
+
+        return ""
 
     def has_add_permission(self, request, obj=None):
         return False

@@ -63,7 +63,7 @@ class TestRun(models.Model):
 
     def __str__(self):
         start_date = date_format(self.start_date, "DATETIME_FORMAT")
-        return f"{start_date} ({self.access_code})" if self.access_code else start_date
+        return f"{start_date} | {self.access_code}" if self.access_code else start_date
 
 class Event(models.Model):
     """Actions performed during a single test run"""
@@ -93,14 +93,18 @@ class Event(models.Model):
         ordering            = ["testrun", "timestamp"]
         get_latest_by       = "timestamp"
 
-    def __str__(self):
+    def parameters_str(self):
+        """Return parameters for display in the Django admin."""
+        return ""
+
+    def __str__(self):    
         testrun   = f"{self.testrun}" if self.testrun else ""
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
 
         if testrun:
-            return f"{_("Test Run")} {testrun} / {timestamp} ({self.get_event_type_display()})"
+            return f"{_("Test Run")} {testrun} | {timestamp} | {self.get_event_type_display()}"
         else:
-            return f"{timestamp} ({self.get_event_type_display()})"
+            return f"{timestamp} | {self.get_event_type_display()}"
 
 class EventMixin:
     """Mixin-class for events to hard-code the event type during saving in those cases
@@ -142,6 +146,12 @@ class StartTestRunEvent(EventMixin, Event):
         verbose_name        = _("Events – Start Test Run")
         verbose_name_plural = _("Events – Start Test Run")
 
+    def parameters_str(self):
+        if self.testrun:
+            return self.testrun.remarks
+        else:
+            return ""
+    
     def save(self, *args, **kwargs):
         return super().save(self.EventType.START_TESTRUN, *args, **kwargs)
 
@@ -162,6 +172,9 @@ class PageNavigationEvent(EventMixin, Event):
         verbose_name        = _("Events – Page Navigation")
         verbose_name_plural = _("Events – Page Navigation")
 
+    def parameters_str(self):
+        return self.page_url
+    
     def __str__(self):
         return self.page_url
 
@@ -177,6 +190,9 @@ class GetInformationEvent(EventMixin, Event):
         verbose_name        = _("Events – Information")
         verbose_name_plural = _("Events – Information")
 
+    def parameters_str(self):
+        return self.engine_name
+    
     def __str__(self):
         return self.engine_name
 
@@ -214,19 +230,20 @@ class LoadModelEvent(EventMixin, Event):
         verbose_name        = _("Events – Load Model")
         verbose_name_plural = _("Events – Load Model")
 
+    def parameters_str(self):
+        result = [
+            self.pipeline if self.pipeline else "",
+            self.model_id if self.model_id else "",
+            self.dtype    if self.dtype    else "",
+            self.device   if self.device   else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
+
     def __str__(self):
-        result     = f"{self.pipeline}: {self.model_id}"
-        additional = ""
-
-        if self.dtype:
-            additional += f" {self.dtype}"
-
-        if self.device:
-            additional += f" {self.device}"
-
-        additional = additional.strip();
-        return f"{result} ({additional})" if additional else result
-
+        return self.parameters_str()
+    
     def save(self, *args, **kwargs):
         return super().save(self.EventType.LOAD_MODEL, *args, **kwargs)
 
@@ -247,6 +264,9 @@ class SemanticSearchEvent(EventMixin, Event):
         verbose_name        = _("Events – Semantic Search")
         verbose_name_plural = _("Events – Semantic Search")
 
+    def parameters_str(self):
+        return self.query
+    
     def __str__(self):
         return self.query
 
@@ -274,7 +294,7 @@ class SemanticSearchResult(models.Model):
         get_latest_by       = ["parent__timestamp", "seqnr"]
 
     def __str__(self):
-        return f"{self.title}: {self.text} ({self.fit}%)"
+        return f"{self.title} | {self.text} | {self.fit}%"
 
 class RunPipelineEvent(EventMixin, Event):
     """Event: Run pipeline (not chat) event"""
@@ -293,8 +313,14 @@ class RunPipelineEvent(EventMixin, Event):
         verbose_name        = _("Events – Run Pipeline")
         verbose_name_plural = _("Events – Run Pipeline")
 
+    def parameters_str(self):
+        return self.model.pipeline if self.model else ""
+    
     def __str__(self):
-        return f"{self.page_file}: {self.model.pipeline if self.model else ''}"
+        if self.model and self.model.pipeline:
+            return f"{self.page_file} | {self.model.pipeline}"
+        else:
+            return self.page_title
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.RUN_PIPELINE, *args, **kwargs)
@@ -311,7 +337,7 @@ class StartChatEvent(EventMixin, Event):
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
         
         if self.page_file:
-            return f"{self.page_file}: {timestamp}"
+            return f"{self.page_file} | {timestamp}"
         else:
             return timestamp
     
@@ -338,8 +364,11 @@ class ChatMessageEvent(EventMixin, Event):
         verbose_name        = _("Events – Chat Message")
         verbose_name_plural = _("Events – Chat Message")
 
+    def parameters_str(self):
+        return self.user_message
+
     def __str__(self):
-        return f"{self.chat} / {self.model} / {self.user_message}"
+        return f"{self.chat} | {self.model} | {self.user_message}"
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.CHAT_MESSAGE, *args, **kwargs)
@@ -391,7 +420,7 @@ class QualityAssessment(models.Model):
 
     def __str__(self):
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
-        return f"{timestamp}: {self.judge_name}"
+        return f"{timestamp} | {self.judge_name}"
 
 EVENT_MODELS_BY_TYPE = {
     Event.EventType.START_TESTRUN:   StartTestRunEvent,
