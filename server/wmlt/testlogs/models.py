@@ -4,6 +4,8 @@
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
 
+from ..models                 import PipelineType
+
 from django.db                import models
 from django.utils.formats     import date_format
 from django.utils.translation import gettext_lazy as _
@@ -201,14 +203,6 @@ class GetInformationLine(models.Model):
 
 class LoadModelEvent(EventMixin, Event):
     """Event: Load Model"""
-    class PipelineType(models.TextChoices):
-        SUMMARIZATION        = "summarization",        _("Summarization")
-        TRANSLATION          = "translation",          _("Translation")
-        QUESTION_ANSWERING   = "question-answering",   _("Question Answering")
-        FEATURE_EXTRACTION   = "feature-extraction",   _("Feature Extraction")
-        TEXT_GENERATION      = "text-generation",      _("Text Generation")
-        TEXT2TEXT_GENERATION = "text2text-generation", _("Text-to-Text Generation")
-
     pipeline  = models.CharField(_("Pipeline"), max_length=50, choices=PipelineType)
     engine_id = models.CharField(_("Engine ID"), max_length=25)
     model_id  = models.CharField(_("Model ID"), max_length=100)
@@ -238,15 +232,15 @@ class LoadModelEvent(EventMixin, Event):
 
 class SemanticSearchEvent(EventMixin, Event):
     """Event: Semantic Search"""
-    model                = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
-    query                = models.CharField(_("Query"), max_length=255, blank=True)
-    include_keywords     = models.BooleanField(_("Include Keywords"), default=False)
-    include_sentences    = models.BooleanField(_("Include Sentences"), default=False)
-    compare_embeddings   = models.BooleanField(_("Compare Embeddings"), default=False)
-    compare_strings      = models.BooleanField(_("Compare Strings"), default=False)
-    download             = models.DurationField(_("Download Duration"), blank=True, null=True)
-    embedding            = models.DurationField(_("Embedding Duration"), blank=True, null=True)
-    search               = models.DurationField(_("Search Duration"), blank=True, null=True)
+    model              = models.ForeignKey(LoadModelEvent, on_delete=models.SET_NULL, blank=True, null=True)
+    query              = models.CharField(_("Query"), max_length=255, blank=True)
+    include_keywords   = models.BooleanField(_("Include Keywords"), default=False)
+    include_sentences  = models.BooleanField(_("Include Sentences"), default=False)
+    compare_embeddings = models.BooleanField(_("Compare Embeddings"), default=False)
+    compare_strings    = models.BooleanField(_("Compare Strings"), default=False)
+    download           = models.DurationField(_("Download Duration"), blank=True, null=True)
+    embedding          = models.DurationField(_("Embedding Duration"), blank=True, null=True)
+    search             = models.DurationField(_("Search Duration"), blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Events – Semantic Search")

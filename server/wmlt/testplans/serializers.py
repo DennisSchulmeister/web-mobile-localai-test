@@ -11,16 +11,6 @@ from ..auth.serializers     import AccessCodeCheckingModelSerializer
 from django.core.exceptions import ObjectDoesNotExist
 from rest_framework         import serializers
 
-class MessageCatalogueSerializer(serializers.ModelSerializer):
-    class Meta:
-        model  = models.MessageCatalogue
-        fields = "__all__"
-
-class ChatMessageSerializer(serializers.ModelSerializer):
-    class Meta:
-        model  = models.ChatMessage
-        fields = "__all__"
-
 class TestPlanSerializer(serializers.ModelSerializer):
     class Meta:
         model  = models.TestPlan
@@ -52,6 +42,11 @@ class StopTestRunStepSerializer(serializers.ModelSerializer):
         model  = models.StopTestRunStep
         fields = "__all__"
 
+class RunTestPlanStepSerializer(serializers.ModelSerializer):
+    class Meta:
+        model  = models.RunTestPlanStep
+        fields = "__all__"
+
 class PageNavigationStepSerializer(serializers.ModelSerializer):
     class Meta:
         model  = models.PageNavigationStep
@@ -67,6 +62,11 @@ class SemanticSearchStepSerializer(serializers.ModelSerializer):
         model  = models.SemanticSearchStep
         fields = "__all__"
 
+class RunPipelineStepSerializer(serializers.ModelSerializer):
+    class Meta:
+        model  = models.RunPipelineStep
+        fields = "__all__"
+
 class StartChatStepSerializer(serializers.ModelSerializer):
     class Meta:
         model  = models.StartChatStep
@@ -75,11 +75,6 @@ class StartChatStepSerializer(serializers.ModelSerializer):
 class ChatMessageStepSerializer(serializers.ModelSerializer):
     class Meta:
         model  = models.ChatMessageStep
-        fields = "__all__"
-
-class MessageCatalogueStepSerializer(serializers.ModelSerializer):
-    class Meta:
-        model  = models.MessageCatalogueStep
         fields = "__all__"
 
 class TestStatusSerializer(AccessCodeCheckingModelSerializer):
@@ -99,10 +94,11 @@ class TestStatusSerializer(AccessCodeCheckingModelSerializer):
 TEST_STEP_SERIALIZERS_BY_MODEL = {
     models.StartTestRunStep:     StartTestRunStepSerializer,
     models.StopTestRunStep:      StopTestRunStepSerializer,
+    models.RunTestPlanStep:      RunTestPlanStepSerializer,
     models.PageNavigationStep:   PageNavigationStepSerializer,
     models.LoadModelStep:        LoadModelStepSerializer,
     models.SemanticSearchStep:   SemanticSearchStepSerializer,
+    models.RunPipelineStep:      RunTestPlanStepSerializer,
     models.StartChatStep:        StartChatStepSerializer,
     models.ChatMessageStep:      ChatMessageStepSerializer,
-    models.MessageCatalogueStep: MessageCatalogueStepSerializer,
 }

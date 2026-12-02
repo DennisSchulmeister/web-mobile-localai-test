@@ -3,24 +3,18 @@
 #
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
+
 from .                         import models, serializers
+
 from django.utils.translation  import gettext_lazy as _
 from rest_framework            import viewsets
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import SAFE_METHODS
 
-class MessageCatalogueViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset         = models.MessageCatalogue.objects.all()
-    serializer_class = serializers.MessageCatalogueSerializer
-
-class ChatMessageViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset         = models.ChatMessage.objects.all()
-    serializer_class = serializers.ChatMessageSerializer
-    filterset_fields = ["catalogue"]
-
 class TestPlanViewSet(viewsets.ReadOnlyModelViewSet):
     queryset         = models.TestPlan.objects.all()
     serializer_class = serializers.TestPlanSerializer
+    filterset_fields = ["protected"]
 
 class TestStepViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = models.TestStep.objects.select_related(*[

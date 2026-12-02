@@ -9,175 +9,7 @@ from ..                       import admin
 
 from django.contrib.admin     import display
 from django.contrib.admin     import TabularInline
-from django.urls              import reverse
-from django.utils.html        import format_html
 from django.utils.translation import gettext_lazy as _
-
-class SearchQueryInline(TabularInline):
-    model           = models.SearchQuery
-    fields          = ["seqnr", "query_link"]
-    readonly_fields = ["query_link"]
-    ordering        = ["seqnr"]
-    extra           = 0
-
-    @display(description=_("Query"))
-    def query_link(self, obj):
-        model = models.SearchQuery
-
-        if obj.pk:
-            url = reverse(f"{self.admin_site.name}:{model._meta.app_label}_{model._meta.model_name}_change", args=[obj.pk])
-            msg = str(obj) if obj else _("** Click to edit query **")
-            return format_html('<a href="{}">➡️ &nbsp; {}</a>', url, msg)
-        else:
-            return _("** Save query catalogue and then click here to edit the query **")
-
-class QueryCatalogueAdmin(admin.CustomModelAdmin):
-    model              = models.QueryCatalogue
-    list_display       = ["description"]
-    list_display_links = ["description"]
-    ordering           = ["description"]
-    inlines            = [SearchQueryInline]
-
-    fieldsets = [
-        (_("Documentation"), {
-            "fields": (
-                "description",
-                "explanation",
-            ),
-        }),
-    ]
-
-class SearchQueryAdmin(admin.CustomModelAdmin):
-    model              = models.SearchQuery
-    list_display       = ["catalogue", "seqnr", "query"]
-    list_display_links = ["catalogue", "seqnr"]
-    ordering           = ["catalogue", "seqnr"]
-    list_filter        = ["catalogue"]
-
-    readonly_fields = [
-        "catalogue__description",
-        "catalogue__explanation",
-    ]
-
-    fieldsets = [
-        (_("Message Catalogue"), {
-            "fields": (
-                "catalogue__description",
-                "catalogue__explanation",
-                "seqnr",
-            ),
-        }),
-        (_("Search Query"), {
-            "fields": (
-                "query",
-            ),
-        }),
-    ]
-
-    fieldsets_add = [
-        (_("Message Catalogue"), {
-            "fields": (
-                ("catalogue", "seqnr"),
-            ),
-        }),
-        (_("Search Query"), {
-            "fields": (
-                "query"
-            ),
-        }),
-    ]
-
-    @display(description=_("Description"))
-    def catalogue__description(self, obj):
-        return obj.catalogue.description
-
-    @display(description=_("Explanation"))
-    def catalogue__explanation(self, obj):
-        return obj.catalogue.explanation
-
-class ChatMessageInline(TabularInline):
-    model           = models.ChatMessage
-    fields          = ["seqnr", "user_message_link"]
-    readonly_fields = ["user_message_link"]
-    ordering        = ["seqnr"]
-    extra           = 0
-
-    @display(description=_("Event"))
-    def user_message_link(self, obj):
-        model = models.ChatMessage
-
-        if obj.pk:
-            url = reverse(f"{self.admin_site.name}:{model._meta.app_label}_{model._meta.model_name}_change", args=[obj.pk])
-            msg = obj.user_message if obj.user_message else _("** Click to edit message **")
-            return format_html('<a href="{}">➡️ &nbsp; {}</a>', url, msg)
-        else:
-            return _("** Save message catalogue and then click here to edit the message **")
-
-class MessageCatalogueAdmin(admin.CustomModelAdmin):
-    model              = models.MessageCatalogue
-    list_display       = ["description"]
-    list_display_links = ["description"]
-    ordering           = ["description"]
-    inlines            = [ChatMessageInline]
-
-    fieldsets = [
-        (_("Documentation"), {
-            "fields": (
-                "description",
-                "explanation",
-            ),
-        }),
-    ]
-
-class ChatMessageAdmin(admin.CustomModelAdmin):
-    model              = models.ChatMessage
-    list_display       = ["catalogue", "seqnr", "user_message"]
-    list_display_links = ["catalogue", "seqnr"]
-    ordering           = ["catalogue", "seqnr"]
-    list_filter        = ["catalogue"]
-
-    readonly_fields = [
-        "catalogue__description",
-        "catalogue__explanation",
-    ]
-
-    fieldsets = [
-        (_("Message Catalogue"), {
-            "fields": (
-                "catalogue__description",
-                "catalogue__explanation",
-                "seqnr",
-            ),
-        }),
-        (_("Chat Message"), {
-            "fields": (
-                ("user_message", "example_response"),
-                "explanation",
-            ),
-        }),
-    ]
-
-    fieldsets_add = [
-        (_("Message Catalogue"), {
-            "fields": (
-                ("catalogue", "seqnr"),
-            ),
-        }),
-        (_("Chat Message"), {
-            "fields": (
-                ("user_message", "example_response"),
-                "explanation",
-            ),
-        }),
-    ]
-
-    @display(description=_("Description"))
-    def catalogue__description(self, obj):
-        return obj.catalogue.description
-
-    @display(description=_("Explanation"))
-    def catalogue__explanation(self, obj):
-        return obj.catalogue.explanation
 
 class TestStepInline(TabularInline):
     model           = models.TestStep
@@ -201,16 +33,22 @@ class TestStepInline(TabularInline):
 
 class TestPlanAdmin(admin.CustomModelAdmin):
     model              = models.TestPlan
-    list_display       = ["description"]
-    list_display_links = ["description"]
-    ordering           = ["description"]
+    list_display       = ["name", "protect"]
+    list_display_links = ["name", "protect"]
+    ordering           = ["name"]
+    list_filter        = ["protect"]
     inlines            = [TestStepInline]
 
     fieldsets = [
         (_("Documentation"), {
             "fields": (
-                "description",
-                "explanation",
+                "name",
+                "notes",
+            ),
+        }),
+        (_("Options"), {
+            "fields": (
+                "protect",
             ),
         }),
     ]
@@ -218,13 +56,13 @@ class TestPlanAdmin(admin.CustomModelAdmin):
 testplan_display  = ["testplan", "seqnr"]
 testplan_ordering = ["testplan", "seqnr"]
 testplan_filter   = ["testplan"]
-testplan_readonly = ["testplan__description", "testplan__explanation"]
+testplan_readonly = ["testplan__name", "testplan__notes"]
 
 testplan_fieldsets = [
-        (_("Test Plan"), {
+    (_("Test Plan"), {
         "fields": (
-            "testplan__description",
-            "testplan__explanation",
+            "testplan__name",
+            "testplan__notes",
             "seqnr",
         ),
     }),
@@ -238,14 +76,24 @@ testplan_fieldsets_add = [
     }),
 ]
 
-class TestStepAdmin(admin.CustomModelAdmin):
-    @display(description=_("Description"))
-    def testplan__description(self, obj):
-        return obj.testplan.description
+notes_fieldsets = [
+    (_("Additional Information"), {
+        "fields": (
+            "notes",
+        ),
+    }),
+]
 
-    @display(description=_("Explanation"))
-    def testplan__explanation(self, obj):
-        return obj.testplan.explanation
+notes_fieldsets_add = notes_fieldsets
+
+class TestStepAdmin(admin.CustomModelAdmin):
+    @display(description=_("Name"))
+    def testplan__name(self, obj):
+        return obj.testplan.maname
+
+    @display(description=_("Notes"))
+    def testplan__notes(self, obj):
+        return obj.testplan.notes
 
 class StartTestRunStepAdmin(TestStepAdmin):
     model              = models.StartTestRunStep
@@ -263,6 +111,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
                 ("manual_start", "backend_info"),
             ),
         }),
+        *notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -273,6 +122,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
                 ("manual_start", "backend_info"),
             ),
         }),
+        *notes_fieldsets_add,
     ]
 
 class StopTestRunStepAdmin(TestStepAdmin):
@@ -282,8 +132,50 @@ class StopTestRunStepAdmin(TestStepAdmin):
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
-    fieldsets          = [*testplan_fieldsets]
-    fieldsets_add      = [*testplan_fieldsets_add]
+    fieldsets          = [*testplan_fieldsets, *notes_fieldsets]
+    fieldsets_add      = [*testplan_fieldsets_add, *notes_fieldsets_add]
+
+class RunTestPlanStepAdmin(TestStepAdmin):
+    model              = models.RunTestPlanStep
+    list_display       = [*testplan_display, "callee"]
+    list_display_links = [*testplan_display, "callee"]
+    ordering           = [*testplan_ordering]
+    list_filter        = [*testplan_filter]
+    readonly_fields    = [*testplan_readonly]
+
+    fieldsets = [
+        *testplan_fieldsets,
+        (_("Execution"), {
+            "fields": (
+                "callee",
+                "override"
+            ),
+        }),
+        (_("Override Options"), {
+            "fields": (
+                ("max_tokens", "sampling"),
+                ("delay", "timeout"),
+            ),
+        }),
+        *notes_fieldsets,
+    ]
+
+    fieldsets_add = [
+        *testplan_fieldsets_add,
+        (_("Execution"), {
+            "fields": (
+                "callee",
+                "override",
+            ),
+        }),
+        (_("Override Options"), {
+            "fields": (
+                ("max_tokens", "sampling"),
+                ("delay", "timeout"),
+            ),
+        }),
+        *notes_fieldsets_add,
+    ]
 
 class PageNavigationStepAdmin(TestStepAdmin):
     model              = models.PageNavigationStep
@@ -300,6 +192,7 @@ class PageNavigationStepAdmin(TestStepAdmin):
                 "page_url",
             ),
         }),
+        *notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -309,34 +202,39 @@ class PageNavigationStepAdmin(TestStepAdmin):
                 "page_url",
             ),
         }),
+        *notes_fieldsets_add,
     ]
 
 class LoadModelStepAdmin(TestStepAdmin):
     model              = models.LoadModelStep
-    list_display       = [*testplan_display, "engine_id", "model_id", "dtype", "device"]
-    list_display_links = [*testplan_display, "engine_id", "model_id", "dtype", "device"]
+    list_display       = [*testplan_display, "pipeline", "engine_id", "model_id", "dtype", "device"]
+    list_display_links = [*testplan_display, "pipeline", "engine_id", "model_id", "dtype", "device"]
     ordering           = [*testplan_ordering]
-    list_filter        = [*testplan_filter, "engine_id"]
+    list_filter        = [*testplan_filter, "pipeline", "engine_id"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
         *testplan_fieldsets,
         (_("Load Model"), {
             "fields": (
+                "pipeline",
                 ("engine_id", "model_id"),
                 ("dtype", "device"),
             ),
         }),
+        *notes_fieldsets,
     ]
 
     fieldsets_add = [
         *testplan_fieldsets_add,
         (_("Load Model"), {
             "fields": (
+                "pipeline",
                 ("engine_id", "model_id"),
                 ("dtype", "device"),
             ),
         }),
+        *notes_fieldsets_add,
     ]
 
 class SemanticSearchStepAdmin(TestStepAdmin):
@@ -355,6 +253,7 @@ class SemanticSearchStepAdmin(TestStepAdmin):
                 ("search_all", "match_text"),
             ),
         }),
+        *notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -365,50 +264,39 @@ class SemanticSearchStepAdmin(TestStepAdmin):
                 ("search_all", "match_text"),
             ),
         }),
+        *notes_fieldsets_add,
     ]
 
-class QueryCatalogueStepAdmin(TestStepAdmin):
-    model              = models.QueryCatalogueStep
-    list_display       = [*testplan_display, "catalogue", "search_all", "match_text"]
-    list_display_links = [*testplan_display, "catalogue", "search_all", "match_text"]
+class RunPipelineStepAdmin(TestStepAdmin):
+    model              = models.RunPipelineStep
+    list_display       = [*testplan_display]
+    list_display_links = [*testplan_display]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
-    
-    readonly_fields = [
-        *testplan_readonly,
-        "catalogue__description",
-        "catalogue__explanation"
-    ]
+    readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
         *testplan_fieldsets,
-        (_("Chat Messages"), {
+        (_("Model Input"), {
             "fields": (
-                "catalogue__description",
-                "catalogue__explanation",
-                ("search_all", "match_text"),
+                "query",
+                ("max_tokens", "source_language", "target_language"),
             ),
         }),
+        *notes_fieldsets,
     ]
 
     fieldsets_add = [
         *testplan_fieldsets_add,
-        (_("Chat Message"), {
+        (_("Model Input"), {
             "fields": (
-                "catalogue",
-                ("search_all", "match_text"),
+                "query",
+                ("max_tokens", "source_language", "target_language"),
             ),
         }),
+        *notes_fieldsets_add,
     ]
 
-    @display(description=_("Description"))
-    def catalogue__description(self, obj):
-        return obj.catalogue.description
-
-    @display(description=_("Explanation"))
-    def catalogue__explanation(self, obj):
-        return obj.catalogue.explanation
-    
 class StartChatStepAdmin(TestStepAdmin):
     model              = models.StartChatStep
     list_display       = [*testplan_display]
@@ -416,8 +304,8 @@ class StartChatStepAdmin(TestStepAdmin):
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
-    fieldsets          = [*testplan_fieldsets]
-    fieldsets_add      = [*testplan_fieldsets_add]
+    fieldsets          = [*testplan_fieldsets, *notes_fieldsets]
+    fieldsets_add      = [*testplan_fieldsets_add, *notes_fieldsets_add]
 
 class ChatMessageStepAdmin(TestStepAdmin):
     model              = models.ChatMessageStep
@@ -431,69 +319,25 @@ class ChatMessageStepAdmin(TestStepAdmin):
         *testplan_fieldsets,
         (_("Chat Message"), {
             "fields": (
-                ("user_message", "explanation"),
-                ("example_response"),
+                ("user_message", "example_response"),
                 ("max_tokens", "sampling"),
                 ("delay", "timeout"),
             ),
         }),
+        *notes_fieldsets,
     ]
 
     fieldsets_add = [
         *testplan_fieldsets_add,
         (_("Chat Message"), {
             "fields": (
-                ("user_message", "explanation"),
-                ("example_response"),
+                ("user_message", "example_response"),
                 ("max_tokens", "sampling"),
                 ("delay", "timeout"),
             ),
         }),
+        *notes_fieldsets_add,
     ]
-
-class MessageCatalogueStepAdmin(TestStepAdmin):
-    model              = models.MessageCatalogue
-    list_display       = [*testplan_display, "catalogue", "max_tokens", "sampling", "delay", "timeout"]
-    list_display_links = [*testplan_display, "catalogue", "max_tokens", "sampling", "delay", "timeout"]
-    ordering           = [*testplan_ordering]
-    list_filter        = [*testplan_filter]
-    
-    readonly_fields = [
-        *testplan_readonly,
-        "catalogue__description",
-        "catalogue__explanation"
-    ]
-
-    fieldsets = [
-        *testplan_fieldsets,
-        (_("Chat Messages"), {
-            "fields": (
-                "catalogue__description",
-                "catalogue__explanation",
-                ("max_tokens", "sampling"),
-                ("delay", "timeout"),
-            ),
-        }),
-    ]
-
-    fieldsets_add = [
-        *testplan_fieldsets_add,
-        (_("Chat Message"), {
-            "fields": (
-                "catalogue",
-                ("max_tokens", "sampling"),
-                ("delay", "timeout"),
-            ),
-        }),
-    ]
-
-    @display(description=_("Description"))
-    def catalogue__description(self, obj):
-        return obj.catalogue.description
-
-    @display(description=_("Explanation"))
-    def catalogue__explanation(self, obj):
-        return obj.catalogue.explanation
 
 class TestStatusAdmin(admin.CustomModelAdmin):
     model              = models.TestStatus
@@ -511,18 +355,13 @@ class TestStatusAdmin(admin.CustomModelAdmin):
         }),
     ]
 
-admin.admin_site.register(models.QueryCatalogue,       QueryCatalogueAdmin)
-admin.admin_site.register(models.SearchQuery,          SearchQueryAdmin)
-admin.admin_site.register(models.MessageCatalogue,     MessageCatalogueAdmin)
-admin.admin_site.register(models.ChatMessage,          ChatMessageAdmin)
 admin.admin_site.register(models.TestPlan,             TestPlanAdmin)
 admin.admin_site.register(models.StartTestRunStep,     StartTestRunStepAdmin)
 admin.admin_site.register(models.StopTestRunStep,      StopTestRunStepAdmin)
 admin.admin_site.register(models.PageNavigationStep,   PageNavigationStepAdmin)
 admin.admin_site.register(models.LoadModelStep,        LoadModelStepAdmin)
 admin.admin_site.register(models.SemanticSearchStep,   SemanticSearchStepAdmin)
-admin.admin_site.register(models.QueryCatalogueStep,   QueryCatalogueStepAdmin)
+admin.admin_site.register(models.RunPipelineStep,      RunPipelineStepAdmin)
 admin.admin_site.register(models.StartChatStep,        StartChatStepAdmin)
 admin.admin_site.register(models.ChatMessageStep,      ChatMessageStepAdmin)
-admin.admin_site.register(models.MessageCatalogueStep, MessageCatalogueStepAdmin)
 admin.admin_site.register(models.TestStatus,           TestStatusAdmin)

@@ -11,8 +11,6 @@ if typing.TYPE_CHECKING:
     from rest_framework.routers import DefaultRouter
 
 def register_api_routes(router: DefaultRouter, prefix: str) -> None:
-    router.register(f"{prefix}/message_catalogues", viewsets.MessageCatalogueViewSet, basename="message_catalogue")
-    router.register(f"{prefix}/chat_messages",      viewsets.ChatMessageViewSet,      basename="chat_message")
-    router.register(f"{prefix}/test_plans",         viewsets.TestPlanViewSet,         basename="test_plan")
-    router.register(f"{prefix}/test_steps",         viewsets.TestStepViewSet,         basename="test_step")
-    router.register(f"{prefix}/test_statuses",      viewsets.TestStatusViewSet,       basename="test_status")
+    router.register(f"{prefix}/test_plans",    viewsets.TestPlanViewSet,         basename="test_plan")
+    router.register(f"{prefix}/test_steps",    viewsets.TestStepViewSet,         basename="test_step")
+    router.register(f"{prefix}/test_statuses", viewsets.TestStatusViewSet,       basename="test_status")
