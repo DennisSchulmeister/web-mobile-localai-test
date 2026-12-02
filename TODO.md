@@ -2,9 +2,9 @@ TODOs for Automated Test Plans
 ==============================
 
 -[x] Admin views for test plan models
--[ ] Create database records for all planned tests
--[ ] Export fixtures for test plans, steps, message catalogues, ...
--[ ] Update documentation and Docker setup to include the new fixtures
+-[-] Create database records for all planned tests
+-[-] Export fixtures for test plans, steps, message catalogues, ...
+-[x] Update documentation and Docker setup to include the new fixtures
 
 -[ ] Back link from chat message event to chat message in testplan or message catalogue
 -[ ] Django templates for AI messages instead of plain string templates

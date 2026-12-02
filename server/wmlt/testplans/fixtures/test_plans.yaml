@@ -1,0 +1,112 @@
+- model: wmlt_testplans.messagecatalogue
+  pk: 1
+  fields:
+    description: 'Context-Free Chat: Web Technologies'
+    explanation: "This question bank contains beginner questions suitable for an introductory
+      course on web development. The questions prompt for simple explanations of basic
+      web technology, which should be well-covered in the training data of medium-sized
+      LLMs.\r\n\r\nThe first question is asked twice to compare cold-start and hot-start
+      runtime."
+- model: wmlt_testplans.chatmessage
+  pk: 1
+  fields:
+    catalogue: 1
+    seqnr: 1
+    user_message: What is HTML?
+    example_response: "HTML (HyperText Markup Language) is the standard markup language
+      used to create and structure content on web pages. It defines the elements of
+      a webpage, such as headings, paragraphs, images, links, lists, and forms.\r\n\r\nHTML
+      uses **tags** to describe different types of content. Tags are written inside
+      angle brackets, usually in pairs with an opening and a closing tag. For example,
+      `<h1>Hello World</h1>` defines a main heading, while `<p>This is a paragraph.</p>`
+      defines a paragraph.\r\n\r\nHTML provides the structure of a webpage, while
+      CSS (Cascading Style Sheets) controls its appearance and JavaScript adds interactivity.
+      Together, these three technologies form the foundation of modern web development."
+    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
+      long and detailed response to a simple question\r\n- Answer generation never
+      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
+      syntax or not-existing HTML tags\r\n\r\nThe example response was generated with
+      GPT 6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing
+      different small and medium-sized LLMs to see if they can answer typical beginner
+      questions in web development without relying on additional context or tools.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most. Please provide an example
+      baseline response for the following question:\r\n\r\nWhat is HTML?\r\n```"
+- model: wmlt_testplans.chatmessage
+  pk: 2
+  fields:
+    catalogue: 1
+    seqnr: 2
+    user_message: What is HTML?
+    example_response: "HTML (HyperText Markup Language) is the standard markup language
+      used to create and structure content on web pages. It defines the elements of
+      a webpage, such as headings, paragraphs, images, links, lists, and forms.\r\n\r\nHTML
+      uses **tags** to describe different types of content. Tags are written inside
+      angle brackets, usually in pairs with an opening and a closing tag. For example,
+      `<h1>Hello World</h1>` defines a main heading, while `<p>This is a paragraph.</p>`
+      defines a paragraph.\r\n\r\nHTML provides the structure of a webpage, while
+      CSS (Cascading Style Sheets) controls its appearance and JavaScript adds interactivity.
+      Together, these three technologies form the foundation of modern web development."
+    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
+      long and detailed response to a simple question\r\n- Answer generation never
+      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
+      syntax or not-existing HTML tags\r\n\r\nThe example response was generated with
+      GPT 6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing
+      different small and medium-sized LLMs to see if they can answer typical beginner
+      questions in web development without relying on additional context or tools.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most. Please provide an example
+      baseline response for the following question:\r\n\r\nWhat is HTML?\r\n```"
+- model: wmlt_testplans.chatmessage
+  pk: 3
+  fields:
+    catalogue: 1
+    seqnr: 3
+    user_message: What is CSS?
+    example_response: "CSS (Cascading Style Sheets) is a stylesheet language used
+      to control the visual appearance and layout of web pages. While HTML defines
+      the structure and content of a webpage, CSS determines how that content is displayed,
+      including colors, fonts, spacing, borders, and positioning.\r\n\r\nCSS works
+      by applying rules to HTML elements using selectors and declarations. For example,
+      a CSS rule can target all paragraph elements and change their text color to
+      blue:\r\n\r\n```\r\np {\r\n  color: blue;\r\n  font-size: 16px;\r\n}\r\n```\r\n\r\nCSS
+      helps developers create visually appealing, consistent, and responsive websites
+      that adapt to different screen sizes and devices. It can be written directly
+      in HTML documents or stored in separate `.css` files."
+    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
+      long and detailed response to a simple question\r\n- Answer generation never
+      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
+      syntax or not-existing CSS properties\r\n\r\nThe example response was generated
+      with GPT 6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing
+      different small and medium-sized LLMs to see if they can answer typical beginner
+      questions in web development without relying on additional context or tools.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most. Please provide an example
+      baseline response for the following question:\r\n\r\nWhat is CSS?\r\n```"
+- model: wmlt_testplans.chatmessage
+  pk: 4
+  fields:
+    catalogue: 1
+    seqnr: 4
+    user_message: What is JavaScript?
+    example_response: "JavaScript is a programming language primarily used to make
+      websites interactive and dynamic. While HTML defines the structure of a webpage
+      and CSS controls its appearance, JavaScript adds functionality such as responding
+      to button clicks, validating forms, displaying animations, and updating content
+      without reloading the page.\r\n\r\nJavaScript runs directly in web browsers
+      and is supported by all major browsers. It can also run outside the browser
+      using environments such as Node.js, making it suitable for server-side development,
+      command-line tools, and desktop applications.\r\n\r\nJavaScript is one of the
+      core technologies of web development, alongside HTML and CSS. It is a versatile,
+      dynamically typed language that supports several programming paradigms, including
+      object-oriented, functional, and event-driven programming."
+    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
+      long and detailed response to a simple question\r\n- Answer generation never
+      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
+      syntax or not-existing APIs\r\n\r\nThe example response was generated with GPT
+      6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing different
+      small and medium-sized LLMs to see if they can answer typical beginner questions
+      in web development without relying on additional context or tools. Since the
+      LLMs are running locally on mobile and desktop computers, the response should
+      not be longer then three paragraphs at most. Please provide an example baseline
+      response for the following question:\r\n\r\nWhat is JavaScript?\r\n```"

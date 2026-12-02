@@ -32,7 +32,7 @@ Run database migrations, load fixtures and start Django's development server:
 
 ```sh
 poetry run python manage.py migrate
-poetry run python manage.py loaddata prompt_templates admin_interface_theme_foundation
+poetry run python manage.py loaddata prompt_templates test_plans admin_interface_theme_foundation
 poetry run python manage.py runserver
 ```
 
