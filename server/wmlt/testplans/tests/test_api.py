@@ -1,0 +1,125 @@
+# Web/Mobile Test for Local AI
+# © 2026 Dennis Schulmeister-Zimolong <dennis@wpvs.de>
+#
+# This source code is licensed under the BSD 3-Clause License found in the
+# LICENSE file in the root directory of this source tree.
+
+from ..                  import models
+from ...auth.models      import AccessCode
+
+from django.test         import TestCase
+from django.urls         import reverse
+from rest_framework.test import APIClient
+
+class TestPlanAPITests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.first_access_code = AccessCode.objects.create(access_code="FIRST")
+        self.second_access_code = AccessCode.objects.create(access_code="SECOND")
+        self.testplan = models.TestPlan.objects.create(description="Plan")
+        self.step = models.StartTestRunStep.objects.create(testplan=self.testplan, seqnr=1)
+
+    def test_test_plan_resources_are_read_only_and_visible_with_valid_access_code(self):
+        access_code = self.first_access_code.access_code
+        self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code}")
+
+        expected_fields_by_step_id = {
+            self.step.pk: ("manual_start", "backend_info"),
+            models.StopTestRunStep.objects.create(testplan=self.testplan, seqnr=2).pk: (),
+            models.PageNavigationStep.objects.create(testplan=self.testplan, seqnr=3, page_url="/test").pk: ("page_url",),
+            models.LoadModelStep.objects.create(testplan=self.testplan, seqnr=4, model_id="model").pk: ("model_id",),
+            models.SemanticSearchStep.objects.create(testplan=self.testplan, seqnr=5, query="query").pk: ("query",),
+            models.StartChatStep.objects.create(testplan=self.testplan, seqnr=6).pk: (),
+            models.ChatMessageStep.objects.create(testplan=self.testplan, seqnr=7, user_message="Hello").pk: ("user_message",),
+            models.MessageCatalogueStep.objects.create(testplan=self.testplan, seqnr=8).pk: ("catalogue",),
+        }
+
+        for route_name in (
+            "message_catalogue",
+            "chat_message",
+            "test_plan",
+            "test_step",
+        ):
+            with self.subTest(route_name=route_name):
+                response = self.client.get(reverse(f"{route_name}-list"))
+                self.assertEqual(response.status_code, 200, response.data)
+
+                response = self.client.post(reverse(f"{route_name}-list"), {}, format="json")
+                self.assertEqual(response.status_code, 405)
+
+        response = self.client.get(reverse("test_step-list"))
+        self.assertEqual(response.status_code, 200, response.data)
+        steps_by_id = {item["id"]: item for item in response.data}
+
+        for step_id, expected_fields in expected_fields_by_step_id.items():
+            with self.subTest(step_id=step_id):
+                self.assertIn(step_id, steps_by_id)
+                for field in expected_fields:
+                    self.assertIn(field, steps_by_id[step_id])
+
+        response = self.client.get(reverse("test_step-detail", args=[self.step.pk]))
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertIn("remarks", response.data)
+
+        response = self.client.get(reverse("test_plan-detail", args=[self.testplan.pk]))
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["id"], self.testplan.pk)
+
+    def test_test_status_is_scoped_to_access_code_and_matching_code_can_write(self):
+        other_status = models.TestStatus.objects.create(
+            access_code=self.second_access_code,
+            testplan=self.testplan,
+            status=models.TestStatus.Status.RUNNING,
+            current_step=self.step,
+        )
+        access_code = self.first_access_code.access_code
+        self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code}")
+
+        response = self.client.get(reverse("test_status-list"))
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data, [])
+
+        response = self.client.post(
+            reverse("test_status-list"),
+            {
+                "access_code": access_code,
+                "testplan": self.testplan.pk,
+                "status": models.TestStatus.Status.RUNNING,
+                "current_step": self.step.pk,
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        first_status_id = response.data["id"]
+
+        response = self.client.get(reverse("test_status-detail", args=[other_status.pk]))
+        self.assertEqual(response.status_code, 404)
+
+        response = self.client.patch(
+            reverse("test_status-detail", args=[first_status_id]),
+            {"status": models.TestStatus.Status.PAUSED},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 403)
+
+        response = self.client.patch(
+            reverse("test_status-detail", args=[first_status_id]),
+            {"access_code": "SECOND", "status": models.TestStatus.Status.PAUSED},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 403, response.data)
+
+        response = self.client.delete(
+            reverse("test_status-detail", args=[first_status_id]),
+            {"access_code": "SECOND"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 403)
+
+        response = self.client.delete(
+            reverse("test_status-detail", args=[first_status_id]),
+            {"access_code": access_code},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(models.TestStatus.objects.filter(pk=first_status_id).exists())

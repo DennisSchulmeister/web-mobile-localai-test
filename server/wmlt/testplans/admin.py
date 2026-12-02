@@ -97,17 +97,6 @@ class ChatMessageAdmin(admin.CustomModelAdmin):
     def catalogue__explanation(self, obj):
         return obj.catalogue.explanation
 
-def _test_step_admin_url(admin_site, obj):
-    """Return the concrete test step's change URL."""
-    model = models.TEST_STEP_MODELS_BY_TYPE.get(obj.step_type)
-
-    if model:
-        return reverse(
-            f"{admin_site.name}:{model._meta.app_label}_{model._meta.model_name}_change",
-            args=[obj.pk],
-        )
-    return ""
-
 class TestStepInline(TabularInline):
     model           = models.TestStep
     form            = forms.TestStepInlineAdminForm

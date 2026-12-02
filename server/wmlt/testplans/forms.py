@@ -24,7 +24,6 @@ class StepTypeWidget(forms.Widget):
             return format_html('<p><a href="{}">➡️ &nbsp; {}</a></p>', url, self.instance.get_step_type_display())
         else:
             return format_html("***")
-    
 
 class TestStepInlineAdminForm(forms.ModelForm):
     """Make step type read-only for saved instances."""

@@ -4,8 +4,6 @@
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
 
-from django.templatetags.static import static
-from django.urls                import reverse_lazy
 from django.utils.translation   import gettext_lazy as _
 from pathlib                    import Path
 
@@ -41,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django_filters",
 ]
 
 X_FRAME_OPTIONS = "SAMEORIGIN"
@@ -124,7 +123,11 @@ REST_FRAMEWORK = {
     # the permission to be granted.
     "DEFAULT_PERMISSION_CLASSES": [
         "wmlt.auth.permissions.IsValidAccessCode",
-    ]
+    ],
+
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+    ],
 }
 
 # Internationalization

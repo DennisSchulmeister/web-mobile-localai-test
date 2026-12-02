@@ -10,7 +10,7 @@ TODOs for Automated Test Plans
 -[ ] Django templates for AI messages instead of plain string templates
 -[ ] Use chat message from back link as additional context for the LLM judge
 
--[ ] REST API for test plans, steps, message catalogues, ...
+-[x] REST API for test plans, steps, message catalogues, ...
 -[ ] Welcome page: Start or continue automated test plan
 -[ ] Instrument the frontend app to automatically execute all test steps
 
