@@ -8,6 +8,7 @@ from ..models                 import PipelineType
 
 from django.db                import models
 from django.utils.formats     import date_format
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django.utils             import timezone
 from django.core.validators   import MaxValueValidator
@@ -266,7 +267,16 @@ class SemanticSearchEvent(EventMixin, Event):
         verbose_name_plural = _("Events – Semantic Search")
 
     def parameters_str(self):
-        return self.query
+        result = [
+            self.query                    if self.query              else "",
+            gettext("Include Keywords")   if self.include_keywords   else "",
+            gettext("Include Sentences")  if self.include_sentences  else "",
+            gettext("Compare Embeddings") if self.compare_embeddings else "",
+            gettext("Compare Strings")    if self.compare_strings    else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
     
     def __str__(self):
         return self.query
@@ -374,7 +384,14 @@ class ChatMessageEvent(EventMixin, Event):
         verbose_name_plural = _("Events – Chat Message")
 
     def parameters_str(self):
-        return self.user_message
+        result = [
+            self.user_message    if self.user_message else "",
+            str(self.max_tokens) if self.max_tokens   else "",
+            gettext("Sampling")  if self.sampling     else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
 
     def __str__(self):
         return f"{self.chat} | {self.model} | {self.user_message}"

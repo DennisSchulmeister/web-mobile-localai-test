@@ -9,6 +9,7 @@ from ..models                 import PipelineType
 from django.core.exceptions   import ValidationError
 from django.db                import models
 from django.utils             import timezone
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 class TestPlan(models.Model):
@@ -118,6 +119,7 @@ class RunTestPlanStep(TestStepMixin, TestStep):
         if self.override:
             result.extend([
                 str(self.max_tokens)  if self.override and self.max_tokens else "",
+                gettext("Sampling")   if self.sampling         else "",
                 str(self.delay)       if self.delay            else "",
                 str(self.timeout)     if self.timeout          else "",
             ])
@@ -180,7 +182,14 @@ class SemanticSearchStep(TestStepMixin, TestStep):
         verbose_name_plural = _("Steps – Semantic Search")
 
     def parameters_str(self):
-        return self.query
+        result = [
+            self.query                          if self.query else "",
+            gettext("Full-text-search")         if self.search_all else "",
+            gettext("Direct String Comparison") if self.match_text else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.SEMANTIC_SEARCH, *args, **kwargs)
@@ -238,6 +247,7 @@ class ChatMessageStep(TestStepMixin, TestStep):
         result = [
             self.user_message    if self.user_message else "",
             str(self.max_tokens) if self.max_tokens   else "",
+            gettext("Sampling")  if self.sampling     else "",
             str(self.delay)      if self.delay        else "",
             str(self.timeout)    if self.timeout      else "",
         ]
