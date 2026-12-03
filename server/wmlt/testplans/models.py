@@ -113,7 +113,17 @@ class RunTestPlanStep(TestStepMixin, TestStep):
         verbose_name_plural = _("Steps – Run Test Plan")
 
     def parameters_str(self):
-        return str(self.callee) if self.callee else "-"
+        result = [str(self.callee) if self.callee else ""]
+
+        if self.override:
+            result.extend([
+                str(self.max_tokens)  if self.override and self.max_tokens else "",
+                str(self.delay)       if self.delay            else "",
+                str(self.timeout)     if self.timeout          else "",
+            ])
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.RUN_TESTPLAN, *args, **kwargs)
@@ -179,20 +189,25 @@ class RunPipelineStep(TestStepMixin, TestStep):
     """Steps – Run Pipeline"""
     query           = models.CharField(_("Query"), max_length=255, blank=True)
     max_tokens      = models.IntegerField(_("Max Tokens"), blank=True, null=True)
-    source_language = models.CharField(_("Source Language"), max_length=10, blank=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
+    delay           = models.DurationField(_("Execution Delay"), blank=True, null=True)
+    timeout         = models.DurationField(_("Response Timeout"), blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Steps – Run Pipeline")
         verbose_name_plural = _("Steps – Run Pipeline")
 
     def parameters_str(self):
-        if self.query:
-            return self.query
-        elif self.source_language and self.target_language:
-            return f"{self.source_language} | {self.target_language}"
-        else:
-            return ""
+        result = [
+            self.query            if self.query else "",
+            str(self.max_tokens)  if self.max_tokens       else "",
+            self.target_language  if self.target_language  else "",
+            str(self.delay)       if self.delay            else "",
+            str(self.timeout)     if self.timeout          else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
     
     def save(self, *args, **kwargs):
         return super().save(self.StepType.RUN_PIPELINE, *args, **kwargs)
@@ -220,7 +235,15 @@ class ChatMessageStep(TestStepMixin, TestStep):
         verbose_name_plural = _("Steps – Chat Message")
 
     def parameters_str(self):
-        return self.user_message
+        result = [
+            self.user_message    if self.user_message else "",
+            str(self.max_tokens) if self.max_tokens   else "",
+            str(self.delay)      if self.delay        else "",
+            str(self.timeout)    if self.timeout      else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.CHAT_MESSAGE, *args, **kwargs)

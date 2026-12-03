@@ -8,8 +8,8 @@ procedure and evaluation steps.
 1. [Data Collection](#data-collection)
 2. [Quality Evaluation](#quality-evaluation)
 3. [Performance Evaluation](#performance-evaluation)
-4. [Tested models](#tested-models)
-5. [Test cases](#test-cases)
+4. [Tested Models](#tested-models)
+5. [Test Plans](#test-plans)
 
 ## Data Collection
 
@@ -23,24 +23,19 @@ codes for each tested device.
 2. Create new access code
 3. Put the device name into the remarks field
 
-Recording can be started by entering the access code during app startup. The collected
-test data can be analyzed in the administration backend of the server.
+Recording can be started by entering the access code during app startup. Test can
+either be performed manually or by running the test plans defined by the backend.
+Once finished, the collected test data can be analyzed in the administration UI.
 
 ## Quality Evaluation
 
 ### Procedure
 
-The response quality of the language models is evaluated using a reference dataset
-recorded on the development machine. In theory the machine type, runtime type, OS
-and browser should make no difference. Thus, the reference dataset can also be included
-in the performance evaluation to avoid recording the same tests twice.
+Create a new access code for each device and app type (browser or native).
+Then on each device:
 
-For comparison another reference dataset is recorded on the development machine using
-unaccelerated WASM execution. This dataset is not necessarily included in the quality
-evaluation but helps to estimate the performance gain from WebGPU execution.
-
-1. Create a new access code for each reference dataset.
-2. Using each access code, perform all test cases on the development machine.
+1. Perform one manual test to record backend information.
+2. Run the following test plans: Semantic Search; Chat
 3. Manually evaluate the response quality in the administration UI (human judge).
 4. Create additional LLM-assisted evaluations in the administration UI (AI judge).
 
@@ -138,10 +133,10 @@ Useful reporting (which currently is not automated) can cluster the language mod
 e.g., by device type and runtime, showing the minimum, maximum and average of each
 measurement value recorded with the relevant test events.
 
-## Tested models
+## Tested Models
 
-On personal computers all models are tested to acquire a broad dataset for quality
-evaluation. On mobile devices only the following models are tested:
+At least once, all models should be tested to acquire a broad dataset for quality
+evaluation. On mobile devices at least the following should be tested:
 
 * onnx-community/SmolLM2-135M-Instruct-ONNX: Smallest model as a baseline.
 
@@ -154,18 +149,35 @@ it is loading and if the performance is better than on the development laptop.
 Because it seems like this model would provide the best responses but the performance
 is very slow on the development machine.
 
-## Test cases
-
 Only semantic search and chat-based interactions are tested, as the specialized
 language models for summarization, question answering and translation perform
 poorly on the test data. Hence, they have not been ported to the Android inference
-backend. Default parameters are used unless stated otherwise.
+backend.
+
+The test plans use the following parameters for all chat messages:
+
+* Max. Tokens: 500
+* Timeout: 2 minutes
+* Message Delay: 5 seconds
+
+## Test Plans
+
+The pre-defined test planes cover the following tests. Test runs use a structured
+remark test with the following pattern:
+
+```text
+Inference Engine | Use Case | Model-ID | Data Type | Device
+```
+
+For example:
+
+```text
+transformers.js | Semantic Search | sentence-transformers/all-MiniLM-L6-v2 | fp32 | webpgu
+```
 
 ### Semantic Search
 
-Reopen the browser or app and start a new test run for each model. <br>
-Remark: `Semantic Search: modelid  (dtype), Inference Library`.
-
+Reopen the browser or app and start a new test run for each model.
 Perform the following queries, searching keywords only:
 
 1. Wie funktioniert ein Computer?
@@ -176,16 +188,14 @@ Perform the following queries, searching keywords only:
 6. Was ist das World Wide Web?
 7. What is the world wide web?
 
+Repeat with the "full-text search option" enabled.
+
 Notice how switching languages from English to German yields different results.
 Sometimes the English question returns German pages, too, sometimes it doesn't.
 
-Repeat questions two to seven with the "full-text search option" enabled.
-
 ### Context-Free Chat
 
-Reopen the browser or app and start a new test run for each model. <br>
-Remark: `Context-Free Chat: modelid  (dtype), Inference Library`
-
+Reopen the browser or app and start a new test run for each model.
 In the first chat, ask the following questions about web development:
 
 1. What is HTML?
@@ -195,8 +205,9 @@ In the first chat, ask the following questions about web development:
 
 Next, start a new chat and ask the following more detailed questions:
 
-1. What are parallel minor chords?
-2. Explain the 2-5-1 chord progression using an example.
+1. What are parallel major/minor chords?
+2. What are relative major/minor chords?
+3. Explain the 2-5-1 chord progression using an example.
 
 And finally, again in a new chat:
 
@@ -209,35 +220,35 @@ Notice all the hallucinations and nonsense the models will output.
 
 ### Chat With Page
 
-Reopen the browser or app and start a new test run for each model. <br>
-Remark: `Chat with Page: modelid  (dtype), Inference Library`
-
+Reopen the browser or app and start a new test run for each model.
 Visit the following text pages, start a new chat ask the following questions:
 
 * English / Internet of Things:
-    1. Please summarize.
-    2. Are IoT devices and embedded devices the same?
+  
+  1. Please summarize.
+  2. Are IoT devices and embedded devices the same?
 
 * English / Embedded Systems:
-    1. Translate to German.
+  
+  1. Translate to German.
 
 * English / What Makes Up a Computer?:
-    1. How does this relate to a generic laptop or PC?
+  
+  1. How does this relate to a generic laptop or PC?
 
 * English / The Idea Behind the World Wide Web:
-    1. Which HTML version was used for Beethoven's 5th symphony?
+  
+  1. Which HTML version was used for Beethoven's 5th symphony?
 
 ### Switching Models
-
-Reopen the browser or app and start a new test run. <br>
-Remark: `Memory Leaks`
 
 The purpose of this test is to measure the performance degradation due to memory leaks
 and memory consumption by loading and unloading different models in the same session.
 To this end, on the context-free chat page, load each model and ask the same question
 without closing the page:
 
+Reopen the browser or app and start a new test run. Visit the context-free chat page
+and, using each model, ask the following question:
+
 * Question: "Was Einstein good at math?"
 * Max Tokens: 100
-
-The exact answer doesn't matter. Only the performance measurements are of interest.

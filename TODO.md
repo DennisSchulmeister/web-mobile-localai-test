@@ -2,7 +2,7 @@ TODOs for Automated Test Plans
 ==============================
 
 -[x] Admin views for test plan models
--[-] Create database records for all planned tests
+-[x] Create database records for all planned tests
 -[-] Export fixtures for test plans, steps, message catalogues, ...
 -[x] Update documentation and Docker setup to include the new fixtures
 

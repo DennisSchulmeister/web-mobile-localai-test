@@ -1,98 +1,4 @@
 {
-    "summarization": [
-        {
-            "modelId": "onnx-community/t5-small-german-ONNX",
-            "dtypes": ["q4", "int8"],
-            "engines": {
-                "transformers.js": {
-                    "supported": true
-                },
-                "onnx-android": {
-                    "supported": false,
-                    "include": false
-                }
-            }
-        },
-        {
-            "modelId": "onnx-community/bart-german-ONNX",
-            "dtypes": ["q4", "int8"],
-            "engines": {
-                "transformers.js": {
-                    "supported": true
-                },
-                "onnx-android": {
-                    "supported": false,
-                    "include": false
-                }
-            }
-        }
-    ],
-    "translation": [
-        {
-            "modelId": "huggingworld/m2m100_418M",
-            "dtypes": ["q8"],
-            "languages": ["de", "en", "es", "fr", "it"],
-            "engines": {
-                "transformers.js": {
-                    "supported": true
-                },
-                "onnx-android": {
-                    "supported": false,
-                    "include": false
-                }
-            }
-        },
-        {
-            "modelId": "casawolice/small100-onnx",
-            "dtypes": ["fp32"],
-            "languages": ["de", "en", "es", "fr", "it"],
-            "engines": {
-                "transformers.js": {
-                    "supported": true
-                },
-                "onnx-android": {
-                    "supported": false,
-                    "include": false
-                }
-            }
-        }
-    ],
-    "question-answering": [
-        {
-            "modelId": "onnx-community/all-MiniLM-L12-v2-qa-all-ONNX",
-            "dtypes": ["q4", "int8"],
-            "prefix": {
-                "question": "",
-                "context": ""
-            },
-            "engines": {
-                "transformers.js": {
-                    "supported": true
-                },
-                "onnx-android": {
-                    "supported": false,
-                    "include": false
-                }
-            }
-        },
-        {
-            "modelId": "dewdev/mdeberta-v3-base-squad2-onnx",
-            "dtypes": ["int8"],
-            "prefix": {
-                "question": "",
-                "context": ""
-            },
-            "engines": {
-                "transformers.js": {
-                    "supported": true
-                },
-                "onnx-android": {
-                    "supported": false,
-                    "include": false
-                }
-            }
-        }
-    ],
     "feature-extraction": [
         {
             "modelId": "sentence-transformers/all-MiniLM-L6-v2",
@@ -141,7 +47,6 @@
                     "include": true
                 }
             }
-
         },
         {
             "modelId": "onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX",
@@ -229,6 +134,100 @@
                 "question": "",
                 "context": ""
             },
+            "engines": {
+                "transformers.js": {
+                    "supported": true
+                },
+                "onnx-android": {
+                    "supported": false,
+                    "include": false
+                }
+            }
+        }
+    ],
+    "summarization": [
+        {
+            "modelId": "onnx-community/t5-small-german-ONNX",
+            "dtypes": ["q4"],
+            "engines": {
+                "transformers.js": {
+                    "supported": true
+                },
+                "onnx-android": {
+                    "supported": false,
+                    "include": false
+                }
+            }
+        },
+        {
+            "modelId": "onnx-community/bart-german-ONNX",
+            "dtypes": ["q4"],
+            "engines": {
+                "transformers.js": {
+                    "supported": true
+                },
+                "onnx-android": {
+                    "supported": false,
+                    "include": false
+                }
+            }
+        }
+    ],
+    "question-answering": [
+        {
+            "modelId": "onnx-community/all-MiniLM-L12-v2-qa-all-ONNX",
+            "dtypes": ["q4"],
+            "prefix": {
+                "question": "",
+                "context": ""
+            },
+            "engines": {
+                "transformers.js": {
+                    "supported": true
+                },
+                "onnx-android": {
+                    "supported": false,
+                    "include": false
+                }
+            }
+        },
+        {
+            "modelId": "dewdev/mdeberta-v3-base-squad2-onnx",
+            "dtypes": ["int8"],
+            "prefix": {
+                "question": "",
+                "context": ""
+            },
+            "engines": {
+                "transformers.js": {
+                    "supported": true
+                },
+                "onnx-android": {
+                    "supported": false,
+                    "include": false
+                }
+            }
+        }
+    ],
+    "translation": [
+        {
+            "modelId": "huggingworld/m2m100_418M",
+            "dtypes": ["q8"],
+            "languages": ["de", "en", "es", "fr", "it"],
+            "engines": {
+                "transformers.js": {
+                    "supported": true
+                },
+                "onnx-android": {
+                    "supported": false,
+                    "include": false
+                }
+            }
+        },
+        {
+            "modelId": "casawolice/small100-onnx",
+            "dtypes": ["fp32"],
+            "languages": ["de", "en", "es", "fr", "it"],
             "engines": {
                 "transformers.js": {
                     "supported": true

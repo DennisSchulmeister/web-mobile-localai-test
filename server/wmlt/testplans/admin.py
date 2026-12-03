@@ -270,8 +270,8 @@ class SemanticSearchStepAdmin(TestStepAdmin):
 
 class RunPipelineStepAdmin(TestStepAdmin):
     model              = models.RunPipelineStep
-    list_display       = [*testplan_display, "query", "max_tokens", "source_language", "target_language"]
-    list_display_links = [*testplan_display, "query", "max_tokens", "source_language", "target_language"]
+    list_display       = [*testplan_display, "query", "max_tokens", "target_language", "delay", "timeout"]
+    list_display_links = [*testplan_display, "query", "max_tokens", "target_language", "delay", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
@@ -281,7 +281,8 @@ class RunPipelineStepAdmin(TestStepAdmin):
         (_("Model Input"), {
             "fields": (
                 "query",
-                ("max_tokens", "source_language", "target_language"),
+                ("max_tokens", "target_language"),
+                ("delay", "timeout"),
             ),
         }),
         *notes_fieldsets,
@@ -292,7 +293,8 @@ class RunPipelineStepAdmin(TestStepAdmin):
         (_("Model Input"), {
             "fields": (
                 "query",
-                ("max_tokens", "source_language", "target_language"),
+                ("max_tokens", "target_language"),
+                ("delay", "timeout"),
             ),
         }),
         *notes_fieldsets_add,

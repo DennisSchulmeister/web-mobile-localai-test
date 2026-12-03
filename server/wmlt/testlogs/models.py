@@ -315,7 +315,15 @@ class RunPipelineEvent(EventMixin, Event):
         verbose_name_plural = _("Events – Run Pipeline")
 
     def parameters_str(self):
-        return self.model.pipeline if self.model else ""
+        result = [
+            self.query            if self.query else "",
+            str(self.max_tokens)  if self.max_tokens       else "",
+            self.source_language  if self.source_language  else "",
+            self.target_language  if self.target_language  else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
     
     def __str__(self):
         if self.model and self.model.pipeline:
