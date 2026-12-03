@@ -14,7 +14,7 @@ from rest_framework.permissions import SAFE_METHODS
 class TestPlanViewSet(viewsets.ReadOnlyModelViewSet):
     queryset         = models.TestPlan.objects.all()
     serializer_class = serializers.TestPlanSerializer
-    filterset_fields = ["protected"]
+    filterset_fields = ["protect"]
 
 class TestStepViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = models.TestStep.objects.select_related(*[
