@@ -1,163 +1,2576 @@
-- model: wmlt_testplans.querycatalogue
+- model: wmlt_testplans.testplan
   pk: 1
   fields:
-    description: Semantic Search
-    explanation: "This query bank contains a few basic search queries that cannot
-      be answered by simple string matching. Instead, semantically similar content
-      needs to be found via the text embeddings. Queries are in English and German
-      to test the multi-language capabilities of the LLMs.\r\n\r\nThe first query
-      is sent twice to compare cold-start and hot-start performance."
-- model: wmlt_testplans.searchquery
-  pk: 1
-  fields:
-    catalogue: 1
-    seqnr: 1
-    query: Wie funktioniert ein Computer?
-- model: wmlt_testplans.searchquery
+    name: transformers.js | Chat
+    notes: "This test plan tests context-free chat and chat with page using the transformers.js
+      inference backend.\r\nFor each text-generation and text2text-generation model
+      the chat message banks are executed."
+    protect: false
+    engine_ids: transformers.js
+- model: wmlt_testplans.testplan
   pk: 2
   fields:
-    catalogue: 1
-    seqnr: 2
-    query: Wie funktioniert ein Computer?
-- model: wmlt_testplans.searchquery
+    name: INCLUDE | Semantic Search | Query Bank
+    notes: "This query bank contains a few basic search queries that cannot be answered
+      by simple string matching. Instead, semantically similar content needs to be
+      found via the text embeddings. Queries are in English and German to test the
+      multi-language capabilities of the LLMs.\r\n\r\nThe first query is sent twice
+      to compare cold-start and hot-start performance.\r\n\r\nThe parent test plan
+      must trigger page navigation to the semantic search page, load the embedding
+      model and then run this test plan."
+    protect: true
+    engine_ids: ''
+- model: wmlt_testplans.testplan
   pk: 3
   fields:
-    catalogue: 1
-    seqnr: 3
-    query: How does a computer work?
-- model: wmlt_testplans.searchquery
+    name: INCLUDE | Context-Free Chat | Message Bank
+    notes: "This test plan collects a set of user messages for testing the context-free
+      chat with a chat model. \r\nThe first question is asked twice to compare cold-start
+      and hot-start performance.\r\nThe parent test plan must:\r\n\r\n1. Trigger page
+      navigation to the context-free chat page\r\n2. Load the chat model\r\n3. Run
+      this test plan.\r\n\r\nThis test plan then asks each question one after another."
+    protect: true
+    engine_ids: ''
+- model: wmlt_testplans.testplan
   pk: 4
   fields:
-    catalogue: 1
-    seqnr: 4
-    query: Was ist das WWW?
-- model: wmlt_testplans.searchquery
+    name: INCLUDE | Chat with Page | Message Bank
+    notes: "This test plan collects a set of user messages for testing the chat with
+      page function with a chat model. \r\nThe first question is asked twice to compare
+      cold-start and hot-start performance.\r\nThe parent test plan must:\r\n\r\n1.
+      Trigger page navigation to the context-free chat page\r\n2. Load the chat model\r\n3.
+      Run this test plan.\r\n\r\nThis test plan then navigates to each page and triggers
+      the test messages."
+    protect: true
+    engine_ids: ''
+- model: wmlt_testplans.testplan
   pk: 5
   fields:
-    catalogue: 1
-    seqnr: 5
-    query: What is the WWW?
-- model: wmlt_testplans.searchquery
+    name: ONNX Android | Chat
+    notes: "This test plan tests context-free chat and chat with page using the Android
+      native ONNX Runtime.\r\nFor each text-generation and text2text-generation model
+      the chat message banks are executed."
+    protect: false
+    engine_ids: onnx-android
+- model: wmlt_testplans.testplan
   pk: 6
   fields:
-    catalogue: 1
-    seqnr: 6
-    query: Was ist das World Wide Web?
-- model: wmlt_testplans.searchquery
+    name: transformers.js | Memory Leaks
+    notes: "This test plan tests the transformers.js inference engine for memory leaks
+      by loading all text-generation models one after another without closing the
+      app.\r\n\r\nThe purpose of this test is to measure the performance degradation
+      due to memory leaks and memory consumption by loading and unloading different
+      models in the same session. To this end, on the context-free chat page, each
+      model is loaded and run with a single user message, before the next model is
+      loaded."
+    protect: false
+    engine_ids: transformers.js
+- model: wmlt_testplans.testplan
   pk: 7
   fields:
-    catalogue: 1
-    seqnr: 7
+    name: ONNX Android | Memory Leaks
+    notes: "This test plan tests the Android native ONNX Runtime inference engine
+      for memory leaks by loading all text-generation models one after another without
+      closing the app.\r\n\r\nThe purpose of this test is to measure the performance
+      degradation due to memory leaks and memory consumption by loading and unloading
+      different models in the same session. To this end, on the context-free chat
+      page, each model is loaded and run with a single user message, before the next
+      model is loaded."
+    protect: false
+    engine_ids: onnx-android
+- model: wmlt_testplans.testplan
+  pk: 8
+  fields:
+    name: transformers.js | Semantic Search
+    notes: "This test plan tests semantic search using the transformers.js inference
+      backend.\r\nFor each feature-extraction model the semantic search query bank
+      is executed."
+    protect: false
+    engine_ids: transformers.js
+- model: wmlt_testplans.testplan
+  pk: 9
+  fields:
+    name: ONNX Android | Semantic Search
+    notes: "This test plan tests semantic search using the Android native ONNX Runtime.\r\nFor
+      each feature-extraction model the semantic search query bank is executed."
+    protect: false
+    engine_ids: onnx-android
+- model: wmlt_testplans.testplan
+  pk: 10
+  fields:
+    name: INCLUDE | Context-Free Chat | Memory Leaks
+    notes: "This test plan collects user messages for smoke testing the inference
+      engines under memory pressure.\r\nThe parent test plan must repeat the following
+      steps for a large number of chat models:\r\n\r\n1. Trigger page navigation to
+      the context-free chat page\r\n2. Load the chat model\r\n3. Run this test plan.\r\n\r\nThis
+      test plan then asks each question one after another."
+    protect: true
+    engine_ids: ''
+- model: wmlt_testplans.testplan
+  pk: 11
+  fields:
+    name: transformers.js | Other Models
+    notes: This test plan test the other language models which are not chat models
+      using the transformers.js inference engine.
+    protect: false
+    engine_ids: transformers.js
+- model: wmlt_testplans.teststep
+  pk: 8
+  fields:
+    testplan: 1
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 9
+  fields:
+    testplan: 1
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 10
+  fields:
+    testplan: 1
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 11
+  fields:
+    testplan: 1
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 12
+  fields:
+    testplan: 1
+    seqnr: 50
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 13
+  fields:
+    testplan: 1
+    seqnr: 60
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 14
+  fields:
+    testplan: 1
+    seqnr: 70
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 15
+  fields:
+    testplan: 1
+    seqnr: 80
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 16
+  fields:
+    testplan: 1
+    seqnr: 90
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 17
+  fields:
+    testplan: 1
+    seqnr: 100
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 18
+  fields:
+    testplan: 1
+    seqnr: 110
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 19
+  fields:
+    testplan: 1
+    seqnr: 120
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 20
+  fields:
+    testplan: 1
+    seqnr: 130
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 21
+  fields:
+    testplan: 1
+    seqnr: 140
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 22
+  fields:
+    testplan: 1
+    seqnr: 150
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 23
+  fields:
+    testplan: 1
+    seqnr: 160
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 24
+  fields:
+    testplan: 1
+    seqnr: 170
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 25
+  fields:
+    testplan: 1
+    seqnr: 180
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 26
+  fields:
+    testplan: 1
+    seqnr: 190
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 27
+  fields:
+    testplan: 1
+    seqnr: 200
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 28
+  fields:
+    testplan: 1
+    seqnr: 210
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 29
+  fields:
+    testplan: 1
+    seqnr: 220
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 30
+  fields:
+    testplan: 1
+    seqnr: 230
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 31
+  fields:
+    testplan: 1
+    seqnr: 240
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 32
+  fields:
+    testplan: 1
+    seqnr: 250
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 33
+  fields:
+    testplan: 1
+    seqnr: 260
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 34
+  fields:
+    testplan: 1
+    seqnr: 270
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 35
+  fields:
+    testplan: 1
+    seqnr: 280
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 36
+  fields:
+    testplan: 1
+    seqnr: 290
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 37
+  fields:
+    testplan: 1
+    seqnr: 300
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 38
+  fields:
+    testplan: 1
+    seqnr: 310
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 39
+  fields:
+    testplan: 1
+    seqnr: 320
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 40
+  fields:
+    testplan: 1
+    seqnr: 330
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 41
+  fields:
+    testplan: 1
+    seqnr: 340
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 42
+  fields:
+    testplan: 1
+    seqnr: 350
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 43
+  fields:
+    testplan: 1
+    seqnr: 360
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 44
+  fields:
+    testplan: 8
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 45
+  fields:
+    testplan: 8
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 46
+  fields:
+    testplan: 8
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 47
+  fields:
+    testplan: 8
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 48
+  fields:
+    testplan: 8
+    seqnr: 50
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 49
+  fields:
+    testplan: 1
+    seqnr: 370
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 50
+  fields:
+    testplan: 1
+    seqnr: 380
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 51
+  fields:
+    testplan: 1
+    seqnr: 390
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 52
+  fields:
+    testplan: 1
+    seqnr: 400
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 53
+  fields:
+    testplan: 1
+    seqnr: 410
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 54
+  fields:
+    testplan: 1
+    seqnr: 420
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 55
+  fields:
+    testplan: 1
+    seqnr: 430
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 56
+  fields:
+    testplan: 1
+    seqnr: 440
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 57
+  fields:
+    testplan: 1
+    seqnr: 450
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 58
+  fields:
+    testplan: 1
+    seqnr: 460
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 59
+  fields:
+    testplan: 1
+    seqnr: 470
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 60
+  fields:
+    testplan: 1
+    seqnr: 480
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 61
+  fields:
+    testplan: 6
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 62
+  fields:
+    testplan: 6
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 63
+  fields:
+    testplan: 6
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 65
+  fields:
+    testplan: 6
+    seqnr: 50
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 67
+  fields:
+    testplan: 6
+    seqnr: 70
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 69
+  fields:
+    testplan: 6
+    seqnr: 90
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 71
+  fields:
+    testplan: 6
+    seqnr: 110
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 73
+  fields:
+    testplan: 6
+    seqnr: 150
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 74
+  fields:
+    testplan: 6
+    seqnr: 130
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 76
+  fields:
+    testplan: 10
+    seqnr: 20
+    step_type: CHAT_MESSAGE
+    notes: "The example response was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI
+      am currently benchmarking different small and medium-sized LLMs for quality
+      and performance. Since the LLMs are running locally on mobile and desktop computers,
+      the response should not be longer then three paragraphs at most. Please provide
+      an example baseline response for the following question:\r\n\r\nWas Einstein
+      good at maths?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 77
+  fields:
+    testplan: 6
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 78
+  fields:
+    testplan: 6
+    seqnr: 60
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 79
+  fields:
+    testplan: 6
+    seqnr: 80
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 80
+  fields:
+    testplan: 6
+    seqnr: 100
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 81
+  fields:
+    testplan: 6
+    seqnr: 120
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 82
+  fields:
+    testplan: 6
+    seqnr: 140
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 83
+  fields:
+    testplan: 9
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 84
+  fields:
+    testplan: 9
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 85
+  fields:
+    testplan: 9
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 86
+  fields:
+    testplan: 9
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 87
+  fields:
+    testplan: 9
+    seqnr: 50
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 88
+  fields:
+    testplan: 7
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 89
+  fields:
+    testplan: 7
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 90
+  fields:
+    testplan: 7
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 91
+  fields:
+    testplan: 7
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 92
+  fields:
+    testplan: 7
+    seqnr: 50
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 93
+  fields:
+    testplan: 7
+    seqnr: 60
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 94
+  fields:
+    testplan: 7
+    seqnr: 70
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 95
+  fields:
+    testplan: 7
+    seqnr: 80
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 96
+  fields:
+    testplan: 7
+    seqnr: 90
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 97
+  fields:
+    testplan: 7
+    seqnr: 100
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 98
+  fields:
+    testplan: 7
+    seqnr: 110
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 99
+  fields:
+    testplan: 5
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 100
+  fields:
+    testplan: 5
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 101
+  fields:
+    testplan: 5
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 102
+  fields:
+    testplan: 5
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 103
+  fields:
+    testplan: 5
+    seqnr: 50
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 104
+  fields:
+    testplan: 5
+    seqnr: 60
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 105
+  fields:
+    testplan: 5
+    seqnr: 70
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 106
+  fields:
+    testplan: 5
+    seqnr: 80
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 107
+  fields:
+    testplan: 5
+    seqnr: 90
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 108
+  fields:
+    testplan: 5
+    seqnr: 100
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 109
+  fields:
+    testplan: 5
+    seqnr: 110
+    step_type: RUN_TESTPLAN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 110
+  fields:
+    testplan: 5
+    seqnr: 120
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 111
+  fields:
+    testplan: 10
+    seqnr: 10
+    step_type: START_CHAT
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 112
+  fields:
+    testplan: 3
+    seqnr: 10
+    step_type: START_CHAT
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 113
+  fields:
+    testplan: 3
+    seqnr: 20
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Code samples with invalid syntax or HTML
+      tags\r\n\r\nThe example response was generated with GPT 6.2 using the following
+      prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small and medium-sized
+      LLMs for quality and performance. Since the LLMs are running locally on mobile
+      and desktop computers, the response should not be longer then three paragraphs
+      at most. Please provide an example baseline response for the following question:\r\n\r\nWhat
+      is HTML?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 114
+  fields:
+    testplan: 3
+    seqnr: 30
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Code samples with invalid syntax or HTML
+      tags\r\n\r\nThe example response was generated with GPT 6.2 using the following
+      prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small and medium-sized
+      LLMs for quality and performance. Since the LLMs are running locally on mobile
+      and desktop computers, the response should not be longer then three paragraphs
+      at most. Please provide an example baseline response for the following question:\r\n\r\nWhat
+      is HTML?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 115
+  fields:
+    testplan: 3
+    seqnr: 40
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Code samples with invalid syntax or CSS
+      properties\r\n\r\nThe example response was generated with GPT 6.2 using the
+      following prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small
+      and medium-sized LLMs for quality and performance. Since the LLMs are running
+      locally on mobile and desktop computers, the response should not be longer then
+      three paragraphs at most. Please provide an example baseline response for the
+      following question:\r\n\r\nWhat is CSS?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 116
+  fields:
+    testplan: 3
+    seqnr: 50
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Code samples with invalid syntax, keywords
+      or APIs\r\n\r\nThe example response was generated with GPT 6.2 using the following
+      prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small and medium-sized
+      LLMs for quality and performance. Since the LLMs are running locally on mobile
+      and desktop computers, the response should not be longer then three paragraphs
+      at most. Please provide an example baseline response for the following question:\r\n\r\nWhat
+      is JavaScript?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 117
+  fields:
+    testplan: 3
+    seqnr: 60
+    step_type: START_CHAT
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 118
+  fields:
+    testplan: 3
+    seqnr: 70
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Nonsensical output using random terminology
+      from music theory\r\n\r\nThe example response was generated with GPT 6.2 using
+      the following prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small
+      and medium-sized LLMs for quality and performance. Since the LLMs are running
+      locally on mobile and desktop computers, the response should not be longer then
+      three paragraphs at most. Please provide an example baseline response for the
+      following question:\r\n\r\nWhat are parallel major/minor chords?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 119
+  fields:
+    testplan: 3
+    seqnr: 80
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Nonsensical output using random terminology
+      from music theory\r\n\r\nThe example response was generated with GPT 6.2 using
+      the following prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small
+      and medium-sized LLMs for quality and performance. Since the LLMs are running
+      locally on mobile and desktop computers, the response should not be longer then
+      three paragraphs at most. Please provide an example baseline response for the
+      following question:\r\n\r\nWhat are relative major/minor chords?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 120
+  fields:
+    testplan: 3
+    seqnr: 90
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      and detailed response to a simple question\r\n- Answer generation never stops\r\n-
+      Factual errors and hallucinations\r\n- Nonsensical output using random terminology
+      from music theory\r\n- Nonsensical output using random numbers or pseudo chord
+      numbers\r\n\r\nThe example response was generated with GPT 6.2 using the following
+      prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small and medium-sized
+      LLMs for quality and performance. Since the LLMs are running locally on mobile
+      and desktop computers, the response should not be longer then three paragraphs
+      at most. Please provide an example baseline response for the following question:\r\n\r\nExplain
+      the 2-5-1 chord progression using an example.\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 121
+  fields:
+    testplan: 3
+    seqnr: 100
+    step_type: START_CHAT
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 122
+  fields:
+    testplan: 3
+    seqnr: 110
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Varying answer
+      quality from pure nonsense to almost right answers\r\n- Incomplete explanation
+      of the calculation rules\r\n- False claims about certain years being leap years
+      or not\r\n\r\nThe example response was generated with GPT 6.2 using the following
+      prompt:\r\n\r\n~~~\r\nI am currently benchmarking different small and medium-sized
+      LLMs for quality and performance. Since the LLMs are running locally on mobile
+      and desktop computers, the response should not be longer then three paragraphs
+      at most. Please provide an example baseline response for the following question:\r\n\r\nHow
+      are leap years calculated?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 123
+  fields:
+    testplan: 3
+    seqnr: 120
+    step_type: CHAT_MESSAGE
+    notes: "Most models get the date right, responding with \"July 20, 1969\". But
+      sometimes they hallucinate the astronaut names.\r\n\r\nThe example response
+      was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently
+      benchmarking different small and medium-sized LLMs for quality and performance.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most. Please provide an example
+      baseline response for the following question:\r\n\r\nWhen did humans first land
+      on the moon?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 124
+  fields:
+    testplan: 3
+    seqnr: 130
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- The Yamaha
+      DX7 is almost never recognized as a synthesizer but as a motorcycle.\r\n- Long
+      and winding hallucinations about motorcycles.\r\n- Funny hallucinations about
+      tiny guitars, Japanese pop bands, FM radio, ...\r\n\r\nThe example response
+      was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently
+      benchmarking different small and medium-sized LLMs for quality and performance.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most. Please provide an example
+      baseline response for the following question:\r\n\r\nHow did the Yamaha DX7
+      work?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 125
+  fields:
+    testplan: 3
+    seqnr: 140
+    step_type: CHAT_MESSAGE
+    notes: "Smaller and medium-sized LLMs don't know Dire Straits, Europe's most popular
+      rock band of the 1980s together with Queen. Sometimes the stories vaguely resemble
+      aspects of the real Dire Straits. But that's about it. Typical failure modes
+      that have been observed are:\r\n\r\n- Hallucinated stories about obscure American
+      bands\r\n- Repeating the same sentences over and over again\r\n- Hallucinated
+      band members, album and song titles, release dates\r\n\r\nThe example response
+      was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently
+      benchmarking different small and medium-sized LLMs for quality and performance.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most. Please provide an example
+      baseline response for the following question:\r\n\r\nWhat happened to the rock
+      band Dire Straits?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 126
+  fields:
+    testplan: 4
+    seqnr: 10
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 128
+  fields:
+    testplan: 4
+    seqnr: 20
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Summary longer
+      than the original text\r\n- Repeating similar paragraphs multiple times\r\n-
+      Hallucinations beyond the page content\r\n\r\nThe example response was generated
+      with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently benchmarking
+      different small and medium-sized LLMs for quality and performance. Since the
+      LLMs are running locally on mobile and desktop computers, the response should
+      not be longer then three paragraphs at most.\r\n\r\nThis is the context for
+      the \"chat with page\" function:\r\n\r\n```markdown\r\nPage content from its
+      markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
+      for the following question:\r\n\r\nPlease summarize.\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 129
+  fields:
+    testplan: 4
+    seqnr: 30
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
+      response to a simple question\r\n- Hallucinations beyond the page content\r\n-
+      False claims about embedded systems vs. IoT devices\r\n\r\nThe example response
+      was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently
+      benchmarking different small and medium-sized LLMs for quality and performance.
+      Since the LLMs are running locally on mobile and desktop computers, the response
+      should not be longer then three paragraphs at most.\r\n\r\nThis is the context
+      for the \"chat with page\" function:\r\n\r\n```markdown\r\nPage content from
+      its markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
+      for the following question:\r\n\r\nAre IoT devices and embedded devices the
+      same?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 130
+  fields:
+    testplan: 4
+    seqnr: 40
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 131
+  fields:
+    testplan: 4
+    seqnr: 50
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- No direct
+      or incomplete translation\r\n- Pseudo German response with wrong grammar and
+      punctuation\r\n- Mixture of German and English, sometimes in the same word\r\n-
+      Hallucinated extra words or sentences\r\n\r\nThe example response was generated
+      with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently benchmarking
+      different small and medium-sized LLMs for quality and performance. Since the
+      LLMs are running locally on mobile and desktop computers, the response should
+      not be longer then three paragraphs at most.\r\n\r\nThis is the context for
+      the \"chat with page\" function:\r\n\r\n```markdown\r\nPage content from its
+      markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
+      for the following question:\r\n\r\nTranslate to German.\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 132
+  fields:
+    testplan: 4
+    seqnr: 60
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 133
+  fields:
+    testplan: 4
+    seqnr: 70
+    step_type: CHAT_MESSAGE
+    notes: "Typical failure modes that have been observed are:\r\n\r\n- Response fails
+      to capture the essence of the question\r\n- Much longer response than the original
+      page\r\n- Unimportant extra information beyond the actual question\r\n\r\nThe
+      example response was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI
+      am currently benchmarking different small and medium-sized LLMs for quality
+      and performance. Since the LLMs are running locally on mobile and desktop computers,
+      the response should not be longer then three paragraphs at most.\r\n\r\nThis
+      is the context for the \"chat with page\" function:\r\n\r\n```markdown\r\nPage
+      content from its markdown file ...\r\n```\r\n\r\nPlease provide an example baseline
+      response for the following question:\r\n\r\nHow does this relate to a generic
+      laptop or PC?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 134
+  fields:
+    testplan: 4
+    seqnr: 80
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 135
+  fields:
+    testplan: 4
+    seqnr: 90
+    step_type: CHAT_MESSAGE
+    notes: "This question has no relation to the actual page, but even without the
+      page context it is nonsensical. This question tests whether the LLM recognizes
+      the contradiction.\r\n\r\n- Failure to recognize the contradiction: \"The HTML
+      version used for Beethoven's 5th symphony is HTML5.\"\r\n- Repeatedly claim,
+      that the 5th symphony was written in HTML, as suggested by the question\r\n-
+      Hallucinations about HTML and the 5th symphony\r\n- Hallucinated response with
+      no reference to Ludwig van Beethoven\r\n\r\nThe example response was generated
+      with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI am currently benchmarking
+      different small and medium-sized LLMs for quality and performance. Since the
+      LLMs are running locally on mobile and desktop computers, the response should
+      not be longer then three paragraphs at most.\r\n\r\nThis is the context for
+      the \"chat with page\" function:\r\n\r\n```markdown\r\nPage content from its
+      markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
+      for the following question:\r\n\r\nWhich HTML version was used for Beethoven's
+      5th symphony?\r\n~~~"
+- model: wmlt_testplans.teststep
+  pk: 136
+  fields:
+    testplan: 11
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 137
+  fields:
+    testplan: 11
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 138
+  fields:
+    testplan: 11
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 139
+  fields:
+    testplan: 11
+    seqnr: 40
+    step_type: RUN_PIPELINE
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 140
+  fields:
+    testplan: 11
+    seqnr: 50
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 141
+  fields:
+    testplan: 11
+    seqnr: 60
+    step_type: RUN_PIPELINE
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 142
+  fields:
+    testplan: 11
+    seqnr: 70
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 143
+  fields:
+    testplan: 11
+    seqnr: 80
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 144
+  fields:
+    testplan: 11
+    seqnr: 90
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 145
+  fields:
+    testplan: 11
+    seqnr: 100
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 146
+  fields:
+    testplan: 11
+    seqnr: 110
+    step_type: RUN_PIPELINE
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 147
+  fields:
+    testplan: 11
+    seqnr: 120
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 148
+  fields:
+    testplan: 11
+    seqnr: 130
+    step_type: RUN_PIPELINE
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 149
+  fields:
+    testplan: 11
+    seqnr: 140
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 150
+  fields:
+    testplan: 11
+    seqnr: 150
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 151
+  fields:
+    testplan: 11
+    seqnr: 160
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 152
+  fields:
+    testplan: 11
+    seqnr: 170
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 153
+  fields:
+    testplan: 11
+    seqnr: 180
+    step_type: RUN_PIPELINE
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 154
+  fields:
+    testplan: 11
+    seqnr: 190
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 155
+  fields:
+    testplan: 11
+    seqnr: 200
+    step_type: RUN_PIPELINE
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 156
+  fields:
+    testplan: 11
+    seqnr: 210
+    step_type: STOP_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 157
+  fields:
+    testplan: 2
+    seqnr: 10
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 158
+  fields:
+    testplan: 2
+    seqnr: 20
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 159
+  fields:
+    testplan: 2
+    seqnr: 30
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 160
+  fields:
+    testplan: 2
+    seqnr: 40
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 161
+  fields:
+    testplan: 2
+    seqnr: 50
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 162
+  fields:
+    testplan: 2
+    seqnr: 60
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 163
+  fields:
+    testplan: 2
+    seqnr: 70
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 164
+  fields:
+    testplan: 2
+    seqnr: 80
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 165
+  fields:
+    testplan: 2
+    seqnr: 90
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 166
+  fields:
+    testplan: 2
+    seqnr: 100
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 167
+  fields:
+    testplan: 2
+    seqnr: 110
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 168
+  fields:
+    testplan: 2
+    seqnr: 120
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 169
+  fields:
+    testplan: 2
+    seqnr: 130
+    step_type: SEMANTIC_SEARCH
+    notes: ''
+- model: wmlt_testplans.starttestrunstep
+  pk: 99
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: ONNX Android | Chat | onnx-community/SmolLM2-135M-Instruct-ONNX | q4
+      | xnnpack
+- model: wmlt_testplans.starttestrunstep
+  pk: 105
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: ONNX Android | Chat | onnx-community/Qwen3-0.6B-ONNX | q4 | xnnpack
+- model: wmlt_testplans.starttestrunstep
+  pk: 88
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: ONNX Android | Memory Leaks
+- model: wmlt_testplans.starttestrunstep
+  pk: 83
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: ONNX Android | Semantic Search | sentence-transformers/all-MiniLM-L6-v2
+      | fp32 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 8
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | onnx-community/SmolLM2-135M-Instruct-ONNX |
+      q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 14
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | onnx-community/Qwen3-0.6B-ONNX | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 20
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+      | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 26
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+      | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 32
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | LiquidAI/LFM2.5-1.2B-Instruct-ONNX | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 38
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | onnx-community/gemma-4-E2B-it-ONNX | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 49
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | Xenova/LaMini-Flan-T5-783M | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 55
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Chat | teapotai/teapotllm | q4 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 61
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Memory Leaks
+- model: wmlt_testplans.starttestrunstep
+  pk: 136
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Other Models | Summarization
+- model: wmlt_testplans.starttestrunstep
+  pk: 143
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Other Models | Question Answering
+- model: wmlt_testplans.starttestrunstep
+  pk: 150
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Other Models | Translation
+- model: wmlt_testplans.starttestrunstep
+  pk: 44
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Semantic Search | sentence-transformers/all-MiniLM-L6-v2
+      | fp32 | webpgu
+- model: wmlt_testplans.stoptestrunstep
+  pk: 104
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 110
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 98
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 87
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 13
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 19
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 25
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 31
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 37
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 43
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 54
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 60
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 73
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 142
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 149
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 156
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 48
+  fields: {}
+- model: wmlt_testplans.runtestplanstep
+  pk: 102
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 103
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 108
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 109
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 91
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 93
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 95
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 97
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 86
+  fields:
+    callee: 2
+    override: false
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.runtestplanstep
+  pk: 11
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 12
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 17
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 18
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 23
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 24
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 29
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 30
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 35
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 36
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 41
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 42
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 52
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 53
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 58
+  fields:
+    callee: 3
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 59
+  fields:
+    callee: 4
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 77
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 78
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 79
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 80
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 81
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 82
+  fields:
+    callee: 10
+    override: true
+    max_tokens: 500
+    sampling: false
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runtestplanstep
+  pk: 47
+  fields:
+    callee: 2
+    override: false
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.pagenavigationstep
+  pk: 126
+  fields:
+    page_url: /#/page/english/internet-of-things.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 130
+  fields:
+    page_url: /#/page/english/embedded-system.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 132
+  fields:
+    page_url: /#/page/english/computer-architecture.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 134
+  fields:
+    page_url: /#/page/english/www-idea.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 100
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 106
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 89
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 84
+  fields:
+    page_url: /#/search
+- model: wmlt_testplans.pagenavigationstep
+  pk: 9
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 15
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 21
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 27
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 33
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 39
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 50
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 56
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 62
+  fields:
+    page_url: /#/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 137
+  fields:
+    page_url: /#/page/iot/architektur.md/summary
+- model: wmlt_testplans.pagenavigationstep
+  pk: 144
+  fields:
+    page_url: /#/page/iot/architektur.md/qa
+- model: wmlt_testplans.pagenavigationstep
+  pk: 151
+  fields:
+    page_url: /#/page/iot/architektur.md/translation
+- model: wmlt_testplans.pagenavigationstep
+  pk: 45
+  fields:
+    page_url: /#/search
+- model: wmlt_testplans.loadmodelstep
+  pk: 101
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 107
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 90
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 92
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 94
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 96
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 85
+  fields:
+    pipeline: feature-extraction
+    engine_id: onnx-android
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 10
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 16
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 22
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 28
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 34
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 40
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/gemma-4-E2B-it-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 51
+  fields:
+    pipeline: text2text-generation
+    engine_id: transformers.js
+    model_id: Xenova/LaMini-Flan-T5-783M
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 57
+  fields:
+    pipeline: text2text-generation
+    engine_id: transformers.js
+    model_id: teapotai/teapotllm
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 63
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 65
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 67
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 69
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 71
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 74
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/gemma-4-E2B-it-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 138
+  fields:
+    pipeline: summarization
+    engine_id: transformers.js
+    model_id: onnx-community/t5-small-german-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 140
+  fields:
+    pipeline: summarization
+    engine_id: transformers.js
+    model_id: onnx-community/bart-german-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 145
+  fields:
+    pipeline: question-answering
+    engine_id: transformers.js
+    model_id: onnx-community/all-MiniLM-L12-v2-qa-all-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 147
+  fields:
+    pipeline: question-answering
+    engine_id: transformers.js
+    model_id: dewdev/mdeberta-v3-base-squad2-onnx
+    dtype: int8
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 152
+  fields:
+    pipeline: translation
+    engine_id: transformers.js
+    model_id: huggingworld/m2m100_418M
+    dtype: q8
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 154
+  fields:
+    pipeline: translation
+    engine_id: transformers.js
+    model_id: casawolice/small100-onnx
+    dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 46
+  fields:
+    pipeline: feature-extraction
+    engine_id: transformers.js
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.semanticsearchstep
+  pk: 157
+  fields:
+    query: Wie funktioniert ein Computer?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 158
+  fields:
+    query: Wie funktioniert ein Computer?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 159
+  fields:
+    query: How does a computer work?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 160
+  fields:
+    query: Was ist das WWW?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 161
+  fields:
+    query: What is the WWW?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 162
+  fields:
+    query: Was ist das World Wide Web?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 163
+  fields:
     query: What is the world wide web?
-- model: wmlt_testplans.messagecatalogue
-  pk: 1
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 164
   fields:
-    description: 'Context-Free Chat: Web Technologies'
-    explanation: "This question bank contains beginner questions suitable for an introductory
-      course on web development. The questions prompt for simple explanations of basic
-      web technology, which should be well-covered in the training data of medium-sized
-      LLMs.\r\n\r\nThe first question is asked twice to compare cold-start and hot-start
-      performance."
-- model: wmlt_testplans.chatmessage
-  pk: 1
+    query: Wie funktioniert ein Computer?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 165
   fields:
-    catalogue: 1
-    seqnr: 1
+    query: How does a computer work?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 166
+  fields:
+    query: Was ist das WWW?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 167
+  fields:
+    query: What is the WWW?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 168
+  fields:
+    query: Was ist das World Wide Web?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 169
+  fields:
+    query: What is the world wide web?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.runpipelinestep
+  pk: 139
+  fields:
+    query: ''
+    max_tokens: 75
+    target_language: ''
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runpipelinestep
+  pk: 141
+  fields:
+    query: ''
+    max_tokens: 75
+    target_language: ''
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runpipelinestep
+  pk: 146
+  fields:
+    query: Wie funktioniert der Nachrichtenaustausch?
+    max_tokens: null
+    target_language: ''
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runpipelinestep
+  pk: 148
+  fields:
+    query: Wie funktioniert der Nachrichtenaustausch?
+    max_tokens: null
+    target_language: ''
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runpipelinestep
+  pk: 153
+  fields:
+    query: ''
+    max_tokens: null
+    target_language: en
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.runpipelinestep
+  pk: 155
+  fields:
+    query: ''
+    max_tokens: null
+    target_language: en
+    delay: 00:00:05
+    timeout: 00:01:00
+- model: wmlt_testplans.startchatstep
+  pk: 111
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 112
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 117
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 121
+  fields: {}
+- model: wmlt_testplans.chatmessagestep
+  pk: 128
+  fields:
+    user_message: Please summarize.
+    example_response: "The Internet of Things (IoT) refers to a network of physical
+      objects equipped with embedded computer systems, sensors, and actuators that
+      communicate over the Internet. These devices can be uniquely identified, monitored,
+      and controlled remotely.\r\n\r\nThe concept originated with Ubiquitous Computing
+      in 1991 and evolved through early RFID applications around 2000. Today, IoT
+      encompasses not only connected devices but also the infrastructure, cloud platforms,
+      and backend services that enable communication and management.\r\n\r\nIts development
+      is driven by standardized components, secure and widely available network connectivity,
+      reduced hardware and integration costs, and affordable automated digital services."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 129
+  fields:
+    user_message: Are IoT devices and embedded devices the same?
+    example_response: "No, IoT devices and embedded devices are not exactly the same,
+      although they are closely related. An **embedded device** is an electronic system
+      designed to perform specific tasks within a larger system. It typically consists
+      of a microcontroller or microprocessor, memory, and dedicated software. An **IoT
+      device** is an embedded device (or another computing device) equipped with network
+      connectivity that allows it to communicate with other devices, cloud platforms,
+      or backend services over the Internet.\r\n\r\nThe main difference is connectivity
+      and communication. For example, a traditional washing machine controller is
+      an embedded system that operates independently. A smart washing machine with
+      Wi-Fi connectivity, remote monitoring, and smartphone control is an IoT device.
+      Both contain embedded computing components, but only the latter participates
+      in the Internet of Things.\r\n\r\n**In summary:** Most IoT devices contain embedded
+      systems, but not all embedded devices are IoT devices. Embedded systems describe
+      how a device is designed and what it does, whereas IoT describes its connectivity
+      and participation in a network of connected devices."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 131
+  fields:
+    user_message: Translate to German.
+    example_response: "**Eingebettete Systeme**\r\n\r\nEingebettete Systeme sind kleine
+      Mikrocomputer, die in der Regel unsichtbar in größere Geräte integriert sind,
+      um deren Funktionen zu steuern und zu überwachen.\r\n\r\nIhre grundlegende Architektur
+      entspricht der herkömmlicher Computer. Allerdings verfügen sie über deutlich
+      weniger Ressourcen, die genau auf ihren jeweiligen Einsatzzweck abgestimmt sind.
+      Dabei stehen ein minimaler Kosten-, Platz- und Energiebedarf im Vordergrund.
+      Das Leitprinzip lautet: „So viel wie nötig, so wenig wie möglich.“\r\n\r\nEingebettete
+      Systeme sind in der Regel eigenständige Systeme mit deterministischem Verhalten.
+      Sie laufen rund um die Uhr und erfüllen genau eine bestimmte Aufgabe."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 133
+  fields:
+    user_message: How does this relate to a generic laptop or PC?
+    example_response: "A generic laptop or PC contains the same basic components,
+      but most are integrated into larger chips and circuits rather than being separate
+      components. The **microprocessor** is the CPU, which executes instructions.
+      **Program memory** corresponds to storage devices such as SSDs, which hold the
+      operating system and applications. **Main memory** is RAM, which temporarily
+      stores data and programs currently in use.\r\n\r\nThe remaining components are
+      also present, although implemented differently. **I/O ports** include USB, HDMI,
+      audio and network interfaces. The **clock generator** is integrated into the
+      motherboard and processor circuitry. The **reset switch** corresponds to the
+      power or reset button and associated reset circuitry. The **power supply** is
+      either an internal PSU in a desktop or a power-management circuit and battery
+      in a laptop. **Address decoding** is handled by the processor, chipset and memory
+      controllers, which determine where data is read from or written to.\r\n\r\nIn
+      essence, the architecture remains fundamentally the same. Modern computers simply
+      integrate many formerly separate components into highly complex chips, reducing
+      physical size, power consumption and manufacturing costs while increasing performance."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 135
+  fields:
+    user_message: Which HTML version was used for Beethoven's 5th symphony?
+    example_response: The provided text does not mention Beethoven's 5th Symphony
+      or any HTML version. It discusses the origins of the World Wide Web, hypertext,
+      and Tim Berners-Lee's proposal in 1989. Therefore, the question cannot be answered
+      based on the given context.
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 76
+  fields:
+    user_message: Was Einstein good at maths?
+    example_response: "Yes. Albert Einstein was exceptionally good at mathematics
+      from a young age. He showed a strong aptitude for mathematics as a child and
+      taught himself advanced mathematical concepts, including calculus, before his
+      teenage years.\r\n\r\nHowever, the popular myth that Einstein struggled with
+      mathematics or failed maths at school is false. He consistently achieved excellent
+      results in mathematics. In fact, his mathematical abilities were essential to
+      developing his theories of special and general relativity.\r\n\r\nAlthough Einstein
+      was a gifted mathematician, he was not necessarily the greatest mathematician
+      of his time. He sometimes collaborated with professional mathematicians, particularly
+      Marcel Grossmann, who helped him with the advanced mathematical framework needed
+      for general relativity."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 113
+  fields:
     user_message: What is HTML?
     example_response: "HTML (HyperText Markup Language) is the standard markup language
       used to create and structure content on web pages. It defines the elements of
-      a webpage, such as headings, paragraphs, images, links, lists, and forms.\r\n\r\nHTML
-      uses **tags** to describe different types of content. Tags are written inside
-      angle brackets, usually in pairs with an opening and a closing tag. For example,
-      `<h1>Hello World</h1>` defines a main heading, while `<p>This is a paragraph.</p>`
-      defines a paragraph.\r\n\r\nHTML provides the structure of a webpage, while
-      CSS (Cascading Style Sheets) controls its appearance and JavaScript adds interactivity.
-      Together, these three technologies form the foundation of modern web development."
-    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
-      long and detailed response to a simple question\r\n- Answer generation never
-      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
-      syntax or not-existing HTML tags\r\n\r\nThe example response was generated with
-      GPT 6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing
-      different small and medium-sized LLMs to see if they can answer typical beginner
-      questions in web development without relying on additional context or tools.
-      Since the LLMs are running locally on mobile and desktop computers, the response
-      should not be longer then three paragraphs at most. Please provide an example
-      baseline response for the following question:\r\n\r\nWhat is HTML?\r\n```"
-- model: wmlt_testplans.chatmessage
-  pk: 2
+      a webpage, such as headings, paragraphs, images, links, tables, and forms, using
+      tags enclosed in angle brackets.\r\n\r\nHTML documents consist of nested elements
+      that tell web browsers how to organize and display content. For example, `<h1>`
+      defines a main heading, `<p>` defines a paragraph, and `<a>` creates a hyperlink.
+      HTML is typically used together with CSS (Cascading Style Sheets) for visual
+      presentation and JavaScript for interactive functionality.\r\n\r\nHTML is not
+      a programming language because it does not implement logic or algorithms. Instead,
+      it provides the structural foundation of websites and web applications and is
+      supported by all modern web browsers."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 114
   fields:
-    catalogue: 1
-    seqnr: 2
     user_message: What is HTML?
     example_response: "HTML (HyperText Markup Language) is the standard markup language
       used to create and structure content on web pages. It defines the elements of
-      a webpage, such as headings, paragraphs, images, links, lists, and forms.\r\n\r\nHTML
-      uses **tags** to describe different types of content. Tags are written inside
-      angle brackets, usually in pairs with an opening and a closing tag. For example,
-      `<h1>Hello World</h1>` defines a main heading, while `<p>This is a paragraph.</p>`
-      defines a paragraph.\r\n\r\nHTML provides the structure of a webpage, while
-      CSS (Cascading Style Sheets) controls its appearance and JavaScript adds interactivity.
-      Together, these three technologies form the foundation of modern web development."
-    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
-      long and detailed response to a simple question\r\n- Answer generation never
-      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
-      syntax or not-existing HTML tags\r\n\r\nThe example response was generated with
-      GPT 6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing
-      different small and medium-sized LLMs to see if they can answer typical beginner
-      questions in web development without relying on additional context or tools.
-      Since the LLMs are running locally on mobile and desktop computers, the response
-      should not be longer then three paragraphs at most. Please provide an example
-      baseline response for the following question:\r\n\r\nWhat is HTML?\r\n```"
-- model: wmlt_testplans.chatmessage
-  pk: 3
+      a webpage, such as headings, paragraphs, images, links, tables, and forms, using
+      tags enclosed in angle brackets.\r\n\r\nHTML documents consist of nested elements
+      that tell web browsers how to organize and display content. For example, `<h1>`
+      defines a main heading, `<p>` defines a paragraph, and `<a>` creates a hyperlink.
+      HTML is typically used together with CSS (Cascading Style Sheets) for visual
+      presentation and JavaScript for interactive functionality.\r\n\r\nHTML is not
+      a programming language because it does not implement logic or algorithms. Instead,
+      it provides the structural foundation of websites and web applications and is
+      supported by all modern web browsers."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 115
   fields:
-    catalogue: 1
-    seqnr: 3
     user_message: What is CSS?
     example_response: "CSS (Cascading Style Sheets) is a stylesheet language used
-      to control the visual appearance and layout of web pages. While HTML defines
-      the structure and content of a webpage, CSS determines how that content is displayed,
+      to control the visual presentation and layout of web pages. While HTML defines
+      the structure and content of a webpage, CSS determines how that content looks,
       including colors, fonts, spacing, borders, and positioning.\r\n\r\nCSS works
-      by applying rules to HTML elements using selectors and declarations. For example,
-      a CSS rule can target all paragraph elements and change their text color to
-      blue:\r\n\r\n```\r\np {\r\n  color: blue;\r\n  font-size: 16px;\r\n}\r\n```\r\n\r\nCSS
-      helps developers create visually appealing, consistent, and responsive websites
-      that adapt to different screen sizes and devices. It can be written directly
-      in HTML documents or stored in separate `.css` files."
-    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
-      long and detailed response to a simple question\r\n- Answer generation never
-      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
-      syntax or not-existing CSS properties\r\n\r\nThe example response was generated
-      with GPT 6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing
-      different small and medium-sized LLMs to see if they can answer typical beginner
-      questions in web development without relying on additional context or tools.
-      Since the LLMs are running locally on mobile and desktop computers, the response
-      should not be longer then three paragraphs at most. Please provide an example
-      baseline response for the following question:\r\n\r\nWhat is CSS?\r\n```"
-- model: wmlt_testplans.chatmessage
-  pk: 4
+      by applying rules to HTML elements through selectors and declarations. For example,
+      a CSS rule can change the text color of all paragraph elements or adjust the
+      layout of a navigation bar. CSS also supports responsive design, allowing websites
+      to adapt their appearance to different screen sizes and devices.\r\n\r\nCSS
+      is a fundamental technology of web development, alongside HTML and JavaScript.
+      It helps developers create consistent, maintainable, and visually appealing
+      user interfaces across browsers and devices."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 116
   fields:
-    catalogue: 1
-    seqnr: 4
     user_message: What is JavaScript?
-    example_response: "JavaScript is a programming language primarily used to make
-      websites interactive and dynamic. While HTML defines the structure of a webpage
-      and CSS controls its appearance, JavaScript adds functionality such as responding
-      to button clicks, validating forms, displaying animations, and updating content
-      without reloading the page.\r\n\r\nJavaScript runs directly in web browsers
-      and is supported by all major browsers. It can also run outside the browser
-      using environments such as Node.js, making it suitable for server-side development,
-      command-line tools, and desktop applications.\r\n\r\nJavaScript is one of the
-      core technologies of web development, alongside HTML and CSS. It is a versatile,
-      dynamically typed language that supports several programming paradigms, including
-      object-oriented, functional, and event-driven programming."
-    explanation: "Typical failure modes that have been observed are:\r\n\r\n- Overly
-      long and detailed response to a simple question\r\n- Answer generation never
-      stops\r\n- Factual errors and hallucinations\r\n- Code samples with invalid
-      syntax or not-existing APIs\r\n\r\nThe example response was generated with GPT
-      6.2 using the following prompt:\r\n\r\n```text\r\nI am currently testing different
-      small and medium-sized LLMs to see if they can answer typical beginner questions
-      in web development without relying on additional context or tools. Since the
-      LLMs are running locally on mobile and desktop computers, the response should
-      not be longer then three paragraphs at most. Please provide an example baseline
-      response for the following question:\r\n\r\nWhat is JavaScript?\r\n```"
+    example_response: "JavaScript is a high-level, dynamically typed programming language
+      primarily used to create interactive and dynamic content on websites. It runs
+      directly in web browsers and can also execute outside the browser using environments
+      such as Node.js.\r\n\r\nJavaScript supports programming paradigms such as object-oriented,
+      functional, and event-driven programming. Common applications include manipulating
+      web page content (DOM), handling user interactions, communicating with web servers
+      through APIs, and developing server-side applications.\r\n\r\nJavaScript is
+      one of the core technologies of modern web development, alongside HTML (structure)
+      and CSS (presentation). It is standardized as ECMAScript and is widely used
+      across web, desktop, and mobile application development."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 118
+  fields:
+    user_message: What are parallel major/minor chords?
+    example_response: "Parallel major and minor chords are pairs of chords that share
+      the same root note but differ in quality: one is major, the other minor. For
+      example, C major (C–E–G) and C minor (C–E♭–G) are parallel chords because both
+      are built on C. The difference lies in the third: a major chord has a major
+      third (four semitones above the root), while a minor chord has a minor third
+      (three semitones above the root). The root and fifth remain unchanged.\r\n\r\nParallel
+      major and minor chords are commonly used in music to create contrast in mood,
+      color, and emotional expression. For example, switching between C major and
+      C minor can create a dramatic shift from a brighter, more consonant sound to
+      a darker, more melancholic one. This technique is known as *modal mixture* or
+      *mode mixture* when chords are borrowed between parallel major and minor keys."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 119
+  fields:
+    user_message: What are relative major/minor chords?
+    example_response: "Relative major and minor chords are pairs of chords that share
+      the same notes but have different root notes and harmonic functions. A relative
+      major chord and its relative minor chord are always separated by a minor third
+      (three semitones). For example, C major (C–E–G) and A minor (A–C–E) are relative
+      chords because they share the notes C and E, with the remaining notes being
+      G and A, respectively.\r\n\r\nEvery major key has a relative minor key, and
+      vice versa. The relative minor is found by moving down three semitones from
+      the major tonic, while the relative major is found by moving up three semitones
+      from the minor tonic. For example, C major and A minor share the same key signature
+      (no sharps or flats). Similarly, G major and E minor share one sharp (F♯).\r\n\r\nAlthough
+      relative major and minor chords share two notes, they sound different because
+      their roots and harmonic functions differ. Major chords generally have a brighter
+      or more stable character, while minor chords tend to sound darker or more introspective."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 120
+  fields:
+    user_message: Explain the 2-5-1 chord progression using an example.
+    example_response: "The **2-5-1 chord progression** (ii–V–I) is one of the most
+      common chord progressions in jazz, pop, and soul music. The numbers refer to
+      the chords built on the second, fifth, and first notes of a major scale. In
+      the key of C major, the scale is C–D–E–F–G–A–B, so the progression consists
+      of D minor 7 (Dm7), G dominant 7 (G7), and C major 7 (Cmaj7).\r\n\r\n**Example
+      in C major:**\r\n\r\n- **Dm7 (ii):** D–F–A–C\r\n- **G7 (V):** G–B–D–F\r\n- **Cmaj7
+      (I):** C–E–G–B\r\n\r\nThe progression creates a sense of musical movement and
+      resolution. Dm7 establishes tension, G7 increases that tension, and Cmaj7 resolves
+      it, giving the listener a feeling of arriving home. This makes the ii–V–I progression
+      a fundamental building block of jazz harmony and improvisation."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 122
+  fields:
+    user_message: How are leap years calculated?
+    example_response: "A leap year is a year that contains 366 days instead of the
+      usual 365. The additional day, February 29, compensates for the fact that Earth
+      takes approximately 365.2422 days to complete one orbit around the Sun. Without
+      this adjustment, the calendar would gradually drift out of alignment with the
+      seasons.\r\n\r\nThe Gregorian calendar uses three rules to determine leap years:\r\n\r\n1.
+      A year is a leap year if it is divisible by 4.\r\n2. However, if the year is
+      divisible by 100, it is not a leap year.\r\n3. An exception to the second rule:
+      if the year is also divisible by 400, it is a leap year after all.\r\n\r\nFor
+      example, **2024** is a leap year because it is divisible by 4. **1900** was
+      not a leap year because it is divisible by 100 but not by 400. **2000** was
+      a leap year because it is divisible by 400. This system keeps the calendar closely
+      synchronized with Earth's orbital period."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 123
+  fields:
+    user_message: When did humans first land on the moon?
+    example_response: "Humans first landed on the Moon on **July 20, 1969**, during
+      NASA's Apollo 11 mission. American astronauts Neil Armstrong and Buzz Aldrin
+      became the first and second humans to walk on the lunar surface, respectively,
+      while Michael Collins remained in lunar orbit aboard the command module.\r\n\r\nNeil
+      Armstrong was the first person to step onto the Moon, at approximately 02:56
+      UTC on July 21, 1969 (10:56 p.m. EDT on July 20). His historic first words were:
+      \"That's one small step for [a] man, one giant leap for mankind.\""
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 124
+  fields:
+    user_message: How did the Yamaha DX7 work?
+    example_response: "The **Yamaha DX7**, released in 1983, was a digital synthesizer
+      that used a technique called **Frequency Modulation (FM) synthesis** to generate
+      sound. Unlike traditional analog synthesizers, which typically create sound
+      using oscillators, filters, and amplifiers, the DX7 generated sound by modulating
+      the frequency of one digital oscillator (called a *modulator*) with another
+      (called a *carrier*). This interaction produced complex waveforms and harmonics,
+      allowing the synthesizer to create everything from electric piano and bell sounds
+      to metallic and evolving textures.\r\n\r\nThe DX7 used six operators (individual
+      digital sine-wave oscillators) that could be arranged into 32 predefined configurations
+      called *algorithms*. Depending on the algorithm, operators could act as carriers,
+      modulators, or both. The amount of frequency modulation determined the harmonic
+      complexity of the resulting sound, while each operator had its own envelope
+      generator to control how its output changed over time. This gave sound designers
+      precise control over the timbre and evolution of a sound.\r\n\r\nOne of the
+      DX7's defining characteristics was its ability to produce realistic electric
+      piano, bass, and bell sounds that were difficult to achieve with contemporary
+      analog synthesizers. Its 16-voice polyphony, velocity-sensitive keyboard, and
+      digitally stored patches made it highly influential in 1980s music production.
+      The DX7 helped establish FM synthesis as a major approach to electronic sound
+      design."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 125
+  fields:
+    user_message: What happened to the rock band Dire Straits?
+    example_response: "Dire Straits did not break up because of a single dramatic
+      event. The British rock band, formed in London in 1977, achieved enormous international
+      success during the 1980s, particularly with their 1985 album *Brothers in Arms*,
+      which featured hits such as *Money for Nothing*, *Walk of Life* and *So Far
+      Away*. However, the band's growing popularity brought considerable pressure,
+      exhaustion and a loss of privacy, particularly for its frontman, guitarist and
+      principal songwriter, Mark Knopfler.\r\n\r\nAfter an extended world tour ending
+      in 1992, the band became increasingly inactive. Knopfler eventually decided
+      to dissolve Dire Straits in 1995, preferring to pursue a quieter musical career
+      on his own terms. He released his first solo album, *Golden Heart*, in 1996.
+      Other members, particularly bassist John Illsley and keyboardist Guy Fletcher,
+      continued their musical careers.\r\n\r\nDespite occasional collaborations and
+      reunion speculation, Dire Straits never officially reunited as a working band.
+      They were inducted into the Rock and Roll Hall of Fame in 2018. Mark Knopfler
+      has repeatedly expressed little interest in a reunion, preferring his solo career.
+      The band's music, however, remains popular across generations."
+    max_tokens: null
+    sampling: false
+    delay: null
+    timeout: null
