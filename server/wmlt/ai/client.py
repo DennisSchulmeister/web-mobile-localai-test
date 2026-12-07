@@ -38,12 +38,15 @@ class AIClient:
             if self._ai_model.model_id.startswith("openai") and not "reasoning_effort" in kwargs:
                 kwargs["reasoning_effort"] = "none"
 
+            # NOTE: base_url is a provider-specific kwarg and not part of the
+            # instructor.from_provider() API, which it really should be
             self._client = instructor.from_provider(
                 model            = self._ai_model.model_id,
                 api_key          = self._ai_model.api_key or None,
                 async_client     = False,
                 cache            = auto_cache,
                 mode             = self._ai_model.mode_inspector,
+                base_url         = self._ai_model.base_url or None,
                 **kwargs
             )
 
