@@ -229,8 +229,9 @@ class TestRunAPI {
      * @returns {array} List of test plan objects
      */
     async getAvailableTestPlans() {
+        console.log(">>> getAvailableTestPlans()");
         let result    = [];
-        let testplans = await this.#fetch("GET", "testplans/test_plans/?protect=false");
+        let testplans = await (await this.#fetch("GET", "testplans/test_plans/?protect=false")).json();
 
         for (let testplan of testplans || []) {
             let engineIds = testplan.engine_ids?.split(",");
@@ -272,8 +273,9 @@ class TestRunAPI {
      * @returns {array} List of test plan status objects
      */
     async getTestStatus() {
+        console.log(">>> getTestStatus", this.accessCode);
         if (!this.accessCode) return [];
-        return await (this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}`)).json();
+        return (await this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}`)).json();
     }
 
     /**
@@ -307,7 +309,7 @@ class TestRunAPI {
     async saveTestStatus(status) {
         if (!this.accessCode) return {};
 
-        let response = this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
+        let response = await this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
         let existing = await response.json()[0];
         let now      = new Date().toISOString();
 

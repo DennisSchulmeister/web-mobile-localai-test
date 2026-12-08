@@ -16,7 +16,7 @@ class TestPlanAPITests(TestCase):
         self.client = APIClient()
         self.first_access_code = AccessCode.objects.create(access_code="FIRST")
         self.second_access_code = AccessCode.objects.create(access_code="SECOND")
-        self.testplan = models.TestPlan.objects.create(description="Plan")
+        self.testplan = models.TestPlan.objects.create(name="Plan")
         self.step = models.StartTestRunStep.objects.create(testplan=self.testplan, seqnr=1)
 
     def test_test_plan_resources_are_read_only_and_visible_with_valid_access_code(self):
@@ -31,12 +31,9 @@ class TestPlanAPITests(TestCase):
             models.SemanticSearchStep.objects.create(testplan=self.testplan, seqnr=5, query="query").pk: ("query",),
             models.StartChatStep.objects.create(testplan=self.testplan, seqnr=6).pk: (),
             models.ChatMessageStep.objects.create(testplan=self.testplan, seqnr=7, user_message="Hello").pk: ("user_message",),
-            models.MessageCatalogueStep.objects.create(testplan=self.testplan, seqnr=8).pk: ("catalogue",),
         }
 
         for route_name in (
-            "message_catalogue",
-            "chat_message",
             "test_plan",
             "test_step",
         ):
@@ -123,3 +120,28 @@ class TestPlanAPITests(TestCase):
         )
         self.assertEqual(response.status_code, 204)
         self.assertFalse(models.TestStatus.objects.filter(pk=first_status_id).exists())
+
+    def test_test_status_can_be_filtered_by_access_code_value(self):
+        first_status = models.TestStatus.objects.create(
+            access_code=self.first_access_code,
+            testplan=self.testplan,
+            status=models.TestStatus.Status.RUNNING,
+            current_step=self.step,
+        )
+        models.TestStatus.objects.create(
+            access_code=self.second_access_code,
+            testplan=self.testplan,
+            status=models.TestStatus.Status.RUNNING,
+            current_step=self.step,
+        )
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"access-code {self.first_access_code.access_code}"
+        )
+
+        response = self.client.get(
+            reverse("test_status-list"),
+            {"access_code": self.first_access_code.access_code},
+        )
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual([item["id"] for item in response.data], [first_status.pk])

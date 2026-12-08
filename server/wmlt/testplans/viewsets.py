@@ -4,11 +4,12 @@
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
 
-from .                         import models, serializers
+from .                          import models, serializers
 
-from django.utils.translation  import gettext_lazy as _
-from rest_framework            import viewsets
-from rest_framework.exceptions import PermissionDenied
+from django_filters             import rest_framework as filters
+from django.utils.translation   import gettext_lazy as _
+from rest_framework             import viewsets
+from rest_framework.exceptions  import PermissionDenied
 from rest_framework.permissions import SAFE_METHODS
 
 class TestPlanViewSet(viewsets.ReadOnlyModelViewSet):
@@ -24,10 +25,17 @@ class TestStepViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = serializers.TestStepSerializer
     filterset_fields = ["testplan"]
 
+class TestStatusFilter(filters.FilterSet):
+    access_code = filters.CharFilter(field_name="access_code__access_code")
+
+    class Meta:
+        model  = models.TestStatus
+        fields = ["access_code", "testplan"]
+
 class TestStatusViewSet(viewsets.ModelViewSet):
     queryset         = models.TestStatus.objects.all()
     serializer_class = serializers.TestStatusSerializer
-    filterset_fields = ["access_code", "testplan"]
+    filterset_class  = TestStatusFilter
 
     def get_queryset(self):
         access_code = getattr(self.request, "access_code", None)

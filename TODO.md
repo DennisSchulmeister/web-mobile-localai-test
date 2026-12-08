@@ -11,7 +11,7 @@ TODOs for Automated Test Plans
 -[x] Use chat message from back link as additional context for the LLM judge
 
 -[x] REST API for test plans, steps, message catalogues, ...
--[ ] Welcome page: Start or continue automated test plan
+-[x] Welcome page: Start or continue automated test plan
 -[ ] Instrument the frontend app to automatically execute all test steps
 
 -[ ] Release and deploy new version
