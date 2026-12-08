@@ -6,6 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import backends                from "../backends/index.js";
 import i18n                    from "../state/i18n.svelte.js";
 import { getLocalStorageItem } from "../utils/local-storage.js";
 import { setLocalStorageItem } from "../utils/local-storage.js";
@@ -186,7 +187,7 @@ class TestRunAPI {
         if (!data) data = {};
         data.testrun = this.#testRunId;
 
-        let response = await this.#fetch("POST", `testlogs/${event}_events/`, data);
+        let response = await this.#fetch("POST", `testlogs/${encodeURI(event)}_events/`, data);
 
         if (response.status < 200 || response.status > 299) {
             throw new Error(`${i18n.text.api?.testRun?.saveFailed}`.replaceAll("$STATUS$", response.status.toString()));
@@ -201,7 +202,7 @@ class TestRunAPI {
      * 
      * @param {number} eventId Event ID
      * @param {Error} error Catch error object
-     * @returns Saved exception data
+     * @returns {object} Saved exception data
      */
     async saveEventException(eventId, error) {
         if (!this.enabled) return;
@@ -215,6 +216,105 @@ class TestRunAPI {
 
         if (response.status < 200 || response.status > 299) {
             throw new Error(`${i18n.text.api?.testRun?.saveFailed}`.replaceAll("$STATUS$", response.status.toString()));
+        }
+
+        return await response.json();
+    }
+
+    /**
+     * Get all test plans available for automated tests. This includes all test plans that
+     * can be directly started (where the `protected` flag is not set) and that target none
+     * or at least one of the available inference backends.
+     * 
+     * @returns {array} List of test plan objects
+     */
+    async getAvailableTestPlans() {
+        let result    = [];
+        let testplans = await this.#fetch("GET", "testplans/test_plans/?protect=false");
+
+        for (let testplan of testplans || []) {
+            let engineIds = testplan.engine_ids?.split(",");
+            let found     = engineIds.length < 1;
+
+            outer: for (let engineId of engineIds) {
+                engineId = engineId.trim();
+
+                for (let backend of backends) {
+                    found = backend.id === engineId;
+                    if (found) break outer;
+                }
+            }
+
+            if (found) result.push(testplan);
+        }
+
+        return result;
+    }
+
+    /**
+     * Get the test steps of the given test plan. Unlike `getAvailableTestPlans()` this method
+     * works with all test plans, because a test plan may include protected test plans with
+     * additional steps. But included test plans are not automatically resolved and need to be
+     * resolved by the caller when needed.
+     * 
+     * @param {number} testPlanId Test Plan ID
+     * @returns {array} List of test step objects
+     */
+    async getTestSteps(testPlanId) {
+        if (!testPlanId) return [];
+        return (await this.#fetch("GET", `testplans/test_steps/testplan=${encodeURI(testPlanId)}`)).json();
+    }
+
+    /**
+     * Get the status of all test plans that have been started with the current access code.
+     * Returns an empty list if no access code has been set.
+     * 
+     * @returns {array} List of test plan status objects
+     */
+    async getTestStatus() {
+        if (!this.accessCode) return [];
+        return await (this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}`)).json();
+    }
+
+    /**
+     * Save new or updated test status for the current access code and test plan. The test
+     * status object must have the following properties:
+     * 
+     * ```js
+     * {
+     *     testplan: 47,        // Test Plan ID
+     *     current_step: 11,    // Test Step ID
+     *     status: "RUNNING",   // Test Status
+     * }
+     * ```
+     * 
+     * The status applies to the test plan as a whole, not necessarily the individual
+     * test step. This means, when a test step is finished, normally the status either
+     * changes to `"PAUSED"` to halt execution or to `"RUNNING"` with a new test step ID
+     * to continue with the next step. Only when the last step has been finished, the
+     * test step ID remains but the status changes to `"FINISHED"`. Status values can be:
+     * 
+     * - `"RUNNING"`: Test is currently running
+     * - `"PAUSED"`: Test plan waiting for manual restart
+     * - `"FINISHED"`: All tests have been executed
+     * - `"ABORTED"`: Test plan was aborted before execution finished
+     * 
+     * Returns and empty object if no access code has been set.
+     * 
+     * @param {object} status Current execution status
+     * @returns {object} Saved execution status
+     */
+    async saveTestStatus(status) {
+        if (!this.accessCode) return {};
+
+        let response = this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
+        let existing = await response.json()[0];
+        let now      = new Date().toISOString();
+
+        if (existing) {
+            response = this.#fetch("PUT", `testplans/test_statuses/${encodeURI(existing.id)}/`, {...existing, ...status, timestamp: now});
+        } else {
+            response = this.#fetch("POST", "testplans/test_statuses/", {...status, timestamp: now});
         }
 
         return await response.json();

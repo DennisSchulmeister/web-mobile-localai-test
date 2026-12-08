@@ -27,7 +27,7 @@ class TestStepViewSet(viewsets.ReadOnlyModelViewSet):
 class TestStatusViewSet(viewsets.ModelViewSet):
     queryset         = models.TestStatus.objects.all()
     serializer_class = serializers.TestStatusSerializer
-    filterset_fields = ["testplan"]
+    filterset_fields = ["access_code", "testplan"]
 
     def get_queryset(self):
         access_code = getattr(self.request, "access_code", None)

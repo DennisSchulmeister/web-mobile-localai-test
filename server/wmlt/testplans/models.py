@@ -51,7 +51,7 @@ class TestStep(models.Model):
         ordering            = ["testplan", "seqnr"]
 
     def __str__(self):
-        return f"{self.seqnr} | {self.get_step_type_display()}"
+        return f"{self.testplan} | {self.seqnr} | {self.get_step_type_display()}"
 
     def parameters_str(self):
         """Return parameters for display in the Django admin."""
