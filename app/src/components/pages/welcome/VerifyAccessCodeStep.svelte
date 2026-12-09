@@ -19,7 +19,7 @@ is established and the welcome page will go to the choose test plan step.
     import IconText   from "../../basic/IconText.svelte";
 
     let {
-        STEPS,
+        OPTIONS,
         accessCode  = $bindable(),
         currentStep = $bindable(),
     } = $props();
@@ -32,13 +32,13 @@ is established and the welcome page will go to the choose test plan step.
 
         if (!accessCode.trim()) {
             testRunAPI.disconnect();
-            location.href = STEPS.START_APPLICATION_URL;
+            location.href = OPTIONS.START_APPLICATION_URL;
             return;
         }
         
         try {
             await testRunAPI.connect(accessCode);
-            currentStep = STEPS.STEP_CHOOSE_TEST_PLAN;
+            currentStep = OPTIONS.STEP_CHOOSE_TEST_PLAN;
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();
@@ -46,7 +46,7 @@ is established and the welcome page will go to the choose test plan step.
     }
 </script>
 
-<form class="mb4" onsubmit={onSubmit}>
+<form onsubmit={onSubmit}>
     <div class="padding">
         <label>
             {i18n.text.welcomePage?.language}
@@ -76,10 +76,6 @@ is established and the welcome page will go to the choose test plan step.
 </form>
 
 <style>
-    .mb4 {
-        margin-bottom: 4em;
-    }
-
     form {
         background: white;
 

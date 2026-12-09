@@ -110,7 +110,7 @@
   pk: 11
   fields:
     name: transformers.js | Other Models
-    notes: This test plan test the other language models which are not chat models
+    notes: This test plan tests the other language models which are not chat models
       using the transformers.js inference engine.
     protect: false
     engine_ids: transformers.js

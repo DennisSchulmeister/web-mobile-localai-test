@@ -14,48 +14,288 @@ for manual testing. In either case the next step will be the start test run step
 -->
 
 <script>
-    import {onMount}            from "svelte";
-    import testRunAPI           from "../../../api/TestRun.svelte.js";
-    import backends             from "../../../backends/index.js";
-    import i18n                 from "../../../state/i18n.svelte.js";
-    import IconText             from "../../basic/IconText.svelte";
+    import MarkdownIt from 'markdown-it'
+
+    import {onMount}  from "svelte";
+    import testRunAPI from "../../../api/TestRun.svelte.js";
+    import i18n       from "../../../state/i18n.svelte.js";
+    import IconText   from "../../basic/IconText.svelte";
 
     let {
-        STEPS,
+        OPTIONS,
+        testPlanId  = $bindable(),
+        testType    = $bindable(),
         currentStep = $bindable(),
     } = $props();
 
     let testPlans    = $state([]);
     let testStatuses = $state([]);
     let errorMessage = $state("");
+    let testTypes    = $state([]);
+    let statusText   = $state({status: "", currentStep: "", timestamp: ""});
 
-    onMount(async () => {
-        testPlans    = await testRunAPI.getAvailableTestPlans();
-        testStatuses = await testRunAPI.getTestStatus();
+    /**
+     * Filter test plans suitable for the selected test type.
+     */
+    let testPlanChoices = $derived.by(() => {
+        let result = [];
 
-        if (testPlans.length < 1) {
-            currentStep = STEPS.STEP_CREATE_TEST_RUN;
+        switch (testType) {
+            case OPTIONS.TEST_TYPE_RUN_TEST_PLAN:
+                result = testPlans;
+                break;
+            case OPTIONS.TEST_TYPE_RESUME_TEST_PLAN:
+                for (let testStatus_ of testStatuses.filter(e => e.status !== "FINISHED") || []) {
+                    let testPlan_ = testPlans.find(e => e.id === testStatus_.testplan);
+                    if (testPlan_) result.push(testPlan_);
+                }
+
+                break;
+        }
+
+        return result;
+    });
+
+    /**
+     * Update test plan selection when the test type changes.
+     */
+    $effect(() => {
+        switch (testType) {
+            case OPTIONS.TEST_TYPE_RUN_TEST_PLAN:
+                testPlanId = testPlanChoices[0]?.id || null;
+                break;
+            case OPTIONS.TEST_TYPE_RESUME_TEST_PLAN:
+                testPlanId = testStatuses.find(e => e.status !== "FINISHED")?.testplan || null;
+                break;
+            default:
+                testPlanId = null;
         }
     });
 
-    async function onSubmit() {
+    /**
+     * Update visible test plan details when a new test plan is selected.
+     */
+    let testPlan = $derived.by(() => {
+        if (!testPlanId) return {};
+        if (!testPlans.length) return {};
+
+        let result = testPlans.find(e => e.id === testPlanId);
+        return result;
+    });
+
+    /**
+     * Update visible test status when a new test plan is selected.
+     */
+    $effect(async () => {
+        statusText.status      = "";
+        statusText.currentStep = "";
+        statusText.timestamp   = "";
+
+        if (!testPlanId) return;
+        if (!testStatuses.length) return;
+
+        let testStatus = testStatuses.find(e => e.testplan === testPlanId);
+        if (!testStatus) return;
+
+        let timestamp = new Date(testStatus.timestamp);
+
+        statusText.status      = i18n.text.welcomePage?.status[testStatus.status] || testStatus.status;
+        statusText.currentStep = (await testRunAPI.getTestStep(testStatus.current_step))?._parameters_str || null;
+        statusText.timestamp   = `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}`;
+    });
+
+    /**
+     * Update test plan notes when a new test plan is selected.
+     */
+    let notesHtml = $derived.by(() => {
+        if (testPlan?.notes) {
+            let md = new MarkdownIt();
+            return md.render(testPlan.notes);
+        }
+
+        return "";
+    });
+
+    /**
+     * Fetch data and determine initial field values.
+     */
+    onMount(async () => {
+        try {
+            // Fetch test plans and their execution status
+            testPlans    = await testRunAPI.getAvailableTestPlans();
+            testStatuses = await testRunAPI.getTestStatus();
+
+            testPlans = testPlans.sort((a, b) => {
+                if (a.name === b.name) return 0;
+                if (a.name < b.name) return -1;
+                return 1;
+            });
+
+            testStatuses = testStatuses.sort((a, b) => {
+                let timestampA = new Date(a.timestamp);
+                let timestampB = new Date(b.timestamp);
+
+                if (timestampA === timestampB) return 0;
+                if (timestampA < timestampB) return -1;
+                return 1;
+            });
+    
+            // Determine available options and initial field values
+            if (testPlans.length < 1) {
+                currentStep = OPTIONS.STEP_CREATE_TEST_RUN;
+                return;
+            }
+    
+            testTypes.push(OPTIONS.TEST_TYPE_MANUAL_TESTING);
+            testTypes.push(OPTIONS.TEST_TYPE_RUN_TEST_PLAN);
+    
+            if (testStatuses.some(e => e.status !== "FINISHED")) {
+                testTypes.push(OPTIONS.TEST_TYPE_RESUME_TEST_PLAN);
+                testType = OPTIONS.TEST_TYPE_RESUME_TEST_PLAN;
+            } else {
+                testType = OPTIONS.TEST_TYPE_RUN_TEST_PLAN;
+            }
+        } catch (error) {
+            console.error(error);
+            errorMessage = error.message || error.toString();
+        }
+    });
+
+    /**
+     * Goon to next step.
+     */
+    async function onSubmit(event) {
+        event.preventDefault();
+        errorMessage = "";
+        
+        if (!testType) return;
+        currentStep = OPTIONS.STEP_CREATE_TEST_RUN;
     }
 
+    /**
+     * Go back to the first step.
+     */
     function onCancel() {
-        currentStep = STEPS.STEP_VERIFY_ACCESS_CODE;
+        currentStep = OPTIONS.STEP_VERIFY_ACCESS_CODE;
     }
 </script>
 
-<style>
-    .mb4 {
-        margin-bottom: 4em;
-    }
+<form onsubmit={onSubmit}>
+    <div class="padding">
+        <fieldset>
+            <legend class="obligatory">{i18n.text.welcomePage?.chooseTestType}</legend>
 
+            {#if testTypes.includes(OPTIONS.TEST_TYPE_RESUME_TEST_PLAN)}
+                <label>
+                    <input
+                        type       = "radio"
+                        name       = "testType"
+                        value      = {OPTIONS.TEST_TYPE_RESUME_TEST_PLAN}
+                        bind:group = {testType}
+                    />
+                    
+                    {i18n.text.welcomePage?.continueTestPlan}
+                </label>
+            {/if}
+
+            {#if testTypes.includes(OPTIONS.TEST_TYPE_RUN_TEST_PLAN)}
+                <label>
+                    <input
+                        type       = "radio"
+                        name       = "testType"
+                        value      = {OPTIONS.TEST_TYPE_RUN_TEST_PLAN}
+                        bind:group = {testType}
+                    />
+
+                    {i18n.text.welcomePage?.startNewTestPlan}
+                </label>
+            {/if}
+
+            {#if testTypes.includes(OPTIONS.TEST_TYPE_MANUAL_TESTING)}
+                <label>
+                    <input
+                        type       = "radio"
+                        name       = "testType"
+                        value      = {OPTIONS.TEST_TYPE_MANUAL_TESTING}
+                        bind:group = {testType}
+                    />
+                    
+                    {i18n.text.welcomePage?.manualTest}
+                </label>
+            {/if}
+        </fieldset>
+        
+        {#if testPlanChoices.length > 0}
+            <label class="obligatory">
+                {i18n.text.welcomePage?.testPlan}
+                <select bind:value={testPlanId} class="mb0">
+                    {#each testPlanChoices as testPlanChoice}
+                        <option value={testPlanChoice.id}>{testPlanChoice.name}</option>
+                    {/each}
+                </select>
+            </label>
+        {/if}
+
+        {#if statusText.status}
+            <small>
+                <table>
+                    <tbody>
+                        <tr>
+                            <th scope="row">
+                                {i18n.text.welcomePage?.currentStatus}
+                            </th>
+                            <td>
+                                {statusText.status}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                {i18n.text.welcomePage?.currentStep}
+                            </th>
+                            <td>
+                                {statusText.currentStep}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                {i18n.text.welcomePage?.timestamp}
+                            </th>
+                            <td>
+                                {statusText.timestamp}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </small>
+        {/if}
+
+        {#if notesHtml}
+            <small>
+                {@html notesHtml}
+            </small>
+        {/if}
+
+        {#if errorMessage}
+            <IconText type="error" text={errorMessage}/>
+        {/if}
+    </div>
+
+    <div role="group">
+        <input type="submit" value={i18n.text.welcomePage?.createTestRun}/>
+        <button class="secondary" onclick={onCancel}>{i18n.text.welcomePage?.cancel}</button>
+    </div>
+</form>
+
+<style>
     form {
         background: white;
 
         .padding {
             padding: 1em;
+        }
+
+        .mb0 {
+            margin-bottom: 0;
         }
 
         input[type="submit"], button {
@@ -69,6 +309,15 @@ for manual testing. In either case the next step will be the start test run step
 
         .obligatory {
             font-weight: bold;
+        }
+
+        [scope="row"] {
+            font-weight: bold;
+        }
+
+        th, td {
+            padding-left: 0;
+            padding-right: 0;
         }
     }
 </style>

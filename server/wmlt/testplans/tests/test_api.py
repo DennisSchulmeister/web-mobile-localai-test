@@ -17,7 +17,11 @@ class TestPlanAPITests(TestCase):
         self.first_access_code = AccessCode.objects.create(access_code="FIRST")
         self.second_access_code = AccessCode.objects.create(access_code="SECOND")
         self.testplan = models.TestPlan.objects.create(name="Plan")
-        self.step = models.StartTestRunStep.objects.create(testplan=self.testplan, seqnr=1)
+        self.step = models.StartTestRunStep.objects.create(
+            testplan=self.testplan,
+            seqnr=1,
+            remarks="Start remarks",
+        )
 
     def test_test_plan_resources_are_read_only_and_visible_with_valid_access_code(self):
         access_code = self.first_access_code.access_code
@@ -51,12 +55,14 @@ class TestPlanAPITests(TestCase):
         for step_id, expected_fields in expected_fields_by_step_id.items():
             with self.subTest(step_id=step_id):
                 self.assertIn(step_id, steps_by_id)
+                self.assertIn("_parameters_str", steps_by_id[step_id])
                 for field in expected_fields:
                     self.assertIn(field, steps_by_id[step_id])
 
         response = self.client.get(reverse("test_step-detail", args=[self.step.pk]))
         self.assertEqual(response.status_code, 200, response.data)
         self.assertIn("remarks", response.data)
+        self.assertEqual(response.data["_parameters_str"], "Start remarks")
 
         response = self.client.get(reverse("test_plan-detail", args=[self.testplan.pk]))
         self.assertEqual(response.status_code, 200, response.data)

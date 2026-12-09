@@ -32,34 +32,43 @@ recording options.
         await testRunAPI.saveEvent("stop_test_run", {status: "SUCCESS"});
     });
 
-    const STEPS = {
-        STEP_VERIFY_ACCESS_CODE: 1,
-        STEP_CHOOSE_TEST_PLAN:   2,
-        STEP_CREATE_TEST_RUN:    3,
-        START_APPLICATION_URL:   "#/index",
+    const OPTIONS = {
+        STEP_VERIFY_ACCESS_CODE:    1,
+        STEP_CHOOSE_TEST_PLAN:      2,
+        STEP_CREATE_TEST_RUN:       3,
+        TEST_TYPE_MANUAL_TESTING:   1,
+        TEST_TYPE_RESUME_TEST_PLAN: 2,
+        TEST_TYPE_RUN_TEST_PLAN:    3,
+        START_APPLICATION_URL:      "#/index",
     };
 
-    let currentStep = $state(STEPS.STEP_VERIFY_ACCESS_CODE);
+    let currentStep = $state(OPTIONS.STEP_VERIFY_ACCESS_CODE);
     let accessCode  = $state("");
+    let testPlanId  = $state(0);
+    let testType    = $state(0);
 </script>
 
 <div id="page">
     <h1>{i18n.text.welcomePage?.title}</h1>
 
-    {#if currentStep === STEPS.STEP_VERIFY_ACCESS_CODE}
+    {#if currentStep === OPTIONS.STEP_VERIFY_ACCESS_CODE}
         <VerifyAccessCodeStep
-            STEPS            = {STEPS}
+            OPTIONS          = {OPTIONS}
             bind:accessCode  = {accessCode}
             bind:currentStep = {currentStep}
         />
-    {:else if currentStep === STEPS.STEP_CHOOSE_TEST_PLAN}
+    {:else if currentStep === OPTIONS.STEP_CHOOSE_TEST_PLAN}
         <ChooseTestPlanStep
-            STEPS            = {STEPS}
+            OPTIONS          = {OPTIONS}
+            bind:testPlanId  = {testPlanId}
+            bind:testType    = {testType}
             bind:currentStep = {currentStep}
         />
-    {:else if currentStep === STEPS.STEP_CREATE_TEST_RUN}
+    {:else if currentStep === OPTIONS.STEP_CREATE_TEST_RUN}
         <CreateTestRunStep
-            STEPS            = {STEPS}
+            OPTIONS          = {OPTIONS}
+            testPlanId       = {testPlanId}
+            testType         = {testType}
             bind:currentStep = {currentStep}
         />
     {/if}

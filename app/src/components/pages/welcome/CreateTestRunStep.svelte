@@ -21,7 +21,9 @@ be automatically created on the server before starting the app.
     import IconText             from "../../basic/IconText.svelte";
 
     let {
-        STEPS,
+        OPTIONS,
+        testPlanId,
+        testType,
         currentStep = $bindable(),
     } = $props();
 
@@ -42,19 +44,24 @@ be automatically created on the server before starting the app.
     let errorMessage    = $state("");
 
     onMount(async () => {
-        let previousTestRun = await testRunAPI.getPreviousTestRun();
-
-        if (previousTestRun) {
-            testRunData.app_type        = previousTestRun.app_type        || "";
-            testRunData.device_type     = previousTestRun.device_type     || "";
-            testRunData.device_model    = previousTestRun.device_model    || "";
-            testRunData.device_cpu      = previousTestRun.device_cpu      || "";
-            testRunData.device_year     = previousTestRun.device_year     || 0;
-            testRunData.os_family       = previousTestRun.os_family       || "";
-            testRunData.os_version      = previousTestRun.os_version      || "";
-            testRunData.browser_family  = previousTestRun.browser_family  || "";
-            testRunData.browser_version = previousTestRun.browser_version || "";
-            testRunData.remarks         = previousTestRun.remarks         || "";
+        try {
+            let previousTestRun = await testRunAPI.getPreviousTestRun();
+    
+            if (previousTestRun) {
+                testRunData.app_type        = previousTestRun.app_type        || "";
+                testRunData.device_type     = previousTestRun.device_type     || "";
+                testRunData.device_model    = previousTestRun.device_model    || "";
+                testRunData.device_cpu      = previousTestRun.device_cpu      || "";
+                testRunData.device_year     = previousTestRun.device_year     || 0;
+                testRunData.os_family       = previousTestRun.os_family       || "";
+                testRunData.os_version      = previousTestRun.os_version      || "";
+                testRunData.browser_family  = previousTestRun.browser_family  || "";
+                testRunData.browser_version = previousTestRun.browser_version || "";
+                testRunData.remarks         = previousTestRun.remarks         || "";
+            }
+        } catch (error) {
+            console.error(error);
+            errorMessage = error.message || error.toString();
         }
     });
 
@@ -108,11 +115,11 @@ be automatically created on the server before starting the app.
             return;
         }
 
-        location.href = STEPS.START_APPLICATION_URL;
+        location.href = OPTIONS.START_APPLICATION_URL;
     }
 
     function onCancel() {
-        currentStep = STEPS.STEP_VERIFY_ACCESS_CODE;
+        currentStep = OPTIONS.STEP_VERIFY_ACCESS_CODE;
     }
 </script>
 
@@ -199,7 +206,7 @@ be automatically created on the server before starting the app.
     </div>
 
     <div role="group">
-        <input type="submit" value={i18n.text.welcomePage?.startTestRun}/>
+        <input type="submit" value={i18n.text.welcomePage?.startApplication}/>
         <button class="secondary" onclick={onCancel}>{i18n.text.welcomePage?.cancel}</button>
     </div>
 </form>

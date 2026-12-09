@@ -12,6 +12,8 @@ TODOs for Automated Test Plans
 
 -[x] REST API for test plans, steps, message catalogues, ...
 -[x] Welcome page: Start or continue automated test plan
+-[ ] Welcome page: Split i18n strings by step
+-[ ] Welcome page / create test run: Use remarks from current test step
 -[ ] Instrument the frontend app to automatically execute all test steps
 
 -[ ] Release and deploy new version

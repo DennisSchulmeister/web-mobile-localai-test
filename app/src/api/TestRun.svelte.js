@@ -229,7 +229,6 @@ class TestRunAPI {
      * @returns {array} List of test plan objects
      */
     async getAvailableTestPlans() {
-        console.log(">>> getAvailableTestPlans()");
         let result    = [];
         let testplans = await (await this.#fetch("GET", "testplans/test_plans/?protect=false")).json();
 
@@ -267,13 +266,22 @@ class TestRunAPI {
     }
 
     /**
+     * Return details for a single test step.
+     * 
+     * @param {number} testStepId Test Step Id
+     * @returns {object} Test step details
+     */
+    async getTestStep(testStepId) {
+        return (await this.#fetch("GET", `testplans/test_steps/${encodeURI(testStepId)}/`)).json();
+    }
+
+    /**
      * Get the status of all test plans that have been started with the current access code.
      * Returns an empty list if no access code has been set.
      * 
      * @returns {array} List of test plan status objects
      */
     async getTestStatus() {
-        console.log(">>> getTestStatus", this.accessCode);
         if (!this.accessCode) return [];
         return (await this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}`)).json();
     }

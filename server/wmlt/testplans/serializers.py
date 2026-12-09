@@ -16,7 +16,13 @@ class TestPlanSerializer(serializers.ModelSerializer):
         model  = models.TestPlan
         fields = "__all__"
 
-class TestStepSerializer(serializers.ModelSerializer):
+class TestStepModelSerializer(serializers.ModelSerializer):
+    _parameters_str = serializers.SerializerMethodField()
+
+    def get__parameters_str(self, instance):
+        return instance.parameters_str()
+
+class TestStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.TestStep
         fields = "__all__"
@@ -32,47 +38,47 @@ class TestStepSerializer(serializers.ModelSerializer):
 
         return super().to_representation(instance)
 
-class StartTestRunStepSerializer(serializers.ModelSerializer):
+class StartTestRunStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.StartTestRunStep
         fields = "__all__"
 
-class StopTestRunStepSerializer(serializers.ModelSerializer):
+class StopTestRunStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.StopTestRunStep
         fields = "__all__"
 
-class RunTestPlanStepSerializer(serializers.ModelSerializer):
+class RunTestPlanStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.RunTestPlanStep
         fields = "__all__"
 
-class PageNavigationStepSerializer(serializers.ModelSerializer):
+class PageNavigationStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.PageNavigationStep
         fields = "__all__"
 
-class LoadModelStepSerializer(serializers.ModelSerializer):
+class LoadModelStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.LoadModelStep
         fields = "__all__"
 
-class SemanticSearchStepSerializer(serializers.ModelSerializer):
+class SemanticSearchStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.SemanticSearchStep
         fields = "__all__"
 
-class RunPipelineStepSerializer(serializers.ModelSerializer):
+class RunPipelineStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.RunPipelineStep
         fields = "__all__"
 
-class StartChatStepSerializer(serializers.ModelSerializer):
+class StartChatStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.StartChatStep
         fields = "__all__"
 
-class ChatMessageStepSerializer(serializers.ModelSerializer):
+class ChatMessageStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.ChatMessageStep
         fields = "__all__"
