@@ -25,6 +25,8 @@ be automatically created on the server before starting the app.
         testPlanId,
         testType,
         currentStep = $bindable(),
+        remarks,
+        saveBackendInfo,
     } = $props();
 
     let testRunData = $state({
@@ -40,7 +42,6 @@ be automatically created on the server before starting the app.
         remarks:         "",
     });
 
-    let saveBackendInfo = $state(true);
     let errorMessage    = $state("");
 
     onMount(async () => {
@@ -59,6 +60,9 @@ be automatically created on the server before starting the app.
                 testRunData.browser_version = previousTestRun.browser_version || "";
                 testRunData.remarks         = previousTestRun.remarks         || "";
             }
+
+            if (remarks) testRunData.remarks = remarks;
+            if (saveBackendInfo === null) saveBackendInfo = true;
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();
@@ -70,7 +74,7 @@ be automatically created on the server before starting the app.
         errorMessage = "";
 
         if (!testRunData.app_type.trim() || !testRunData.device_type.trim() || !testRunData.device_model.trim()) {
-            errorMessage = i18n.text.welcomePage?.obligatoryFieldsMissing;
+            errorMessage = i18n.text.welcomePage?.obligatory;
             return;
         }
         
@@ -127,76 +131,76 @@ be automatically created on the server before starting the app.
     <div class="padding">
         <div class="grid">
             <label class="obligatory">
-                {i18n.text.welcomePage?.appType}
+                {i18n.text.welcomePage?.createTestRun.appType}
                 <select bind:value={testRunData.app_type} aria-invalid={!testRunData.app_type.trim() || null}>
-                    {#each Object.keys(i18n.text.welcomePage?.appTypes) as key}
-                        <option value={key}>{i18n.text.welcomePage.appTypes[key]}</option>
+                    {#each Object.keys(i18n.text.welcomePage?.createTestRun.appTypes) as key}
+                        <option value={key}>{i18n.text.welcomePage?.createTestRun.appTypes[key]}</option>
                     {/each}
                 </select>
             </label>
             <label class="obligatory">
-                {i18n.text.welcomePage?.deviceType}
+                {i18n.text.welcomePage?.createTestRun.deviceType}
                 <select bind:value={testRunData.device_type} aria-invalid={!testRunData.device_type.trim() || null}>
-                    {#each Object.keys(i18n.text.welcomePage?.deviceTypes) as key}
-                        <option value={key}>{i18n.text.welcomePage.deviceTypes[key]}</option>
+                    {#each Object.keys(i18n.text.welcomePage?.createTestRun.deviceTypes) as key}
+                        <option value={key}>{i18n.text.welcomePage?.createTestRun.deviceTypes[key]}</option>
                     {/each}
                 </select>
             </label>
         </div>
         <div class="grid">
             <label class="obligatory">
-                {i18n.text.welcomePage?.deviceModel}
+                {i18n.text.welcomePage?.createTestRun.deviceModel}
                 <input bind:value={testRunData.device_model} aria-invalid={!testRunData.device_model.trim() || null}/>
             </label>
             <label>
-                {i18n.text.welcomePage?.deviceYear}
+                {i18n.text.welcomePage?.createTestRun.deviceYear}
                 <input bind:value={testRunData.device_year}/>
             </label>
         </div>
         <div class="grid">
             <label>
-                {i18n.text.welcomePage?.deviceCPU}
+                {i18n.text.welcomePage?.createTestRun.deviceCPU}
                 <input bind:value={testRunData.device_cpu}/>
             </label>
         </div>
         <div class="grid">
             <label>
-                {i18n.text.welcomePage?.osFamily}
+                {i18n.text.welcomePage?.createTestRun.osFamily}
                 <select bind:value={testRunData.os_family}>
-                    {#each Object.keys(i18n.text.welcomePage?.operatingSystemFamilies) as key}
-                        <option value={key}>{i18n.text.welcomePage.operatingSystemFamilies[key]}</option>
+                    {#each Object.keys(i18n.text.welcomePage?.createTestRun.operatingSystemFamilies) as key}
+                        <option value={key}>{i18n.text.welcomePage?.createTestRun.operatingSystemFamilies[key]}</option>
                     {/each}
                 </select>
             </label>
             <label>
-                {i18n.text.welcomePage?.osVersion}
+                {i18n.text.welcomePage?.createTestRun.osVersion}
                 <input bind:value={testRunData.os_version}/>
             </label>
         </div>
         <div class="grid">
             <label>
-                {i18n.text.welcomePage?.browserFamily}
+                {i18n.text.welcomePage?.createTestRun.browserFamily}
                 <select bind:value={testRunData.browser_family}>
-                    {#each Object.keys(i18n.text.welcomePage?.browserFamilies) as key}
-                        <option value={key}>{i18n.text.welcomePage.browserFamilies[key]}</option>
+                    {#each Object.keys(i18n.text.welcomePage?.createTestRun.browserFamilies) as key}
+                        <option value={key}>{i18n.text.welcomePage?.createTestRun.browserFamilies[key]}</option>
                     {/each}
                 </select>
             </label>
             <label>
-                {i18n.text.welcomePage?.browserVersion}
+                {i18n.text.welcomePage?.createTestRun.browserVersion}
                 <input bind:value={testRunData.browser_version}/>
             </label>
         </div>
         <div class="grid">
             <label>
-                {i18n.text.welcomePage?.remarks}
+                {i18n.text.welcomePage?.createTestRun.remarks}
                 <input bind:value={testRunData.remarks}/>
             </label>
         </div>
         <div class="grid">
             <label>
                 <input type="checkbox" role="switch" bind:checked={saveBackendInfo}/>
-                {i18n.text.welcomePage?.saveBackendInfo}
+                {i18n.text.welcomePage?.createTestRun.saveBackendInfo}
             </label>
         </div>
         
@@ -206,7 +210,7 @@ be automatically created on the server before starting the app.
     </div>
 
     <div role="group">
-        <input type="submit" value={i18n.text.welcomePage?.startApplication}/>
+        <input type="submit" value={i18n.text.welcomePage?.nextStep}/>
         <button class="secondary" onclick={onCancel}>{i18n.text.welcomePage?.cancel}</button>
     </div>
 </form>

@@ -49,7 +49,7 @@ is established and the welcome page will go to the choose test plan step.
 <form onsubmit={onSubmit}>
     <div class="padding">
         <label>
-            {i18n.text.welcomePage?.language}
+            {i18n.text.welcomePage?.verifyAccessCode.language}
             <select bind:value={i18n.language}>
                 {#each Object.keys(i18n.languages) as key}
                     <option value={key}>{i18n.languages[key]}</option>
@@ -58,7 +58,7 @@ is established and the welcome page will go to the choose test plan step.
         </label>
 
         <label>
-            {i18n.text.welcomePage?.accessCode}
+            {i18n.text.welcomePage?.verifyAccessCode.accessCode}
             <input bind:value={accessCode}/>
             <small>{i18n.text?.welcomePage?.hint}</small>
         </label>
@@ -68,11 +68,7 @@ is established and the welcome page will go to the choose test plan step.
         {/if}
     </div>
 
-    {#if !accessCode.trim()}
-        <input type="submit" value={i18n.text.welcomePage?.startApplication}/>
-    {:else}
-        <input type="submit" value={i18n.text.welcomePage?.verifyAccessCode}/>
-    {/if}
+    <input type="submit" value={i18n.text.welcomePage?.nextStep}/>
 </form>
 
 <style>

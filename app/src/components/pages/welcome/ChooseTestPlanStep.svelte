@@ -23,9 +23,11 @@ for manual testing. In either case the next step will be the start test run step
 
     let {
         OPTIONS,
-        testPlanId  = $bindable(),
-        testType    = $bindable(),
-        currentStep = $bindable(),
+        testPlanId      = $bindable(),
+        testType        = $bindable(),
+        currentStep     = $bindable(),
+        remarks         = $bindable(),
+        saveBackendInfo = $bindable(),
     } = $props();
 
     let testPlans    = $state([]);
@@ -97,11 +99,15 @@ for manual testing. In either case the next step will be the start test run step
         let testStatus = testStatuses.find(e => e.testplan === testPlanId);
         if (!testStatus) return;
 
-        let timestamp = new Date(testStatus.timestamp);
+        let timestamp   = new Date(testStatus.timestamp);
+        let currentStep = await testRunAPI.getTestStep(testStatus.current_step);
 
-        statusText.status      = i18n.text.welcomePage?.status[testStatus.status] || testStatus.status;
-        statusText.currentStep = (await testRunAPI.getTestStep(testStatus.current_step))?._parameters_str || null;
+        statusText.status      = i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status;
+        statusText.currentStep = currentStep?._parameters_str || null;
         statusText.timestamp   = `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}`;
+
+        remarks     = currentStep?.remarks || "";
+        saveBackendInfo = Object.keys(currentStep).includes("backendInfo") ? currentStep.backendInfo : null;
     });
 
     /**
@@ -167,6 +173,11 @@ for manual testing. In either case the next step will be the start test run step
     async function onSubmit(event) {
         event.preventDefault();
         errorMessage = "";
+
+        if (!testType || (testType !== OPTIONS.TEST_TYPE_MANUAL_TESTING && !testPlanId)) {
+            errorMessage = i18n.text.welcomePage?.obligatory;
+            return;
+        }
         
         if (!testType) return;
         currentStep = OPTIONS.STEP_CREATE_TEST_RUN;
@@ -183,7 +194,7 @@ for manual testing. In either case the next step will be the start test run step
 <form onsubmit={onSubmit}>
     <div class="padding">
         <fieldset>
-            <legend class="obligatory">{i18n.text.welcomePage?.chooseTestType}</legend>
+            <legend class="obligatory">{i18n.text.welcomePage?.chooseTestPlan.chooseTestType}</legend>
 
             {#if testTypes.includes(OPTIONS.TEST_TYPE_RESUME_TEST_PLAN)}
                 <label>
@@ -194,7 +205,7 @@ for manual testing. In either case the next step will be the start test run step
                         bind:group = {testType}
                     />
                     
-                    {i18n.text.welcomePage?.continueTestPlan}
+                    {i18n.text.welcomePage?.chooseTestPlan.continueTestPlan}
                 </label>
             {/if}
 
@@ -207,7 +218,7 @@ for manual testing. In either case the next step will be the start test run step
                         bind:group = {testType}
                     />
 
-                    {i18n.text.welcomePage?.startNewTestPlan}
+                    {i18n.text.welcomePage?.chooseTestPlan.startNewTestPlan}
                 </label>
             {/if}
 
@@ -220,14 +231,14 @@ for manual testing. In either case the next step will be the start test run step
                         bind:group = {testType}
                     />
                     
-                    {i18n.text.welcomePage?.manualTest}
+                    {i18n.text.welcomePage?.chooseTestPlan.manualTest}
                 </label>
             {/if}
         </fieldset>
         
         {#if testPlanChoices.length > 0}
             <label class="obligatory">
-                {i18n.text.welcomePage?.testPlan}
+                {i18n.text.welcomePage?.chooseTestPlan.testPlan}
                 <select bind:value={testPlanId} class="mb0">
                     {#each testPlanChoices as testPlanChoice}
                         <option value={testPlanChoice.id}>{testPlanChoice.name}</option>
@@ -242,7 +253,7 @@ for manual testing. In either case the next step will be the start test run step
                     <tbody>
                         <tr>
                             <th scope="row">
-                                {i18n.text.welcomePage?.currentStatus}
+                                {i18n.text.welcomePage?.chooseTestPlan.currentStatus}
                             </th>
                             <td>
                                 {statusText.status}
@@ -250,7 +261,7 @@ for manual testing. In either case the next step will be the start test run step
                         </tr>
                         <tr>
                             <th scope="row">
-                                {i18n.text.welcomePage?.currentStep}
+                                {i18n.text.welcomePage?.chooseTestPlan.currentStep}
                             </th>
                             <td>
                                 {statusText.currentStep}
@@ -258,7 +269,7 @@ for manual testing. In either case the next step will be the start test run step
                         </tr>
                         <tr>
                             <th scope="row">
-                                {i18n.text.welcomePage?.timestamp}
+                                {i18n.text.welcomePage?.chooseTestPlan.timestamp}
                             </th>
                             <td>
                                 {statusText.timestamp}
@@ -281,7 +292,7 @@ for manual testing. In either case the next step will be the start test run step
     </div>
 
     <div role="group">
-        <input type="submit" value={i18n.text.welcomePage?.createTestRun}/>
+        <input type="submit" value={i18n.text.welcomePage?.nextStep}/>
         <button class="secondary" onclick={onCancel}>{i18n.text.welcomePage?.cancel}</button>
     </div>
 </form>

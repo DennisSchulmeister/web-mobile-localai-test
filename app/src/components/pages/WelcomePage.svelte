@@ -46,6 +46,8 @@ recording options.
     let accessCode  = $state("");
     let testPlanId  = $state(0);
     let testType    = $state(0);
+    let remarks     = $state(null);
+    let saveBackendInfo = $state(null);
 </script>
 
 <div id="page">
@@ -59,10 +61,12 @@ recording options.
         />
     {:else if currentStep === OPTIONS.STEP_CHOOSE_TEST_PLAN}
         <ChooseTestPlanStep
-            OPTIONS          = {OPTIONS}
-            bind:testPlanId  = {testPlanId}
-            bind:testType    = {testType}
-            bind:currentStep = {currentStep}
+            OPTIONS              = {OPTIONS}
+            bind:testPlanId      = {testPlanId}
+            bind:testType        = {testType}
+            bind:currentStep     = {currentStep}
+            bind:remarks         = {remarks}
+            bind:saveBackendInfo = {saveBackendInfo}
         />
     {:else if currentStep === OPTIONS.STEP_CREATE_TEST_RUN}
         <CreateTestRunStep
@@ -70,6 +74,8 @@ recording options.
             testPlanId       = {testPlanId}
             testType         = {testType}
             bind:currentStep = {currentStep}
+            remarks          = {remarks}
+            saveBackendInfo  = {saveBackendInfo}
         />
     {/if}
 </div>
