@@ -79,6 +79,7 @@ be automatically created on the server before starting the app.
         }
         
         try {
+            // Start new test run
             await testRunAPI.startTestRun(testRunData);
 
             if (saveBackendInfo) {
@@ -113,6 +114,8 @@ be automatically created on the server before starting the app.
                     if (error1) await testRunAPI.saveEventException(event.id, error1);
                 }
             }
+
+            // Setup automated test runner
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();
