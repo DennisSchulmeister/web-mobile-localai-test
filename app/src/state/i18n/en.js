@@ -184,7 +184,7 @@ export default {
         transformers: {
             name:           "Transformers.js",
             alreadyRunning: "Text generation is already running.",
-            invalidAnswer:  "Invalid response from model",
+            invalidAnswer:  "Invalid response from model: {output}",
             noTextOutput:   "The model didn't produce any text",
             info: {
                 notAvailable:                "Not available",

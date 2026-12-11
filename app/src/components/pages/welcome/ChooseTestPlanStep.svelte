@@ -14,12 +14,13 @@ for manual testing. In either case the next step will be the start test run step
 -->
 
 <script>
-    import MarkdownIt  from 'markdown-it'
+    import MarkdownIt     from 'markdown-it'
 
-    import {onMount}   from "svelte";
-    import i18n        from "../../../state/i18n.svelte.js";
-    import {TEST_TYPE} from "../../../state/TestRunState.svelte.js";
-    import IconText    from "../../basic/IconText.svelte";
+    import {onMount}      from "svelte";
+    import i18n           from "../../../state/i18n.svelte.js";
+    import {TEST_TYPE}    from "../../../state/TestRunState.svelte.js";
+    import {testRunState} from "../../../state/TestRunState.svelte.js";
+    import IconText       from "../../basic/IconText.svelte";
 
     let {
         OPTIONS,
@@ -92,6 +93,8 @@ for manual testing. In either case the next step will be the start test run step
         statusText.status      = "";
         statusText.currentStep = "";
         statusText.timestamp   = "";
+        remarks                = "";
+        saveBackendInfo        = null;
 
         if (!testPlanId) return;
         if (!testStatuses.length) return;
@@ -106,7 +109,7 @@ for manual testing. In either case the next step will be the start test run step
         statusText.currentStep = currentStep?._parameters_str || null;
         statusText.timestamp   = `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}`;
 
-        remarks     = currentStep?.remarks || "";
+        remarks         = currentStep?.remarks || "";
         saveBackendInfo = Object.keys(currentStep).includes("backendInfo") ? currentStep.backendInfo : null;
     });
 

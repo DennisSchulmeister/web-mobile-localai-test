@@ -149,6 +149,8 @@ class SemanticSearchPageState {
                 this.items.push(item);
             }
         } catch (error) {
+            console.error(error);
+            
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 
@@ -205,10 +207,6 @@ class SemanticSearchPageState {
                 search:             measurements.search,
             },
         });
-
-        if (errors.length > 0) {
-            throw errors[0];
-        }
     }
 }
 

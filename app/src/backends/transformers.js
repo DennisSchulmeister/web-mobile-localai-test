@@ -287,14 +287,15 @@ export default class TransformersBackend extends BaseBackend {
         }
 
         let output = await this.#model(question, context);
-        let result = output?.answer || "";
+        let result = output?.answer;
 
-        if (!result) {
-            console.error(i18n.text.backend?.transformers?.invalidAnswer, output);
-            this.errorMessage = i18n.text.backend?.transformers?.noTextOutput;
+        if (result?.trim() === "") {
+            throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+        } else if (!result) {
+            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
         }
 
-        return result;
+        return result?.trim() || "";
     }
 
     async runSummaryPipeline({input, maxNewTokens} = {}) {
@@ -307,14 +308,15 @@ export default class TransformersBackend extends BaseBackend {
             do_sample:      false,
         });
 
-        let result = output?.[0]?.summary_text || "";
+        let result = output?.[0]?.summary_text;
 
-        if (!result) {
-            console.error(i18n.text.backend?.transformers?.invalidAnswer, output);
-            this.errorMessage = i18n.text.backend?.transformers?.noTextOutput;
+        if (result?.trim() === "") {
+            throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+        } else if (!result) {
+            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
         }
 
-        return result;
+        return result?.trim() || "";
     }
 
     async runTranslationPipeline({input, sourceLanguage, targetLanguage} = {}) {
@@ -323,14 +325,15 @@ export default class TransformersBackend extends BaseBackend {
             tgt_lang: targetLanguage,
         });
 
-        let result = output?.[0]?.translation_text || output?.translation_text || "";
+        let result = output?.[0]?.translation_text || output?.translation_text;
 
-        if (!result) {
-            console.error(i18n.text.backend?.transformers?.invalidAnswer, output);
-            this.errorMessage = i18n.text.backend?.transformers?.noTextOutput;
+        if (result?.trim() === "") {
+            throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+        } else if (!result) {
+            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
         }
 
-        return result;
+        return result?.trim() || "";
     }
 
     async runTextGenerationPipeline({question, context, tokenCallback, textCallback,
@@ -400,18 +403,19 @@ export default class TransformersBackend extends BaseBackend {
                 stopping_criteria:       [this.#stoppingCriteria],
             });
 
-            let generatedText = output?.[0]?.generated_text || output?.generated_text || ""; 
+            let generatedText = output?.[0]?.generated_text || output?.generated_text 
 
             let result = Array.isArray(generatedText)
                             ? generatedText.at(-1)?.content ?? "" 
                             : generatedText;
 
-            if (!result) {
-                console.error(i18n.text.backend?.transformers?.invalidAnswer, output);
-                this.errorMessage = i18n.text.backend?.transformers?.noTextOutput;
+            if (result?.trim() === "") {
+                throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+            } else if (!result) {
+                throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
             }
 
-            return result;
+            return result?.trim() || "";
         } finally {
             this.#running = false;
         }

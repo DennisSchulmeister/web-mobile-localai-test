@@ -13,11 +13,18 @@ const routes = new Map();
 export default routes;
 
 // Record navigation events
+let prevPageUrl = "";
+
 window.addEventListener("hashchange", async () => {
+    let pageUrl = location.hash || "#/";
+    
+    if (pageUrl === prevPageUrl) return;
+    prevPageUrl = pageUrl;
+
     await eventEmitter.emit("testEvent", {
         event: "page_navigation",
         errors: [],
-        data:   {page_url: location.hash},
+        data:   {page_url: pageUrl},
     });
 });
 

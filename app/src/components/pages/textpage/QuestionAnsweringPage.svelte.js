@@ -51,6 +51,8 @@ class QuestionAnsweringPageState {
             this.stopWatchState.stop();
             this.working = false;
         } catch (error) {
+            console.error(error);
+            
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 
@@ -71,10 +73,6 @@ class QuestionAnsweringPageState {
                 runtime:   formatDuration(this.stopWatchState.measurements[0].runtime),
             },
         });
-
-        if (errors.length > 0) {
-            throw errors[0];
-        }
     }
 }
 

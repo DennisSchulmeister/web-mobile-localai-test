@@ -6,9 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import i18n                    from "../state/i18n.svelte.js";
-import { getLocalStorageItem } from "../utils/LocalStorage.js";
-import { setLocalStorageItem } from "../utils/LocalStorage.js";
+import i18n                    from "../i18n.svelte.js";
+import { getLocalStorageItem } from "../../utils/LocalStorage.js";
+import { setLocalStorageItem } from "../../utils/LocalStorage.js";
 
 /**
  * Communication with the Django server API to record test events.

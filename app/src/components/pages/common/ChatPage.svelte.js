@@ -24,7 +24,7 @@ class ChatPageState {
     working           = $state(false);
     disabled          = $derived(this.working || modelState.loadedModel.status !== "ready" || !this.TASKS.includes(modelState.loadedModel.task))   
     question          = $state("");
-    maxNewTokens      = $state(1000);
+    maxNewTokens      = $state(500);
     temperature       = $state(0.3);
     repetitionPenalty = $state(1.1);
     doSample          = $state(true);
@@ -124,6 +124,8 @@ class ChatPageState {
             this.working  = false;
             this.question = "";
         } catch (error) {
+            console.error(error);
+            
             this.error.message = error.message || error.toString();
             this.working       = false;
 
@@ -158,7 +160,7 @@ class ChatPageState {
         }
 
         await eventEmitter.emit("testEvent", {
-            event:  "chat_event",
+            event:  "chat_message",
             errors: errors,
             data: {
                 chat:              this.#startChatEventId,
@@ -175,10 +177,6 @@ class ChatPageState {
                 tokens_per_second: measurements.tokensPerSecond,
             },
         });
-
-        if (errors.length > 0) {
-            throw errors[0];
-        }
     }
 
     /**

@@ -50,6 +50,13 @@ class ModelState {
     });
 
     /**
+     * Register event listener.
+     */
+    constructor() {
+        eventEmitter.addListener("testEventSaved", this.onTestEventSaved.bind(this));
+    }
+
+    /**
      * Read the `models/index.json` file containing the configured AI models.
      */
     async reloadModelConfiguration() {
@@ -130,8 +137,11 @@ class ModelState {
                 this.loadedModel.status  = "ready";
             }
         } catch (error) {
+            console.error();
+
             this.loadedModel.status  = "error";
             this.loadedModel.message = error.message || error.toString();
+            
             errors.push(error);
         }
 
@@ -149,10 +159,15 @@ class ModelState {
                 loadtime:  formatDuration(loadtime),
             },
         });
+    }
 
-        if (errors.length > 0) {
-            throw errors[0];
-        }
+    /**
+     * Remember saved "Load Model" event to use it's ID for linking follow-up
+     * events like "Chat Message" to the loaded model.
+     */
+    onTestEventSaved(eventName, eventData) {
+        if (eventData.event !== "load_model") return;
+        this.loadedModel.event = eventData.data;
     }
 }
 

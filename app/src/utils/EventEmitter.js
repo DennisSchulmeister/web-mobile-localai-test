@@ -37,15 +37,12 @@ class AsyncEventEmitter {
      * @param {any} data Event data
      */
     async emit(event, data) {
-        if (!event in this.#subscriptions) return;
+        if (!(event in this.#subscriptions)) return;
 
         let remaining = [];
 
         for (let subscription of this.#subscriptions[event]) {
-            if (subscription.event !== event) {
-                remaining.push(subscription);
-                continue;
-            } else if (!subscription.once) {
+            if (!subscription.once) {
                 remaining.push(subscription);
             }
 
@@ -64,7 +61,7 @@ class AsyncEventEmitter {
      */
     addListener(event, callback) {
         if (!event) return;
-        if (!event in this.#subscriptions) this.#subscriptions = [];
+        if (!(event in this.#subscriptions)) this.#subscriptions[event] = [];
 
         this.#subscriptions[event].push({callback, once: false});
     }
@@ -78,7 +75,7 @@ class AsyncEventEmitter {
      */
     once(event, callback) {
         if (!event) return;
-        if (!event in this.#subscriptions) this.#subscriptions = [];
+        if (!(event in this.#subscriptions)) this.#subscriptions[event] = [];
 
         this.#subscriptions[event].push({callback, once: true});
     }
@@ -91,7 +88,7 @@ class AsyncEventEmitter {
      */
     removeListener(event, callback) {
         if (!event) return;
-        if (!event in this.#subscriptions) this.#subscriptions = [];
+        if (!(event in this.#subscriptions)) return;
 
         this.#subscriptions[event] = this.#subscriptions[event].filter(e => e.callback !== callback);
     }

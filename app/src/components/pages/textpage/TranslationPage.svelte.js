@@ -12,7 +12,7 @@ import textPageState    from "../../../state/TextPageState.svelte.js";
 import i18n             from "../../../state/i18n.svelte.js";
 
 import {formatDuration} from "../../../utils/formatter.js";
-import eventEmitter     from "../utils/EventEmitter.js";
+import eventEmitter     from "../../../utils/EventEmitter.js";
 
 /**
  * Persistent state for the "Translate" page so it is not lost during navigation.
@@ -54,6 +54,8 @@ class TranslationPageState {
             this.stopWatchState.stop();
             this.working = false;
         } catch (error) {
+            console.error(error);
+            
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 
@@ -75,10 +77,6 @@ class TranslationPageState {
                 runtime:         formatDuration(this.stopWatchState.measurements[0].runtime),
             },
         });
-
-        if (errors.length > 0) {
-            throw errors[0];
-        }
     }
 }
 

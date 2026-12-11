@@ -127,7 +127,7 @@ class TestRunState {
      */
     async startTestRun({testType, testPlanId, testRunData, saveBackendInfo}) {
         if (!this.accessCode) return;
-        if (testRunData) await this.#testClient.startTestRun(testRunData);
+        if (testRunData) await this.#testClient.saveTestRun(testRunData);
 
         await eventEmitter.emit("testEvent", {
             event:  "start_test_run",
@@ -176,7 +176,7 @@ class TestRunState {
      */
     async stopTestRun() {
         if (!this.accessCode) return;
-        await this.#testClient.saveEvent("stop_test_run", {status: "SUCCESS"});
+        await eventEmitter.emit("testEvent", {event: "stop_test_run"});
     }
 
     /**

@@ -69,11 +69,17 @@ export default class TestRecorder {
             this.#testRunId = testRun.id;
         }
 
+        if (!this.#testRunId) return;
+
         let event = await this.#testClient.saveEvent(eventData.event, {
             testrun: this.#testRunId,
             status:  (eventData.errors?.length > 0) ? "ERROR" : "SUCCESS",
             ...(eventData.data || {}),
         });
+
+        if (eventData.event === "stop_test_run") {
+            this.#testRunId = 0;
+        }
 
         let savedErrors = [];
 
@@ -82,7 +88,7 @@ export default class TestRecorder {
         }
 
         return eventEmitter.emit("testEventSaved", {
-            event:  eventName,
+            event:  eventData.event,
             data:   event,
             errors: savedErrors,
         });
