@@ -659,10 +659,10 @@ class SemanticSearchEventAdmin(EventAdmin):
 
 class RunPipelineEventAdmin(EventAdmin):
     model              = models.RunPipelineEvent
-    list_display       = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", *testrun_display]
-    list_display_links = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", *testrun_display]
+    list_display       = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
+    list_display_links = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
-    list_filter        = ["testrun", "timestamp", "model__pipeline", "model__model_id", *testrun_filter]
+    list_filter        = ["testrun", "timestamp", "model__pipeline", "model__model_id", "stop_reason", *testrun_filter]
     
     readonly_fields = [
         *EventAdmin.readonly_fields,
@@ -703,7 +703,7 @@ class RunPipelineEventAdmin(EventAdmin):
         }),
         (_("Measurement"), {
             "fields": (
-                "runtime",
+                ("runtime", "stop_reason"),
             ),
         }),
     ]
@@ -730,7 +730,7 @@ class RunPipelineEventAdmin(EventAdmin):
         }),
         (_("Measurement"), {
             "fields": (
-                "runtime",
+                ("runtime", "stop_reason"),
             ),
         }),
     ]
@@ -816,10 +816,10 @@ class QualityAssessmentInline(StackedInline):
 
 class ChatMessageEventAdmin(EventAdmin):
     model = models.ChatMessageEvent
-    list_display       = ["testrun", "timestamp", "chat", "model", "user_message", *testrun_display]
-    list_display_links = ["testrun", "timestamp", "chat", "model", "user_message", *testrun_display]
+    list_display       = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
+    list_display_links = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
-    list_filter        = ["timestamp", "model__model_id", *testrun_filter]
+    list_filter        = ["timestamp", "model__model_id", "stop_reason", *testrun_filter]
     actions            = ["run_ai_quality_assessment"]
     inlines            = [QualityAssessmentInline, *EventAdmin.inlines]
 
@@ -864,8 +864,8 @@ class ChatMessageEventAdmin(EventAdmin):
         }),
         (_("Measurement"), {
             "fields": (
-                ("first_token", "runtime"),
-                ("tokens", "tokens_per_second"),
+                ("first_token", "tokens", "tokens_per_second"),
+                ("runtime", "stop_reason"),
             ),
         }),
     ]
@@ -892,8 +892,8 @@ class ChatMessageEventAdmin(EventAdmin):
         }),
         (_("Measurement"), {
             "fields": (
-                ("first_token", "runtime"),
-                ("tokens", "tokens_per_second"),
+                ("first_token", "tokens", "tokens_per_second"),
+                ("runtime", "stop_reason"),
             ),
         }),
     ]

@@ -125,6 +125,13 @@ class EventMixin:
 
         super().save(*args, **kwargs)
 
+class StopReason(models.TextChoices):
+    """Reason why inference has stopped"""
+    FINISHED   = "FINISHED",   _("Generation successfully finished")
+    MANUAL     = "MANUAL",     _("Generation manually stopped")
+    MAX_TOKENS = "MAX_TOKENS", _("Maximum number of tokens reached")
+    TIMEOUT    = "TIMEOUT",    _("Timeout exceeded")
+
 class EventException(models.Model):
     """Catched exception. This is not an event in itself, but rather for any event
     a number of exceptions can be logged."""
@@ -319,6 +326,7 @@ class RunPipelineEvent(EventMixin, Event):
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
     result          = models.TextField(_("Result"), blank=True)
     runtime         = models.DurationField(_("Run Time"), blank=True)
+    stop_reason     = models.CharField(_("Stop Reason"), max_length=25, choices=StopReason)
 
     class Meta:
         verbose_name        = _("Events – Run Pipeline")
@@ -326,10 +334,11 @@ class RunPipelineEvent(EventMixin, Event):
 
     def parameters_str(self):
         result = [
-            self.query            if self.query else "",
-            str(self.max_tokens)  if self.max_tokens       else "",
-            self.source_language  if self.source_language  else "",
-            self.target_language  if self.target_language  else "",
+            self.query                     if self.query else "",
+            str(self.max_tokens)           if self.max_tokens       else "",
+            self.source_language           if self.source_language  else "",
+            self.target_language           if self.target_language  else "",
+            self.get_stop_reason_display() if self.stop_reason      else "",
         ]
 
         result = filter(lambda i: i != "", result)
@@ -378,6 +387,7 @@ class ChatMessageEvent(EventMixin, Event):
     runtime           = models.DurationField(_("Run Time"), blank=True)
     tokens            = models.IntegerField(_("Number of Tokens"), blank=True, null=True)
     tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
+    stop_reason       = models.CharField(_("Stop Reason"), max_length=25, choices=StopReason)
 
     class Meta:
         verbose_name        = _("Events – Chat Message")
@@ -385,9 +395,10 @@ class ChatMessageEvent(EventMixin, Event):
 
     def parameters_str(self):
         result = [
-            self.user_message    if self.user_message else "",
-            str(self.max_tokens) if self.max_tokens   else "",
-            gettext("Sampling")  if self.sampling     else "",
+            self.user_message              if self.user_message else "",
+            str(self.max_tokens)           if self.max_tokens   else "",
+            gettext("Sampling")            if self.sampling     else "",
+            self.get_stop_reason_display() if self.stop_reason  else "",
         ]
 
         result = filter(lambda i: i != "", result)
