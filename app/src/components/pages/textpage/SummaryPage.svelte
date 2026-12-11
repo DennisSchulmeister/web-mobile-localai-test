@@ -24,14 +24,17 @@ AI use case: summarization.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./SummaryPage.svelte.js";
 
+    import {STOP_REASON}   from "../../../const.js";
+
     let md = new MarkdownIt();
-    let htmlAnswer = $derived(md.render(pageState.answer));
+    let htmlResult = $derived(md.render(pageState.result?.text || ""));
 
     $effect(() => {
         navigationState.pageTitle = i18n.text.textPage?.summary?.pageTitle;
     });
 
-    async function onExecuteClicked() {
+    async function onSubmit(event) {
+        event.preventDefault();
         await pageState.execute();
     }
 </script>
@@ -41,34 +44,39 @@ AI use case: summarization.
 </Section>
 
 <Section>
-    <label>
-        {i18n.text.textPage?.summary?.length}: {pageState.maxNewTokens} {i18n.text.textPage?.summary?.tokens}
-        
-        <input
-            type       = "range"
-            min        = {pageState.minTokens}
-            max        = {pageState.maxTokens}
-            bind:value = {pageState.maxNewTokens}
-            disabled   = {pageState.disabled}
-        />
-    </label>
+    <form onsubmit={onSubmit} class="grid">
+        <label>
+            {i18n.text.textPage?.summary?.length}
+            <input type="number" step="1" bind:value={pageState.maxNewTokens} disabled={pageState.disabled}/>
+        </label>
+        <label>
+            {i18n.text.textPage?.summary?.timeout}
+            <input type="number" step="1" bind:value={pageState.timeoutSeconds} disabled={pageState.disabled}/>
+        </label>
 
-    <button onclick={onExecuteClicked} disabled={pageState.disabled}>
-        {i18n.text.textPage?.summary?.submit}
-    </button>
+        <input
+            type     = "submit"
+            value    = {i18n.text.textPage?.summary?.submit}
+            disabled = {pageState.disabled}
+        />
+    </form>
 </Section>
 
 {#if pageState.working}
     <Section line={true}>
         <Loading text={i18n.text.textPage?.summary?.working}/>
     </Section>
-{:else if pageState.answer}
+{:else if pageState.result?.text}
     <Section line={true}>
-        {@html htmlAnswer}
+        {@html htmlResult}
     </Section>
 {/if}
 
 <Section line={false}>
+    {#if pageState.result?.stopReason && pageState.result.stopReason !== STOP_REASON.FINISHED}
+        <IconText type="warning" text={i18n.text?.stopReason[pageState.result.stopReason] || pageState.result.stopReason}/>
+    {/if}
+
     {#if pageState.errorMessage}
         <IconText type="error" text={pageState.errorMessage}/>
     {/if}
@@ -79,5 +87,9 @@ AI use case: summarization.
 <style>
     label {
         margin: 0;
-    }   
+    }
+
+    .grid {
+        align-items: end;
+    }
 </style>

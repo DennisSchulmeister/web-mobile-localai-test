@@ -16,7 +16,7 @@ recording options.
     import {onMount}            from "svelte";
     import i18n                 from "../../state/i18n.svelte.js";
     import navigationState      from "../../state/NavigationState.svelte.js";
-    import {testRunState}       from "../../state/TestRunState.svelte.js";
+    import testRunState         from "../../state/TestRunState.svelte.js";
     
     import VerifyAccessCodeStep from "./welcome/VerifyAccessCodeStep.svelte";
     import ChooseTestPlanStep   from "./welcome/ChooseTestPlanStep.svelte";

@@ -23,6 +23,8 @@ AI use case: open-ended LLM chat.
     import i18n              from "../../../state/i18n.svelte.js";
     import pageState         from "./ChatPage.svelte.js";
 
+    import {STOP_REASON}     from "../../../const.js";
+
     let {textPage = false} = $props();
 
     let messagesPane = $state();
@@ -96,6 +98,10 @@ AI use case: open-ended LLM chat.
                 </div>
 
                 <div class="stats">
+                    {#if message.stopReason && message.stopReason !== STOP_REASON.FINISHED}
+                        <IconText type="warning" text={i18n.text?.stopReason[message.stopReason] || message.stopReason}/>
+                    {/if}
+
                     {#if message.stats}
                         <StopWatch measurements={message.stats.values}/>
                     {/if}
@@ -136,23 +142,31 @@ AI use case: open-ended LLM chat.
         <summary>
             {i18n.text.chatPage?.options}
         </summary>
-        <article class="options">
+        <article>
+            <div class="options">
             <label>
-                {i18n.text.chatPage?.maxTokens}
-                <input type="number" bind:value={pageState.maxNewTokens} disabled={pageState.disabled}/>
-            </label>
-            <label>
-                {i18n.text.chatPage?.temperature}
-                <input type="number" step="0.1" bind:value={pageState.temperature} disabled={pageState.disabled}/>
-            </label>
-            <label>
-                {i18n.text.chatPage?.repetitionPenalty}
-                <input type="number" step="0.1" bind:value={pageState.repetitionPenalty} disabled={pageState.disabled}/>
-            </label>
-            <label>
-                {i18n.text.chatPage?.sampling}
-                <input type="checkbox" role="switch" bind:checked={pageState.doSample} disabled={pageState.disabled}/>
-            </label>
+                    {i18n.text.chatPage?.temperature}
+                    <input type="number" step="0.1" bind:value={pageState.temperature} disabled={pageState.disabled}/>
+                </label>
+                <label>
+                    {i18n.text.chatPage?.repetitionPenalty}
+                    <input type="number" step="0.1" bind:value={pageState.repetitionPenalty} disabled={pageState.disabled}/>
+                </label>
+                <label>
+                    {i18n.text.chatPage?.sampling}
+                    <input type="checkbox" role="switch" bind:checked={pageState.doSample} disabled={pageState.disabled}/>
+                </label>
+            </div>
+            <div class="options">
+                <label>
+                    {i18n.text.chatPage?.maxTokens}
+                    <input type="number" bind:value={pageState.maxNewTokens} disabled={pageState.disabled}/>
+                </label>
+                <label>
+                    {i18n.text.chatPage?.timeout}
+                    <input type="number" step="1" bind:value={pageState.timeoutSeconds} disabled={pageState.disabled}/>
+                </label>
+            </div>
         </article>
     </details>
 

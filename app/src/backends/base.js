@@ -154,9 +154,10 @@ export default class BaseBackend {
      * 
      * @param {string} question Question
      * @param {string} context Text context
+     * @param {number} timeoutSeconds Timeout in seconds
      * @returns {string} Answer
      */
-    async runQuestionAnsweringPipeline({question, context} = {}) {
+    async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
     }
 
@@ -165,9 +166,10 @@ export default class BaseBackend {
      * 
      * @param {string} input Input text
      * @param {number} maxNewTokens Maximum number of tokens
+     * @param {number} timeoutSeconds Timeout in seconds
      * @returns {string} Summary
      */
-    async runSummaryPipeline({input, maxNewTokens} = {}) {
+    async runSummaryPipeline({input, maxNewTokens, timeoutSeconds} = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
     }
 
@@ -177,9 +179,10 @@ export default class BaseBackend {
      * @param {string} input Input text
      * @param {sourceLanguage} input Source language
      * @param {targetLanguage} input Target language
+     * @param {number} timeoutSeconds Timeout in seconds
      * @returns {string} Translation
      */
-    async runTranslationPipeline({input, sourceLanguage, targetLanguage} = {}) {
+    async runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds} = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
     }
 
@@ -194,15 +197,17 @@ export default class BaseBackend {
      * @param {string} context Text context
      * @param {Function} tokenCallback Streaming callback: generated tokens
      * @param {Function} textCallback Streaming callback: generated text
-     * @param {number} maxNewTokens Maximum number of tokens to generate
      * @param {number} maxLength Maximum response length
      * @param {boolean} doSample Whether to use sampling
      * @param {number} temperature Temperature
      * @param {number} repetitionPenalty Penalty for verbatim repetitions
+     * @param {number} maxNewTokens Maximum number of tokens to generate
+     * @param {number} timeoutSeconds Timeout in seconds
      * @returns {string} Generated text
      */
     async runTextGenerationPipeline({question, context, tokenCallback, textCallback,
-                                     maxNewTokens, maxLength, doSample, temperature, repetitionPenalty
+                                     maxLength, doSample, temperature, repetitionPenalty,
+                                     maxNewTokens, timeoutSeconds,
                                     } = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
     }

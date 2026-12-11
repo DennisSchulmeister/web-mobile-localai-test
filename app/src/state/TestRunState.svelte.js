@@ -6,37 +6,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import TestClient              from "./testrun/TestClient.svelte.js";
-import TestRecorder            from "./testrun/TestRecorder.svelte.js";
-import TestRunner              from "./testrun/TestRunner.svelte.js";
-import backends                from "../backends/index.js";
-import eventEmitter            from "../utils/EventEmitter.js";
-import { getLocalStorageItem } from "../utils/LocalStorage.js";
-import { setLocalStorageItem } from "../utils/LocalStorage.js";
-
-/**
- * Available testing strategies.
- */
-export const TEST_TYPE = {
-    /**
-     * Manual testing with no automated test plan execution.
-     */
-    MANUAL_TESTING: "MANUAL_TESTING",
-    
-    /**
-     * Automated testing via pre-defined test plan. A new test run will be started
-     * following all steps defined in the test plan. Execution status will be reset
-     * and the test plan will always be executed from the start.
-     */
-    RUN_TEST_PLAN: "RUN_TEST_PLAN",
-
-    /**
-     * Automated testing by resuming an interrupted test plan. Normally, a test plan
-     * gets interrupted deliberately through a succession of a `StopTestRun` step
-     * followed by a `StartTestRun` step with the `manual_start` flag set.
-     */
-    RESUME_TEST_PLAN: "RESUME_TEST_PLAN",
-};
+import TestClient            from "./testrun/TestClient.svelte.js";
+import TestRecorder          from "./testrun/TestRecorder.svelte.js";
+import TestRunner            from "./testrun/TestRunner.svelte.js";
+import backends              from "../backends/index.js";
+import eventEmitter          from "../utils/EventEmitter.js";
+import {getLocalStorageItem} from "../utils/LocalStorage.js";
+import {setLocalStorageItem} from "../utils/LocalStorage.js";
 
 /**
  * Global interface for logging test events and running test plans. This encapsulates
@@ -270,4 +246,4 @@ class TestRunState {
     }
 }
 
-export const testRunState = new TestRunState();
+export default new TestRunState();

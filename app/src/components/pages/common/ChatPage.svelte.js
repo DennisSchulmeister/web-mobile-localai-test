@@ -28,6 +28,7 @@ class ChatPageState {
     temperature       = $state(0.3);
     repetitionPenalty = $state(1.1);
     doSample          = $state(true);
+    timeoutSeconds    = $state(60);
 
     /**
      * Required to make the arrays reactive. `$derived(... [])` does not return
@@ -91,32 +92,38 @@ class ChatPageState {
             context  = this.textPage ? textPageState.currentPage.content : "";
 
             this.messages.push({
-                id:        randomId(),
-                role:      "user",
-                content:   question,
-                stopWatch: null,
-                stats:     null
+                id:         randomId(),
+                role:       "user",
+                content:    question,
+                stopWatch:  null,
+                stats:      null,
+                stopReason: "",
             });
 
             this.messages.push({
-                id:        randomId(),
-                role:      "assistant",
-                content:   "",
-                stopWatch: new StopWatchState().start(i18n.text.chatPage?.answer, "bi-pen"),
-                stats:     new TextGenerationStatsState().start()
+                id:         randomId(),
+                role:       "assistant",
+                content:    "",
+                stopWatch:  new StopWatchState().start(i18n.text.chatPage?.answer, "bi-pen"),
+                stats:      new TextGenerationStatsState().start(),
+                stopReason: "",
             });
 
-            response = this.messages.at(-1);
-
-            response.content = await modelState.loadedModel.backend.runTextGenerationPipeline({
+            let result = await modelState.loadedModel.backend.runTextGenerationPipeline({
                 question:           question,
                 context:            context,
                 maxNewTokens:       this.maxNewTokens,
                 doSample:           this.doSample,
                 repetition_penalty: this.repetitionPenalty,
+                timeoutSeconds:     this.timeoutSeconds,
                 tokenCallback:      (tokens) => response.stats.update(tokens.length, true),
                 textCallback:       (text)   => response.content += text,
             });
+
+            response = this.messages.at(-1);
+            
+            response.content    = result.text;
+            response.stopReason = result.stopReason;
 
             response.stopWatch.stop();
             response.stats.stop();
@@ -175,6 +182,7 @@ class ChatPageState {
                 runtime:           measurements.runtime,
                 tokens:            measurements.numberTokens,
                 tokens_per_second: measurements.tokensPerSecond,
+                stop_reason:       response?.stopReason || "",
             },
         });
     }

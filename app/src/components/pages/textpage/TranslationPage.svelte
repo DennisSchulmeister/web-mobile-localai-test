@@ -25,8 +25,10 @@ AI use case: translation.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./TranslationPage.svelte.js";
 
+    import {STOP_REASON}   from "../../../const.js";
+
     let md = new MarkdownIt();
-    let htmlResult = $derived(md.render(pageState.result));
+    let htmlResult = $derived(md.render(pageState.result?.text || ""));
 
     $effect(() => {
         navigationState.pageTitle = i18n.text.textPage?.translation?.pageTitle;
@@ -60,6 +62,10 @@ AI use case: translation.
                 {/each}
             </select>
         </label>
+        <label>
+            {i18n.text.textPage?.translation?.timeout}
+            <input type="number" step="1" bind:value={pageState.timeoutSeconds} disabled={pageState.disabled}/>
+        </label>
 
         <input
             type     = "submit"
@@ -73,13 +79,17 @@ AI use case: translation.
     <Section line={true}>
         <Loading text={i18n.text.textPage?.translation?.working}/>
     </Section>
-{:else if pageState.result}
+{:else if pageState.result?.text}
     <Section line={true}>
         {@html htmlResult}
     </Section>
 {/if}
 
 <Section line={false}>
+    {#if pageState.result?.stopReason && pageState.result.stopReason !== STOP_REASON.FINISHED}
+        <IconText type="warning" text={i18n.text?.stopReason[pageState.result.stopReason] || pageState.result.stopReason}/>
+    {/if}
+
     {#if pageState.errorMessage}
         <IconText type="error" text={pageState.errorMessage}/>
     {/if}

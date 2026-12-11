@@ -13,7 +13,7 @@ Top navigation bar
 
 <script>
     import navigationState from "../../state/NavigationState.svelte.js"
-    import {testRunState}  from "../../state/TestRunState.svelte.js";
+    import testRunState    from "../../state/TestRunState.svelte.js";
 
     function onBackClicked(event) {
         event.preventDefault();

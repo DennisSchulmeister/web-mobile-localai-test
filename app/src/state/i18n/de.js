@@ -44,8 +44,8 @@ export default {
         summary: {
             shortName: "Kürzen",
             pageTitle: "Seite zusammenfassen",
-            length:    "Länge",
-            tokens:    "Tokens",
+            length:    "Max Tokens",
+            timeout:   "Timeout (Sekunden)",
             submit:    "Start",
             working:   "Antwort wird generiert",
             answer:    "Antwort",
@@ -54,6 +54,7 @@ export default {
             shortName:   "Fragen",
             pageTitle:   "Fragen beantworten",
             placeholder: "Frage",
+            timeout:     "Timeout (Sekunden)",
             submit:      "Start",
             working:     "Antwort wird generiert",
             answer:      "Antwort",
@@ -63,6 +64,7 @@ export default {
             pageTitle: "Seite übersetzen",
             source:    "Von",
             target:    "Nach",
+            timeout:   "Timeout (Sekunden)",
             submit:    "Start",
             working:   "Antwort wird generiert",
             answer:    "Antwort",
@@ -148,10 +150,11 @@ export default {
         reset:             "Neuer Chat",
         message:           "Nachricht",
         options:           "Optionen",
-        maxTokens:         "Max Tokens",
         temperature:       "Temperatur",
         repetitionPenalty: "Keine Wdh.",
         sampling:          "Sampling",
+        maxTokens:         "Max Tokens",
+        timeout:           "Timeout (Sekunden)",
         answer:            "Antwort",
     },
     modelSelector: {
@@ -183,7 +186,7 @@ export default {
         transformers: {
             name:           "Transformers.js",
             alreadyRunning: "Textgenerierung läuft bereits.",
-            invalidAnswer:  "Ungültige Antwort des Modells: {output}",
+            invalidAnswer:  "Ungültige Antwort des Modells: $OUTPUT$",
             noTextOutput:   "Das Modell hat keinen Text erzeugt",
             info: {
                 notAvailable:                "Nicht verfügbar",
@@ -211,9 +214,15 @@ export default {
     },
     api: {
         testRun: {
-            invalidAccessCode: "Üngültiger Zugangscode!",
+            invalidAccessCode: "Ungültiger Zugangscode!",
             accessCodeExpired: "Der Zugangscode ist abgelaufen!",
             saveFailed:        "Fehler beim Speichern des Testereignisses (Status Code $STATUS$)!",
         },
+    },
+    stopReason: {
+        FINISHED:   "Generierung erfolgreich abgeschlossen",
+        MANUAL:     "Generierung manuell gestoppt",
+        MAX_TOKENS: "Maximale Anzahl an Tokens erreicht",
+        TIMEOUT:    "Timeout abgelaufen",
     },
 };

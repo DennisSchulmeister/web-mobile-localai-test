@@ -46,8 +46,8 @@ export default {
         summary: {
             shortName: "Summarize",
             pageTitle: "Summarize Page",
-            length:    "Length",
-            tokens:    "Tokens",
+            length:    "Max Tokens",
+            timeout:   "Timeout (Seconds)",
             submit:    "Start",
             working:   "Generating answer",
             answer:    "Answer",
@@ -56,6 +56,7 @@ export default {
             shortName:   "Ask",
             pageTitle:   "Answer Questions",
             placeholder: "Question",
+            timeout:     "Timeout (Seconds)",
             submit:      "Start",
             working:     "Generating answer",
             answer:      "Answer",
@@ -65,6 +66,7 @@ export default {
             pageTitle: "Translate Page",
             source:    "From",
             target:    "To",
+            timeout:   "Timeout (Seconds)",
             submit:    "Start",
             working:   "Generating answer",
             answer:    "Answer",
@@ -149,10 +151,11 @@ export default {
         reset:             "New Chat",
         message:           "Message",
         options:           "Options",
-        maxTokens:         "Max Tokens",
         temperature:       "Temperature",
         repetitionPenalty: "Don't Repeat",
         sampling:          "Sampling",
+        maxTokens:         "Max Tokens",
+        timeout:           "Timeout (Seconds)",
         answer:            "Answer",
     },
     modelSelector: {
@@ -184,7 +187,7 @@ export default {
         transformers: {
             name:           "Transformers.js",
             alreadyRunning: "Text generation is already running.",
-            invalidAnswer:  "Invalid response from model: {output}",
+            invalidAnswer:  "Invalid response from model: $OUTPUT$",
             noTextOutput:   "The model didn't produce any text",
             info: {
                 notAvailable:                "Not available",
@@ -216,5 +219,11 @@ export default {
             accessCodeExpired: "The access code has expired!",
             saveFailed:        "Error when saving test event (status code $STATUS$)!",
         },
+    },
+    stopReason: {
+        FINISHED:   "Generation successfully finished",
+        MANUAL:     "Generation manually stopped",
+        MAX_TOKENS: "Maximum number of tokens reached",
+        TIMEOUT:    "Timeout exceeded",
     },
 };

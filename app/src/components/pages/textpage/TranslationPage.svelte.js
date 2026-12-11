@@ -25,7 +25,8 @@ class TranslationPageState {
 
     sourceLanguage  = $derived(textPageState.currentPage.language);
     targetLanguage  = $state("");
-    result          = $derived(textPageState.currentPage.file ? "" : "");
+    timeoutSeconds  = $state(60);
+    result          = $derived(textPageState.currentPage.file ? {} : {});
 
     /**
      * Translate text.
@@ -39,7 +40,7 @@ class TranslationPageState {
             this.stopWatchState.start(i18n.text.textPage?.translation?.answer, "bi-pen");
 
             this.working      = true;
-            this.result       = "";
+            this.result       = {};
             this.errorMessage = "";
 
             // Briefly yield so the loading state can appear in the UI.
@@ -49,6 +50,7 @@ class TranslationPageState {
                 input:          textPageState.currentPage.simplified,
                 sourceLanguage: this.sourceLanguage,
                 targetLanguage: this.targetLanguage,
+                timeoutSeconds: this.timeoutSeconds,
             });
 
             this.stopWatchState.stop();
@@ -73,8 +75,9 @@ class TranslationPageState {
                 context:         textPageState.currentPage.simplified,
                 source_language: this.sourceLanguage,
                 target_language: this.targetLanguage,
-                result:          this.result,
+                result:          this.result.text,
                 runtime:         formatDuration(this.stopWatchState.measurements[0].runtime),
+                stop_reason:     this.result.stopReason,
             },
         });
     }

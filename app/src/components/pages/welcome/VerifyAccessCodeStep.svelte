@@ -14,9 +14,9 @@ is established and the welcome page will go to the choose test plan step.
 -->
 
 <script>
-    import i18n           from "../../../state/i18n.svelte.js";
-    import {testRunState} from "../../../state/TestRunState.svelte.js";
-    import IconText       from "../../basic/IconText.svelte";
+    import i18n         from "../../../state/i18n.svelte.js";
+    import testRunState from "../../../state/TestRunState.svelte.js";
+    import IconText     from "../../basic/IconText.svelte";
 
     let {
         OPTIONS,

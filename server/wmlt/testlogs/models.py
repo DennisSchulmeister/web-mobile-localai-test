@@ -126,7 +126,7 @@ class EventMixin:
         super().save(*args, **kwargs)
 
 class StopReason(models.TextChoices):
-    """Reason why inference has stopped"""
+    """Reason why inference has stopped. Mirrored in ``app/src/const.js``."""
     FINISHED   = "FINISHED",   _("Generation successfully finished")
     MANUAL     = "MANUAL",     _("Generation manually stopped")
     MAX_TOKENS = "MAX_TOKENS", _("Maximum number of tokens reached")

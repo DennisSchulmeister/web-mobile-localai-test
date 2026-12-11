@@ -23,10 +23,9 @@ class SummaryPageState {
     errorMessage    = $state("");
     stopWatchState  = new StopWatchState();
 
-    answer          = $derived(textPageState.currentPage.file ? "" : "");
-    minTokens       = $state(10);
-    maxTokens       = $derived(textPageState.wordCount);
-    maxNewTokens    = $derived(Math.round(this.maxTokens * 0.5));
+    result          = $derived(textPageState.currentPage.file ? {} : {});
+    maxNewTokens    = $derived(Math.round(textPageState.wordCount * 0.5));
+    timeoutSeconds  = $state(60);
 
     /**
      * Summarize text.
@@ -40,15 +39,16 @@ class SummaryPageState {
             this.stopWatchState.start(i18n.text.textPage?.summary?.answer, "bi-pen");
 
             this.working      = true;
-            this.answer       = "";
+            this.result       = {};
             this.errorMessage = "";
 
             // Briefly yield so the loading state can appear in the UI.
             await new Promise(resolve => window.setTimeout(resolve, 500));
 
-            this.answer = await modelState.loadedModel.backend.runSummaryPipeline({
-                input:        textPageState.currentPage.simplified,
-                maxNewTokens: this.maxNewTokens,
+            this.result = await modelState.loadedModel.backend.runSummaryPipeline({
+                input:          textPageState.currentPage.simplified,
+                maxNewTokens:   this.maxNewTokens,
+                timeoutSeconds: this.timeoutSeconds,
             });
 
             this.stopWatchState.stop();
@@ -68,12 +68,13 @@ class SummaryPageState {
             event:  "run_pipeline",
             errors: errors,
             data: {
-                page_file:  textPageState.currentPage.file,
-                model:      modelState.loadedModel.event?.id || 0,
-                context:    textPageState.currentPage.simplified,
-                max_tokens: this.maxNewTokens,
-                result:     this.answer,
-                runtime:    formatDuration(this.stopWatchState.measurements[0].runtime),
+                page_file:   textPageState.currentPage.file,
+                model:       modelState.loadedModel.event?.id || 0,
+                context:     textPageState.currentPage.simplified,
+                max_tokens:  this.maxNewTokens,
+                result:      this.result.text,
+                runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
+                stop_reason: this.result.stopReason,
             },
         });
     }

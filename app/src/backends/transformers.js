@@ -13,6 +13,7 @@ import * as transformers               from '@huggingface/transformers';
 import BaseBackend                     from "./base.js";
 import {formatNumber}                  from "../utils/formatter.js";
 import i18n                            from "../state/i18n.svelte.js";
+import {STOP_REASON}                   from "../const.js";
 
 /**
  * Inference backend based on Transformers.js (ONNX) in the browser. This is
@@ -277,7 +278,9 @@ export default class TransformersBackend extends BaseBackend {
         return (await this.#model(input, {pooling: "mean", normalize: true})).data;
     }
 
-    async runQuestionAnsweringPipeline({question, context} = {}) {
+    // TODO: Implement timeoutSeconds, result = {text: "", stopReaseon: ""}
+
+    async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
         if (this.modelConfig.prefix?.question) {
             question = `${this.modelConfig.prefix.question} ${question}`;
         }
@@ -292,13 +295,16 @@ export default class TransformersBackend extends BaseBackend {
         if (result?.trim() === "") {
             throw new Error(i18n.text.backend?.transformers?.noTextOutput);
         } else if (!result) {
-            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
+            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
         }
 
-        return result?.trim() || "";
+        return {
+            text:       result?.trim() || "",
+            stopReason: STOP_REASON.FINISHED,
+        };
     }
 
-    async runSummaryPipeline({input, maxNewTokens} = {}) {
+    async runSummaryPipeline({input, maxNewTokens, timeoutSeconds} = {}) {
         if (this.modelConfig.prefix) {
             input = `${this.modelConfig.prefix} ${input}`;
         }
@@ -313,13 +319,16 @@ export default class TransformersBackend extends BaseBackend {
         if (result?.trim() === "") {
             throw new Error(i18n.text.backend?.transformers?.noTextOutput);
         } else if (!result) {
-            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
+            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
         }
 
-        return result?.trim() || "";
+        return {
+            text:       result?.trim() || "",
+            stopReason: STOP_REASON.FINISHED,
+        };
     }
 
-    async runTranslationPipeline({input, sourceLanguage, targetLanguage} = {}) {
+    async runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds} = {}) {
         let output = await this.#model(input, {
             src_lang: sourceLanguage,
             tgt_lang: targetLanguage,
@@ -330,14 +339,18 @@ export default class TransformersBackend extends BaseBackend {
         if (result?.trim() === "") {
             throw new Error(i18n.text.backend?.transformers?.noTextOutput);
         } else if (!result) {
-            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
+            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
         }
 
-        return result?.trim() || "";
+        return {
+            text:       result?.trim() || "",
+            stopReason: STOP_REASON.FINISHED,
+        };
     }
 
     async runTextGenerationPipeline({question, context, tokenCallback, textCallback,
-                                     maxNewTokens, maxLength, doSample, temperature, repetitionPenalty
+                                     maxLength, doSample, temperature, repetitionPenalty,
+                                     maxNewTokens, timeoutSeconds,
                                     } = {}) {
         
         if (this.#running) {
@@ -412,10 +425,13 @@ export default class TransformersBackend extends BaseBackend {
             if (result?.trim() === "") {
                 throw new Error(i18n.text.backend?.transformers?.noTextOutput);
             } else if (!result) {
-                throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("{output}", JSON.stringify(output, null, 4)));
+                throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
             }
 
-            return result?.trim() || "";
+            return {
+                text:       result?.trim() || "",
+                stopReason: STOP_REASON.FINISHED,
+            };
         } finally {
             this.#running = false;
         }

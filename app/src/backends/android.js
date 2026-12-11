@@ -90,23 +90,26 @@ export default class AndroidBackend extends BaseBackend {
         return embedding;
     }
 
-    async runQuestionAnsweringPipeline({question, context} = {}) {
+    // TODO: Implement timeoutSeconds, result = {text: "", stopReaseon: ""}
+    
+    async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
         const {text} = await nativeInference.runQuestionAnsweringPipeline({question, context});
         return text;
     }
 
-    async runSummaryPipeline({input, maxNewTokens} = {}) {
+    async runSummaryPipeline({input, maxNewTokens, timeoutSeconds} = {}) {
         const {text} = await nativeInference.runSummaryPipeline({input, maxNewTokens});
         return text;
     }
 
-    async runTranslationPipeline({input, sourceLanguage, targetLanguage} = {}) {
+    async runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds} = {}) {
         const {text} = await nativeInference.runTranslationPipeline({input, sourceLanguage, targetLanguage});
         return text;
     }
 
     async runTextGenerationPipeline({question, context, tokenCallback, textCallback,
-                                     maxNewTokens, maxLength, doSample, temperature, repetitionPenalty
+                                     maxLength, doSample, temperature, repetitionPenalty,
+                                     maxNewTokens, timeoutSeconds,
                                     } = {}) {
         if (this.#generationRequestId !== null) {
             throw new Error(i18n.text.backend?.android?.alreadyRunning);

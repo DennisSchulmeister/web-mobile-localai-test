@@ -14,10 +14,10 @@ be automatically created on the server before starting the app.
 -->
 
 <script>
-    import {onMount}      from "svelte";
-    import {testRunState} from "../../../state/TestRunState.svelte.js";
-    import i18n           from "../../../state/i18n.svelte.js";
-    import IconText       from "../../basic/IconText.svelte";
+    import {onMount}    from "svelte";
+    import testRunState from "../../../state/TestRunState.svelte.js";
+    import i18n         from "../../../state/i18n.svelte.js";
+    import IconText     from "../../basic/IconText.svelte";
 
     let {
         OPTIONS,

@@ -24,8 +24,10 @@ AI use case: question answering.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./QuestionAnsweringPage.svelte.js";
 
+    import {STOP_REASON}   from "../../../const.js";
+
     let md = new MarkdownIt();
-    let htmlAnswer = $derived(md.render(pageState.answer));
+    let htmlResult = $derived(md.render(pageState.result?.text || ""));
 
     $effect(() => {
         navigationState.pageTitle = i18n.text.textPage?.qa?.pageTitle;
@@ -44,6 +46,12 @@ AI use case: question answering.
 <Section>
     <!-- svelte-ignore a11y_no_redundant_roles -->
     <form onsubmit={onExecuteClicked}>
+        <fieldset>
+            <label>
+                {i18n.text.textPage?.qa?.timeout}
+                <input type="number" step="1" bind:value={pageState.timeoutSeconds} disabled={pageState.disabled}/>
+            </label>
+        </fieldset>
         <fieldset role="group">
             <input
                 placeholder = {i18n.text.textPage?.qa?.placeholder}
@@ -63,13 +71,17 @@ AI use case: question answering.
     <Section line={true}>
         <Loading text={i18n.text.textPage?.qa?.working}/>
     </Section>
-{:else if pageState.answer}
+{:else if pageState.result?.text}
     <Section line={true}>
-        {@html htmlAnswer}
+        {@html htmlResult}
     </Section>
 {/if}
 
 <Section line={false}>
+    {#if pageState.result?.stopReason && pageState.result.stopReason !== STOP_REASON.FINISHED}
+        <IconText type="warning" text={i18n.text?.stopReason[pageState.result.stopReason] || pageState.result.stopReason}/>
+    {/if}
+
     {#if pageState.errorMessage}
         <IconText type="error" text={pageState.errorMessage}/>
     {/if}
