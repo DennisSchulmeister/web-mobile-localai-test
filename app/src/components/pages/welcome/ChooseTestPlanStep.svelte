@@ -14,17 +14,17 @@ for manual testing. In either case the next step will be the start test run step
 -->
 
 <script>
-    import MarkdownIt from 'markdown-it'
+    import MarkdownIt  from 'markdown-it'
 
-    import {onMount}  from "svelte";
-    import testRunAPI from "../../../api/TestRun.svelte.js";
-    import i18n       from "../../../state/i18n.svelte.js";
-    import IconText   from "../../basic/IconText.svelte";
+    import {onMount}   from "svelte";
+    import i18n        from "../../../state/i18n.svelte.js";
+    import {TEST_TYPE} from "../../../state/TestRunState.svelte.js";
+    import IconText    from "../../basic/IconText.svelte";
 
     let {
         OPTIONS,
-        testPlanId      = $bindable(),
         testType        = $bindable(),
+        testPlanId      = $bindable(),
         currentStep     = $bindable(),
         remarks         = $bindable(),
         saveBackendInfo = $bindable(),
@@ -43,10 +43,10 @@ for manual testing. In either case the next step will be the start test run step
         let result = [];
 
         switch (testType) {
-            case OPTIONS.TEST_TYPE_RUN_TEST_PLAN:
+            case TEST_TYPE.RUN_TEST_PLAN:
                 result = testPlans;
                 break;
-            case OPTIONS.TEST_TYPE_RESUME_TEST_PLAN:
+            case TEST_TYPE.RESUME_TEST_PLAN:
                 for (let testStatus_ of testStatuses.filter(e => e.status !== "FINISHED") || []) {
                     let testPlan_ = testPlans.find(e => e.id === testStatus_.testplan);
                     if (testPlan_) result.push(testPlan_);
@@ -63,10 +63,10 @@ for manual testing. In either case the next step will be the start test run step
      */
     $effect(() => {
         switch (testType) {
-            case OPTIONS.TEST_TYPE_RUN_TEST_PLAN:
+            case TEST_TYPE.RUN_TEST_PLAN:
                 testPlanId = testPlanChoices[0]?.id || null;
                 break;
-            case OPTIONS.TEST_TYPE_RESUME_TEST_PLAN:
+            case TEST_TYPE.RESUME_TEST_PLAN:
                 testPlanId = testStatuses.find(e => e.status !== "FINISHED")?.testplan || null;
                 break;
             default:
@@ -100,7 +100,7 @@ for manual testing. In either case the next step will be the start test run step
         if (!testStatus) return;
 
         let timestamp   = new Date(testStatus.timestamp);
-        let currentStep = await testRunAPI.getTestStep(testStatus.current_step);
+        let currentStep = await testRunState.getTestStep(testStatus.current_step);
 
         statusText.status      = i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status;
         statusText.currentStep = currentStep?._parameters_str || null;
@@ -128,8 +128,8 @@ for manual testing. In either case the next step will be the start test run step
     onMount(async () => {
         try {
             // Fetch test plans and their execution status
-            testPlans    = await testRunAPI.getAvailableTestPlans();
-            testStatuses = await testRunAPI.getTestStatus();
+            testPlans    = await testRunState.getAvailableTestPlans();
+            testStatuses = await testRunState.getTestStatus();
 
             testPlans = testPlans.sort((a, b) => {
                 if (a.name === b.name) return 0;
@@ -152,14 +152,14 @@ for manual testing. In either case the next step will be the start test run step
                 return;
             }
     
-            testTypes.push(OPTIONS.TEST_TYPE_MANUAL_TESTING);
-            testTypes.push(OPTIONS.TEST_TYPE_RUN_TEST_PLAN);
+            testTypes.push(TEST_TYPE.MANUAL_TESTING);
+            testTypes.push(TEST_TYPE.RUN_TEST_PLAN);
     
             if (testStatuses.some(e => e.status !== "FINISHED")) {
-                testTypes.push(OPTIONS.TEST_TYPE_RESUME_TEST_PLAN);
-                testType = OPTIONS.TEST_TYPE_RESUME_TEST_PLAN;
+                testTypes.push(TEST_TYPE.RESUME_TEST_PLAN);
+                testType = TEST_TYPE.RESUME_TEST_PLAN;
             } else {
-                testType = OPTIONS.TEST_TYPE_RUN_TEST_PLAN;
+                testType = TEST_TYPE.RUN_TEST_PLAN;
             }
         } catch (error) {
             console.error(error);
@@ -174,7 +174,7 @@ for manual testing. In either case the next step will be the start test run step
         event.preventDefault();
         errorMessage = "";
 
-        if (!testType || (testType !== OPTIONS.TEST_TYPE_MANUAL_TESTING && !testPlanId)) {
+        if (!testType || (testType !== TEST_TYPE.MANUAL_TESTING && !testPlanId)) {
             errorMessage = i18n.text.welcomePage?.obligatory;
             return;
         }
@@ -196,12 +196,12 @@ for manual testing. In either case the next step will be the start test run step
         <fieldset>
             <legend class="obligatory">{i18n.text.welcomePage?.chooseTestPlan.chooseTestType}</legend>
 
-            {#if testTypes.includes(OPTIONS.TEST_TYPE_RESUME_TEST_PLAN)}
+            {#if testTypes.includes(TEST_TYPE.RESUME_TEST_PLAN)}
                 <label>
                     <input
                         type       = "radio"
                         name       = "testType"
-                        value      = {OPTIONS.TEST_TYPE_RESUME_TEST_PLAN}
+                        value      = {TEST_TYPE.RESUME_TEST_PLAN}
                         bind:group = {testType}
                     />
                     
@@ -209,12 +209,12 @@ for manual testing. In either case the next step will be the start test run step
                 </label>
             {/if}
 
-            {#if testTypes.includes(OPTIONS.TEST_TYPE_RUN_TEST_PLAN)}
+            {#if testTypes.includes(TEST_TYPE.RUN_TEST_PLAN)}
                 <label>
                     <input
                         type       = "radio"
                         name       = "testType"
-                        value      = {OPTIONS.TEST_TYPE_RUN_TEST_PLAN}
+                        value      = {TEST_TYPE.RUN_TEST_PLAN}
                         bind:group = {testType}
                     />
 
@@ -222,12 +222,12 @@ for manual testing. In either case the next step will be the start test run step
                 </label>
             {/if}
 
-            {#if testTypes.includes(OPTIONS.TEST_TYPE_MANUAL_TESTING)}
+            {#if testTypes.includes(TEST_TYPE.MANUAL_TESTING)}
                 <label>
                     <input
                         type       = "radio"
                         name       = "testType"
-                        value      = {OPTIONS.TEST_TYPE_MANUAL_TESTING}
+                        value      = {TEST_TYPE.MANUAL_TESTING}
                         bind:group = {testType}
                     />
                     

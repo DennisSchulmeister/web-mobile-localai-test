@@ -14,9 +14,9 @@ is established and the welcome page will go to the choose test plan step.
 -->
 
 <script>
-    import testRunAPI from "../../../api/TestRun.svelte.js";
-    import i18n       from "../../../state/i18n.svelte.js";
-    import IconText   from "../../basic/IconText.svelte";
+    import i18n           from "../../../state/i18n.svelte.js";
+    import {testRunState} from "../../../state/TestRunState.svelte.js";
+    import IconText       from "../../basic/IconText.svelte";
 
     let {
         OPTIONS,
@@ -30,14 +30,16 @@ is established and the welcome page will go to the choose test plan step.
         event.preventDefault();
         errorMessage = "";
 
-        if (!accessCode.trim()) {
-            testRunAPI.disconnect();
+        accessCode = accessCode.trim();
+
+        if (!accessCode) {
+            testRunState.reset();
             location.href = OPTIONS.START_APPLICATION_URL;
             return;
         }
         
         try {
-            await testRunAPI.connect(accessCode);
+            await testRunState.init(accessCode);
             currentStep = OPTIONS.STEP_CHOOSE_TEST_PLAN;
         } catch (error) {
             console.error(error);

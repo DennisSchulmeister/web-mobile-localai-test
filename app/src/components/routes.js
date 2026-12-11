@@ -7,9 +7,19 @@
  */
 
 import {wrap} from "svelte-spa-router/wrap";
+import eventEmitter from "../utils/EventEmitter.js";
 
 const routes = new Map();
 export default routes;
+
+// Record navigation events
+window.addEventListener("hashchange", async () => {
+    await eventEmitter.emit("testEvent", {
+        event: "page_navigation",
+        errors: [],
+        data:   {page_url: location.hash},
+    });
+});
 
 // Welcome page
 routes.set("/", wrap({

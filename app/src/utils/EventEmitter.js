@@ -12,14 +12,20 @@
  * no other event handler will be called until the handler's promise resolves, making `emit()`
  * itself async. This gives stricter guarantees over the sequencing of the event handlers, which
  * will **always** be executed in the order of registration.
+ * 
+ * **NOTE:** The events raised here are not to be confused with the test events to be logged
+ * on the server. This class is rather a generic implementation of the GoF observer pattern
+ * used to decouple parts of the application, even though it IS used to manage test events.
  */
-export class AsyncEventEmitter {
+class AsyncEventEmitter {
     /**
      * Subscriptions by event name. Key is the event name, value an array of objects with the
      * following properties:
      * 
-     * - `callback`: Callback function, receiving an event object as first parameter
+     * - `callback`: Callback function
      * - `once`: Boolean to indicate a one-time subscription
+     * 
+     * The callback receives two parameters with the event name and data.
      */
     #subscriptions = {};
 
@@ -28,8 +34,9 @@ export class AsyncEventEmitter {
      * if you need to be sure that all event handlers have finished execution.
      *
      * @param {string} event Event name
+     * @param {any} data Event data
      */
-    async emit(event) {
+    async emit(event, data) {
         if (!event in this.#subscriptions) return;
 
         let remaining = [];
@@ -42,7 +49,7 @@ export class AsyncEventEmitter {
                 remaining.push(subscription);
             }
 
-            await subscription.callback();
+            await subscription.callback(event, data);
         }
 
         this.#subscriptions[event] = remaining;
@@ -89,3 +96,5 @@ export class AsyncEventEmitter {
         this.#subscriptions[event] = this.#subscriptions[event].filter(e => e.callback !== callback);
     }
 }
+
+export default new AsyncEventEmitter();

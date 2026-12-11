@@ -6,8 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import testRunAPI       from "../api/TestRun.svelte.js";
 import backends         from "../backends/index.js";
+import eventEmitter     from "../utils/EventEmitter.js";
 import {formatDuration} from "../utils/formatter.js";
 
 /**
@@ -107,7 +107,7 @@ class ModelState {
      * @param {string} device Execution environment
      */
     async loadModel({task, modelId, backendId, dtype, device} = {}) {
-        let rethrow  = null;
+        let errors   = [];
         let loadtime = new Date();
 
         try {
@@ -132,24 +132,26 @@ class ModelState {
         } catch (error) {
             this.loadedModel.status  = "error";
             this.loadedModel.message = error.message || error.toString();
-            rethrow = error;
+            errors.push(error);
         }
 
         loadtime = new Date() - loadtime;
 
-        this.loadedModel.event = await testRunAPI.saveEvent("load_model", {
-            status:    rethrow ? "ERROR" : "SUCCESS",
-            pipeline:  task,
-            engine_id: this.loadedModel.backend.id,
-            model_id:  modelId,
-            dtype:     dtype,
-            device:    device,
-            loadtime:  formatDuration(loadtime),
+        await eventEmitter.emit("testEvent", {
+            event:  "load_model",
+            errors: errors,
+            data: {
+                pipeline:  task,
+                engine_id: this.loadedModel.backend.id,
+                model_id:  modelId,
+                dtype:     dtype,
+                device:    device,
+                loadtime:  formatDuration(loadtime),
+            },
         });
 
-        if (rethrow) {
-            await testRunAPI.saveEventException(this.loadedModel.event.id, rethrow);
-            throw rethrow;
+        if (errors.length > 0) {
+            throw errors[0];
         }
     }
 }

@@ -12,8 +12,8 @@ Top navigation bar
 -->
 
 <script>
-    import testRunAPI      from "../../api/TestRun.svelte.js";
     import navigationState from "../../state/NavigationState.svelte.js"
+    import {testRunState}  from "../../state/TestRunState.svelte.js";
 
     function onBackClicked(event) {
         event.preventDefault();
@@ -34,11 +34,11 @@ Top navigation bar
         </h1>
     </div>
 
-    {#if testRunAPI.accessCode}
+    {#if testRunState.accessCode}
         <label>
-            <input type="checkbox" role="switch" bind:checked={testRunAPI.recording}/>
-            <span class="recording bi-record-fill" class:active={testRunAPI.recording} class:inactive={!testRunAPI.recording}></span>
-            {testRunAPI.accessCode}
+            <input type="checkbox" role="switch" bind:checked={testRunState.recording}/>
+            <span class="recording bi-record-fill" class:active={testRunState.recording} class:inactive={!testRunState.recording}></span>
+            {testRunState.accessCode}
         </label>
     {/if}
 </div>

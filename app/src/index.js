@@ -15,7 +15,6 @@ window.ALLOW_REMOTE_MODELS = Capacitor.isNativePlatform();
 import {mount}           from "svelte";
 import {Capacitor}       from "@capacitor/core";
 
-import testRunAPI        from "./api/TestRun.svelte.js";
 import ApplicationFrame  from "./components/app-frame/ApplicationFrame.svelte";
 import modelState        from "./state/ModelState.svelte.js";
 import textPageState     from "./state/TextPageState.svelte.js";
@@ -32,11 +31,3 @@ document.documentElement.classList.toggle("native-app", Capacitor.isNativePlatfo
 
 // Mount the application frame to show the UI
 mount(ApplicationFrame, {target: document.body});
-
-// Record navigation events
-window.addEventListener("hashchange", async () => {
-    await testRunAPI.saveEvent("page_navigation", {
-        status:   "SUCCESS",
-        page_url: location.hash,
-    });
-});

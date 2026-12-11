@@ -6,39 +6,23 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import backends                from "../backends/index.js";
 import i18n                    from "../state/i18n.svelte.js";
-import { getLocalStorageItem } from "../utils/local-storage.js";
-import { setLocalStorageItem } from "../utils/local-storage.js";
+import { getLocalStorageItem } from "../utils/LocalStorage.js";
+import { setLocalStorageItem } from "../utils/LocalStorage.js";
 
 /**
  * Communication with the Django server API to record test events.
  */
-class TestRunAPI {
+export default class TestClient {
     /**
-     * Access code used for recording test events. Can be bound to a UI widget
-     * to display the currently used access code, but should not be changes by
-     * the widget.
+     * Access code used for recording test events.
      */
     accessCode = $state(getLocalStorageItem("access_code"));
-
-    /**
-     * Recording enabled/disabled. No data will be sent to the server, when this
-     * flag is set to `false`. To this end, the flag can be directly bound to a
-     * UI widget. However, the widget should not be shown when the access code
-     * is empty, as this flag will have to effect then.
-     */
-    recording = $state(getLocalStorageItem("recording") ? true : false);
 
     /**
      * URL prefix for the backend API.
      */
     #apiUrl = $state(getLocalStorageItem("apiUrl"));
-
-    /**
-     * ID of the current test run.
-     */
-    #testRunId = $state(parseInt(getLocalStorageItem("testRunId", "0")));
 
     /**
      * Persist state in the browser's local storage.
@@ -47,20 +31,17 @@ class TestRunAPI {
         $effect.root(() => {
             $effect(() => {
                 setLocalStorageItem("access_code", this.accessCode);
-                setLocalStorageItem("recording", this.recording ? "true" : "");
                 setLocalStorageItem("apiUrl", this.#apiUrl);
-                setLocalStorageItem("testRunId", this.#testRunId);
             });
         });
     }
 
     /**
      * Read-only flag to determine if event recording is enabled. For this to be
-     * true, a valid access code must have been set and the recording flag must
-     * be set to `true`.
+     * true, a valid access code must have been set.
      */
-    get enabled() {
-        return (this.accessCode ? true : false) && (this.recording ? true : false);
+    get #enabled() {
+        return this.accessCode ? true : false;
     }
 
     /**
@@ -68,13 +49,16 @@ class TestRunAPI {
      * and HTTP headers, e.g. for the access code, are set. The access code is taken
      * from `this.accessCode` but can be overridden with the `accessCode` parameter.
      * 
+     * This is used internally by the other methods, but can also be used to make
+     * server calls for which no direct method exists.
+     * 
      * @param {string} method Request method
      * @param {string} url URL suffix, e.g. "testlogs/test_runs"
      * @param {any} body Request body data (optional, will be JSON serialized)
      * @param {string} accessCode Access code (optional)
      * @returns Response from the raw `fetch()` call
      */
-    async #fetch(method, url, body, accessCode) {
+    async fetch(method, url, body, accessCode) {
         let options = {
             method:  method.toUpperCase(),
             headers: {},
@@ -98,7 +82,7 @@ class TestRunAPI {
      * called before all other methods. The access code will be remembered
      * internally to authenticate all subsequent webservice calls.
      * 
-     * @param {string} accessCode Access Code
+     * @param {string} accessCode Access code
      * @throws On connection error or invalid access code
      */
     async connect(accessCode) {
@@ -110,7 +94,7 @@ class TestRunAPI {
         }
 
         this.#apiUrl = await (await fetch(urlFile)).text();
-        let response = await this.#fetch("GET", "auth/access_codes/", null, accessCode);
+        let response = await this.fetch("GET", "auth/access_codes/", null, accessCode);
 
         if (response.status !== 200) {
             throw new Error(i18n.text.api?.testRun?.invalidAccessCode);
@@ -120,7 +104,6 @@ class TestRunAPI {
         
         // Confirm connection
         this.accessCode = accessCode;
-        this.recording  = true;
     }
 
     /**
@@ -128,48 +111,26 @@ class TestRunAPI {
      */
     disconnect() {
         this.accessCode = "";
-        this.recording  = false;
     }
 
     /**
-     * Get the last saved start test run event for the current access code. This
-     * can be used to pre-fill the device information for the next test run.
-     * 
-     * @returns Last test run or `null`
-     */
-    async getPreviousTestRun() {
-        let response = await this.#fetch("GET", "testlogs/test_runs/last/");
-
-        if (response.headers.get("content-type")?.includes("json")) {
-            return await response.json();
-        } else {
-            return null;
-        }
-    }
-
-    /**
-     * Start a new test run for which the following events will be recorded.
+     * Save a new test run for which the events can be recorded.
      * The access code will be automatically inserted into the test run data.
      * 
      * @param {object} data Test run data
      * @returns Saved test run
      */
-    async startTestRun(data) {
+    async saveTestRun(data) {
         if (!data) data = {};
         data.access_code = this.accessCode;
 
-        let response = await this.#fetch("POST", "testlogs/test_runs/", data);
+        let response = await this.fetch("POST", "testlogs/test_runs/", data);
 
         if (response.status < 200 || response.status > 299) {
             throw new Error(`${i18n.text.api?.testRun?.saveFailed}`.replaceAll("$STATUS$", response.status.toString()));
         }
 
-        let savedTestRun = await response.json();
-        this.#testRunId = savedTestRun.id;
-
-        await this.saveEvent("start_test_run", {status: "SUCCESS"});
-
-        return savedTestRun;
+        return response.json();
     }
 
     /**
@@ -182,12 +143,9 @@ class TestRunAPI {
      * @returns {object} Saved event data
      */
     async saveEvent(event, data) {
-        if (!this.enabled) return;
+        if (!this.#enabled) return;
 
-        if (!data) data = {};
-        data.testrun = this.#testRunId;
-
-        let response = await this.#fetch("POST", `testlogs/${encodeURI(event)}_events/`, data);
+        let response = await this.fetch("POST", `testlogs/${encodeURI(event)}_events/`, data);
 
         if (response.status < 200 || response.status > 299) {
             throw new Error(`${i18n.text.api?.testRun?.saveFailed}`.replaceAll("$STATUS$", response.status.toString()));
@@ -197,7 +155,7 @@ class TestRunAPI {
     }
 
     /**
-     * Attach a catched exception to a previously saved event. Like `saveEvent()` has
+     * Attach a caught exception to a previously saved event. Like `saveEvent()` has
      * no effect, when no access code is given or recording is disabled.
      * 
      * @param {number} eventId Event ID
@@ -205,9 +163,9 @@ class TestRunAPI {
      * @returns {object} Saved exception data
      */
     async saveEventException(eventId, error) {
-        if (!this.enabled) return;
+        if (!this.#enabled) return;
 
-        let response = await this.#fetch("POST", "testlogs/event_exceptions/", {
+        let response = await this.fetch("POST", "testlogs/event_exceptions/", {
             event:   eventId,
             name:    error.name,
             message: error.message,
@@ -219,71 +177,6 @@ class TestRunAPI {
         }
 
         return await response.json();
-    }
-
-    /**
-     * Get all test plans available for automated tests. This includes all test plans that
-     * can be directly started (where the `protected` flag is not set) and that target none
-     * or at least one of the available inference backends.
-     * 
-     * @returns {array} List of test plan objects
-     */
-    async getAvailableTestPlans() {
-        let result    = [];
-        let testplans = await (await this.#fetch("GET", "testplans/test_plans/?protect=false")).json();
-
-        for (let testplan of testplans || []) {
-            let engineIds = testplan.engine_ids?.split(",");
-            let found     = engineIds.length < 1;
-
-            outer: for (let engineId of engineIds) {
-                engineId = engineId.trim();
-
-                for (let backend of backends) {
-                    found = backend.id === engineId;
-                    if (found) break outer;
-                }
-            }
-
-            if (found) result.push(testplan);
-        }
-
-        return result;
-    }
-
-    /**
-     * Get the test steps of the given test plan. Unlike `getAvailableTestPlans()` this method
-     * works with all test plans, because a test plan may include protected test plans with
-     * additional steps. But included test plans are not automatically resolved and need to be
-     * resolved by the caller when needed.
-     * 
-     * @param {number} testPlanId Test Plan ID
-     * @returns {array} List of test step objects
-     */
-    async getTestSteps(testPlanId) {
-        if (!testPlanId) return [];
-        return (await this.#fetch("GET", `testplans/test_steps/testplan=${encodeURI(testPlanId)}`)).json();
-    }
-
-    /**
-     * Return details for a single test step.
-     * 
-     * @param {number} testStepId Test Step Id
-     * @returns {object} Test step details
-     */
-    async getTestStep(testStepId) {
-        return (await this.#fetch("GET", `testplans/test_steps/${encodeURI(testStepId)}/`)).json();
-    }
-
-    /**
-     * Get the status of all test plans that have been started with the current access code.
-     * Returns an empty list if no access code has been set.
-     * 
-     * @returns {array} List of test plan status objects
-     */
-    async getTestStatus() {
-        if (!this.accessCode) return [];
-        return (await this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}`)).json();
     }
 
     /**
@@ -317,18 +210,16 @@ class TestRunAPI {
     async saveTestStatus(status) {
         if (!this.accessCode) return {};
 
-        let response = await this.#fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
+        let response = await this.fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
         let existing = await response.json()[0];
         let now      = new Date().toISOString();
 
         if (existing) {
-            response = this.#fetch("PUT", `testplans/test_statuses/${encodeURI(existing.id)}/`, {...existing, ...status, timestamp: now});
+            response = this.fetch("PUT", `testplans/test_statuses/${encodeURI(existing.id)}/`, {...existing, ...status, timestamp: now});
         } else {
-            response = this.#fetch("POST", "testplans/test_statuses/", {...status, timestamp: now});
+            response = this.fetch("POST", "testplans/test_statuses/", {...status, timestamp: now});
         }
 
         return await response.json();
     }
 }
-
-export default new TestRunAPI();

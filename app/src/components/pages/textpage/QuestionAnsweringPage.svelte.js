@@ -6,13 +6,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import testRunAPI       from "../../../api/TestRun.svelte.js";
 import modelState       from "../../../state/ModelState.svelte";
 import StopWatchState   from "../../../state/StopWatchState.svelte.js";
 import textPageState    from "../../../state/TextPageState.svelte.js";
 import i18n             from "../../../state/i18n.svelte.js";
-import {formatDuration} from "../../../utils/formatter.js";
 
+import {formatDuration} from "../../../utils/formatter.js";
+import eventEmitter     from "../../../utils/EventEmitter.js";
 /**
  * Persistent state for the "Question Answering" page so it is not lost during navigation.
  */
@@ -29,7 +29,7 @@ class QuestionAnsweringPageState {
      * Answer the entered question.
      */
     async execute() {
-        let rethrow;
+        let errors = [];
 
         try {
             if (!this.question) return;
@@ -55,23 +55,25 @@ class QuestionAnsweringPageState {
             this.working      = false;
 
             this.stopWatchState.stop();
-            rethrow = error;
+            errors.push(error);
         }
 
         // Log run pipeline event
-        let event = await testRunAPI.saveEvent("run_pipeline", {
-            status:    rethrow ? "ERROR" : "SUCCESS",
-            page_file: textPageState.currentPage.file,
-            model:     modelState.loadedModel.event?.id || 0,
-            query:     this.question,
-            context:   textPageState.currentPage.simplified,
-            result:    this.answer,
-            runtime:   formatDuration(this.stopWatchState.measurements[0].runtime),
+        await eventEmitter.emit("testEvent", {
+            event:  "run_pipeline",
+            errors: errors,
+            data: {
+                page_file: textPageState.currentPage.file,
+                model:     modelState.loadedModel.event?.id || 0,
+                query:     this.question,
+                context:   textPageState.currentPage.simplified,
+                result:    this.answer,
+                runtime:   formatDuration(this.stopWatchState.measurements[0].runtime),
+            },
         });
 
-        if (rethrow) {
-            await testRunAPI.saveEventException(event.id, rethrow);
-            throw rethrow;
+        if (errors.length > 0) {
+            throw errors[0];
         }
     }
 }

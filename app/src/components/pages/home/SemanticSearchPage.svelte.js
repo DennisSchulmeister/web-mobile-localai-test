@@ -13,9 +13,9 @@ import StopWatchState    from "../../../state/StopWatchState.svelte.js";
 import textPageState     from "../../../state/TextPageState.svelte.js";
 import i18n              from "../../../state/i18n.svelte.js";
 
-import testRunAPI        from "../../../api/TestRun.svelte.js";
 import {formatDuration}  from "../../../utils/formatter.js";
 import {randomId}        from "../../../utils/id.js";
+import eventEmitter      from "../../../utils/EventEmitter.js";
 import {decodeEmbedding} from "../../../../shared/embedding.js";
 
 /**
@@ -40,7 +40,7 @@ class SemanticSearchPageState {
      * Run semantic search.
      */
     async executeSearch() {
-        let rethrow;
+        let errors = [];
         let searchResults = [];
 
         try {
@@ -153,7 +153,7 @@ class SemanticSearchPageState {
             this.working      = false;
 
             this.stopWatchState.stop();
-            rethrow = error;
+            errors.push(error);
         }
 
         // Log semantic search event
@@ -189,23 +189,25 @@ class SemanticSearchPageState {
         }
 
         // Log semantic search event
-        let event = await testRunAPI.saveEvent("semantic_search", {
-            status:             rethrow ? "ERROR" : "SUCCESS",
-            model:              modelState.loadedModel.event?.id || 0,
-            query:              this.query,
-            include_keywords:   true,
-            include_sentences:  this.searchAll,
-            compare_embeddings: true,
-            compare_strings:    this.matchText,
-            results:            results,
-            download:           measurements.download,
-            embedding:          measurements.embedding,
-            search:             measurements.search,
+        await eventEmitter.emit("testEvent", {
+            event:  "semantic_search",
+            errors: errors,
+            data: {
+                model:              modelState.loadedModel.event?.id || 0,
+                query:              this.query,
+                include_keywords:   true,
+                include_sentences:  this.searchAll,
+                compare_embeddings: true,
+                compare_strings:    this.matchText,
+                results:            results,
+                download:           measurements.download,
+                embedding:          measurements.embedding,
+                search:             measurements.search,
+            },
         });
 
-        if (rethrow) {
-            await testRunAPI.saveEventException(event.id, rethrow);
-            throw rethrow;
+        if (errors.length > 0) {
+            throw errors[0];
         }
     }
 }

@@ -14,10 +14,10 @@ recording options.
 
 <script>
     import {onMount}            from "svelte";
-    import testRunAPI           from "../../api/TestRun.svelte.js";
-    import navigationState      from "../../state/NavigationState.svelte.js";
     import i18n                 from "../../state/i18n.svelte.js";
-
+    import navigationState      from "../../state/NavigationState.svelte.js";
+    import {testRunState}       from "../../state/TestRunState.svelte.js";
+    
     import VerifyAccessCodeStep from "./welcome/VerifyAccessCodeStep.svelte";
     import ChooseTestPlanStep   from "./welcome/ChooseTestPlanStep.svelte";
     import CreateTestRunStep    from "./welcome/CreateTestRunStep.svelte";
@@ -29,24 +29,21 @@ recording options.
         navigationState.currentSubPage = "";
         navigationState.subPages       = [];
 
-        await testRunAPI.saveEvent("stop_test_run", {status: "SUCCESS"});
+        await testRunState.stopTestRun();
     });
 
     const OPTIONS = {
-        STEP_VERIFY_ACCESS_CODE:    1,
-        STEP_CHOOSE_TEST_PLAN:      2,
-        STEP_CREATE_TEST_RUN:       3,
-        TEST_TYPE_MANUAL_TESTING:   1,
-        TEST_TYPE_RESUME_TEST_PLAN: 2,
-        TEST_TYPE_RUN_TEST_PLAN:    3,
-        START_APPLICATION_URL:      "#/index",
+        STEP_VERIFY_ACCESS_CODE: "STEP_VERIFY_ACCESS_CODE",
+        STEP_CHOOSE_TEST_PLAN:   "STEP_CHOOSE_TEST_PLAN",
+        STEP_CREATE_TEST_RUN:    "STEP_CREATE_TEST_RUN",
+        START_APPLICATION_URL:   "#/index",
     };
 
-    let currentStep = $state(OPTIONS.STEP_VERIFY_ACCESS_CODE);
-    let accessCode  = $state("");
-    let testPlanId  = $state(0);
-    let testType    = $state(0);
-    let remarks     = $state(null);
+    let currentStep     = $state(OPTIONS.STEP_VERIFY_ACCESS_CODE);
+    let accessCode      = $state("");
+    let testType        = $state("");
+    let testPlanId      = $state(0);
+    let remarks         = $state(null);
     let saveBackendInfo = $state(null);
 </script>
 
@@ -62,8 +59,8 @@ recording options.
     {:else if currentStep === OPTIONS.STEP_CHOOSE_TEST_PLAN}
         <ChooseTestPlanStep
             OPTIONS              = {OPTIONS}
-            bind:testPlanId      = {testPlanId}
             bind:testType        = {testType}
+            bind:testPlanId      = {testPlanId}
             bind:currentStep     = {currentStep}
             bind:remarks         = {remarks}
             bind:saveBackendInfo = {saveBackendInfo}
@@ -71,8 +68,8 @@ recording options.
     {:else if currentStep === OPTIONS.STEP_CREATE_TEST_RUN}
         <CreateTestRunStep
             OPTIONS          = {OPTIONS}
-            testPlanId       = {testPlanId}
             testType         = {testType}
+            testPlanId       = {testPlanId}
             bind:currentStep = {currentStep}
             remarks          = {remarks}
             saveBackendInfo  = {saveBackendInfo}

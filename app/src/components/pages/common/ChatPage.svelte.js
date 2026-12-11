@@ -6,14 +6,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import testRunAPI               from "../../../api/TestRun.svelte.js";
 import i18n                     from "../../../state/i18n.svelte.js";
 import modelState               from "../../../state/ModelState.svelte";
 import StopWatchState           from "../../../state/StopWatchState.svelte.js";
 import TextGenerationStatsState from "../../../state/TextGenerationStatsState.svelte.js";
 import textPageState            from "../../../state/TextPageState.svelte.js";
+
 import {randomId}               from "../../../utils/id.js";
 import {formatDuration}         from "../../../utils/formatter.js";
+import eventEmitter             from "../../../utils/EventEmitter.js";
 
 /**
  * Persistent state for the chat so it is not lost during navigation.
@@ -61,13 +62,20 @@ class ChatPageState {
     #startChatEventId         = $derived(this.textPage ? this.#startChatEventIdTextPage : this.#startChatEventIdHome);
 
     /**
+     * Register event listeners.
+     */
+    constructor() {
+        eventEmitter.addListener("testEventSaved", this.onTestEventSaved.bind(this));
+    }
+
+    /**
      * Generate text for the current task.
      */
     async execute() {
+        let errors = [];
         let question;
         let context;
         let response;
-        let rethrow;
 
         try {
             if (this.disabled) return;
@@ -124,7 +132,7 @@ class ChatPageState {
                 response.stats.stop();
             }
             
-            rethrow = error;
+            errors.push(error);
         }
 
         // Log chat message event
@@ -149,25 +157,27 @@ class ChatPageState {
             }
         }
 
-        let event = await testRunAPI.saveEvent("chat_message", {
-            status:            rethrow ? "ERROR" : "SUCCESS",
-            chat:              this.#startChatEventId,
-            model:             modelState.loadedModel.event?.id || 0,
-            user_message:      question,
-            system_prompt:     modelState.loadedModel.backend.getSystemPrompt(),
-            context:           context,
-            max_tokens:        this.maxNewTokens,
-            sampling:          this.doSample,
-            assistant_message: response?.content || "",
-            first_token:       measurements.firstToken,
-            runtime:           measurements.runtime,
-            tokens:            measurements.numberTokens,
-            tokens_per_second: measurements.tokensPerSecond,
+        await eventEmitter.emit("testEvent", {
+            event:  "chat_event",
+            errors: errors,
+            data: {
+                chat:              this.#startChatEventId,
+                model:             modelState.loadedModel.event?.id || 0,
+                user_message:      question,
+                system_prompt:     modelState.loadedModel.backend.getSystemPrompt(),
+                context:           context,
+                max_tokens:        this.maxNewTokens,
+                sampling:          this.doSample,
+                assistant_message: response?.content || "",
+                first_token:       measurements.firstToken,
+                runtime:           measurements.runtime,
+                tokens:            measurements.numberTokens,
+                tokens_per_second: measurements.tokensPerSecond,
+            },
         });
 
-        if (rethrow) {
-            await testRunAPI.saveEventException(event.id, rethrow);
-            throw rethrow;
+        if (errors.length > 0) {
+            throw errors[0];
         }
     }
 
@@ -191,15 +201,29 @@ class ChatPageState {
         this.error.message = "";
 
         // Log start chat event
-        let event = await testRunAPI.saveEvent("start_chat", {
-            status:    "SUCCESS",
-            page_file: textPageState.currentPage?.file || "",
-        });
+        return eventEmitter.emit("testEvent", {
+            event: "start_chat",
+            errors: [],
+            data:   {page_file: this.textPage ? textPageState.currentPage?.file : ""},
+        })
+    }
 
-        if (this.textPage) {
-            this.#startChatEventIdTextPage = event?.id || 0;
+    /**
+     * Remember event Id when a "Start Chat" event was saved.
+     * 
+     * @param {string} eventName Event name
+     * @param {object} eventData Saved test event data
+     */
+    onTestEventSaved(eventName, eventData) {
+        if (eventData.event !== "start_chat") return;
+
+        this.#startChatEventIdTextPage = 0;
+        this.#startChatEventIdHome     = 0;
+
+        if (eventData.data.page_file) {
+            this.#startChatEventIdTextPage = eventData?.data.id || 0;
         } else {
-            this.#startChatEventIdHome = event?.id || 0;
+            this.#startChatEventIdHome = eventData?.data.id || 0;
         }
     }
 }

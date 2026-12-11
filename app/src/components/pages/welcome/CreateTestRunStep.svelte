@@ -14,16 +14,15 @@ be automatically created on the server before starting the app.
 -->
 
 <script>
-    import {onMount}            from "svelte";
-    import testRunAPI           from "../../../api/TestRun.svelte.js";
-    import backends             from "../../../backends/index.js";
-    import i18n                 from "../../../state/i18n.svelte.js";
-    import IconText             from "../../basic/IconText.svelte";
+    import {onMount}      from "svelte";
+    import {testRunState} from "../../../state/TestRunState.svelte.js";
+    import i18n           from "../../../state/i18n.svelte.js";
+    import IconText       from "../../basic/IconText.svelte";
 
     let {
         OPTIONS,
-        testPlanId,
         testType,
+        testPlanId,
         currentStep = $bindable(),
         remarks,
         saveBackendInfo,
@@ -46,7 +45,7 @@ be automatically created on the server before starting the app.
 
     onMount(async () => {
         try {
-            let previousTestRun = await testRunAPI.getPreviousTestRun();
+            let previousTestRun = await testRunState.getPreviousTestRun();
     
             if (previousTestRun) {
                 testRunData.app_type        = previousTestRun.app_type        || "";
@@ -79,43 +78,7 @@ be automatically created on the server before starting the app.
         }
         
         try {
-            // Start new test run
-            await testRunAPI.startTestRun(testRunData);
-
-            if (saveBackendInfo) {
-                for (let backend of backends) {
-                    let lines  = [];
-                    let seqnr  = 0;
-                    let error1 = null;
-
-                    try {
-                        for (let line of await backend.getInformation()) {
-                            lines.push({
-                                seqnr: ++seqnr,
-                                field: line.field,
-                                icon:  line.icon,
-                                label: line.label,
-                                value: line.text,
-                            });
-                        }
-                    } catch (error) {
-                        console.error(error);
-                        errorMessage = error.message || error.toString();
-                        error1 = error;
-                    }
-
-                    let event = await testRunAPI.saveEvent("get_information", {
-                        status:      error1 ? "ERROR" : "SUCCESS",
-                        engine_id:   backend.id,
-                        engine_name: backend.name,
-                        lines:       lines,
-                    });
-
-                    if (error1) await testRunAPI.saveEventException(event.id, error1);
-                }
-            }
-
-            // Setup automated test runner
+            await testRunState.startTestRun({testType, testPlanId, testRunData, saveBackendInfo});
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();
