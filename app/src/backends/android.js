@@ -10,6 +10,7 @@ import {Capacitor}      from "@capacitor/core";
 import {registerPlugin} from "@capacitor/core";
 
 import BaseBackend      from "./base.js";
+import {STOP_REASON}    from "./base.js";
 import i18n             from "../state/i18n.svelte.js";
 
 const nativeInference = registerPlugin("NativeInference");
@@ -91,17 +92,17 @@ export default class AndroidBackend extends BaseBackend {
     }
 
     async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
-        const {text} = await nativeInference.runQuestionAnsweringPipeline({question, context});
+        const {text} = await nativeInference.runQuestionAnsweringPipeline({question, context, timeoutSeconds});
         return text;
     }
 
     async runSummaryPipeline({input, maxNewTokens, timeoutSeconds} = {}) {
-        const {text} = await nativeInference.runSummaryPipeline({input, maxNewTokens});
+        const {text} = await nativeInference.runSummaryPipeline({input, maxNewTokens, timeoutSeconds});
         return text;
     }
 
     async runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds} = {}) {
-        const {text} = await nativeInference.runTranslationPipeline({input, sourceLanguage, targetLanguage});
+        const {text} = await nativeInference.runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds});
         return text;
     }
 
@@ -129,13 +130,13 @@ export default class AndroidBackend extends BaseBackend {
             }
 
             this.#generationStarted = true;
-            const {text} = await nativeInference.runTextGenerationPipeline({
+            const result = await nativeInference.runTextGenerationPipeline({
                 requestId, question, context, maxNewTokens, maxLength,
                 systemPrompt: this.getSystemPrompt(),
-                doSample, temperature, repetitionPenalty,
+                doSample, temperature, repetitionPenalty, timeoutSeconds,
             });
 
-            return text;
+            return result;
         } finally {
             try {
                 if (listener) await listener.remove();
@@ -155,6 +156,9 @@ export default class AndroidBackend extends BaseBackend {
             return;
         }
 
-        await nativeInference.stopTextGeneration({requestId: this.#generationRequestId});
+        await nativeInference.stopTextGeneration({
+            requestId:  this.#generationRequestId,
+            stopReason: reason,
+        });
     }
 }

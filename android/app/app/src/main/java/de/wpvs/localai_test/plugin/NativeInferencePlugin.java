@@ -39,10 +39,17 @@ import de.wpvs.localai_test.inference.generation.TextGenerationPipeline;
  */
 @CapacitorPlugin(name = "NativeInference")
 public class NativeInferencePlugin extends Plugin {
-    private static final String TAG = "NativeInference";
+    private static final String TAG                     = "NativeInference";
+
     private static final String TASK_FEATURE_EXTRACTION = "feature-extraction";
-    private static final String TASK_TEXT_GENERATION = "text-generation";
-    private static final String DEFAULT_DOWNLOAD_DIR = "_generated/models";
+    private static final String TASK_TEXT_GENERATION    = "text-generation";
+
+    private static final String STOP_REASON_FINISHED    = "FINISHED";
+    private static final String STOP_REASON_MANUAL      = "MANUAL";
+    private static final String STOP_REASON_MAX_TOKENS  = "MAX_TOKENS";
+    private static final String STOP_REASON_TIMEOUT     = "TIMEOUT";
+
+    private static final String DEFAULT_DOWNLOAD_DIR    = "_generated/models";
 
     /**
      * Background thread for model loading and inference.
@@ -65,6 +72,7 @@ public class NativeInferencePlugin extends Plugin {
      */
     private volatile String runningRequestId;
     private volatile boolean stopRequested;
+    private volatile String runningStopReason = STOP_REASON_FINISHED;
 
     @Override
     public void load() {
@@ -284,8 +292,10 @@ public class NativeInferencePlugin extends Plugin {
     /**
      * AI inference: answer a question about text.
      *
-     * @param call Capacitor call with {@code question} (String): question and
-     *             {@code context} (String): text context; rejected as unimplemented
+     * @param call Capacitor call with {@code question} (String): question,
+     *             {@code context} (String): text context, and
+     *             {@code timeoutSeconds} (Number): maximum inference time;
+     *             rejected as unimplemented
      */
     @PluginMethod
     public void runQuestionAnsweringPipeline(PluginCall call) {
@@ -295,8 +305,10 @@ public class NativeInferencePlugin extends Plugin {
     /**
      * AI inference: summarize text.
      *
-     * @param call Capacitor call with {@code input} (String): input text and
-     *             {@code maxNewTokens} (Number): maximum number of tokens; rejected as unimplemented
+     * @param call Capacitor call with {@code input} (String): input text,
+     *             {@code maxNewTokens} (Number): maximum number of tokens, and
+     *             {@code timeoutSeconds} (Number): maximum inference time;
+     *             rejected as unimplemented
      */
     @PluginMethod
     public void runSummaryPipeline(PluginCall call) {
@@ -308,7 +320,9 @@ public class NativeInferencePlugin extends Plugin {
      *
      * @param call Capacitor call with {@code input} (String): input text,
      *             {@code sourceLanguage} (String): source language, and
-     *             {@code targetLanguage} (String): target language; rejected as unimplemented
+     *             {@code targetLanguage} (String): target language, and
+     *             {@code timeoutSeconds} (Number): maximum inference time;
+     *             rejected as unimplemented
      */
     @PluginMethod
     public void runTranslationPipeline(PluginCall call) {
@@ -338,14 +352,17 @@ public class NativeInferencePlugin extends Plugin {
      *   <li>{@code doSample} (Boolean): Whether to use sampling</li>
      *   <li>{@code temperature} (Number): Temperature</li>
      *   <li>{@code repetitionPenalty} (Number): Penalty for verbatim repetitions</li>
+     *   <li>{@code timeoutSeconds} (Number): Maximum time to generate</li>
      * </ul>
      *
-     * @param call Capacitor call; receives an object with {@code text} (String):
-     *             generated text, or the text generated so far if cancelled
+     * @param call Capacitor call; receives {@code text} (String) and
+     *             {@code stopReason} (String) with the generated text
+     *             reason why generation stopped
      */
     @PluginMethod
     public void runTextGenerationPipeline(PluginCall call) {
         String requestId = call.getString("requestId", "");
+        Double timeoutSeconds = optNumber(call.getData(), "timeoutSeconds");
 
         TextGenerationPipeline.Request request = new TextGenerationPipeline.Request();
         request.question          = call.getString("question", "");
@@ -363,8 +380,9 @@ public class NativeInferencePlugin extends Plugin {
                 return;
             }
 
-            runningRequestId = requestId;
-            stopRequested    = false;
+            runningRequestId  = requestId;
+            stopRequested     = false;
+            runningStopReason = STOP_REASON_FINISHED;
         }
 
         executor.execute(() -> {
@@ -374,16 +392,41 @@ public class NativeInferencePlugin extends Plugin {
                     return;
                 }
 
+                long startedAt = System.nanoTime();
+                long timeoutNanos = timeoutSeconds == null
+                    ? Long.MAX_VALUE
+                    : (long) Math.min(Math.max(timeoutSeconds, 0.0) * 1_000_000_000.0, Long.MAX_VALUE);
+                int[] generatedTokens = {0};
+
                 String text = textGenerationPipeline.generate(request, (token, piece) -> {
                     JSObject chunk = new JSObject();
                     chunk.put("requestId", requestId);
                     chunk.put("tokens", new JSArray().put(token));
                     chunk.put("text", piece);
                     notifyListeners("generationChunk", chunk);
-                }, () -> stopRequested);
+
+                    generatedTokens[0]++;
+
+                    if (request.maxNewTokens != null && generatedTokens[0] >= request.maxNewTokens && !stopRequested) {
+                        runningStopReason = STOP_REASON_MAX_TOKENS;
+                        stopRequested = true;
+                    }
+                }, () -> {
+                    if (stopRequested) return true;
+
+                    if (System.nanoTime() - startedAt >= timeoutNanos) {
+                        runningStopReason = STOP_REASON_TIMEOUT;
+                        stopRequested     = true;
+
+                        return true;
+                    }
+
+                    return false;
+                });
 
                 JSObject result = new JSObject();
                 result.put("text", text);
+                result.put("stopReason", runningStopReason);
                 call.resolve(result);
             } catch (Throwable throwable) {
                 Log.e(TAG, "Error during text generation.", throwable);
@@ -392,6 +435,7 @@ public class NativeInferencePlugin extends Plugin {
                 synchronized (this) {
                     runningRequestId = null;
                     stopRequested    = false;
+                    runningStopReason = STOP_REASON_FINISHED;
                 }
             }
         });
@@ -402,14 +446,17 @@ public class NativeInferencePlugin extends Plugin {
      * after the current token with the text generated so far.
      *
      * @param call Capacitor call with {@code requestId} (String): ID of the running
-     *             generation; resolves immediately without a result
+     *             generation and {@code stopReason} (String); resolves immediately
+     *             without a result
      */
     @PluginMethod
     public void stopTextGeneration(PluginCall call) {
         String requestId = call.getString("requestId");
+        String stopReason = call.getString("stopReason", STOP_REASON_MANUAL);
 
         synchronized (this) {
             if (runningRequestId != null && (requestId == null || requestId.equals(runningRequestId))) {
+                runningStopReason = stopReason;
                 stopRequested = true;
             }
         }

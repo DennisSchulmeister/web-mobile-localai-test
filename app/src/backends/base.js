@@ -180,7 +180,7 @@ export default class BaseBackend {
      * @param {string} question Question
      * @param {string} context Text context
      * @param {number} timeoutSeconds Timeout in seconds
-     * @returns {string} Answer
+     * @returns {object} Answer: `{text: "", stopReason: STOP_REASON.xxx}`
      */
     async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
@@ -192,7 +192,7 @@ export default class BaseBackend {
      * @param {string} input Input text
      * @param {number} maxNewTokens Maximum number of tokens
      * @param {number} timeoutSeconds Timeout in seconds
-     * @returns {string} Summary
+     * @returns {object} Answer: `{text: "", stopReason: STOP_REASON.xxx}`
      */
     async runSummaryPipeline({input, maxNewTokens, timeoutSeconds} = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
@@ -205,7 +205,7 @@ export default class BaseBackend {
      * @param {sourceLanguage} input Source language
      * @param {targetLanguage} input Target language
      * @param {number} timeoutSeconds Timeout in seconds
-     * @returns {string} Translation
+     * @returns {object} Answer: `{text: "", stopReason: STOP_REASON.xxx}`
      */
     async runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds} = {}) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
@@ -228,7 +228,7 @@ export default class BaseBackend {
      * @param {number} repetitionPenalty Penalty for verbatim repetitions
      * @param {number} maxNewTokens Maximum number of tokens to generate
      * @param {number} timeoutSeconds Timeout in seconds
-     * @returns {string} Generated text
+     * @returns {object} Answer: `{text: "", stopReason: STOP_REASON.xxx}`
      */
     async runTextGenerationPipeline({question, context, tokenCallback, textCallback,
                                      maxLength, doSample, temperature, repetitionPenalty,
