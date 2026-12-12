@@ -30,27 +30,3 @@ export const TEST_TYPE = {
     RESUME_TEST_PLAN: "RESUME_TEST_PLAN",
 };
 
-/**
- * Reason why inference has stopped. Mirrored from server model class `StopReason`.
- */
-export const STOP_REASON = {
-    /**
-     * Generation successfully finished
-     */
-    FINISHED: "FINISHED",
-
-    /**
-     * Generation manually stopped
-     */
-    MANUAL: "MANUAL",
-
-    /**
-     * Maximum number of tokens reached
-     */
-    MAX_TOKENS: "MAX_TOKENS",
-
-    /**
-     * Timeout exceeded
-     */
-    TIMEOUT: "TIMEOUT",
-}

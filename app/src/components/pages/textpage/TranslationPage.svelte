@@ -25,7 +25,7 @@ AI use case: translation.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./TranslationPage.svelte.js";
 
-    import {STOP_REASON}   from "../../../const.js";
+    import {STOP_REASON}   from "../../../backends/base.js";
 
     let md = new MarkdownIt();
     let htmlResult = $derived(md.render(pageState.result?.text || ""));
@@ -73,6 +73,12 @@ AI use case: translation.
             disabled = {pageState.disabled || !pageState.targetLanguage}
         />
     </form>
+
+    <label for="">
+        <small>
+            {@html i18n.text?.backend?.unreliableTimeout}
+        </small>
+    </label>
 </Section>
 
 {#if pageState.working}
@@ -98,8 +104,8 @@ AI use case: translation.
 </Section>
 
 <style>
-    label {
-        margin-bottom: 0;
+    form, label, input, select {
+        margin-bottom: 0 !important;
     }
 
     .grid {

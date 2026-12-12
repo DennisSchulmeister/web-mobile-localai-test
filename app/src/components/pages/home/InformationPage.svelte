@@ -32,7 +32,7 @@ Backend information.
             {#await backend.getInformation()}
                 <tr>
                     <td colspan="2">
-                        i18n.text.homePage?.info?.loading}
+                        {i18n.text.homePage?.info?.loading}
                     </td>
                 </tr>
             {:then information}

@@ -9,6 +9,7 @@
 import i18n                     from "../../../state/i18n.svelte.js";
 import modelState               from "../../../state/ModelState.svelte";
 import StopWatchState           from "../../../state/StopWatchState.svelte.js";
+import testRunState             from "../../../state/TestRunState.svelte.js";
 import TextGenerationStatsState from "../../../state/TextGenerationStatsState.svelte.js";
 import textPageState            from "../../../state/TextPageState.svelte.js";
 
@@ -80,7 +81,7 @@ class ChatPageState {
 
         try {
             if (this.disabled) return;
-            if (!this.#startChatEventId) await this.reset();
+            if (testRunState.recording && !this.#startChatEventId) await this.reset();
 
             this.working       = true;
             this.error.message = "";
@@ -109,6 +110,8 @@ class ChatPageState {
                 stopReason: "",
             });
 
+            response = this.messages.at(-1);            
+
             let result = await modelState.loadedModel.backend.runTextGenerationPipeline({
                 question:           question,
                 context:            context,
@@ -120,8 +123,6 @@ class ChatPageState {
                 textCallback:       (text)   => response.content += text,
             });
 
-            response = this.messages.at(-1);
-            
             response.content    = result.text;
             response.stopReason = result.stopReason;
 

@@ -23,7 +23,7 @@ AI use case: open-ended LLM chat.
     import i18n              from "../../../state/i18n.svelte.js";
     import pageState         from "./ChatPage.svelte.js";
 
-    import {STOP_REASON}     from "../../../const.js";
+    import {STOP_REASON}     from "../../../backends/base.js";
 
     let {textPage = false} = $props();
 
@@ -97,11 +97,13 @@ AI use case: open-ended LLM chat.
                     {@html md.render(message.content)}
                 </div>
 
-                <div class="stats">
-                    {#if message.stopReason && message.stopReason !== STOP_REASON.FINISHED}
+                {#if message.stopReason && message.stopReason !== STOP_REASON.FINISHED}
+                    <div class="stats">
                         <IconText type="warning" text={i18n.text?.stopReason[message.stopReason] || message.stopReason}/>
-                    {/if}
+                    </div>
+                {/if}
 
+                <div class="stats">
                     {#if message.stats}
                         <StopWatch measurements={message.stats.values}/>
                     {/if}

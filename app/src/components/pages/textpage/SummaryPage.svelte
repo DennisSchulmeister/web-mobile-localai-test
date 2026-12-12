@@ -24,7 +24,7 @@ AI use case: summarization.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./SummaryPage.svelte.js";
 
-    import {STOP_REASON}   from "../../../const.js";
+    import {STOP_REASON}   from "../../../backends/base.js";
 
     let md = new MarkdownIt();
     let htmlResult = $derived(md.render(pageState.result?.text || ""));
@@ -60,6 +60,12 @@ AI use case: summarization.
             disabled = {pageState.disabled}
         />
     </form>
+
+    <label for="">
+        <small>
+            {@html i18n.text?.backend?.unreliableTimeout}
+        </small>
+    </label>
 </Section>
 
 {#if pageState.working}
@@ -85,8 +91,8 @@ AI use case: summarization.
 </Section>
 
 <style>
-    label {
-        margin: 0;
+    form, label, input {
+        margin-bottom: 0 !important;
     }
 
     .grid {

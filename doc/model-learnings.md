@@ -50,6 +50,10 @@ small language models. Model support and runtime behavior can change between ver
   fixed in transformers.js 4.3.0:
   [GitHub issue](https://github.com/huggingface/transformers.js/issues/1707#issuecomment-4684921369).
 
+* The timeout mechanism doesn't work reliably for the non-chat models, because the
+  `StoppingCriteria` API seems not to be univerally implemented in transformers.js.
+  Only some pipelines actually do support it.
+
 * Models not yet in ONNX format can be converted with the
   [Convert to ONNX HuggingFace Space](https://huggingface.co/spaces/onnx-community/convert-to-onnx).
   Without a write token, converted models are uploaded under `onnx-community`.

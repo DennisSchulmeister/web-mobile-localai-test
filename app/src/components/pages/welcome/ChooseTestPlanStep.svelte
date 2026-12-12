@@ -20,7 +20,7 @@ for manual testing. In either case the next step will be the start test run step
     import IconText       from "../../basic/IconText.svelte";
     import i18n           from "../../../state/i18n.svelte.js";
     import testRunState   from "../../../state/TestRunState.svelte.js";
-    import {TEST_TYPE}    from "../../../const.js";
+    import {TEST_TYPE}    from "../../../state/testrun/TestType.js";
 
     let {
         OPTIONS,

@@ -9,6 +9,31 @@
 import i18n from "../state/i18n.svelte.js";
 
 /**
+ * Reason why inference has stopped. Mirrored from server model class `StopReason`.
+ */
+export const STOP_REASON = {
+    /**
+     * Generation successfully finished
+     */
+    FINISHED: "FINISHED",
+
+    /**
+     * Generation manually stopped
+     */
+    MANUAL: "MANUAL",
+
+    /**
+     * Maximum number of tokens reached
+     */
+    MAX_TOKENS: "MAX_TOKENS",
+
+    /**
+     * Timeout exceeded
+     */
+    TIMEOUT: "TIMEOUT",
+}
+
+/**
  * Base class for all inference backends.
  * 
  * The `device` and `dtype` parameters used to load a model, as well as the specific
@@ -214,8 +239,10 @@ export default class BaseBackend {
 
     /**
      * Stop the current text generation.
+     * 
+     * @param {string} reason Reason for stopping the generation (see `STOP_REASON` constants)
      */
-    stopTextGeneration() {
+    stopTextGeneration(reason = STOP_REASON.MANUAL) {
         throw new Error(i18n.text.backend?.base?.notImplemented);
     }
 }

@@ -90,8 +90,6 @@ export default class AndroidBackend extends BaseBackend {
         return embedding;
     }
 
-    // TODO: Implement timeoutSeconds, result = {text: "", stopReaseon: ""}
-    
     async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
         const {text} = await nativeInference.runQuestionAnsweringPipeline({question, context});
         return text;
@@ -149,7 +147,7 @@ export default class AndroidBackend extends BaseBackend {
         }
     }
 
-    async stopTextGeneration() {
+    async stopTextGeneration(reason = STOP_REASON.MANUAL) {
         if (this.#generationRequestId === null) return;
 
         if (!this.#generationStarted) {

@@ -175,6 +175,7 @@ export default {
         }
     },
     backend: {
+        unreliableTimeout: "<b>Attention:</b> The timeout mechanism doesn't work reliably here!",
         base: {
             noName:         "No Name",
             notImplemented: "Not implemented!",

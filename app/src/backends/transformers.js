@@ -11,9 +11,9 @@ import {TextStreamer}                  from "@huggingface/transformers";
 import * as transformers               from '@huggingface/transformers';
 
 import BaseBackend                     from "./base.js";
+import {STOP_REASON}                   from "./base.js";
 import {formatNumber}                  from "../utils/formatter.js";
 import i18n                            from "../state/i18n.svelte.js";
-import {STOP_REASON}                   from "../const.js";
 
 /**
  * Inference backend based on Transformers.js (ONNX) in the browser. This is
@@ -40,6 +40,11 @@ export default class TransformersBackend extends BaseBackend {
      * Helper object for stopping the current text generation.
      */
     #stoppingCriteria = new InterruptableStoppingCriteria();
+
+    /**
+     * Reason why generation stopped.
+     */
+    #stopReason = STOP_REASON.FINISHED;
 
     /**
      * Text generation is running.
@@ -278,80 +283,141 @@ export default class TransformersBackend extends BaseBackend {
         return (await this.#model(input, {pooling: "mean", normalize: true})).data;
     }
 
-    // TODO: Implement timeoutSeconds, result = {text: "", stopReaseon: ""}
-
     async runQuestionAnsweringPipeline({question, context, timeoutSeconds} = {}) {
-        if (this.modelConfig.prefix?.question) {
-            question = `${this.modelConfig.prefix.question} ${question}`;
+        let timer;
+
+        if (this.#running) {
+            throw new Error(i18n.text.backend?.transformers?.alreadyRunning);
         }
+        
+        try {
+            this.#stoppingCriteria.reset();
+            this.#stopReason = STOP_REASON.FINISHED;
+            this.#running = true;
 
-        if (this.modelConfig?.prefix?.context) {
-            context = `${this.modelConfig.prefix.context} ${context}`;
+            if (this.modelConfig.prefix?.question) {
+                question = `${this.modelConfig.prefix.question} ${question}`;
+            }
+
+            if (this.modelConfig?.prefix?.context) {
+                context = `${this.modelConfig.prefix.context} ${context}`;
+            }
+
+            timer = window.setTimeout(() => this.stopTextGeneration(STOP_REASON.TIMEOUT), timeoutSeconds * 1000);
+            
+            let output = await this.#model(question, context, {
+                stopping_criteria: [this.#stoppingCriteria]    // Caveat: Doesn't work reliably with the question-answering pipeline!
+            });
+
+            let result = output?.answer;
+
+            if (this.#stopReason === STOP_REASON.FINISHED) {
+                if (result?.trim() === "") {
+                    throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+                } else if (!result) {
+                    throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+                }
+            }
+
+            return {
+                text:       result?.trim() || "",
+                stopReason: this.#stopReason,
+            };
+        } finally {
+            this.#running = false;
+            if (timer) window.clearTimeout(timer);
         }
-
-        let output = await this.#model(question, context);
-        let result = output?.answer;
-
-        if (result?.trim() === "") {
-            throw new Error(i18n.text.backend?.transformers?.noTextOutput);
-        } else if (!result) {
-            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
-        }
-
-        return {
-            text:       result?.trim() || "",
-            stopReason: STOP_REASON.FINISHED,
-        };
     }
 
     async runSummaryPipeline({input, maxNewTokens, timeoutSeconds} = {}) {
-        if (this.modelConfig.prefix) {
-            input = `${this.modelConfig.prefix} ${input}`;
+        let timer;
+
+        if (this.#running) {
+            throw new Error(i18n.text.backend?.transformers?.alreadyRunning);
         }
+        
+        try {
+            this.#stoppingCriteria.reset();
+            this.#stopReason = STOP_REASON.FINISHED;
+            this.#running = true;
 
-        let output = await this.#model(input, {
-            max_new_tokens: maxNewTokens,
-            do_sample:      false,
-        });
+            if (this.modelConfig.prefix) {
+                input = `${this.modelConfig.prefix} ${input}`;
+            }
 
-        let result = output?.[0]?.summary_text;
+            timer = window.setTimeout(() => this.stopTextGeneration(STOP_REASON.TIMEOUT), timeoutSeconds * 1000);
 
-        if (result?.trim() === "") {
-            throw new Error(i18n.text.backend?.transformers?.noTextOutput);
-        } else if (!result) {
-            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+            let output = await this.#model(input, {
+                max_new_tokens:    maxNewTokens,
+                do_sample:         false,
+                stopping_criteria: [this.#stoppingCriteria],    // Caveat: Doesn't work reliably with the summarization pipeline!
+            });
+
+            let result = output?.[0]?.summary_text;
+
+            if (this.#stopReason === STOP_REASON.FINISHED) {
+                if (result?.trim() === "") {
+                    throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+                } else if (!result) {
+                    throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+                }
+            }
+
+            return {
+                text:       result?.trim() || "",
+                stopReason: this.#stopReason,
+            };
+        } finally {
+            this.#running = false;
+            if (timer) window.clearTimeout(timer);
         }
-
-        return {
-            text:       result?.trim() || "",
-            stopReason: STOP_REASON.FINISHED,
-        };
     }
 
     async runTranslationPipeline({input, sourceLanguage, targetLanguage, timeoutSeconds} = {}) {
-        let output = await this.#model(input, {
-            src_lang: sourceLanguage,
-            tgt_lang: targetLanguage,
-        });
+        let timer;
 
-        let result = output?.[0]?.translation_text || output?.translation_text;
-
-        if (result?.trim() === "") {
-            throw new Error(i18n.text.backend?.transformers?.noTextOutput);
-        } else if (!result) {
-            throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+        if (this.#running) {
+            throw new Error(i18n.text.backend?.transformers?.alreadyRunning);
         }
+        
+        try {
+            this.#stoppingCriteria.reset();
+            this.#stopReason = STOP_REASON.FINISHED;
+            this.#running = true;
 
-        return {
-            text:       result?.trim() || "",
-            stopReason: STOP_REASON.FINISHED,
-        };
+            timer = window.setTimeout(() => this.stopTextGeneration(STOP_REASON.TIMEOUT), timeoutSeconds * 1000);
+
+            let output = await this.#model(input, {
+                src_lang:          sourceLanguage,
+                tgt_lang:          targetLanguage,
+                stopping_criteria: [this.#stoppingCriteria],    // Caveat: Doesn't work reliably with the translation pipeline!
+            });
+
+            let result = output?.[0]?.translation_text || output?.translation_text;
+
+            if (this.#stopReason === STOP_REASON.FINISHED) {
+                if (result?.trim() === "") {
+                    throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+                } else if (!result) {
+                    throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+                }
+            }
+
+            return {
+                text:       result?.trim() || "",
+                stopReason: this.#stopReason,
+            };
+        } finally {
+            this.#running = false;
+            if (timer) window.clearTimeout(timer);
+        }
     }
 
     async runTextGenerationPipeline({question, context, tokenCallback, textCallback,
                                      maxLength, doSample, temperature, repetitionPenalty,
                                      maxNewTokens, timeoutSeconds,
                                     } = {}) {
+        let timer;
         
         if (this.#running) {
             throw new Error(i18n.text.backend?.transformers?.alreadyRunning);
@@ -359,6 +425,7 @@ export default class TransformersBackend extends BaseBackend {
         
         try {
             this.#stoppingCriteria.reset();
+            this.#stopReason = STOP_REASON.FINISHED;
             this.#running = true;
 
             if (this.modelConfig.prefix?.question) {
@@ -369,14 +436,25 @@ export default class TransformersBackend extends BaseBackend {
                 context = `${this.modelConfig.prefix.context} ${context}`;
             }
 
-            let input  = null;
-            let output = null;
+            let input   = null;
+            let output  = null;
+            let nTokens = 0;
+
+            let _tokenCallback = tokens => {
+                if (tokenCallback) tokenCallback(tokens);
+
+                nTokens += tokens.length;
+
+                if (maxNewTokens && nTokens >= maxNewTokens) {
+                    this.stopTextGeneration(STOP_REASON.MAX_TOKENS);
+                }
+            };
 
             let streamer = new TextStreamer(this.#model.tokenizer, {
                 skip_prompt:             true,
                 skip_special_tokens:     true,
-                token_callback_function: tokenCallback || null,
                 callback_function:       textCallback  || null,
+                token_callback_function: _tokenCallback,
             });
 
             let systemPrompt = this.getSystemPrompt();
@@ -405,6 +483,8 @@ export default class TransformersBackend extends BaseBackend {
                 if (systemPrompt) input = `${systemPrompt}\n\n${input}`;
             } 
             
+            timer = window.setTimeout(() => this.stopTextGeneration(STOP_REASON.TIMEOUT), timeoutSeconds * 1000);
+
             output = await this.#model(input, {
                 tokenizer_encode_kwargs: this.modelConfig.tokenizerArgs || null,
                 max_new_tokens:          maxNewTokens || null,
@@ -422,23 +502,28 @@ export default class TransformersBackend extends BaseBackend {
                             ? generatedText.at(-1)?.content ?? "" 
                             : generatedText;
 
-            if (result?.trim() === "") {
-                throw new Error(i18n.text.backend?.transformers?.noTextOutput);
-            } else if (!result) {
-                throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+            if (this.#stopReason === STOP_REASON.FINISHED) {
+                if (result?.trim() === "") {
+                    throw new Error(i18n.text.backend?.transformers?.noTextOutput);
+                } else if (!result) {
+                    throw new Error(i18n.text.backend?.transformers?.invalidAnswer.replace("$OUTPUT$", JSON.stringify(output, null, 4)));
+                }
             }
 
             return {
                 text:       result?.trim() || "",
-                stopReason: STOP_REASON.FINISHED,
+                stopReason: this.#stopReason,
             };
         } finally {
             this.#running = false;
+            if (timer) window.clearTimeout(timer);
         }
     }
 
-    stopTextGeneration() {
+    stopTextGeneration(reason = STOP_REASON.MANUAL) {
         this.#stoppingCriteria.interrupt();
-        this.#running = false;
+
+        this.#running    = false;
+        this.#stopReason = reason;
     }
 }

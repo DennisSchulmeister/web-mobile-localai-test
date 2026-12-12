@@ -24,7 +24,7 @@ AI use case: question answering.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./QuestionAnsweringPage.svelte.js";
 
-    import {STOP_REASON}   from "../../../const.js";
+    import {STOP_REASON}   from "../../../backends/base.js";
 
     let md = new MarkdownIt();
     let htmlResult = $derived(md.render(pageState.result?.text || ""));
@@ -50,6 +50,9 @@ AI use case: question answering.
             <label>
                 {i18n.text.textPage?.qa?.timeout}
                 <input type="number" step="1" bind:value={pageState.timeoutSeconds} disabled={pageState.disabled}/>
+                <small>
+                    {@html i18n.text?.backend?.unreliableTimeout}
+                </small>
             </label>
         </fieldset>
         <fieldset role="group">
