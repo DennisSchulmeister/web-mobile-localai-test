@@ -74,6 +74,7 @@ class Event(models.Model):
         PAGE_NAVIGATION  = "PAGE_NAVIGATION",  _("Page Navigation")
         GET_INFORMATION  = "GET_INFORMATION",  _("Get Information")
         LOAD_MODEL       = "LOAD_MODEL",       _("Load Model")
+        UNLOAD_MODEL     = "UNLOAD_MODEL",     _("Unload Model")
         SEMANTIC_SEARCH  = "SEMANTIC_SEARCH",  _("Semantic Search")
         RUN_PIPELINE     = "RUN_PIPELINE",     _("Run Pipeline")
         START_CHAT       = "START_CHAT",       _("Start Chat")
@@ -256,6 +257,21 @@ class LoadModelEvent(EventMixin, Event):
     def save(self, *args, **kwargs):
         return super().save(self.EventType.LOAD_MODEL, *args, **kwargs)
 
+class UnloadModelEvent(EventMixin, Event):
+    """Event: Unload Model"""
+    class Meta:
+        verbose_name        = _("Events – Unload Model")
+        verbose_name_plural = _("Events – Unload Model")
+
+    def parameters_str(self):
+        if self.testrun:
+            return self.testrun.remarks
+        else:
+            return ""
+    
+    def save(self, *args, **kwargs):
+        return super().save(self.EventType.UNLOAD_MODEL, *args, **kwargs)
+    
 class SemanticSearchEvent(EventMixin, Event):
     """Event: Semantic Search"""
     test_step          = models.ForeignKey("wmlt_testplans.SemanticSearchStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
@@ -465,6 +481,7 @@ EVENT_MODELS_BY_TYPE = {
     Event.EventType.PAGE_NAVIGATION: PageNavigationEvent,
     Event.EventType.GET_INFORMATION: GetInformationEvent,
     Event.EventType.LOAD_MODEL:      LoadModelEvent,
+    Event.EventType.UNLOAD_MODEL:    UnloadModelEvent,
     Event.EventType.SEMANTIC_SEARCH: SemanticSearchEvent,
     Event.EventType.RUN_PIPELINE:    RunPipelineEvent,
     Event.EventType.START_CHAT:      StartChatEvent,

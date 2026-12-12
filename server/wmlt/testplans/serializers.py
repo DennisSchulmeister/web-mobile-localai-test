@@ -64,6 +64,11 @@ class LoadModelStepSerializer(TestStepModelSerializer):
         model  = models.LoadModelStep
         fields = "__all__"
 
+class UnloadModelStepSerializer(TestStepModelSerializer):
+    class Meta:
+        model  = models.UnloadModelStep
+        fields = "__all__"
+
 class SemanticSearchStepSerializer(TestStepModelSerializer):
     class Meta:
         model  = models.SemanticSearchStep
@@ -133,6 +138,7 @@ TEST_STEP_SERIALIZERS_BY_MODEL = {
     models.RunTestPlanStep:      RunTestPlanStepSerializer,
     models.PageNavigationStep:   PageNavigationStepSerializer,
     models.LoadModelStep:        LoadModelStepSerializer,
+    models.UnloadModelStep:      UnloadModelStepSerializer,
     models.SemanticSearchStep:   SemanticSearchStepSerializer,
     models.RunPipelineStep:      RunTestPlanStepSerializer,
     models.StartChatStep:        StartChatStepSerializer,

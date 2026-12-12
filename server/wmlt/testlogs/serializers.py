@@ -147,6 +147,11 @@ class LoadModelEventSerializer(AbstractEventSerializer):
         model  = models.LoadModelEvent
         fields = "__all__"
 
+class UnloadModelEventSerializer(AbstractEventSerializer):
+    class Meta:
+        model  = models.UnloadModelEvent
+        fields = "__all__"
+
 class SemanticSearchResultSerializer(ModelSerializer):
     class Meta:
         model  = models.SemanticSearchResult

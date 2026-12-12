@@ -79,6 +79,10 @@ class LoadModelEventViewSet(AbstractEventViewSet):
     queryset         = models.LoadModelEvent.objects.all()
     serializer_class = serializers.LoadModelEventSerializer
 
+class UnloadModelEventViewSet(AbstractEventViewSet):
+    queryset         = models.UnloadModelEvent.objects.all()
+    serializer_class = serializers.UnloadModelEventSerializer
+
 class SemanticSearchEventViewSet(AbstractEventViewSet):
     queryset         = models.SemanticSearchEvent.objects.all()
     serializer_class = serializers.SemanticSearchEventSerializer

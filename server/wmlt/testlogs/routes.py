@@ -19,6 +19,7 @@ def register_api_routes(router: DefaultRouter, prefix: str) -> None:
     router.register(f"{prefix}/page_navigation_events", viewsets.PageNavigationEventViewSet, basename="page_navigation_event")
     router.register(f"{prefix}/get_information_events", viewsets.GetInformationEventViewSet, basename="get_information_event")
     router.register(f"{prefix}/load_model_events",      viewsets.LoadModelEventViewSet,      basename="load_model_event")
+    router.register(f"{prefix}/unload_model_events",    viewsets.UnloadModelEventViewSet,    basename="unload_model_event")
     router.register(f"{prefix}/semantic_search_events", viewsets.SemanticSearchEventViewSet, basename="semantic_search_event")
     router.register(f"{prefix}/run_pipeline_events",    viewsets.RunPipelineEventViewSet,    basename="run_pipeline_event")
     router.register(f"{prefix}/start_chat_events",      viewsets.StartChatEventViewSet,      basename="start_chat_event")

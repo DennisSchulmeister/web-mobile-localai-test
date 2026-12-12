@@ -562,6 +562,23 @@ class LoadModelEventAdmin(EventAdmin):
         }),
     ]
 
+class UnloadModelEventAdmin(EventAdmin):
+    model              = models.UnloadModelEvent
+    list_display       = ["testrun", "timestamp", *testrun_display]
+    list_display_links = ["testrun", "timestamp", *testrun_display]
+    ordering           = ["testrun", "timestamp", "id"]
+    list_filter        = ["timestamp", *testrun_filter]
+
+    fieldsets = [
+        *testrun_fieldsets,
+        *event_fieldsets,
+    ]
+
+    fieldsets_add = [
+        *testrun_fieldsets_add,
+        *event_fieldsets_add,
+    ]
+
 class SemanticSearchResultInline(TabularInline):
     model  = models.SemanticSearchResult
     fields = ("seqnr", "file", "title", "text", "type", "fit")
@@ -997,6 +1014,7 @@ admin.admin_site.register(models.PageNavigationEvent, PageNavigationEventAdmin)
 admin.admin_site.register(models.GetInformationEvent, GetInformationEventAdmin)
 admin.admin_site.register(models.GetInformationLine,  GetInformationLineAdmin)
 admin.admin_site.register(models.LoadModelEvent,      LoadModelEventAdmin)
+admin.admin_site.register(models.UnloadModelEvent,    UnloadModelEventAdmin)
 admin.admin_site.register(models.SemanticSearchEvent, SemanticSearchEventAdmin)
 admin.admin_site.register(models.RunPipelineEvent,    RunPipelineEventAdmin)
 admin.admin_site.register(models.StartChatEvent,      StartChatEventAdmin)

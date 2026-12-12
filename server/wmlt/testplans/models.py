@@ -35,6 +35,7 @@ class TestStep(models.Model):
         RUN_TESTPLAN      = "RUN_TESTPLAN",      _("Run Test Plan")
         PAGE_NAVIGATION   = "PAGE_NAVIGATION",   _("Page Navigation")
         LOAD_MODEL        = "LOAD_MODEL",        _("Load Model")
+        UNLOAD_MODEL      = "UNLOAD_MODEL",      _("Unload Model")
         SEMANTIC_SEARCH   = "SEMANTIC_SEARCH",   _("Semantic Search")
         RUN_PIPELINE      = "RUN_PIPELINE",      _("Run Pipeline"),
         START_CHAT        = "START_CHAT",        _("Start Chat")
@@ -171,6 +172,15 @@ class LoadModelStep(TestStepMixin, TestStep):
     def save(self, *args, **kwargs):
         return super().save(self.StepType.LOAD_MODEL, *args, **kwargs)
 
+class UnloadModelStep(TestStepMixin, TestStep):
+    """Steps – Unload Model"""
+    class Meta:
+        verbose_name        = _("Steps – Unload Model")
+        verbose_name_plural = _("Steps – Unload Model")
+
+    def save(self, *args, **kwargs):
+        return super().save(self.StepType.UNLOAD_MODEL, *args, **kwargs)
+    
 class SemanticSearchStep(TestStepMixin, TestStep):
     """Steps – Semantic Search"""
     query      = models.CharField(_("Query"), max_length=255, blank=True, default="")
@@ -326,6 +336,7 @@ TEST_STEP_MODELS_BY_TYPE = {
     TestStep.StepType.RUN_TESTPLAN:    RunTestPlanStep,
     TestStep.StepType.PAGE_NAVIGATION: PageNavigationStep,
     TestStep.StepType.LOAD_MODEL:      LoadModelStep,
+    TestStep.StepType.UNLOAD_MODEL:    UnloadModelStep,
     TestStep.StepType.SEMANTIC_SEARCH: SemanticSearchStep,
     TestStep.StepType.RUN_PIPELINE:    RunPipelineStep,
     TestStep.StepType.START_CHAT:      StartChatStep,

@@ -238,6 +238,16 @@ class LoadModelStepAdmin(TestStepAdmin):
         *notes_fieldsets_add,
     ]
 
+class UnloadModelStepAdmin(TestStepAdmin):
+    model              = models.UnloadModelStep
+    list_display       = [*testplan_display]
+    list_display_links = [*testplan_display]
+    ordering           = [*testplan_ordering]
+    list_filter        = [*testplan_filter]
+    readonly_fields    = [*testplan_readonly]
+    fieldsets          = [*testplan_fieldsets, *notes_fieldsets]
+    fieldsets_add      = [*testplan_fieldsets_add, *notes_fieldsets_add]
+
 class SemanticSearchStepAdmin(TestStepAdmin):
     model              = models.SemanticSearchStep
     list_display       = [*testplan_display, "query", "search_all", "match_text"]
@@ -370,6 +380,7 @@ admin.admin_site.register(models.StopTestRunStep,      StopTestRunStepAdmin)
 admin.admin_site.register(models.RunTestPlanStep,      RunTestPlanStepAdmin)
 admin.admin_site.register(models.PageNavigationStep,   PageNavigationStepAdmin)
 admin.admin_site.register(models.LoadModelStep,        LoadModelStepAdmin)
+admin.admin_site.register(models.UnloadModelStep,      UnloadModelStepAdmin)
 admin.admin_site.register(models.SemanticSearchStep,   SemanticSearchStepAdmin)
 admin.admin_site.register(models.RunPipelineStep,      RunPipelineStepAdmin)
 admin.admin_site.register(models.StartChatStep,        StartChatStepAdmin)
