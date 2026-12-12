@@ -8,14 +8,14 @@ authors = [
 license = "BSD-3-Clause"
 requires-python = ">=3.14,<4.0"
 dependencies = [
-    "django (>=6.1.2,<7.0.0)",
+    "django (>=6.1.4,<7.0.0)",
     "djangorestframework (>=3.18.3,<4.0.0)",
-    "django-admin-interface (>=0.32.0,<0.33.0)",
+    "django-admin-interface (>=0.33.2,<0.34.0)",
     "django-apptemplates (>=1.5,<2.0)",
-    "instructor (>=1.17.0,<2.0.0)",
-    "pydantic (>=2.14.2,<3.0.0)",
+    "instructor (>=1.18.0,<2.0.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
     "inspector[mistral] (>=0.5.1.1,<0.6.0.0)",
-    "pyyaml (>=6.0.3,<7.0.0)",
+    "pyyaml (>=6.0.4,<7.0.0)",
     "django-cors-headers (>=4.9.0,<5.0.0)",
     "django-filter (>=26.2,<27.0)",
 ]
@@ -31,17 +31,17 @@ build-backend = "poetry.core.masonry.api"
 optional = true
 
 [tool.poetry.group.postgres.dependencies]
-psycopg = {version = ">=3.2,<4.0", extras = ["binary"]}
+psycopg = {version = ">=3.3.10,<4.0", extras = ["binary"]}
 
 [tool.poetry.group.mysql]
 optional = true
 
 [tool.poetry.group.mysql.dependencies]
-mysqlclient = ">=2.2,<3.0"
+mysqlclient = ">=2.3.2,<3.0"
 
 [tool.poetry.group.daphne]
 optional = true
 
 [tool.poetry.group.daphne.dependencies]
 daphne  = ">=4.2.3,<5.0.0"
-twisted = {version = ">=22.4", extras = ["http2", "tls"]}
+twisted = {version = ">=26.10.0", extras = ["http2", "tls"]}
