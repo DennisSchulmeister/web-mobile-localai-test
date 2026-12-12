@@ -114,6 +114,15 @@
       using the transformers.js inference engine.
     protect: false
     engine_ids: transformers.js
+- model: wmlt_testplans.testplan
+  pk: 12
+  fields:
+    name: transformers.js | Compatiblity Check
+    notes: This test plan tests the device and browser for compatibility with transfomers.js's
+      WASM and WebGPU backends. To this end, for both backends a model is loaded.
+      If the device is compatible, no exception should be logged.
+    protect: false
+    engine_ids: transformers.js
 - model: wmlt_testplans.teststep
   pk: 8
   fields:
@@ -1349,6 +1358,41 @@
     seqnr: 130
     step_type: SEMANTIC_SEARCH
     notes: ''
+- model: wmlt_testplans.teststep
+  pk: 170
+  fields:
+    testplan: 12
+    seqnr: 1
+    step_type: START_TESTRUN
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 171
+  fields:
+    testplan: 12
+    seqnr: 2
+    step_type: PAGE_NAVIGATION
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 172
+  fields:
+    testplan: 12
+    seqnr: 3
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 173
+  fields:
+    testplan: 12
+    seqnr: 4
+    step_type: LOAD_MODEL
+    notes: ''
+- model: wmlt_testplans.teststep
+  pk: 174
+  fields:
+    testplan: 12
+    seqnr: 5
+    step_type: STOP_TESTRUN
+    notes: ''
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
@@ -1427,6 +1471,12 @@
     backend_info: false
     remarks: transformers.js | Chat | teapotai/teapotllm | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
+  pk: 170
+  fields:
+    manual_start: true
+    backend_info: false
+    remarks: transformers.js | Compatiblity Check
+- model: wmlt_testplans.starttestrunstep
   pk: 61
   fields:
     manual_start: true
@@ -1492,6 +1542,9 @@
   fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 60
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 174
   fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 73
@@ -1861,6 +1914,10 @@
   fields:
     page_url: /#/chat
 - model: wmlt_testplans.pagenavigationstep
+  pk: 171
+  fields:
+    page_url: /#/search
+- model: wmlt_testplans.pagenavigationstep
   pk: 62
   fields:
     page_url: /#/chat
@@ -1999,6 +2056,22 @@
     engine_id: transformers.js
     model_id: teapotai/teapotllm
     dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 172
+  fields:
+    pipeline: feature-extraction
+    engine_id: transformers.js
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: wasm
+- model: wmlt_testplans.loadmodelstep
+  pk: 173
+  fields:
+    pipeline: feature-extraction
+    engine_id: transformers.js
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
     device: webgpu
 - model: wmlt_testplans.loadmodelstep
   pk: 63
