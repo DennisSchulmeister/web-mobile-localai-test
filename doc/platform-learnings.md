@@ -99,7 +99,9 @@ Addition strategies to consider:
 
 3. Enable client-side caching: Setting the HTTP cache control headers allows the
    clients (browsers) to serve static files and models from their local cache, once
-   they have been downloaded.
+   they have been downloaded. Note, for models this is only needed, if the inference
+   runtime doesn't cache them itself. Transformers.js in fact by default does cache
+   the models.
 
 4. Serving large files from dedicated CDN servers: This helps to keep the bandwidth
    toll away from the main web server, which is a good thing not only for performance
@@ -114,7 +116,9 @@ Measures one to three are already applied in the included Docker Compose setup.
 ## General constraints and outlook
 
 * Memory is limited. Keeping multiple models resident at once is often impractical;
-  models must be reloaded, adding wait time and network traffic.
+  models must instead be unloaded (disposed) when not needed anymore and reloaded
+  when needed again. Of course, this adds wait time and network traffic, though
+  network traffic can be reduced with client-side caching.
 
 * WebAssembly CPU inference can freeze the browser during execution, so it is most
   useful for very small models such as the semantic-search embedding model.

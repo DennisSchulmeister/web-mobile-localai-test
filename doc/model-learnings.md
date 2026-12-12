@@ -54,6 +54,23 @@ small language models. Model support and runtime behavior can change between ver
   `StoppingCriteria` API seems not to be univerally implemented in transformers.js.
   Only some pipelines actually do support it.
 
+* Transformers.js by default caches downloaded models and the WASM binaries for the
+  ONNX runtime. The default implementation seems to cache everything infinitly, which
+  may cause the browser's site storage to exhaust when switching between many models.
+  As a result even tiny local storage writes then fail with a "quota exceeded" exception.
+
+  For this reason, and to get comparable load times, caching is disabled in this
+  test application.
+
+* It is important to call a pipeline's `dispose()` method, when it is not needed
+  anymore, to release its ressources. Though, the JavaScript garbage collector will
+  typically not reclaim the memory immediately and a large `SharedArrayBuffer` still
+  remains in memory. If this is problematic, running inference in a web worker can
+  help, because the web worker can be easily terminated and fully removed from memory.
+
+  But, since real-world applications would typically use the same model for a long time
+  and not switch between models much (or at all), this is not implemented here.
+
 * Models not yet in ONNX format can be converted with the
   [Convert to ONNX HuggingFace Space](https://huggingface.co/spaces/onnx-community/convert-to-onnx).
   Without a write token, converted models are uploaded under `onnx-community`.
