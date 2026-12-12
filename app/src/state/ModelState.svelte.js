@@ -162,6 +162,27 @@ class ModelState {
     }
 
     /**
+     * Unload the current AI model and release all held resources.
+     */
+    async unloadModel() {
+        if (!this.loadedModel.backend) return;
+
+        this.loadedModel.status  = "unloading";
+
+        await this.loadedModel.backend.unloadModel();
+
+        this.loadedModel.task    = "";
+        this.loadedModel.modelId = "";
+        this.loadedModel.dtype   = "";
+        this.loadedModel.device  = "";
+        this.loadedModel.status  = "not-loaded";
+        this.loadedModel.message = "";
+        this.loadedModel.config  = {};
+        this.loadedModel.backend = null;
+        this.loadedModel.event   = null;
+    }
+
+    /**
      * Remember saved "Load Model" event to use it's ID for linking follow-up
      * events like "Chat Message" to the loaded model.
      */

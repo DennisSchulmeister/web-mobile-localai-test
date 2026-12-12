@@ -73,7 +73,6 @@ class TestPlanAPITests(TestCase):
             access_code=self.second_access_code,
             testplan=self.testplan,
             status=models.TestStatus.Status.RUNNING,
-            current_step=self.step,
         )
         access_code = self.first_access_code.access_code
         self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code}")
@@ -88,7 +87,6 @@ class TestPlanAPITests(TestCase):
                 "access_code": access_code,
                 "testplan": self.testplan.pk,
                 "status": models.TestStatus.Status.RUNNING,
-                "current_step": self.step.pk,
             },
             format="json",
         )
@@ -132,13 +130,11 @@ class TestPlanAPITests(TestCase):
             access_code=self.first_access_code,
             testplan=self.testplan,
             status=models.TestStatus.Status.RUNNING,
-            current_step=self.step,
         )
         models.TestStatus.objects.create(
             access_code=self.second_access_code,
             testplan=self.testplan,
             status=models.TestStatus.Status.RUNNING,
-            current_step=self.step,
         )
         self.client.credentials(
             HTTP_AUTHORIZATION=f"access-code {self.first_access_code.access_code}"
@@ -151,3 +147,80 @@ class TestPlanAPITests(TestCase):
 
         self.assertEqual(response.status_code, 200, response.data)
         self.assertEqual([item["id"] for item in response.data], [first_status.pk])
+
+    def test_test_status_includes_ordered_call_stack_with_parent_reference(self):
+        test_status = models.TestStatus.objects.create(
+            access_code=self.first_access_code,
+            testplan=self.testplan,
+            status=models.TestStatus.Status.RUNNING,
+        )
+        models.CallStack.objects.create(
+            parent=test_status,
+            nesting=2,
+            testplan=self.testplan,
+            teststep=self.step,
+        )
+        models.CallStack.objects.create(
+            parent=test_status,
+            nesting=1,
+            testplan=self.testplan,
+            teststep=self.step,
+        )
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"access-code {self.first_access_code.access_code}"
+        )
+
+        response = self.client.get(reverse("test_status-detail", args=[test_status.pk]))
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual([item["nesting"] for item in response.data["stack"]], [1, 2])
+
+    def test_updating_test_status_replaces_the_complete_call_stack(self):
+        test_status = models.TestStatus.objects.create(
+            access_code=self.first_access_code,
+            testplan=self.testplan,
+            status=models.TestStatus.Status.RUNNING,
+        )
+        old_call_stack = models.CallStack.objects.create(
+            parent=test_status,
+            nesting=1,
+            testplan=self.testplan,
+            teststep=self.step,
+        )
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"access-code {self.first_access_code.access_code}"
+        )
+        status_url = reverse("test_status-detail", args=[test_status.pk])
+
+        response = self.client.patch(
+            status_url,
+            {
+                "access_code": self.first_access_code.access_code,
+                "status": models.TestStatus.Status.PAUSED,
+                "stack": [
+                    {
+                        "nesting": 2,
+                        "testplan": self.testplan.pk,
+                        "teststep": self.step.pk,
+                    },
+                ],
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertFalse(models.CallStack.objects.filter(pk=old_call_stack.pk).exists())
+        self.assertEqual([item["nesting"] for item in response.data["stack"]], [2])
+
+        response = self.client.patch(
+            status_url,
+            {
+                "access_code": self.first_access_code.access_code,
+                "stack": [],
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["stack"], [])
+        self.assertFalse(models.CallStack.objects.filter(parent=test_status).exists())

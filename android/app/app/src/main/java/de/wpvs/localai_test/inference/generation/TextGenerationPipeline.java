@@ -138,10 +138,20 @@ public final class TextGenerationPipeline implements AutoCloseable {
             tokenizer    = new Tokenizer(createdModel);
             config       = createdConfig;
             model        = createdModel;
-        } catch (Exception e) {
-            if (createdModel != null) createdModel.close();
-            createdConfig.close();
-            throw e;
+        } catch (Exception | Error failure) {
+            closeAfterFailure(createdModel, failure);
+            closeAfterFailure(createdConfig, failure);
+            throw failure;
+        }
+    }
+
+    private static void closeAfterFailure(AutoCloseable resource, Throwable failure) {
+        if (resource == null) return;
+
+        try {
+            resource.close();
+        } catch (Throwable closeFailure) {
+            if (closeFailure != failure) failure.addSuppressed(closeFailure);
         }
     }
 

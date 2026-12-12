@@ -86,6 +86,10 @@ export default class AndroidBackend extends BaseBackend {
         });
     }
 
+    async unloadModel() {
+        await nativeInference.unloadModel();
+    }
+
     async runEmbeddingPipeline(input) {
         const {embedding} = await nativeInference.runEmbeddingPipeline({input});
         return embedding;

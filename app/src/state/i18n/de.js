@@ -162,6 +162,7 @@ export default {
         current: {
             title:      "Aktuell verwendet",
             loading:    "Modell wird geladen.",
+            unloading:  "Modell wird entladen.",
             noneLoaded: "Es wurde noch keine Modell geladen."
         },
         load: {
@@ -171,6 +172,7 @@ export default {
             dtype:   "Datentyp",
             device:  "Ausführung",
             load:    "Laden",
+            unload:  "Entladen",
         }
     },
     backend: {

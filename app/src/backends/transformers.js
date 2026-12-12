@@ -64,11 +64,19 @@ export default class TransformersBackend extends BaseBackend {
     }
 
     get devices() {
-        return [
-            navigator.ml  ? {device: "webnn",  label: "WebNN"}  : null,
-            navigator.gpu ? {device: "webgpu", label: "WebGPU"} : null,
-                            {device: "wasm",   label: "WASM"},
-        ].filter(e => e !== null);
+        let result = [
+            {device: "webnn",  label: navigator.ml  ? "WebNN"  : "(WebNN)"},
+            {device: "webgpu", label: navigator.gpu ? "WebGPU" : "(WebGPU)"},
+            {device: "wasm",   label: "WASM"}
+        ];
+
+        if (!navigator.ml && !navigator.gpu) {
+            result.reverse();
+        } else if (!navigator.ml) {
+            result = [result[1], result[0], result[2]];
+        }
+
+        return result;
     }
 
     async getInformation() {
@@ -240,7 +248,9 @@ export default class TransformersBackend extends BaseBackend {
 
         transformers.env.localModelPath    = this.config.models.downloadDir;
         transformers.env.allowLocalModels  = true;
-        transformers.env.allowRemoteModels = window.ALLOW_REMOTE_MODELS;
+        transformers.env.allowRemoteModels = window.ALLOW_REMOTE_MODELS ? true : false;
+        transformers.env.useBrowserCache   = window.ALLOW_CACHE_MODELS  ? true : false;
+        transformers.env.useWasmCache      = window.ALLOW_CACHE_MODELS  ? true : false;
 
         if (window.ENABLE_DEBUG_LOGS) {
             transformers.env.logLevel = transformers.LogLevel.DEBUG;
@@ -270,6 +280,7 @@ export default class TransformersBackend extends BaseBackend {
     }
 
     async loadModel({task, modelId, dtype, device, config} = {}) {
+        await this.unloadModel();
         await super.loadModel({task, modelId, dtype, device, config})
 
         this.#model = await transformers.pipeline(task, modelId, {
@@ -277,6 +288,17 @@ export default class TransformersBackend extends BaseBackend {
             device: device,
             session_options: { ...this.#sessionOptions },
         });
+    }
+
+    async unloadModel() {
+        if (this.#running) {
+            this.stopTextGeneration();
+        }
+
+        if (this.#model) {
+            await this.#model.dispose();
+            this.#model = null;
+        }
     }
 
     async runEmbeddingPipeline(input) {

@@ -342,18 +342,24 @@ class ChatMessageStepAdmin(TestStepAdmin):
         *notes_fieldsets_add,
     ]
 
+class CallStackInline(TabularInline):
+    model           = models.CallStack
+    fields          = ["nesting", "testplan", "teststep"]
+    ordering        = ["nesting"]
+    extra           = 0
+
 class TestStatusAdmin(admin.CustomModelAdmin):
     model              = models.TestStatus
-    list_display       = ["access_code", "testplan", "status", "current_step", "timestamp"]
-    list_display_links = ["access_code", "testplan", "status", "current_step", "timestamp"]
+    list_display       = ["access_code", "testplan", "status", "timestamp"]
+    list_display_links = ["access_code", "testplan", "status", "timestamp"]
     ordering           = ["access_code", "testplan"]
+    inlines            = [CallStackInline]
 
     fieldsets = [
         (_("Test Status"), {
             "fields": (
                 ("access_code", "testplan"),
-                ("status", "current_step"),
-                "timestamp",
+                ("status", "timestamp"),
             ),
         }),
     ]

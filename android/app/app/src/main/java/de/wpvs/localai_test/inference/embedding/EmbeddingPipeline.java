@@ -1,5 +1,6 @@
 package de.wpvs.localai_test.inference.embedding;
 
+import android.util.Log;
 import ai.onnxruntime.OnnxTensor;
 import ai.onnxruntime.OnnxValue;
 import ai.onnxruntime.OrtEnvironment;
@@ -27,6 +28,8 @@ import de.wpvs.localai_test.inference.ModelFiles;
  * mean-pool all tokens according to the attention mask, and L2-normalize.
  */
 public final class EmbeddingPipeline implements AutoCloseable {
+    private static final String TAG = "EmbeddingPipeline";
+
     /**
      * Tokenization result.
      */
@@ -72,15 +75,28 @@ public final class EmbeddingPipeline implements AutoCloseable {
             // ORT GenAI requires a genai_config.json even when only the tokenizer is used.
             ModelFiles.writeText(new File(modelDir, "genai_config.json"), TOKENIZER_ONLY_CONFIG);
 
-            config    = new ai.onnxruntime.genai.Config(modelDir.getAbsolutePath());
-            tokenizer = new ai.onnxruntime.genai.Tokenizer(config);
-
-            Map<String, String> options = new HashMap<>();
-            options.put("add_special_tokens", "true");
-            tokenizer.updateOptions(options);
-
             double max = tokenizerConfig.optDouble("model_max_length", Double.NaN);
-            maxLength  = Double.isNaN(max) || max >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) max;
+            int configuredMaxLength = Double.isNaN(max) || max >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) max;
+
+            ai.onnxruntime.genai.Config createdConfig = null;
+            ai.onnxruntime.genai.Tokenizer createdTokenizer = null;
+
+            try {
+                createdConfig    = new ai.onnxruntime.genai.Config(modelDir.getAbsolutePath());
+                createdTokenizer = new ai.onnxruntime.genai.Tokenizer(createdConfig);
+
+                Map<String, String> options = new HashMap<>();
+                options.put("add_special_tokens", "true");
+                createdTokenizer.updateOptions(options);
+            } catch (GenAIException | RuntimeException | Error exception) {
+                closeAfterFailure(createdTokenizer, exception);
+                closeAfterFailure(createdConfig, exception);
+                throw exception;
+            }
+
+            config    = createdConfig;
+            tokenizer = createdTokenizer;
+            maxLength = configuredMaxLength;
         }
 
         @Override
@@ -100,9 +116,13 @@ public final class EmbeddingPipeline implements AutoCloseable {
 
         @Override
         public void close() {
-            tokenizer.close();
-            config.close();
+            try {
+                tokenizer.close();
+            } finally {
+                config.close();
+            }
         }
+
     }
 
     private final OrtEnvironment environment;
@@ -120,18 +140,36 @@ public final class EmbeddingPipeline implements AutoCloseable {
      */
     public EmbeddingPipeline(File modelDir, String onnxFile, InferenceDevice device) throws Exception {
         tokenizer = createTokenizer(modelDir);
+        OrtEnvironment createdEnvironment = null;
+        OrtSession createdSession = null;
+        Set<String> createdInputNames;
 
         try {
-            environment = OrtEnvironment.getEnvironment();
+            createdEnvironment = OrtEnvironment.getEnvironment();
 
             try (OrtSession.SessionOptions options = device.createSessionOptions()) {
-                session = environment.createSession(new File(modelDir, onnxFile).getAbsolutePath(), options);
+                createdSession = createdEnvironment.createSession(new File(modelDir, onnxFile).getAbsolutePath(), options);
             }
 
-            inputNames = session.getInputNames();
-        } catch (Exception e) {
-            tokenizer.close();
-            throw e;
+            createdInputNames = createdSession.getInputNames();
+        } catch (Exception | Error failure) {
+            closeAfterFailure(createdSession, failure);
+            closeAfterFailure(tokenizer, failure);
+            throw failure;
+        }
+
+        environment = createdEnvironment;
+        session     = createdSession;
+        inputNames  = createdInputNames;
+    }
+
+    private static void closeAfterFailure(AutoCloseable resource, Throwable failure) {
+        if (resource == null) return;
+
+        try {
+            resource.close();
+        } catch (Throwable closeFailure) {
+            if (closeFailure != failure) failure.addSuppressed(closeFailure);
         }
     }
 
@@ -277,10 +315,10 @@ public final class EmbeddingPipeline implements AutoCloseable {
     public void close() {
         try {
             session.close();
-        } catch (OrtException ignored) {
-            // Not relevant during cleanup.
+        } catch (OrtException exception) {
+            Log.e(TAG, "Unable to close the ONNX Runtime session.", exception);
+        } finally {
+            tokenizer.close();
         }
-
-        tokenizer.close();
     }
 }

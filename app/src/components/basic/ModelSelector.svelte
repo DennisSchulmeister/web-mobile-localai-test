@@ -66,6 +66,11 @@ AI model selection
             device:    selected_device,
         });
     }
+
+    async function onUnloadClicked(event) {
+        event.preventDefault();
+        await modelState.unloadModel();
+    }
 </script>
 
 <details>
@@ -81,21 +86,28 @@ AI model selection
 
         {#if modelState.loadedModel.status === "loading"}
             <Loading text={i18n.text.modelSelector?.current?.loading}/>
+        {:else if modelState.loadedModel.status === "unloading"}
+            <Loading text={i18n.text.modelSelector?.current?.unloading}/>
         {:else if modelState.loadedModel.status === "error"}
             <IconText type="error" text={modelState.loadedModel.message}/>
         {:else if !modelState.loadedModel.modelId || !available_tasks.includes(modelState.loadedModel.task)}
             <IconText text={i18n.text.modelSelector?.current?.noneLoaded} textColor="darkgrey"/>
         {:else}
             <div class="loadedModel">
-                <div class="modelId">
-                    <IconText icon="bi-stars" text={modelState.loadedModel.modelId}/>
+                <div class="model">
+                    <div class="modelId">
+                        <IconText icon="bi-stars" text={modelState.loadedModel.modelId}/>
+                    </div>
+                    <div class="param">
+                        <IconText icon="bi-calculator" text={modelState.loadedModel.dtype}/>
+                    </div>
+                    <div class="param">
+                        <IconText icon="bi-cpu" text={loaded_device_text} textColor={loaded_device_color}/>
+                    </div>
                 </div>
-                <div class="param">
-                    <IconText icon="bi-calculator" text={modelState.loadedModel.dtype}/>
-                </div>
-                <div class="param">
-                    <IconText icon="bi-cpu" text={loaded_device_text} textColor={loaded_device_color}/>
-                </div>
+                <a href="#unload" onclick={onUnloadClicked}>
+                    {i18n.text.modelSelector?.load?.unload}
+                </a>
             </div>
         {/if}
     </article>
@@ -160,7 +172,7 @@ AI model selection
         margin-bottom: 0;
     }
 
-    .loadedModel {
+    .loadedModel .model {
         display: flex;
         gap: var(--content-padding);
         font-size: 90%;
@@ -168,6 +180,8 @@ AI model selection
         .modelId {
             flex: 1;
         }
+
+        margin-bottom: 0.5em;
     }
 
     .modelOptions {

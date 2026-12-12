@@ -9,6 +9,7 @@ from ..auth.models          import AccessCode
 from ..auth.serializers     import AccessCodeCheckingModelSerializer
 
 from django.core.exceptions import ObjectDoesNotExist
+from django.db              import transaction
 from rest_framework         import serializers
 
 class TestPlanSerializer(serializers.ModelSerializer):
@@ -83,15 +84,44 @@ class ChatMessageStepSerializer(TestStepModelSerializer):
         model  = models.ChatMessageStep
         fields = "__all__"
 
+class CallStackSerializer(serializers.ModelSerializer):
+    class Meta:
+        model   = models.CallStack
+        exclude = ["id", "parent"]
+
 class TestStatusSerializer(AccessCodeCheckingModelSerializer):
     access_code = serializers.SlugRelatedField(
         slug_field = "access_code",
         queryset   = AccessCode.objects.all(),
     )
+    stack = CallStackSerializer(many=True, required=False)
 
     class Meta:
         model  = models.TestStatus
         fields = "__all__"
+
+    @transaction.atomic
+    def create(self, validated_data):
+        stack_data = validated_data.pop("stack", [])
+        instance = super().create(validated_data)
+        self._replace_stack(instance, stack_data)
+        return instance
+
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        stack_data = validated_data.pop("stack", None)
+        instance = super().update(instance, validated_data)
+
+        if stack_data is not None:
+            self._replace_stack(instance, stack_data)
+
+        return instance
+
+    def _replace_stack(self, instance, stack_data):
+        instance.stack.all().delete()
+
+        for call_stack_data in stack_data:
+            models.CallStack.objects.create(parent=instance, **call_stack_data)
 
     def get_access_code_from_request_body(self, attrs):
         access_code = attrs.get("access_code")

@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:26+0000\n"
-"PO-Revision-Date: 2026-12-03 02:33+0100\n"
+"POT-Creation-Date: 2026-12-12 21:00+0000\n"
+"PO-Revision-Date: 2026-12-12 21:00+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -58,14 +58,9 @@ msgstr "Folgende KI-Modelle werden getestet:"
 #: wmlt/ai/admin.py:106
 #, python-format
 msgid "The AI Model was successfully tested. Its response is: %(last_text)s"
-msgid_plural ""
-"%(count)d AI Models were successfully tested. The last response is: "
-"%(last_text)s"
-msgstr[0] ""
-"Das KI-Modell wurde erfolgreich getestet. Seine Antwort lautet: %(last_text)s"
-msgstr[1] ""
-"%(count)d KI-Modelle wurden erfolgreich getestet. Die letzte Antwort lautet: "
-"%(last_text)s"
+msgid_plural "%(count)d AI Models were successfully tested. The last response is: %(last_text)s"
+msgstr[0] "Das KI-Modell wurde erfolgreich getestet. Seine Antwort lautet: %(last_text)s"
+msgstr[1] "%(count)d KI-Modelle wurden erfolgreich getestet. Die letzte Antwort lautet: %(last_text)s"
 
 #: wmlt/ai/admin.py:113
 msgid "Test failed. No response was generated."
@@ -85,11 +80,8 @@ msgid "Assigned AI Models"
 msgstr "Zugeordnete KI-Modelle"
 
 #: wmlt/ai/admin.py:145
-msgid ""
-"Make sure to assign each use case and role at most once to each AI Model."
-msgstr ""
-"Weisen Sie jedem KI-Modell jeden Anwendungsfall und jede Rolle höchstens "
-"einmal zu."
+msgid "Make sure to assign each use case and role at most once to each AI Model."
+msgstr "Weisen Sie jedem KI-Modell jeden Anwendungsfall und jede Rolle höchstens einmal zu."
 
 #: wmlt/ai/admin.py:149 wmlt/ai/models.py:56
 msgid "AI Models"
@@ -112,12 +104,8 @@ msgid "Leave blank to keep the existing API Key."
 msgstr "Leer lassen, um den vorhandenen API-Schlüssel beizubehalten."
 
 #: wmlt/ai/forms.py:53
-msgid ""
-"Each AI model can be assigned at most one prompt template for the same use "
-"case and role."
-msgstr ""
-"Jedem KI-Modell kann für denselben Anwendungsfall und dieselbe Rolle "
-"höchstens eine Prompt-Vorlage zugeordnet werden."
+msgid "Each AI model can be assigned at most one prompt template for the same use case and role."
+msgstr "Jedem KI-Modell kann für denselben Anwendungsfall und dieselbe Rolle höchstens eine Prompt-Vorlage zugeordnet werden."
 
 #: wmlt/ai/models.py:18
 msgid "The field must be empty or a JSON object."
@@ -152,9 +140,7 @@ msgstr "Modell-ID"
 
 #: wmlt/ai/models.py:29
 msgid "See https://python.useinstructor.com/integrations/model-selection/"
-msgstr ""
-"Weitere Informationen: https://python.useinstructor.com/integrations/model-"
-"selection/"
+msgstr "Weitere Informationen: https://python.useinstructor.com/integrations/model-selection/"
 
 #: wmlt/ai/models.py:30
 msgid "API Key"
@@ -182,8 +168,7 @@ msgstr "Größe des Antwort-Caches"
 
 #: wmlt/ai/models.py:33
 msgid "Setting this value enables the built-in response cache."
-msgstr ""
-"Wenn Sie diesen Wert festlegen, wird der integrierte Antwort-Cache aktiviert."
+msgstr "Wenn Sie diesen Wert festlegen, wird der integrierte Antwort-Cache aktiviert."
 
 #: wmlt/ai/models.py:34
 msgid "Maximum Retries"
@@ -223,12 +208,8 @@ msgid "Content"
 msgstr "Inhalt"
 
 #: wmlt/ai/models.py:80
-msgid ""
-"Django template syntax: Use {{ msg }} to access the chat message event, e.g. "
-"{{ msg.user_message }}"
-msgstr ""
-"Django-Template-Syntax: Verwenden Sie {{ msg }}, um auf das "
-"Chatnachrichtenereignis zuzugreifen, z. B. {{ msg.user_message }}"
+msgid "Django template syntax: Use {{ msg }} to access the chat message event, e.g. {{ msg.user_message }}"
+msgstr "Django-Template-Syntax: Verwenden Sie {{ msg }}, um auf das Chatnachrichtenereignis zuzugreifen, z. B. {{ msg.user_message }}"
 
 #: wmlt/ai/models.py:83
 msgid "Prompt Template"
@@ -304,12 +285,8 @@ msgid "Groups"
 msgstr "Gruppen"
 
 #: wmlt/auth/models.py:39
-msgid ""
-"The groups this user belongs to. A user will get all permissions granted to "
-"each of their groups."
-msgstr ""
-"Die Gruppen, denen dieser Benutzer angehört. Benutzer erhalten alle "
-"Berechtigungen, die ihren Gruppen gewährt wurden."
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Die Gruppen, denen dieser Benutzer angehört. Benutzer erhalten alle Berechtigungen, die ihren Gruppen gewährt wurden."
 
 #: wmlt/auth/models.py:46 wmlt/auth/models.py:52 wmlt/testlogs/admin.py:186
 #: wmlt/testlogs/admin.py:360 wmlt/testlogs/models.py:48
@@ -347,12 +324,8 @@ msgid "No access code received."
 msgstr "Kein Zugangscode empfangen."
 
 #: wmlt/auth/serializers.py:35
-msgid ""
-"The access code in the request header must match the access code for the "
-"requested object."
-msgstr ""
-"Der Zugangscode im Anfrage-Header muss mit dem Zugangscode des angeforderten "
-"Objekts übereinstimmen."
+msgid "The access code in the request header must match the access code for the requested object."
+msgstr "Der Zugangscode im Anfrage-Header muss mit dem Zugangscode des angeforderten Objekts übereinstimmen."
 
 #: wmlt/models.py:12
 msgid "Summarization"
@@ -586,8 +559,7 @@ msgstr "KI-Qualitätsbewertungen ausführen"
 
 #: wmlt/testlogs/admin.py:948
 msgid "Running AI quality assessments for the following chat messages:"
-msgstr ""
-"KI-Qualitätsbewertungen für folgende Chat-Nachrichten werden ausgeführt:"
+msgstr "KI-Qualitätsbewertungen für folgende Chat-Nachrichten werden ausgeführt:"
 
 #: wmlt/testlogs/admin.py:956
 #: wmlt/testlogs/management/commands/run_ai_assessments.py:61
@@ -1091,6 +1063,7 @@ msgstr "Optionen"
 #: wmlt/testplans/admin.py:63 wmlt/testplans/admin.py:73
 #: wmlt/testplans/models.py:23 wmlt/testplans/models.py:43
 #: wmlt/testplans/models.py:105 wmlt/testplans/models.py:270
+#: wmlt/testplans/models.py:290
 msgid "Test Plan"
 msgstr "Testplan"
 
@@ -1111,8 +1084,8 @@ msgstr "Ausführung"
 msgid "Override Options"
 msgstr "Optionen überschreiben"
 
-#: wmlt/testplans/admin.py:352 wmlt/testplans/models.py:288
-#: wmlt/testplans/models.py:289
+#: wmlt/testplans/admin.py:359 wmlt/testplans/models.py:275
+#: wmlt/testplans/models.py:276 wmlt/testplans/models.py:288
 msgid "Test Status"
 msgstr "Teststatus"
 
@@ -1122,9 +1095,7 @@ msgstr "Testpläne"
 
 #: wmlt/testplans/models.py:19
 msgid "Test plan can only be started as a step within another test plan"
-msgstr ""
-"Testplan kann nur als Schritt innerhalb eines anderen Testplans gestartet "
-"werden."
+msgstr "Testplan kann nur als Schritt innerhalb eines anderen Testplans gestartet werden."
 
 #: wmlt/testplans/models.py:20
 msgid "Inference Backends"
@@ -1152,9 +1123,7 @@ msgstr "Muss manuell gestartet werden"
 
 #: wmlt/testplans/models.py:80
 msgid "Enable this to allow manually restarting the app between test runs."
-msgstr ""
-"Aktivieren Sie diese Option, um die App zwischen Testläufen manuell neu "
-"starten zu können."
+msgstr "Aktivieren Sie diese Option, um die App zwischen Testläufen manuell neu starten zu können."
 
 #: wmlt/testplans/models.py:81
 msgid "Record AI backend information"
@@ -1249,21 +1218,29 @@ msgstr "Abgeschlossen"
 msgid "Aborted"
 msgstr "Abgebrochen"
 
-#: wmlt/testplans/models.py:273
+#: wmlt/testplans/models.py:289
+msgid "Nesting Level"
+msgstr "Schachtelung"
+
+#: wmlt/testplans/models.py:291
 msgid "Current Step"
 msgstr "Aktueller Schritt"
 
-#: wmlt/testplans/models.py:284
+#: wmlt/testplans/models.py:302
 msgid "The current step must belong to the selected test plan."
 msgstr "Der aktuelle Schritt muss zum ausgewählten Testplan gehören."
 
+#: wmlt/testplans/models.py:312
+msgid "The first nesting level must reference the same test plan as the parent status."
+msgstr "Die erste Ebene muss denselben Testplan wie der übergeordnete Status referenzieren."
+
+#: wmlt/testplans/models.py:316 wmlt/testplans/models.py:317
+msgid "Call Stack"
+msgstr "Aufrufstapel"
+
 #: wmlt/testplans/viewsets.py:57
-msgid ""
-"The access code in the request body must match the access code in the "
-"authorization header."
-msgstr ""
-"Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-"
-"Header übereinstimmen."
+msgid "The access code in the request body must match the access code in the authorization header."
+msgstr "Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-Header übereinstimmen."
 
 #, python-brace-format
 #~ msgid "Placeholders: {user_message}, {assistant_message}"

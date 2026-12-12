@@ -103,7 +103,8 @@ for manual testing. In either case the next step will be the start test run step
         if (!testStatus) return;
 
         let timestamp   = new Date(testStatus.timestamp);
-        let currentStep = await testRunState.getTestStep(testStatus.current_step);
+        let testStepId  = testStatus?.stack?.at(-1)?.teststep;
+        let currentStep = testStepId ? await testRunState.getTestStep(testStepId) : {};
 
         statusText.status      = i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status;
         statusText.currentStep = currentStep?._parameters_str || null;

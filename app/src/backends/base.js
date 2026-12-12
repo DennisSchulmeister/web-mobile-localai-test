@@ -153,6 +153,13 @@ export default class BaseBackend {
     }
 
     /**
+     * Unload the current AI model and release all held resources.
+     */
+    async unloadModel() {
+        throw new Error(i18n.text.backend?.base?.notImplemented);
+    }
+
+    /**
      * Get the system prompt for the currently loaded model, if the model uses the
      * text generation or text to text pipeline. Returns either the system prompt
      * from the model configuration of an empty string. Returns an empty string for

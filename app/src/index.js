@@ -12,6 +12,13 @@ window.ENABLE_DEBUG_LOGS = false;
 // Download models missing from the Hugging Face Hub in the Android version.
 window.ALLOW_REMOTE_MODELS = Capacitor.isNativePlatform();
 
+// Disable model caching, because loading too many models can exhaust the
+// browser's profile storage. In a real application, one would either use
+// only few models anyway, or implement a custom caching implementation
+// based on an internal quota (lower than the browser's typical 10 GB limit)
+// and a LRU strategy.
+window.ALLOW_CACHE_MODELS = false;
+
 import {mount}           from "svelte";
 import {Capacitor}       from "@capacitor/core";
 

@@ -24,8 +24,8 @@ export function getLocalStorageItem(key, fallback = "") {
 export function setLocalStorageItem(key, value) {
     try {
         window.localStorage.setItem(key, value);
-    } catch {
+    } catch (error) {
         // The app can continue with in-memory state if storage is unavailable or full.
-        console.error(`Cannot set local storage item ${key}.\n`, error);
+        console.error(`Cannot set local storage item '${key}' with value '${value}'.\n`, error);
     }
 }

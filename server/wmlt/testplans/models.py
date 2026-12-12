@@ -266,23 +266,10 @@ class TestStatus(models.Model):
         FINISHED = "FINISHED", _("Finished")
         ABORTED  = "ABORTED",  _("Aborted")
 
-    access_code  = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
-    testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="test_status")
+    access_code  = models.OneToOneField("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
+    testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
     timestamp    = models.DateTimeField(_("Timestamp"), default=timezone.now)
     status       = models.CharField(_("Status"), max_length=15, choices=Status)
-    current_step = models.ForeignKey(TestStep, verbose_name=_("Current Step"), on_delete=models.SET_NULL, null=True)
-
-    def clean(self):
-        super().clean()
-
-        if (
-            self.current_step_id is not None
-            and self.testplan_id is not None
-            and self.current_step.testplan_id != self.testplan_id
-        ):
-            raise ValidationError({
-                "current_step": _("The current step must belong to the selected test plan.")
-            })
 
     class Meta:
         verbose_name        = _("Test Status")
@@ -290,12 +277,48 @@ class TestStatus(models.Model):
         ordering            = ["access_code", "testplan"]
         get_latest_by       = "timestamp"
 
-        constraints = [
-            models.UniqueConstraint(fields=["access_code", "testplan"], name="single_status_only")
-        ]
-
     def __str__(self):
         return f"{self.access_code} | {self.testplan}"
+
+class CallStack(models.Model):
+    """Simple stack-like model that tracks which test step of which test plan is
+    currently running. Since test plans can include other test plans much like a
+    sub-routine call, the numbered instances of this model resemble a call stack."""
+    
+    parent    = models.ForeignKey(TestStatus, verbose_name=_("Test Status"), on_delete=models.CASCADE, related_name="stack")
+    nesting   = models.IntegerField(_("Nesting Level"))
+    testplan  = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
+    teststep  = models.ForeignKey(TestStep, verbose_name=_("Current Step"), on_delete=models.CASCADE, related_name="+")
+
+    def clean(self):
+        super().clean()
+
+        if (
+            self.teststep_id is not None
+            and self.testplan_id is not None
+            and self.teststep.testplan_id != self.testplan_id
+        ):
+            raise ValidationError({
+                "teststep": _("The current step must belong to the selected test plan.")
+            })
+
+        if (
+            self.nesting == 1
+            and self.parent_id   is not None
+            and self.testplan_id is not None
+            and self.parent.testplan_id != self.testplan_id
+        ):
+            raise ValidationError({
+                "testplan": _("The first nesting level must reference the same test plan as the parent status.")
+            })
+
+    class Meta:
+        verbose_name        = _("Call Stack")
+        verbose_name_plural = _("Call Stack")
+        ordering            = ["parent", "nesting"]
+
+    def __str__(self):
+        return f"{self.nesting} | {self.teststep}"
 
 TEST_STEP_MODELS_BY_TYPE = {
     TestStep.StepType.START_TESTRUN:   StartTestRunStep,

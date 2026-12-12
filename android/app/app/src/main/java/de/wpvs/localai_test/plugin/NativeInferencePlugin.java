@@ -257,6 +257,33 @@ public class NativeInferencePlugin extends Plugin {
     }
 
     /**
+     * Unload the current model and release its native resources. If text generation
+     * is running, request that it stop before unloading on the inference executor.
+     *
+     * @param call Capacitor call; resolves after the model has been unloaded and
+     *             rejects if cleanup fails
+     */
+    @PluginMethod
+    public void unloadModel(PluginCall call) {
+        synchronized (this) {
+            if (runningRequestId != null) {
+                runningStopReason = STOP_REASON_MANUAL;
+                stopRequested = true;
+            }
+        }
+
+        executor.execute(() -> {
+            try {
+                unloadModel();
+                call.resolve();
+            } catch (Throwable throwable) {
+                Log.e(TAG, "Unable to unload model.", throwable);
+                call.reject("Unable to unload model: " + describe(throwable), toException(throwable));
+            }
+        });
+    }
+
+    /**
      * AI inference: normalized word embeddings for cosine similarity. As in
      * Transformers.js, token embeddings are averaged (mean pooling) and then
      * normalized to length 1.

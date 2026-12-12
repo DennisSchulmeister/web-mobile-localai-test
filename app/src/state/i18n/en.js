@@ -89,6 +89,7 @@ export default {
             manualTest:       "Manually without following a test plan",
             testPlan:         "Test Plan",
             currentStatus:    "Status",
+            currentStep:      "Step",
             timestamp:        "Changed at",
             status: {
                 RUNNING:  "Running",
@@ -163,6 +164,7 @@ export default {
         current: {
             title:      "Currently Used",
             loading:    "Loading model.",
+            unloading:  "Unloading model.",
             noneLoaded: "No model has been loaded."
         },
         load: {
@@ -172,6 +174,7 @@ export default {
             dtype:   "Data Type",
             device:  "Execution",
             load:    "Load",
+            unload:  "Unload",
         }
     },
     backend: {
