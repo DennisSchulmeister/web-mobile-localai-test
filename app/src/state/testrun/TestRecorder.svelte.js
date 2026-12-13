@@ -29,7 +29,7 @@ export default class TestRecorder {
     /**
      * ID of the current test run.
      */
-    #testRunId = $state(parseInt(getLocalStorageItem("testRunId", "0")));
+    #testRunId = $state(parseInt(getLocalStorageItem("TestRecorder.testRunId", "0")));
 
     /**
      * Register event listener.
@@ -42,7 +42,7 @@ export default class TestRecorder {
 
         $effect.root(() => {
             $effect(() => {
-                setLocalStorageItem("testRunId", this.#testRunId);
+                setLocalStorageItem("TestRecorder.testRunId", this.#testRunId);
             });
         });
     }

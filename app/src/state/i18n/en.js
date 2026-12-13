@@ -40,8 +40,6 @@ export default {
         content: {
             shortName: "Content",
             pageTitle: "Display Page",
-            submit:    "Start",
-            working:   "Generating answer",
         },
         summary: {
             shortName: "Summarize",
@@ -231,8 +229,13 @@ export default {
         TIMEOUT:    "Timeout exceeded",
     },
     testPlan: {
-        testPlan: "Test Plan",
-        step:     "Step",
+        testPlan:        "Test Plan",
+        step:            "Step",
+        cancel:          "Cancel",
+        confirmCancel:   "Do you really want to cancel execution of the test plan?",
+        appRestarted:    "The application was restarted before the test plan finished execution.",
+        waitForFinish:   "Test cancelled. Waiting for the current step to finish.",
+        unexpectedEvent: "Unexpected test event '$TEST_EVENT$'. Test cancelled.",
         stepType: {
             START_TESTRUN:   "Start Test Run",
             STOP_TESTRUN:    "Stop Test Run",

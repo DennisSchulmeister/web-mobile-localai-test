@@ -7,6 +7,7 @@
  */
 
 import {TEST_STATUS}         from "./const.js";
+import {TEST_STOP_REASON}    from "./const.js";
 import {TEST_TYPE}           from "./const.js";
 import i18n                  from "../i18n.svelte.js";
 import eventEmitter          from "../../utils/EventEmitter.js";
@@ -14,57 +15,24 @@ import {getLocalStorageItem} from "../../utils/LocalStorage.js";
 import {setLocalStorageItem} from "../../utils/LocalStorage.js";
 
 /**
- * 
+ * Test runner that iterates over the steps of a test plan and triggers to
+ * corresponding actions in the application.
  */
 export default class TestRunner {
-    /**
-     * Test type (see `TEST_TYPE`). If this is set to `TEST_TYPE.MANUAL_TESTING`, no
-     * test plan is being executed.
-     */
-    testType = $state(getLocalStorageItem("test_type", ""));
+    testType             = $state(getLocalStorageItem("TestRunner.testType", ""));
+    testPlanId           = $state(parseInt(getLocalStorageItem("TestRunner.testPlanId", "0")));
+    testPlanName         = $state(getLocalStorageItem("TestRunner.testPlanName", ""));
+    currentStepName      = $state(getLocalStorageItem("TestRunner.currentTestStepName", ""));
+    testPlanStatus       = $state(getLocalStorageItem("TestRunner.testPlanStatus", TEST_STATUS.PAUSED));
+    message              = $state({type: "", text: ""});
+    #testPlanStack       = $state(JSON.parse(getLocalStorageItem("TestRunner.testPlanStack", "[]")));
 
-    /**
-     * Id of the currently executed test plan.
-     */
-    testPlanId = $state(parseInt(getLocalStorageItem("test_plan_id", "0")));
-
-    /**
-     * Name of the currently executed test plan.
-     */
-    testPlanName = $state(getLocalStorageItem("test_plan_name", ""));
-
-    /**
-     * Name of the currently executed step, of the last executed step when testing
-     * was successfully finished.
-     */
-    currentStepName = $state(getLocalStorageItem("current_step_name", ""));
-
-    /**
-     * Read-only flag that indicates whether the current test plan is still running.
-     */
-    testPlanStatus = $state(getLocalStorageItem("test_plan_status", TEST_STATUS.PAUSED));
-
-    #testPlanStack = $state(JSON.parse(getLocalStorageItem("test_plan_stack", "[]")));
-
-    /**
-     * Automatically restart execution after a page refresh.
-     */
-    #pageReloaded = true;
-
-    /**
-     * Test run state instance.
-     */
-    #testRunState = null;
-
-    /**
-     * API client.
-     */
-    #testClient = null;
-
-    /**
-     * Callback function to resolve a promise waiting for the next test event.
-     */
-    #resolveTestEventCb = null;
+    #pageReloaded        = true;
+    #testRunState        = null;
+    #testClient          = null;
+    #resolveTestEventCb  = null;
+    #executionFinishedCb = null;
+    #nestingLevel        = 0;
 
     /**
      * Register event listener.
@@ -76,33 +44,66 @@ export default class TestRunner {
         eventEmitter.addListener("testEvent", this.onTestEvent.bind(this));
 
         $effect.root(() => {
-            $effect(() => {
-                setLocalStorageItem("test_type",         this.testType);
-                setLocalStorageItem("test_plan_id",      this.testPlanId);
-                setLocalStorageItem("test_plan_name",    this.testPlanName);
-                setLocalStorageItem("current_step_name", this.currentStepName);
-                setLocalStorageItem("test_plan_status",  this.testPlanStatus);
-                setLocalStorageItem("test_plan_stack",   JSON.stringify(this.#testPlanStack));
+            $effect(async () => {
+                setLocalStorageItem("TestRunner.testType",        this.testType);
+                setLocalStorageItem("TestRunner.testPlanId",      this.testPlanId);
+                setLocalStorageItem("TestRunner.testPlanName",    this.testPlanName);
+                setLocalStorageItem("TestRunner.currentStepName", this.currentStepName);
+                setLocalStorageItem("TestRunner.testPlanStatus",  this.testPlanStatus);
+                setLocalStorageItem("TestRunner.testPlanStack",   JSON.stringify(this.#testPlanStack));
 
                 if (this.testType && this.testPlanId && (this.testPlanStatus === TEST_STATUS.RUNNING) && this.#pageReloaded) {
-                    // TODO: Abort execution, show error message (new method):
-                    //  - Update test status in backend, set to ABORTED.
-                    //  - Save "Stop Test Run" event with reason CRASH. -> Extend model!
-                    //  - Show error message -> Extend <TestPlan/> component
+                    // Application closed before a previously running test plan was finished.
+                    // Log "Stop Test Run" event and set test plan execution status to aborted.
+                    this.message.type   = "warning";
+                    this.message.text   = i18n.text?.testPlan?.appRestarted || "";
+                    
+                    await this.#testRunState.stopTestRun(TEST_STOP_REASON.APP_CLOSED);
                 }
             });
+        });
+
+        /**
+         * Ask for user confirmation when leaving the page while a test is still running.
+         * Note, that this doesn't work reliably on mobile browsers and only works, if the
+         * page exit is triggered by a manual user interaction.
+         */
+        window.addEventListener("beforeunload", event => {
+            if (this.testPlanStatus === TEST_STATUS.RUNNING) {
+                event.preventDefault();
+            }
         });
     }
 
     /**
      * Start execution of the given test plan, when the test type is anything other than
      * `TEST_TYPE.MANUAL_TESTING`. Note, that test execution will not block or defer the
-     * returned `Promise` but will continue in background as to not block the UI.
+     * returned `Promise` but will continue in background as to not block the UI. If a
+     * test plan is already running, it will be aborted.
      * 
      * @param {string} testType Test type (see `TEST_TYPE`)
      * @param {string} testPlanId Test plan id (required for automated tests)
      */
     async startAutomatedTest(testType, testPlanId) {
+        // Cancel already running test plan
+        if (this.testPlanStatus === TEST_STATUS.RUNNING) {
+            this.testPlanStatus = TEST_STATUS.ABORTED;
+            await this.saveExecutionStatus();
+
+            if (this.#nestingLevel) {
+                this.message.type = "info";
+                this.message.text = i18n.text?.testPlan?.waitForFinish;
+    
+                await Promise.all([
+                    new Promise(resolve => this.#executionFinishedCb = resolve),
+                    this.#testPlanStack.stopTestRun(TEST_STOP_REASON.ABORTED)
+                ]);
+    
+                this.message.type = "";
+                this.message.text = "";
+            }
+        }
+
         // Reset state variables
         this.testType        = testType;
         this.testPlanId      = testPlanId;
@@ -111,24 +112,24 @@ export default class TestRunner {
         this.currentStepName = "";
         this.#pageReloaded   = false;
 
-        // Load test plan name when automated testing is active
         if (testType === TEST_TYPE.MANUAL_TESTING) return;
-
+        
+        // Load test plan name when automated testing is active
         let testPlan = await this.#testRunState.getTestPlan(testPlanId);
         if (!testPlan) return;
-
         this.testPlanName = testPlan.name || `${testPlan.id}`;
 
-        // Restore stack if necessary
+        // Restore or setup new call-stack
         if (testType === TEST_TYPE.RESUME_TEST_PLAN) {
-            // Restore server-side status and stack
             let testStatus = (await this.#testRunState.getTestStatus(testPlanId))?.[0];
 
             this.testPlanStatus = testStatus?.status || TEST_STATUS.PAUSED;
-            this.testPlanStack  = testStatus?.stack  || [];
+            this.#testPlanStack = testStatus?.stack  || [];
+        } else {
+            this.#testPlanStack = [];
         }
 
-        if (this.testPlanStack.length < 1) {
+        if (this.#testPlanStack.length < 1) {
             testType = TEST_TYPE.RUN_TEST_PLAN;
         }
 
@@ -141,13 +142,29 @@ export default class TestRunner {
     }
 
     /**
+     * Actual execution of a test plan. Maintains the call-stack, loads the test steps, executes
+     * each step and updates the client-side and server-side execution status accordingly.
+     * 
+     * To play nice with the rest of the application, execution is yielded after each test step
+     * to wait for the corresponding test event. This gives the other parts of the application
+     * and the UI a chance to run. Execution waits until the expected test event is received.
+     * Since a test step can occasionally lead to multiple events (e.g. automatically starting a
+     * chat when the first chat message is sent or page navigation when the test run is stopped),
+     * unexpected events are simply ignored.
+     * 
+     * Additionally, execution can be deliberately aborted from the outside by raising a test event
+     * of type `stop_test_run` with the test stop reason `ABORTED`.
      * 
      * @param {number} testPlanId Test Plan Id to branch into a new test plan
-     * @param {number} stackIndex Stack Index to resume previous 
+     * @param {number} stackIndex Stack index to resume previous automated test run
+     * @returns {boolean} `true`, when execution shall continue, `false` when it shall be aborted
      */
     async executeTestPlan({testPlanId, stackIndex}) {
-        // Push testplan onto the stack, except when we are resuming execution for
-        // an already restored stack
+        // Branch into a new test plan: Push it on the call-stack
+        // Resume execution: Stack is already restored, recover test plan
+        this.#nestingLevel++;
+
+        let keepRunning      = true;
         let resumeTestStepId = 0;
 
         if (!testPlanId) {
@@ -159,16 +176,16 @@ export default class TestRunner {
 
         if (!resumeTestStepId) {
             this.#testPlanStack.push({
-                nesting: 1,
+                nesting:  this.#nestingLevel,
                 testplan: testPlanId,
                 teststep: testSteps[0]?.id || 0,
             });
         }
 
         // Run test steps
-        for (let testStep of testSteps || []) {
+        executeTestSteps: for (let testStep of testSteps || []) {
+            // Skip previously finished steps when resuming execution
             if (resumeTestStepId) {
-                // Skip previously finished steps when resuming execution
                 if (testStep.id !== resumeTestStepId) {
                     continue;
                 } else if (this.#testPlanStack.length > stackIndex + 1) {
@@ -179,23 +196,47 @@ export default class TestRunner {
             }
 
             // Update status and displayed step name
-            let stepTypeName = i18n.text?.testPlan?.stepType[testStep.step_type] || testStep.step_type;
-
+            let stepTypeName     = i18n.text?.testPlan?.stepType[testStep.step_type] || testStep.step_type;
             this.currentStepName = `${stepTypeName} – ${testStep._parameters_str || ""}`;
             this.testPlanStatus  = TEST_STATUS.RUNNING;
 
+            this.#testPlanStack.at(-1).teststep = testStep.id();
+            await this.saveExecutionStatus();
+
             // Execute step
-            let expectedEvent = "";
+            let expectedEvent = {event: "", data: {}};
 
             switch (testStep.step_type) {
                 case "START_TESTRUN":
-                    // TODO: Special handling required? First vs. nested start? Manual vs. automatic start?
+                    // TODO: Special handling required?
+                    // TODO: First vs. nested start?
+                    // TODO: Manual vs. automatic start?
                     break;
                 case "STOP_TESTRUN":
                     // TODO: Special handling required?
+                    // TODO: testEvent or testStepEvent "stop_test_run" to trigger abortion from outside?
                     break;
                 case "RUN_TESTPLAN":
+                    // TODO: Special handling required?
                     // TODO: Handle override values
+                    break;
+                case "PAGE_NAVIGATION":
+                    // TODO: Raise event
+                    break;
+                case "LOAD_MODEL":
+                    // TODO: Raise event
+                    break;
+                case "UNLOAD_MODEL":
+                    // TODO: Raise event
+                    break;
+                case "SEMANTIC_SEARCH":
+                    // TODO: Raise event
+                    break;
+                case "RUN_PIPELINE":
+                    // TODO: Raise event
+                    break;
+                case "START_CHAT":
+                    // TODO: Raise event
                     break;
                 case "CHAT_MESSAGE":
                     // TODO: Use override value for delay
@@ -205,26 +246,53 @@ export default class TestRunner {
 
                     // TODO: Raise event
                     break;
-                default:  
-                    // TODO: Raise event                  
             }
 
-            let event = await new Promise(resolve => {
-                this.#resolveTestEventCb = event => {
-                    this.#resolveTestEventCb = null;
-                    resolve(event);
-                };
-            });
+            // Wait until the action finishes and the expected test event occurs
+            // or the abort signal is received
+            waitForTestEvent: while (expectedEvent.event) {
+                let event = await new Promise(resolve => {
+                    this.#resolveTestEventCb = event => {
+                        this.#resolveTestEventCb = null;
+                        resolve(event);
+                    };
+                });
 
-            if (!event.eventData.event === expectedEvent) {
-                // TODO: Abort execution, show error message (new method)
+                if (event.event === "stop_test_run" && event.data?.reason === TEST_STOP_REASON.ABORTED) {
+                    keepRunning = false;
+                    break executeTestSteps;
+                } else if (event.event === expectedEvent.event) {
+                    let match = true;
+
+                    for (let key of Object.keys(expectedEvent.data)) {
+                        if (event.data[key] !== expectedEvent.data[key]) {
+                            match = false;
+                            break;
+                        }
+                    }
+
+                    if (match) break waitForTestEvent;
+                }
             }
         }
 
         // Pop stack and update test status
         this.#testPlanStack.pop();
+        this.#nestingLevel--;
 
-        // TODO: Save status FINISHED when the stack is empty
+        if (this.#testPlanStack.length === 0 || this.#nestingLevel < 1) {
+            this.#testPlanStack = [];
+            this.#nestingLevel  = 0;
+            this.testPlanStatus = TEST_STATUS.FINISHED;
+
+            await this.saveExecutionStatus();
+
+            if (this.#executionFinishedCb) {
+                this.#executionFinishedCb();
+            }
+        }
+
+        return keepRunning;
     }
 
     /**
@@ -238,6 +306,17 @@ export default class TestRunner {
      */
     async onTestEvent(eventName, eventData) {
         if (!this.#resolveTestEventCb) return;
-        this.#resolveTestEventCb({eventName, eventData});
+        this.#resolveTestEventCb(eventData);
+    }
+
+    /**
+     * Save current execution status on the server.
+     */
+    async saveExecutionStatus() {
+        await this.#testClient.saveTestStatus({
+            testplan: this.testPlanId,
+            status:   this.testPlanStatus,
+            stack:    this.#testPlanStack,
+        });
     }
 }

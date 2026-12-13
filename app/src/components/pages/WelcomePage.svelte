@@ -13,14 +13,17 @@ recording options.
 -->
 
 <script>
-    import {onMount}            from "svelte";
-    import i18n                 from "../../state/i18n.svelte.js";
-    import navigationState      from "../../state/NavigationState.svelte.js";
-    import testRunState         from "../../state/TestRunState.svelte.js";
+    import {onMount}             from "svelte";
+    import i18n                  from "../../state/i18n.svelte.js";
+    import navigationState       from "../../state/NavigationState.svelte.js";
+    import testRunState          from "../../state/TestRunState.svelte.js";
+    import {TEST_STOP_REASON}    from "../../state/TestRunState.svelte.js";
+    import {getLocalStorageItem} from "../../utils/LocalStorage.js";
+    import {setLocalStorageItem} from "../../utils/LocalStorage.js";
     
-    import VerifyAccessCodeStep from "./welcome/VerifyAccessCodeStep.svelte";
-    import ChooseTestPlanStep   from "./welcome/ChooseTestPlanStep.svelte";
-    import CreateTestRunStep    from "./welcome/CreateTestRunStep.svelte";
+    import VerifyAccessCodeStep  from "./welcome/VerifyAccessCodeStep.svelte";
+    import ChooseTestPlanStep    from "./welcome/ChooseTestPlanStep.svelte";
+    import CreateTestRunStep     from "./welcome/CreateTestRunStep.svelte";
 
     onMount(async () => {
         navigationState.pageTitle      = "";
@@ -29,7 +32,9 @@ recording options.
         navigationState.currentSubPage = "";
         navigationState.subPages       = [];
 
-        await testRunState.stopTestRun();
+        // TODO: TEST_STOP_REASON.ABORTED when a test plan was still running
+        // TODO: Prevent navigation while generation is running possible??
+        await testRunState.stopTestRun(TEST_STOP_REASON.FINISHED);
     });
 
     const OPTIONS = {
@@ -40,11 +45,15 @@ recording options.
     };
 
     let currentStep     = $state(OPTIONS.STEP_VERIFY_ACCESS_CODE);
-    let accessCode      = $state("");
+    let accessCode      = $state(getLocalStorageItem("WelcomePage.accessCode", ""));
     let testType        = $state("");
     let testPlanId      = $state(0);
     let remarks         = $state(null);
     let saveBackendInfo = $state(null);
+
+    $effect(() => {
+        setLocalStorageItem("WelcomePage.accessCode", accessCode);
+    });
 </script>
 
 <div id="page">

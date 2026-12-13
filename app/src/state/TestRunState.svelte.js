@@ -9,11 +9,14 @@
 import TestClient            from "./testrun/TestClient.svelte.js";
 import TestRecorder          from "./testrun/TestRecorder.svelte.js";
 import TestRunner            from "./testrun/TestRunner.svelte.js";
-import {TEST_TYPE}           from "./testrun/const.js";
 import backends              from "../backends/index.js";
 import eventEmitter          from "../utils/EventEmitter.js";
 import {getLocalStorageItem} from "../utils/LocalStorage.js";
 import {setLocalStorageItem} from "../utils/LocalStorage.js";
+
+export {TEST_TYPE}           from "./testrun/const.js";
+export {TEST_STATUS}         from "./testrun/const.js";
+export {TEST_STOP_REASON}    from "./testrun/const.js";
 
 /**
  * Global interface for logging test events and running test plans. This encapsulates
@@ -30,7 +33,7 @@ class TestRunState {
      * to display the currently used access code, but should not be changed by
      * the widget.
      */
-    accessCode = $state(getLocalStorageItem("access_code"));
+    accessCode = $state(getLocalStorageItem("TestRunState.accessCode"));
 
     /**
      * Recording enabled/disabled. No data will be logged, when this is set to
@@ -38,7 +41,7 @@ class TestRunState {
      * However, the widget should not be shown when the access code is empty,
      * as the flag will have no effect then.
      */
-    recording = $state(getLocalStorageItem("recording") ? true : false);
+    recording = $state(getLocalStorageItem("TestRunState.recording") ? true : false);
 
     #testClient   = new TestClient();
     #testRecorder = new TestRecorder(this, this.#testClient);
@@ -47,6 +50,7 @@ class TestRunState {
     testPlanName    = $derived(this.#testRunner.testPlanName);
     testPlanStatus  = $derived(this.#testRunner.testPlanStatus);
     currentStepName = $derived(this.#testRunner.currentStepName);
+    message         = $derived(this.#testRunner.message);
 
     /**
      * Persist state in the browser's local storage.
@@ -57,10 +61,12 @@ class TestRunState {
         
         $effect.root(() => {
             $effect(() => {
-                setLocalStorageItem("access_code", this.accessCode);
-                setLocalStorageItem("recording", this.recording ? "true" : "");
+                setLocalStorageItem("TestRunState.accessCode", this.accessCode);
+                setLocalStorageItem("TestRunState.recording", this.recording ? "true" : "");
             });
         });
+
+        eventEmitter.addListener("testEvent", this.onTestEvent.bind(this));
     }
 
     /**
@@ -156,10 +162,28 @@ class TestRunState {
      * Record stop test run event and halt current test plan if running. This is
      * different from setting `recording` to `false`, which only temporarily pauses
      * event recording. This completely finishes a test run.
+     * 
+     * @param {string} reason Reason why the test run stopped (see `TEST_STOP_REASON`)
      */
-    async stopTestRun() {
+    async stopTestRun(reason) {
         if (!this.accessCode) return;
-        await eventEmitter.emit("testEvent", {event: "stop_test_run"});
+
+        await eventEmitter.emit("testEvent", {
+            event: "stop_test_run",
+            data:  {reason},
+        });
+    }
+
+    /**
+     * Reset state after the current test run was stopped.
+     *  
+     * @param {string} eventName Event name (unused)
+     * @param {object} dataData Event data
+     */
+    async onTestEvent(eventName, eventData) {
+        if (eventData.event === "stop_test_run") {
+            await this.reset();
+        }
     }
 
     /**

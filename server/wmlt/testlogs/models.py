@@ -166,9 +166,19 @@ class StartTestRunEvent(EventMixin, Event):
 
 class StopTestRunEvent(EventMixin, Event):
     """Event: Stop Testrun"""
+    class Reason(models.TextChoices):
+        FINISHED   = "FINISHED",    _("Test finished")
+        ABORTED    = "ABORTED",     _("Test manually aborted")
+        APP_CLOSED = "APP_CLOSED",  _("Application closed or crashed")
+
+    reason = models.CharField(_("Reason"), max_length=10, choices=Reason)
+
     class Meta:
         verbose_name        = _("Events – Stop Test Run")
         verbose_name_plural = _("Events – Stop Test Run")
+
+    def parameters_str(self):
+        return self.get_reason_display() if self.reason else ""
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.STOP_TESTRUN, *args, **kwargs)

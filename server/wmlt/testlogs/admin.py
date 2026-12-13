@@ -428,19 +428,29 @@ class StartTestRunEventAdmin(EventAdmin):
 
 class StopTestRunEventAdmin(EventAdmin):
     model              = models.StopTestRunEvent
-    list_display       = ["testrun", "timestamp", *testrun_display]
-    list_display_links = ["testrun", "timestamp", *testrun_display]
+    list_display       = ["testrun", "timestamp", "reason", *testrun_display]
+    list_display_links = ["testrun", "timestamp", "reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
-    list_filter        = ["timestamp", *testrun_filter]
+    list_filter        = ["timestamp", "reason", *testrun_filter]
 
     fieldsets = [
         *testrun_fieldsets,
         *event_fieldsets,
+        (_("Stop Test Run"), {
+            "fields": (
+                "reason",
+            ),
+        }),
     ]
 
     fieldsets_add = [
         *testrun_fieldsets_add,
         *event_fieldsets_add,
+        (_("Stop Test Run"), {
+            "fields": (
+                "reason",
+            ),
+        }),
     ]
 
 class PageNavigationEventAdmin(EventAdmin):

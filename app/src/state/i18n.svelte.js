@@ -24,7 +24,7 @@ class I18N {
     /**
      * Current language
      */
-    language = $state(getLocalStorageItem("language", "en"));
+    language = $state(getLocalStorageItem("i18n.language", "en"));
     
     /**
      * Shadow copy of the text catalogue to prevent flickering when the
@@ -37,7 +37,7 @@ class I18N {
      */
     text = $derived.by(() => {
         let result = this.#text;
-        setLocalStorageItem("language", this.language);
+        setLocalStorageItem("i18n.language", this.language);
 
         import(`./i18n/${this.language}.js`).then(module => {
             for (let key of Object.keys(module.default)) {

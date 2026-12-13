@@ -53,3 +53,23 @@ export const TEST_STATUS = {
      */
     ABORTED: "ABORTED",
 };
+
+/**
+ * Reason why a test run stopped
+ */
+export const TEST_STOP_REASON = {
+    /**
+     * Test finished
+     */
+    FINISHED: "FINISHED",
+
+    /**
+     * Test manually aborted
+     */
+    ABORTED: "ABORTED",
+
+    /**
+     * Application closed or crashed
+     */
+    APP_CLOSED: "APP_CLOSED"
+}

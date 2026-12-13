@@ -17,12 +17,12 @@ export default class TestClient {
     /**
      * Access code used for recording test events.
      */
-    accessCode = $state(getLocalStorageItem("access_code"));
+    accessCode = $state(getLocalStorageItem("TestClient.accessCode"));
 
     /**
      * URL prefix for the backend API.
      */
-    #apiUrl = $state(getLocalStorageItem("apiUrl"));
+    #apiUrl = $state(getLocalStorageItem("TestClient.apiUrl"));
 
     /**
      * Persist state in the browser's local storage.
@@ -30,8 +30,8 @@ export default class TestClient {
     constructor() {
         $effect.root(() => {
             $effect(() => {
-                setLocalStorageItem("access_code", this.accessCode);
-                setLocalStorageItem("apiUrl", this.#apiUrl);
+                setLocalStorageItem("TestClient.accessCode", this.accessCode);
+                setLocalStorageItem("TestClient.apiUrl", this.#apiUrl);
             });
         });
     }
@@ -209,8 +209,8 @@ export default class TestClient {
     async saveTestStatus(status) {
         if (!this.accessCode) return {};
 
-        let response = await this.fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
-        let existing = await response.json()[0];
+        let response = await this.fetch("HEAD", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
+        let existing = response.status >= 200 && response.status <= 299;
         let now      = new Date().toISOString();
 
         if (existing) {
