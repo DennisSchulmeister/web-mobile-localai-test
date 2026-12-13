@@ -6,7 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import i18n                    from "../i18n.svelte.js";
+import i18n                  from "../i18n.svelte.js";
 import {getLocalStorageItem} from "../../utils/LocalStorage.js";
 import {setLocalStorageItem} from "../../utils/LocalStorage.js";
 
@@ -186,16 +186,15 @@ export default class TestClient {
      * ```js
      * {
      *     testplan: 47,        // Test Plan ID
-     *     current_step: 11,    // Test Step ID
      *     status: "RUNNING",   // Test Status
+     *     stack: [             // Current test step
+     *        nesting: 1,       // Sub-call nesting level
+     *        testplan: 47,     // Actually executed test plan
+     *        teststep: 14,     // Test Step ID
+     *     ],
      * }
      * ```
-     * 
-     * The status applies to the test plan as a whole, not necessarily the individual
-     * test step. This means, when a test step is finished, normally the status either
-     * changes to `"PAUSED"` to halt execution or to `"RUNNING"` with a new test step ID
-     * to continue with the next step. Only when the last step has been finished, the
-     * test step ID remains but the status changes to `"FINISHED"`. Status values can be:
+     * Status values can be:
      * 
      * - `"RUNNING"`: Test is currently running
      * - `"PAUSED"`: Test plan waiting for manual restart

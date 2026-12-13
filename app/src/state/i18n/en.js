@@ -233,5 +233,17 @@ export default {
     testPlan: {
         testPlan: "Test Plan",
         step:     "Step",
+        stepType: {
+            START_TESTRUN:   "Start Test Run",
+            STOP_TESTRUN:    "Stop Test Run",
+            RUN_TESTPLAN:    "Run Test Plan",
+            PAGE_NAVIGATION: "Page Navigation",
+            LOAD_MODEL:      "Load Model",
+            UNLOAD_MODEL:    "Unload Model",
+            SEMANTIC_SEARCH: "Semantic Search",
+            RUN_PIPELINE:    "Run Pipeline",
+            START_CHAT:      "Start Chat",
+            CHAT_MESSAGE:    "Chat Message",
+        },
     },
 };

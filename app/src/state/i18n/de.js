@@ -228,9 +228,20 @@ export default {
         MAX_TOKENS: "Maximale Anzahl an Tokens erreicht",
         TIMEOUT:    "Timeout abgelaufen",
     },
-
     testPlan: {
         testPlan: "Testplan",
         step:     "Schritt",
+        stepType: {
+            START_TESTRUN:   "Testlauf starten",
+            STOP_TESTRUN:    "Testlauf beenden",
+            RUN_TESTPLAN:    "Testplan ausführen",
+            PAGE_NAVIGATION: "Seitennavigation",
+            LOAD_MODEL:      "Modell laden",
+            UNLOAD_MODEL:    "Modell entladen",
+            SEMANTIC_SEARCH: "Semantische Suche",
+            RUN_PIPELINE:    "Pipeline ausführen",
+            START_CHAT:      "Chat starten",
+            CHAT_MESSAGE:    "Chat-Nachricht",
+        },
     },
 };

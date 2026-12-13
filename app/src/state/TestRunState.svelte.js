@@ -9,7 +9,7 @@
 import TestClient            from "./testrun/TestClient.svelte.js";
 import TestRecorder          from "./testrun/TestRecorder.svelte.js";
 import TestRunner            from "./testrun/TestRunner.svelte.js";
-import {TEST_TYPE}           from "./testrun/TestType.js";
+import {TEST_TYPE}           from "./testrun/const.js";
 import backends              from "../backends/index.js";
 import eventEmitter          from "../utils/EventEmitter.js";
 import {getLocalStorageItem} from "../utils/LocalStorage.js";
@@ -45,8 +45,8 @@ class TestRunState {
     #testRunner   = new TestRunner(this, this.#testClient);
 
     testPlanName    = $derived(this.#testRunner.testPlanName);
+    testPlanStatus  = $derived(this.#testRunner.testPlanStatus);
     currentStepName = $derived(this.#testRunner.currentStepName);
-    running         = $derived(this.#testRunner.running);
 
     /**
      * Persist state in the browser's local storage.
@@ -254,14 +254,25 @@ class TestRunState {
 
     /**
      * Get the status of all test plans that have been started with the current access code.
-     * Returns an empty list if no access code has been set.
+     * Returns an empty list if no access code has been set. Optionally, only the status of
+     * a single test plan can be requested. But the result will still be a list.
      * 
+     * @param {number} testPlanId Test Plan ID (optional)
      * @returns {array} List of test plan status objects
      */
-    async getTestStatus() {
+    async getTestStatus(testPlanId) {
         if (!this.accessCode) return [];
 
-        return (await this.#testClient.fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}`)).json();
+        let params = new URLSearchParams([
+            ["access_code", this.accessCode],
+        ]);
+
+        if (testPlanId) {
+            params.append("testplan", testPlanId);
+        }
+
+
+        return (await this.#testClient.fetch("GET", `testplans/test_statuses/?${params.toString()}`)).json();
     }
 }
 

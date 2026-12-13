@@ -7,3 +7,4 @@
 * Don't change existing Django migrations. Use `./manage.py makemigrations`, instead.
 * When updating documentation, also update the Table of Contents (links) at the top.
 * When writing utility scripts: Log each step of the script on the console.
+* When updating Django translations: Always check and fix fuzzy matches.

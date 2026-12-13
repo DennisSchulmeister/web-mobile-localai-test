@@ -12,17 +12,22 @@ Top navigation bar
 -->
 
 <script>
-    import Loading      from "../basic/Loading.svelte";
-    import i18n         from "../../state/i18n.svelte.js";
-    import testRunState from "../../state/TestRunState.svelte.js";
+    import Loading       from "../basic/Loading.svelte";
+    import i18n          from "../../state/i18n.svelte.js";
+    import testRunState  from "../../state/TestRunState.svelte.js";
+    import {TEST_STATUS} from "../../state/testrun/const.js";
 </script>
 
 {#if testRunState.testPlanName}
     <div id="testplan">
-        {#if testRunState.running}
+        {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
             <Loading/>
-        {:else}
-            <span class="icon bi bi-check2-all"></span>
+        {:else if testRunState.testPlanStatus === TEST_STATUS.PAUSED}
+        <span class="bi bi-pause"></span>
+        {:else if testRunState.testPlanStatus === TEST_STATUS.FINISHED}
+            <span class="bi bi-check2-all"></span>
+        {:else if testRunState.testPlanStatus === TEST_STATUS.ABORTED}
+            <span class="bi bi-exclamation-triangle"></span>
         {/if}
 
         <table>
@@ -62,7 +67,7 @@ Top navigation bar
         font-size: 90%;
     }
 
-    .icon {
+    .bi {
         font-size: 1.5em;
     }
 

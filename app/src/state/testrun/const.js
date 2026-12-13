@@ -23,10 +23,33 @@ export const TEST_TYPE = {
     RUN_TEST_PLAN: "RUN_TEST_PLAN",
 
     /**
-     * Automated testing by resuming an interrupted test plan. Normally, a test plan
-     * gets interrupted deliberately through a succession of a `StopTestRun` step
-     * followed by a `StartTestRun` step with the `manual_start` flag set.
+     * Automated testing by resuming an interrupted test plan. The execution context
+     * will be restored from the server-side test status.
      */
     RESUME_TEST_PLAN: "RESUME_TEST_PLAN",
 };
 
+/**
+ * Constants for test plan execution status
+ */
+export const TEST_STATUS = {
+    /**
+     * Test is currently running
+     */
+    RUNNING: "RUNNING",
+
+    /**
+     * Test plan waiting for manual restart
+     */
+    PAUSED: "PAUSED",
+
+    /**
+     * All tests have been executed
+     */
+    FINISHED: "FINISHED",
+
+    /**
+     * Test plan was aborted before execution finished
+     */
+    ABORTED: "ABORTED",
+};
