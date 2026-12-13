@@ -9,6 +9,7 @@
 import TestClient            from "./testrun/TestClient.svelte.js";
 import TestRecorder          from "./testrun/TestRecorder.svelte.js";
 import TestRunner            from "./testrun/TestRunner.svelte.js";
+import {TEST_TYPE}           from "./testrun/TestType.js";
 import backends              from "../backends/index.js";
 import eventEmitter          from "../utils/EventEmitter.js";
 import {getLocalStorageItem} from "../utils/LocalStorage.js";
@@ -42,6 +43,10 @@ class TestRunState {
     #testClient   = new TestClient();
     #testRecorder = new TestRecorder(this, this.#testClient);
     #testRunner   = new TestRunner(this, this.#testClient);
+
+    testPlanName    = $derived(this.#testRunner.testPlanName);
+    currentStepName = $derived(this.#testRunner.currentStepName);
+    running         = $derived(this.#testRunner.running);
 
     /**
      * Persist state in the browser's local storage.
@@ -82,8 +87,9 @@ class TestRunState {
     /**
      * Disconnect from server and reset internal state.
      */
-    reset() {
+    async reset() {
         this.#testClient.disconnect();
+        await this.#testRunner.startAutomatedTest(TEST_TYPE.MANUAL_TESTING);
 
         this.accessCode = "";
         this.recording  = false;
@@ -103,7 +109,6 @@ class TestRunState {
      */
     async startTestRun({testType, testPlanId, testRunData, saveBackendInfo}) {
         if (!this.accessCode) return;
-        if (testRunData) await this.#testClient.saveTestRun(testRunData);
 
         await eventEmitter.emit("testEvent", {
             event:  "start_test_run",
@@ -143,6 +148,8 @@ class TestRunState {
                 });
             }
         }
+
+        await this.#testRunner.startAutomatedTest(testType, testPlanId);
     }
 
     /**
@@ -203,6 +210,18 @@ class TestRunState {
         }
 
         return result;
+    }
+
+    /**
+     * Return details for a single test plan.
+     * 
+     * @param {number} testPlanId Test Plan ID
+     * @returns {object} Test plan details
+     */
+    async getTestPlan(testPlanId) {
+        if (!this.accessCode) return {};
+
+        return (await this.#testClient.fetch("GET", `testplans/test_plans/${encodeURI(testPlanId)}/`)).json();
     }
 
     /**

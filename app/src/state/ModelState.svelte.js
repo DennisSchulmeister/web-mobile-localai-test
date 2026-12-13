@@ -180,6 +180,8 @@ class ModelState {
         this.loadedModel.config  = {};
         this.loadedModel.backend = null;
         this.loadedModel.event   = null;
+
+        await eventEmitter.emit("testEvent", {event: "unload_model"});
     }
 
     /**

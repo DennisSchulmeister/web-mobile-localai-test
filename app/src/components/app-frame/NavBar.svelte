@@ -36,7 +36,10 @@ Top navigation bar
 
     {#if testRunState.accessCode}
         <label>
-            <input type="checkbox" role="switch" bind:checked={testRunState.recording}/>
+            {#if !testRunState.running}
+                <input type="checkbox" role="switch" bind:checked={testRunState.recording}/>
+            {/if}
+
             <span class="recording bi-record-fill" class:active={testRunState.recording} class:inactive={!testRunState.recording}></span>
             {testRunState.accessCode}
         </label>

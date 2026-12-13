@@ -6,8 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { setLocalStorageItem } from "../utils/LocalStorage.js";
-import { getLocalStorageItem } from "../utils/LocalStorage.js";
+import {setLocalStorageItem} from "../utils/LocalStorage.js";
+import {getLocalStorageItem} from "../utils/LocalStorage.js";
 
 /**
  * Language and translated texts.

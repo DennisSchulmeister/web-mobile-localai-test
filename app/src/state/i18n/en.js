@@ -230,4 +230,8 @@ export default {
         MAX_TOKENS: "Maximum number of tokens reached",
         TIMEOUT:    "Timeout exceeded",
     },
+    testPlan: {
+        testPlan: "Test Plan",
+        step:     "Step",
+    },
 };

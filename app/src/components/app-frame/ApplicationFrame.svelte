@@ -17,19 +17,23 @@ SPA routing.
 
     import Footer          from "./Footer.svelte";
     import NavBar          from "./NavBar.svelte";
+    import TestPlan        from "./TestPlan.svelte";
+
     import routes          from "../routes.js";
     import navigationState from "../../state/NavigationState.svelte.js"
 </script>
 
 <div id="app-container">
-    {#if navigationState.header}
-        <header>
-            <NavBar />
-        </header>
-    {/if}
+    <header>
+        {#if navigationState.header}
+            <NavBar/>
+        {/if}
+        
+        <TestPlan/>
+    </header>
 
     <main>
-        <Router {routes} />
+        <Router {routes}/>
     </main>
 
     {#if navigationState.subPages?.length}
@@ -50,6 +54,7 @@ SPA routing.
         --color3: #d65db1;
         --color4: white;
         --color5: #f6f6f6;
+        --color6: #fff0ab;
         --content-padding: 1rem;
     }
 

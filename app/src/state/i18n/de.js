@@ -228,4 +228,9 @@ export default {
         MAX_TOKENS: "Maximale Anzahl an Tokens erreicht",
         TIMEOUT:    "Timeout abgelaufen",
     },
+
+    testPlan: {
+        testPlan: "Testplan",
+        step:     "Schritt",
+    },
 };

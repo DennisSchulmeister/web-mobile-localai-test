@@ -6,9 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import eventEmitter            from "../../utils/EventEmitter.js";
-import { getLocalStorageItem } from "../../utils/LocalStorage.js";
-import { setLocalStorageItem } from "../../utils/LocalStorage.js";
+import eventEmitter          from "../../utils/EventEmitter.js";
+import {getLocalStorageItem} from "../../utils/LocalStorage.js";
+import {setLocalStorageItem} from "../../utils/LocalStorage.js";
 
 /**
  * Test logger class that monitors relevant actions in the app and sends API
@@ -16,7 +16,14 @@ import { setLocalStorageItem } from "../../utils/LocalStorage.js";
  * this class listens for the `testEvent`, that is raised in different places.
  */
 export default class TestRecorder {
-    #testState  = null;
+    /**
+     * Test run state instance.
+     */
+    #testRunState = null;
+
+    /**
+     * API client.
+     */
     #testClient = null;
 
     /**
@@ -27,10 +34,10 @@ export default class TestRecorder {
     /**
      * Register event listener.
      */
-    constructor(testState, testClient) {
-        this.#testState  = testState;
-        this.#testClient = testClient;
-
+    constructor(testRunState, testClient) {
+        this.#testRunState = testRunState;
+        this.#testClient   = testClient;
+        
         eventEmitter.addListener("testEvent", this.onTestEvent.bind(this));
 
         $effect.root(() => {
@@ -62,7 +69,7 @@ export default class TestRecorder {
      * @param {object} dataData Event data
      */
     async onTestEvent(eventName, eventData) {
-        if (!this.#testState.recording) return;
+        if (!this.#testRunState.recording) return;
 
         if (eventData.event === "start_test_run") {
             let testRun = await this.#testClient.saveTestRun(eventData.data);

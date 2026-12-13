@@ -33,7 +33,7 @@ is established and the welcome page will go to the choose test plan step.
         accessCode = accessCode.trim();
 
         if (!accessCode) {
-            testRunState.reset();
+            await testRunState.reset();
             location.href = OPTIONS.START_APPLICATION_URL;
             return;
         }
