@@ -10,8 +10,9 @@
  * Simple and incomplete reimplementation of Node's `EventEmitter` class. Unlike the original
  * this one handles asynchronous event handlers more gracefully. If an event handler is async,
  * no other event handler will be called until the handler's promise resolves, making `emit()`
- * itself async. This gives stricter guarantees over the sequencing of the event handlers, which
- * will **always** be executed in the order of registration.
+ * itself async. Event handlers always run in the order in which they were registered and have
+ * always finished running by the time the `emit` function resolves. Likewise, exceptions
+ * thrown in the event handlers must be caught by the sender.
  * 
  * **NOTE:** The events raised here are not to be confused with the test events to be logged
  * on the server. This class is rather a generic implementation of the GoF observer pattern

@@ -140,7 +140,7 @@ export default class TestClient {
      *
      * @param {string} event Event name in snake-case ("start_test_run", "stop_test_run", …)
      * @param {object} data Event data
-     * @returns {object} Saved event data
+     * @returns {Promise<object>} Saved event data
      */
     async saveEvent(event, data) {
         if (!this.#enabled) return;
@@ -160,7 +160,7 @@ export default class TestClient {
      * 
      * @param {number} eventId Event ID
      * @param {Error} error Catch error object
-     * @returns {object} Saved exception data
+     * @returns {Promise<object>} Saved exception data
      */
     async saveEventException(eventId, error) {
         if (!this.#enabled) return;
@@ -204,7 +204,7 @@ export default class TestClient {
      * Returns and empty object if no access code has been set.
      * 
      * @param {object} status Current execution status
-     * @returns {object} Saved execution status
+     * @returns {Promise<object>} Saved execution status
      */
     async saveTestStatus(status) {
         if (!this.accessCode) return {};

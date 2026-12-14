@@ -17,6 +17,7 @@ is established and the welcome page will go to the choose test plan step.
     import i18n         from "../../../state/i18n.svelte.js";
     import testRunState from "../../../state/TestRunState.svelte.js";
     import IconText     from "../../basic/IconText.svelte";
+    import {TEST_TYPE}  from "../../../state/TestRunState.svelte.js";
 
     let {
         OPTIONS,
@@ -27,20 +28,18 @@ is established and the welcome page will go to the choose test plan step.
     let errorMessage = $state("");
 
     async function onSubmit(event) {
-        event.preventDefault();
-        errorMessage = "";
-
-        accessCode = accessCode.trim();
-
-        if (!accessCode) {
-            await testRunState.reset();
-            location.href = OPTIONS.START_APPLICATION_URL;
-            return;
-        }
-        
         try {
+            event.preventDefault();
+            errorMessage = "";
+
+            accessCode = accessCode.trim();
             await testRunState.init(accessCode);
-            currentStep = OPTIONS.STEP_CHOOSE_TEST_PLAN;
+
+            if (!accessCode) {
+                await testRunState.startTestSession({testType: TEST_TYPE.MANUAL_TESTING});
+            } else {
+                currentStep = OPTIONS.STEP_CHOOSE_TEST_PLAN;
+            }
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();

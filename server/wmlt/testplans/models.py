@@ -27,6 +27,12 @@ class TestPlan(models.Model):
     def __str__(self):
         return self.name
 
+class StatusChoices(models.TextChoices):
+    RUNNING  = "RUNNING",  _("Running")
+    PAUSED   = "PAUSED",   _("Paused")
+    FINISHED = "FINISHED", _("Finished")
+    ABORTED  = "ABORTED",  _("Aborted")
+
 class TestStep(models.Model):
     """A single test step within a test plan"""
     class StepType(models.TextChoices):
@@ -41,10 +47,12 @@ class TestStep(models.Model):
         START_CHAT        = "START_CHAT",        _("Start Chat")
         CHAT_MESSAGE      = "CHAT_MESSAGE",      _("Chat Message")
 
-    testplan  = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="steps")
-    seqnr     = models.IntegerField(_("Sequence Number"))
-    step_type = models.CharField(_("Step Type"), max_length=30, choices=StepType)
-    notes     = models.TextField(_("Notes"), blank=True, default="")
+    testplan   = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="steps")
+    seqnr      = models.IntegerField(_("Sequence Number"))
+    step_type  = models.CharField(_("Step Type"), max_length=30, choices=StepType)
+    notes      = models.TextField(_("Notes"), blank=True, default="")
+    post_delay = models.PositiveSmallIntegerField(_("Delay (Seconds)"), default=0, blank=True, null=True)
+    new_status = models.CharField(_("Test Status"), max_length=15, choices=StatusChoices)
 
     class Meta:
         verbose_name        = _("Test Step")
@@ -92,12 +100,21 @@ class StartTestRunStep(TestStepMixin, TestStep):
     def save(self, *args, **kwargs):
         return super().save(self.StepType.START_TESTRUN, *args, **kwargs)
 
+def stopReasonChoices():
+    from wmlt.testlogs.models import StopTestRunEvent
+    return StopTestRunEvent.Reason
+
 class StopTestRunStep(TestStepMixin, TestStep):
     """Steps – Stop Test Run"""
+    reason = models.CharField(_("Reason"), max_length=10, choices=stopReasonChoices)
+
     class Meta:
         verbose_name        = _("Steps – Stop Test Run")
         verbose_name_plural = _("Steps – Stop Test Run")
 
+    def parameters_str(self):
+        return self.get_reason_display() if self.reason else ""
+    
     def save(self, *args, **kwargs):
         return super().save(self.StepType.STOP_TESTRUN, *args, **kwargs)
 
@@ -107,8 +124,7 @@ class RunTestPlanStep(TestStepMixin, TestStep):
     override   = models.BooleanField(_("Override pipeline or chat message options"), default=False)
     max_tokens = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     sampling   = models.BooleanField(_("Sampling"), default=False)
-    delay      = models.DurationField(_("Message Delay"), blank=True, null=True)
-    timeout    = models.DurationField(_("Response Timeout"), blank=True, null=True)
+    timeout    = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Steps – Run Test Plan")
@@ -209,8 +225,7 @@ class RunPipelineStep(TestStepMixin, TestStep):
     query           = models.CharField(_("Query"), max_length=255, blank=True)
     max_tokens      = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
-    delay           = models.DurationField(_("Execution Delay"), blank=True, null=True)
-    timeout         = models.DurationField(_("Response Timeout"), blank=True, null=True)
+    timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Steps – Run Pipeline")
@@ -246,8 +261,7 @@ class ChatMessageStep(TestStepMixin, TestStep):
     example_response = models.TextField(_("Example Response"), blank=True, default="")
     max_tokens       = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     sampling         = models.BooleanField(_("Sampling"), default=False)
-    delay            = models.DurationField(_("Message Delay"), blank=True, null=True)
-    timeout          = models.DurationField(_("Response Timeout"), blank=True, null=True)
+    timeout          = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Steps – Chat Message")
@@ -270,16 +284,10 @@ class ChatMessageStep(TestStepMixin, TestStep):
 
 class TestStatus(models.Model):
     """Current execution status of a test plan started with a given access code."""
-    class Status(models.TextChoices):
-        RUNNING  = "RUNNING",  _("Running")
-        PAUSED   = "PAUSED",   _("Paused")
-        FINISHED = "FINISHED", _("Finished")
-        ABORTED  = "ABORTED",  _("Aborted")
-
     access_code  = models.OneToOneField("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
     testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
     timestamp    = models.DateTimeField(_("Timestamp"), default=timezone.now)
-    status       = models.CharField(_("Status"), max_length=15, choices=Status)
+    status       = models.CharField(_("Status"), max_length=15, choices=StatusChoices)
 
     class Meta:
         verbose_name        = _("Test Status")

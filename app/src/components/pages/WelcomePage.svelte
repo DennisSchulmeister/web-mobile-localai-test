@@ -17,7 +17,6 @@ recording options.
     import i18n                  from "../../state/i18n.svelte.js";
     import navigationState       from "../../state/NavigationState.svelte.js";
     import testRunState          from "../../state/TestRunState.svelte.js";
-    import {TEST_STOP_REASON}    from "../../state/TestRunState.svelte.js";
     import {getLocalStorageItem} from "../../utils/LocalStorage.js";
     import {setLocalStorageItem} from "../../utils/LocalStorage.js";
     
@@ -32,16 +31,13 @@ recording options.
         navigationState.currentSubPage = "";
         navigationState.subPages       = [];
 
-        // TODO: TEST_STOP_REASON.ABORTED when a test plan was still running
-        // TODO: Prevent navigation while generation is running possible??
-        await testRunState.stopTestRun(TEST_STOP_REASON.FINISHED);
+        await testRunState.endTestSession();
     });
 
     const OPTIONS = {
         STEP_VERIFY_ACCESS_CODE: "STEP_VERIFY_ACCESS_CODE",
         STEP_CHOOSE_TEST_PLAN:   "STEP_CHOOSE_TEST_PLAN",
         STEP_CREATE_TEST_RUN:    "STEP_CREATE_TEST_RUN",
-        START_APPLICATION_URL:   "#/index",
     };
 
     let currentStep     = $state(OPTIONS.STEP_VERIFY_ACCESS_CODE);

@@ -126,7 +126,7 @@ class EventMixin:
 
         super().save(*args, **kwargs)
 
-class StopReason(models.TextChoices):
+class StopReasonChoices(models.TextChoices):
     """Reason why inference has stopped. Mirrored in ``app/src/const.js``."""
     FINISHED   = "FINISHED",   _("Generation successfully finished")
     MANUAL     = "MANUAL",     _("Generation manually stopped")
@@ -352,7 +352,7 @@ class RunPipelineEvent(EventMixin, Event):
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
     result          = models.TextField(_("Result"), blank=True)
     runtime         = models.DurationField(_("Run Time"), blank=True)
-    stop_reason     = models.CharField(_("Stop Reason"), max_length=25, choices=StopReason)
+    stop_reason     = models.CharField(_("Stop Reason"), max_length=25, choices=StopReasonChoices)
 
     class Meta:
         verbose_name        = _("Events – Run Pipeline")
@@ -413,7 +413,7 @@ class ChatMessageEvent(EventMixin, Event):
     runtime           = models.DurationField(_("Run Time"), blank=True)
     tokens            = models.IntegerField(_("Number of Tokens"), blank=True, null=True)
     tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
-    stop_reason       = models.CharField(_("Stop Reason"), max_length=25, choices=StopReason)
+    stop_reason       = models.CharField(_("Stop Reason"), max_length=25, choices=StopReasonChoices)
 
     class Meta:
         verbose_name        = _("Events – Chat Message")

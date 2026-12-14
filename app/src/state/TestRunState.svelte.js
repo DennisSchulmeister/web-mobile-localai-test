@@ -6,17 +6,22 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import TestClient            from "./testrun/TestClient.svelte.js";
-import TestRecorder          from "./testrun/TestRecorder.svelte.js";
-import TestRunner            from "./testrun/TestRunner.svelte.js";
-import backends              from "../backends/index.js";
-import eventEmitter          from "../utils/EventEmitter.js";
-import {getLocalStorageItem} from "../utils/LocalStorage.js";
-import {setLocalStorageItem} from "../utils/LocalStorage.js";
+import TestClient                              from "./testrun/TestClient.svelte.js";
+import TestRecorder                            from "./testrun/TestRecorder.svelte.js";
+import TestRunner                              from "./testrun/TestRunner.svelte.js";
+import backends                                from "../backends/index.js";
+import eventEmitter                            from "../utils/EventEmitter.js";
+import {getLocalStorageItem}                   from "../utils/LocalStorage.js";
+import {setLocalStorageItem}                   from "../utils/LocalStorage.js";
+import {WELL_KNOWN_ROUTES}                     from "../components/routes.js";
 
-export {TEST_TYPE}           from "./testrun/const.js";
-export {TEST_STATUS}         from "./testrun/const.js";
-export {TEST_STOP_REASON}    from "./testrun/const.js";
+import {TEST_TYPE        as TEST_TYPE_}        from "./testrun/const.js";
+import {TEST_STATUS      as TEST_STATUS_}      from "./testrun/const.js";
+import {TEST_STOP_REASON as TEST_STOP_REASON_} from "./testrun/const.js";
+
+export const TEST_TYPE        = TEST_TYPE_;
+export const TEST_STATUS      = TEST_STATUS_;
+export const TEST_STOP_REASON = TEST_STOP_REASON_;
 
 /**
  * Global interface for logging test events and running test plans. This encapsulates
@@ -26,6 +31,17 @@ export {TEST_STOP_REASON}    from "./testrun/const.js";
  * 
  * Additionally, the class provides methods to fetch information from the server, that
  * is needed in other parts of the application.
+ * 
+ * This class and friends connect to the application mainly via two types of events
+ * sent end received through the global `eventEmitter` instance:
+ * 
+ * 1. `testStep`: Raised by the test runner while executing an automated test plan to
+ *     trigger concrete actions within the application, e.g. loading a model or sending
+ *     a chat message. Doesn't occur in manual testing sessions, accordingly.
+ * 
+ * 2. `testEvent`: Raised in different places all over the application whenever a test
+ *     action has been performed either by the user or in response to a `testStep` event.
+ *     Caught by the test logger to log the action on the server.
  */
 class TestRunState {
     /**
@@ -33,7 +49,12 @@ class TestRunState {
      * to display the currently used access code, but should not be changed by
      * the widget.
      */
-    accessCode = $state(getLocalStorageItem("TestRunState.accessCode"));
+    accessCode = $state(getLocalStorageItem("TestRunState.accessCode", ""));
+
+    /**
+     * Type of the current testing session, or empty when no session is active.
+     */
+    testType = $state(getLocalStorageItem("TestRunState.testType", ""));
 
     /**
      * Recording enabled/disabled. No data will be logged, when this is set to
@@ -41,15 +62,18 @@ class TestRunState {
      * However, the widget should not be shown when the access code is empty,
      * as the flag will have no effect then.
      */
-    recording = $state(getLocalStorageItem("TestRunState.recording") ? true : false);
+    recording = $state(getLocalStorageItem("TestRunState.recording", "") ? true : false);
 
-    #testClient   = new TestClient();
-    #testRecorder = new TestRecorder(this, this.#testClient);
-    #testRunner   = new TestRunner(this, this.#testClient);
+    #testClient     = new TestClient();
+    #testRecorder   = new TestRecorder(this, this.#testClient);
+    #testRunner     = new TestRunner(this, this.#testClient);
+    #testRunData    = $state(JSON.parse(getLocalStorageItem("TestRunState.testRunData", "{'data': null}")));
 
+    testPlanId      = $derived(this.#testRunner.testPlanId);
     testPlanName    = $derived(this.#testRunner.testPlanName);
     testPlanStatus  = $derived(this.#testRunner.testPlanStatus);
     currentStepName = $derived(this.#testRunner.currentStepName);
+    countdown       = $derived(this.#testRunner.countdown);
     message         = $derived(this.#testRunner.message);
 
     /**
@@ -61,59 +85,142 @@ class TestRunState {
         
         $effect.root(() => {
             $effect(() => {
-                setLocalStorageItem("TestRunState.accessCode", this.accessCode);
-                setLocalStorageItem("TestRunState.recording", this.recording ? "true" : "");
+                setLocalStorageItem("TestRunState.accessCode",  this.accessCode);
+                setLocalStorageItem("TestRunState.testType",    this.testType);
+                setLocalStorageItem("TestRunState.recording",   this.recording ? "true" : "");
+                setLocalStorageItem("TestRunState.testRunData", JSON.stringify(this.#testRunData));
             });
         });
 
-        eventEmitter.addListener("testEvent", this.onTestEvent.bind(this));
+        eventEmitter.addListener("testStep", this.#onTestStep.bind(this));
+        eventEmitter.addListener("endTestSession", async () => this.endTestSession());
     }
 
     /**
      * Initialize the API client and connect to the server. This method must be called
-     * before all others.
+     * before starting a test session or trying to fetch data from the server. Also,
+     * when a test session has ended, this method must be called again before starting
+     * a new session.
+     * 
+     * Even when starting a manual test session without server communication it makes
+     * sens to call this method, to make sure server communication is really disabled.
      * 
      * @param {String} accessCode Access code
      * @throws On connection error or invalid access code
      */
     async init(accessCode) {
-        try {
+        this.accessCode = "";
+        this.recording  = false;
+
+        if (accessCode) {
             await this.#testClient.connect(accessCode);
 
             this.accessCode = accessCode;
             this.recording  = true;
-        } catch (error) {
-            this.accessCode = "";
-            this.recording  = false;
-
-            throw error;
+        } else {
+            this.#testClient.disconnect();
         }
     }
 
     /**
-     * Disconnect from server and reset internal state.
-     */
-    async reset() {
-        this.#testClient.disconnect();
-        await this.#testRunner.startAutomatedTest(TEST_TYPE.MANUAL_TESTING);
-
-        this.accessCode = "";
-        this.recording  = false;
-    }
-
-    /**
-     * Log the test start event and execute the given test plan, if given and the
-     * right test type is chosen. This method must be called after `init()` but
-     * prior to the actual tests to ensure that all events are recorded, even when
-     * manual tests shall be performed.
-     *
+     * Start a new test session according to the given test type:
+     * 
+     * - Manual testing: Simply raises "Start Test Run" and "Stop Test Run" events
+     *   at the beginning and end of the testing session.
+     * 
+     * - Automated testing: Execute the given test plan. In this case, the "Start Test Run"
+     *   and "End Test Run" events are only raised when explicitly contained in the test plan.
+     * 
+     * Additionally the application will navigate to the start page, where the tests can be run.
+     * 
      * @param {string} testType Test type (see `TEST_TYPE`)
      * @param {string} testPlanId Test plan id (required for automated tests)
      * @param {object} testRunData Data for the "Start Test Run" event
-     * @param {boolean} saveBackendInfo Flag whether to record a "Get Information" event
-     * @throws On remote errors
+     * @param {Promise<boolean>} saveBackendInfo Flag whether to record a "Get Information" event
      */
-    async startTestRun({testType, testPlanId, testRunData, saveBackendInfo}) {
+    async startTestSession({testType, testPlanId, testRunData, saveBackendInfo} = {}) {
+        location.href = WELL_KNOWN_ROUTES.APP_START_PAGE;
+
+        this.testType          = testType;
+        this.#testRunData.data = testRunData || {};
+
+        if (testType === TEST_TYPE.MANUAL_TESTING) {
+            return this.#startTestRun({testRunData, saveBackendInfo});
+        } else {
+            return this.#testRunner.startTestSession(testType, testPlanId);
+        }
+    }
+
+    /**
+     * End test session by either raising a "Stop Test Run" event, when manually testing,
+     * or aborting a still running test plan. Afterwards the application will return to
+     * the welcome page, where a new test session can be started.
+     * 
+     * @param {string} appClosed Abort because app closed unexpectedly
+     */
+    async endTestSession(appClosed) {
+        if (this.testType === TEST_TYPE.MANUAL_TESTING) {
+            await this.#stopTestRun(TEST_STOP_REASON.FINISHED);
+        } else if (this.testPlanStatus === TEST_STATUS.RUNNING) {
+            await this.#testRunner.endTestSession();
+            await this.#stopTestRun(appClosed ? TEST_STOP_REASON.APP_CLOSED : TEST_STOP_REASON.ABORTED);
+        }
+
+        // Do nothing, if no test session is active. This is important, since this method will
+        // called again when the app navigates to `WELL_KNOWN_ROUTES.WELCOME_PAGE`, to make sure
+        // that it is also called during back navigation or when the user directly enters the URL.
+        if (this.testType) {
+            this.#testClient.disconnect();
+    
+            this.recording         = false;
+            this.testType          = "";
+            this.#testRunData.data = {};
+    
+            location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
+        }
+    }
+
+    /**
+     * Handle "Start Test Run" and "Stop Test Run" test steps raised by the test runner.
+     * This only calls the respective methods to raise and log the corresponding events
+     * but doesn't cause anything besides that.
+     * 
+     * This allows to use these two test steps to mark the beginning and ending of a test
+     * case without necessarily stopping and restarting a test session.
+     *  
+     * @param {string} eventName Event name (unused)
+     * @param {object} dataData Event data
+     */
+    async #onTestStep(eventName, eventData) {
+        switch (eventData.stepType) {
+            case "START_TESTRUN": {
+                let testRunData = Object.assign({}, this.#testRunData.data || {});
+                if (eventData.remarks) testRunData.remarks = eventData.remarks;
+
+                await this.#startTestRun({
+                    testRunData:     testRunData,
+                    saveBackendInfo: eventData.backend_info ? true : false,
+                });
+
+                break;
+            }
+            case "STOP_TESTRUN": {
+                await this.#stopTestRun(eventData.reason || TEST_STOP_REASON.FINISHED);
+                break;
+            }
+        }
+    }
+
+    /**
+     * Raise the "Start Test Run" event to log the start of a testing session. The test
+     * run data must be passed, since it must be entered in the UI prior to the test.
+     * If `saveBackendInfo` is set, information about available AI backends is recorded
+     * on the server with an additional "Get Information" event.
+     *
+     * @param {object} testRunData Data for the "Start Test Run" event
+     * @param {boolean} saveBackendInfo Flag whether to record a "Get Information" event
+     */
+    async #startTestRun({testRunData, saveBackendInfo} = {}) {
         if (!this.accessCode) return;
 
         await eventEmitter.emit("testEvent", {
@@ -154,36 +261,23 @@ class TestRunState {
                 });
             }
         }
-
-        await this.#testRunner.startAutomatedTest(testType, testPlanId);
     }
 
     /**
-     * Record stop test run event and halt current test plan if running. This is
-     * different from setting `recording` to `false`, which only temporarily pauses
-     * event recording. This completely finishes a test run.
+     * Raise "Stop Test Run" event to log the end of a test session. Doesn't cause any
+     * other actions other than recording said event on the server. Because the start
+     * and stop test run events act simply as markers in the recorded event stream to
+     * separate different test cases.
      * 
      * @param {string} reason Reason why the test run stopped (see `TEST_STOP_REASON`)
      */
-    async stopTestRun(reason) {
+    async #stopTestRun(reason) {
         if (!this.accessCode) return;
 
         await eventEmitter.emit("testEvent", {
             event: "stop_test_run",
             data:  {reason},
         });
-    }
-
-    /**
-     * Reset state after the current test run was stopped.
-     *  
-     * @param {string} eventName Event name (unused)
-     * @param {object} dataData Event data
-     */
-    async onTestEvent(eventName, eventData) {
-        if (eventData.event === "stop_test_run") {
-            await this.reset();
-        }
     }
 
     /**
@@ -209,7 +303,7 @@ class TestRunState {
      * can be directly started (where the `protected` flag is not set) and that target none
      * or at least one of the available inference backends.
      * 
-     * @returns {array} List of test plan objects
+     * @returns {Promise<array>} List of test plan objects
      */
     async getAvailableTestPlans() {
         if (!this.accessCode) return [];
@@ -240,7 +334,7 @@ class TestRunState {
      * Return details for a single test plan.
      * 
      * @param {number} testPlanId Test Plan ID
-     * @returns {object} Test plan details
+     * @returns {Promise<object>} Test plan details
      */
     async getTestPlan(testPlanId) {
         if (!this.accessCode) return {};
@@ -255,7 +349,7 @@ class TestRunState {
      * resolved by the caller when needed.
      * 
      * @param {number} testPlanId Test Plan ID
-     * @returns {array} List of test step objects
+     * @returns {Promise<array>} List of test step objects
      */
     async getTestSteps(testPlanId) {
         if (!this.accessCode) return [];
@@ -268,7 +362,7 @@ class TestRunState {
      * Return details for a single test step.
      * 
      * @param {number} testStepId Test Step Id
-     * @returns {object} Test step details
+     * @returns {Promise<object>} Test step details
      */
     async getTestStep(testStepId) {
         if (!this.accessCode) return {};
@@ -282,7 +376,7 @@ class TestRunState {
      * a single test plan can be requested. But the result will still be a list.
      * 
      * @param {number} testPlanId Test Plan ID (optional)
-     * @returns {array} List of test plan status objects
+     * @returns {Promise<array>} List of test plan status objects
      */
     async getTestStatus(testPlanId) {
         if (!this.accessCode) return [];

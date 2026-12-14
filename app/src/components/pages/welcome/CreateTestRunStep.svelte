@@ -78,14 +78,12 @@ be automatically created on the server before starting the app.
         }
         
         try {
-            await testRunState.startTestRun({testType, testPlanId, testRunData, saveBackendInfo});
+            await testRunState.startTestSession({testType, testPlanId, testRunData, saveBackendInfo});
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();
             return;
         }
-
-        location.href = OPTIONS.START_APPLICATION_URL;
     }
 
     function onCancel() {
