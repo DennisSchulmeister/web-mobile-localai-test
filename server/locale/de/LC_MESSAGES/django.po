@@ -1172,7 +1172,7 @@ msgstr "Schritttyp"
 
 #: wmlt/testplans/models.py:54
 msgid "Adjacent Delay (Seconds)"
-msgstr "Verzögerung zum nächsten Schritt (Sekunden)"
+msgstr "Nachfolgende Verzögerung (Sekunden)"
 
 #: wmlt/testplans/models.py:55
 msgid "New Test Status"

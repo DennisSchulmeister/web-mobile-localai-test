@@ -130,6 +130,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 9
   fields:
@@ -137,6 +139,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 10
   fields:
@@ -144,6 +148,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 11
   fields:
@@ -151,6 +157,8 @@
     seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 12
   fields:
@@ -158,6 +166,8 @@
     seqnr: 50
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 13
   fields:
@@ -165,6 +175,8 @@
     seqnr: 60
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 14
   fields:
@@ -172,6 +184,8 @@
     seqnr: 70
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 15
   fields:
@@ -179,6 +193,8 @@
     seqnr: 80
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 16
   fields:
@@ -186,6 +202,8 @@
     seqnr: 90
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 17
   fields:
@@ -193,6 +211,8 @@
     seqnr: 100
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 18
   fields:
@@ -200,6 +220,8 @@
     seqnr: 110
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 19
   fields:
@@ -207,6 +229,8 @@
     seqnr: 120
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 20
   fields:
@@ -214,6 +238,8 @@
     seqnr: 130
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 21
   fields:
@@ -221,6 +247,8 @@
     seqnr: 140
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 22
   fields:
@@ -228,6 +256,8 @@
     seqnr: 150
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 23
   fields:
@@ -235,6 +265,8 @@
     seqnr: 160
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 24
   fields:
@@ -242,6 +274,8 @@
     seqnr: 170
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 25
   fields:
@@ -249,6 +283,8 @@
     seqnr: 180
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 26
   fields:
@@ -256,6 +292,8 @@
     seqnr: 190
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 27
   fields:
@@ -263,6 +301,8 @@
     seqnr: 200
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 28
   fields:
@@ -270,6 +310,8 @@
     seqnr: 210
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 29
   fields:
@@ -277,6 +319,8 @@
     seqnr: 220
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 30
   fields:
@@ -284,6 +328,8 @@
     seqnr: 230
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 31
   fields:
@@ -291,6 +337,8 @@
     seqnr: 240
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 32
   fields:
@@ -298,6 +346,8 @@
     seqnr: 250
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 33
   fields:
@@ -305,6 +355,8 @@
     seqnr: 260
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 34
   fields:
@@ -312,6 +364,8 @@
     seqnr: 270
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 35
   fields:
@@ -319,6 +373,8 @@
     seqnr: 280
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 36
   fields:
@@ -326,6 +382,8 @@
     seqnr: 290
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 37
   fields:
@@ -333,6 +391,8 @@
     seqnr: 300
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 38
   fields:
@@ -340,6 +400,8 @@
     seqnr: 310
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 39
   fields:
@@ -347,6 +409,8 @@
     seqnr: 320
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 40
   fields:
@@ -354,6 +418,8 @@
     seqnr: 330
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 41
   fields:
@@ -361,6 +427,8 @@
     seqnr: 340
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 42
   fields:
@@ -368,6 +436,8 @@
     seqnr: 350
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 43
   fields:
@@ -375,6 +445,8 @@
     seqnr: 360
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 44
   fields:
@@ -382,6 +454,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 45
   fields:
@@ -389,6 +463,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 46
   fields:
@@ -396,6 +472,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 47
   fields:
@@ -403,6 +481,8 @@
     seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 48
   fields:
@@ -410,6 +490,8 @@
     seqnr: 50
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 49
   fields:
@@ -417,6 +499,8 @@
     seqnr: 370
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 50
   fields:
@@ -424,6 +508,8 @@
     seqnr: 380
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 51
   fields:
@@ -431,6 +517,8 @@
     seqnr: 390
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 52
   fields:
@@ -438,6 +526,8 @@
     seqnr: 400
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 53
   fields:
@@ -445,6 +535,8 @@
     seqnr: 410
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 54
   fields:
@@ -452,6 +544,8 @@
     seqnr: 420
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 55
   fields:
@@ -459,6 +553,8 @@
     seqnr: 430
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 56
   fields:
@@ -466,6 +562,8 @@
     seqnr: 440
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 57
   fields:
@@ -473,6 +571,8 @@
     seqnr: 450
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 58
   fields:
@@ -480,6 +580,8 @@
     seqnr: 460
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 59
   fields:
@@ -487,6 +589,8 @@
     seqnr: 470
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 60
   fields:
@@ -494,6 +598,8 @@
     seqnr: 480
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 61
   fields:
@@ -501,6 +607,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 62
   fields:
@@ -508,6 +616,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 63
   fields:
@@ -515,6 +625,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 65
   fields:
@@ -522,6 +634,8 @@
     seqnr: 50
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 67
   fields:
@@ -529,6 +643,8 @@
     seqnr: 70
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 69
   fields:
@@ -536,6 +652,8 @@
     seqnr: 90
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 71
   fields:
@@ -543,6 +661,8 @@
     seqnr: 110
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 73
   fields:
@@ -550,6 +670,8 @@
     seqnr: 150
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 74
   fields:
@@ -557,6 +679,8 @@
     seqnr: 130
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 76
   fields:
@@ -569,6 +693,8 @@
       the response should not be longer then three paragraphs at most. Please provide
       an example baseline response for the following question:\r\n\r\nWas Einstein
       good at maths?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 77
   fields:
@@ -576,6 +702,8 @@
     seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 78
   fields:
@@ -583,6 +711,8 @@
     seqnr: 60
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 79
   fields:
@@ -590,6 +720,8 @@
     seqnr: 80
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 80
   fields:
@@ -597,6 +729,8 @@
     seqnr: 100
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 81
   fields:
@@ -604,6 +738,8 @@
     seqnr: 120
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 82
   fields:
@@ -611,6 +747,8 @@
     seqnr: 140
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 83
   fields:
@@ -618,6 +756,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 84
   fields:
@@ -625,6 +765,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 85
   fields:
@@ -632,6 +774,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 86
   fields:
@@ -639,6 +783,8 @@
     seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 87
   fields:
@@ -646,6 +792,8 @@
     seqnr: 50
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 88
   fields:
@@ -653,6 +801,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 89
   fields:
@@ -660,6 +810,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 90
   fields:
@@ -667,6 +819,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 91
   fields:
@@ -674,6 +828,8 @@
     seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 92
   fields:
@@ -681,6 +837,8 @@
     seqnr: 50
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 93
   fields:
@@ -688,6 +846,8 @@
     seqnr: 60
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 94
   fields:
@@ -695,6 +855,8 @@
     seqnr: 70
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 95
   fields:
@@ -702,6 +864,8 @@
     seqnr: 80
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 96
   fields:
@@ -709,6 +873,8 @@
     seqnr: 90
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 97
   fields:
@@ -716,6 +882,8 @@
     seqnr: 100
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 98
   fields:
@@ -723,6 +891,8 @@
     seqnr: 110
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 99
   fields:
@@ -730,6 +900,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 100
   fields:
@@ -737,6 +909,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 101
   fields:
@@ -744,6 +918,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 102
   fields:
@@ -751,6 +927,8 @@
     seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 103
   fields:
@@ -758,6 +936,8 @@
     seqnr: 50
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 104
   fields:
@@ -765,6 +945,8 @@
     seqnr: 60
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 105
   fields:
@@ -772,6 +954,8 @@
     seqnr: 70
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 106
   fields:
@@ -779,6 +963,8 @@
     seqnr: 80
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 107
   fields:
@@ -786,6 +972,8 @@
     seqnr: 90
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 108
   fields:
@@ -793,6 +981,8 @@
     seqnr: 100
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 109
   fields:
@@ -800,6 +990,8 @@
     seqnr: 110
     step_type: RUN_TESTPLAN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 110
   fields:
@@ -807,6 +999,8 @@
     seqnr: 120
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 111
   fields:
@@ -814,6 +1008,8 @@
     seqnr: 10
     step_type: START_CHAT
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 112
   fields:
@@ -821,6 +1017,8 @@
     seqnr: 10
     step_type: START_CHAT
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 113
   fields:
@@ -836,6 +1034,8 @@
       and desktop computers, the response should not be longer then three paragraphs
       at most. Please provide an example baseline response for the following question:\r\n\r\nWhat
       is HTML?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 114
   fields:
@@ -851,6 +1051,8 @@
       and desktop computers, the response should not be longer then three paragraphs
       at most. Please provide an example baseline response for the following question:\r\n\r\nWhat
       is HTML?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 115
   fields:
@@ -866,6 +1068,8 @@
       locally on mobile and desktop computers, the response should not be longer then
       three paragraphs at most. Please provide an example baseline response for the
       following question:\r\n\r\nWhat is CSS?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 116
   fields:
@@ -881,6 +1085,8 @@
       and desktop computers, the response should not be longer then three paragraphs
       at most. Please provide an example baseline response for the following question:\r\n\r\nWhat
       is JavaScript?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 117
   fields:
@@ -888,6 +1094,8 @@
     seqnr: 60
     step_type: START_CHAT
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 118
   fields:
@@ -903,6 +1111,8 @@
       locally on mobile and desktop computers, the response should not be longer then
       three paragraphs at most. Please provide an example baseline response for the
       following question:\r\n\r\nWhat are parallel major/minor chords?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 119
   fields:
@@ -918,6 +1128,8 @@
       locally on mobile and desktop computers, the response should not be longer then
       three paragraphs at most. Please provide an example baseline response for the
       following question:\r\n\r\nWhat are relative major/minor chords?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 120
   fields:
@@ -934,6 +1146,8 @@
       and desktop computers, the response should not be longer then three paragraphs
       at most. Please provide an example baseline response for the following question:\r\n\r\nExplain
       the 2-5-1 chord progression using an example.\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 121
   fields:
@@ -941,6 +1155,8 @@
     seqnr: 100
     step_type: START_CHAT
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 122
   fields:
@@ -956,6 +1172,8 @@
       and desktop computers, the response should not be longer then three paragraphs
       at most. Please provide an example baseline response for the following question:\r\n\r\nHow
       are leap years calculated?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 123
   fields:
@@ -970,6 +1188,8 @@
       should not be longer then three paragraphs at most. Please provide an example
       baseline response for the following question:\r\n\r\nWhen did humans first land
       on the moon?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 124
   fields:
@@ -986,6 +1206,8 @@
       should not be longer then three paragraphs at most. Please provide an example
       baseline response for the following question:\r\n\r\nHow did the Yamaha DX7
       work?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 125
   fields:
@@ -1004,6 +1226,8 @@
       should not be longer then three paragraphs at most. Please provide an example
       baseline response for the following question:\r\n\r\nWhat happened to the rock
       band Dire Straits?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 126
   fields:
@@ -1011,6 +1235,8 @@
     seqnr: 10
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 128
   fields:
@@ -1027,6 +1253,8 @@
       the \"chat with page\" function:\r\n\r\n```markdown\r\nPage content from its
       markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
       for the following question:\r\n\r\nPlease summarize.\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 129
   fields:
@@ -1044,6 +1272,8 @@
       its markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
       for the following question:\r\n\r\nAre IoT devices and embedded devices the
       same?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 130
   fields:
@@ -1051,6 +1281,8 @@
     seqnr: 40
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 131
   fields:
@@ -1068,6 +1300,8 @@
       the \"chat with page\" function:\r\n\r\n```markdown\r\nPage content from its
       markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
       for the following question:\r\n\r\nTranslate to German.\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 132
   fields:
@@ -1075,6 +1309,8 @@
     seqnr: 60
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 133
   fields:
@@ -1092,6 +1328,8 @@
       content from its markdown file ...\r\n```\r\n\r\nPlease provide an example baseline
       response for the following question:\r\n\r\nHow does this relate to a generic
       laptop or PC?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 134
   fields:
@@ -1099,6 +1337,8 @@
     seqnr: 80
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 135
   fields:
@@ -1120,6 +1360,8 @@
       markdown file ...\r\n```\r\n\r\nPlease provide an example baseline response
       for the following question:\r\n\r\nWhich HTML version was used for Beethoven's
       5th symphony?\r\n~~~"
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 136
   fields:
@@ -1127,6 +1369,8 @@
     seqnr: 10
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 137
   fields:
@@ -1134,6 +1378,8 @@
     seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 138
   fields:
@@ -1141,6 +1387,8 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 139
   fields:
@@ -1148,6 +1396,8 @@
     seqnr: 40
     step_type: RUN_PIPELINE
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 140
   fields:
@@ -1155,6 +1405,8 @@
     seqnr: 50
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 141
   fields:
@@ -1162,6 +1414,8 @@
     seqnr: 60
     step_type: RUN_PIPELINE
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 142
   fields:
@@ -1169,6 +1423,8 @@
     seqnr: 70
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 143
   fields:
@@ -1176,6 +1432,8 @@
     seqnr: 80
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 144
   fields:
@@ -1183,6 +1441,8 @@
     seqnr: 90
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 145
   fields:
@@ -1190,6 +1450,8 @@
     seqnr: 100
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 146
   fields:
@@ -1197,6 +1459,8 @@
     seqnr: 110
     step_type: RUN_PIPELINE
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 147
   fields:
@@ -1204,6 +1468,8 @@
     seqnr: 120
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 148
   fields:
@@ -1211,6 +1477,8 @@
     seqnr: 130
     step_type: RUN_PIPELINE
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 149
   fields:
@@ -1218,6 +1486,8 @@
     seqnr: 140
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 150
   fields:
@@ -1225,6 +1495,8 @@
     seqnr: 150
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 151
   fields:
@@ -1232,6 +1504,8 @@
     seqnr: 160
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 152
   fields:
@@ -1239,6 +1513,8 @@
     seqnr: 170
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 153
   fields:
@@ -1246,6 +1522,8 @@
     seqnr: 180
     step_type: RUN_PIPELINE
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 154
   fields:
@@ -1253,6 +1531,8 @@
     seqnr: 190
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 155
   fields:
@@ -1260,6 +1540,8 @@
     seqnr: 200
     step_type: RUN_PIPELINE
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 156
   fields:
@@ -1267,6 +1549,8 @@
     seqnr: 210
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 157
   fields:
@@ -1274,6 +1558,8 @@
     seqnr: 10
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 158
   fields:
@@ -1281,6 +1567,8 @@
     seqnr: 20
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 159
   fields:
@@ -1288,6 +1576,8 @@
     seqnr: 30
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 160
   fields:
@@ -1295,6 +1585,8 @@
     seqnr: 40
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 161
   fields:
@@ -1302,6 +1594,8 @@
     seqnr: 50
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 162
   fields:
@@ -1309,6 +1603,8 @@
     seqnr: 60
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 163
   fields:
@@ -1316,6 +1612,8 @@
     seqnr: 70
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 164
   fields:
@@ -1323,6 +1621,8 @@
     seqnr: 80
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 165
   fields:
@@ -1330,6 +1630,8 @@
     seqnr: 90
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 166
   fields:
@@ -1337,6 +1639,8 @@
     seqnr: 100
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 167
   fields:
@@ -1344,6 +1648,8 @@
     seqnr: 110
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 168
   fields:
@@ -1351,6 +1657,8 @@
     seqnr: 120
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 169
   fields:
@@ -1358,6 +1666,8 @@
     seqnr: 130
     step_type: SEMANTIC_SEARCH
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 170
   fields:
@@ -1365,6 +1675,8 @@
     seqnr: 1
     step_type: START_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 171
   fields:
@@ -1372,6 +1684,8 @@
     seqnr: 2
     step_type: PAGE_NAVIGATION
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 172
   fields:
@@ -1379,6 +1693,8 @@
     seqnr: 3
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 173
   fields:
@@ -1386,6 +1702,8 @@
     seqnr: 4
     step_type: LOAD_MODEL
     notes: ''
+    post_delay: 5
+    new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 174
   fields:
@@ -1393,6 +1711,8 @@
     seqnr: 5
     step_type: STOP_TESTRUN
     notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
@@ -1509,345 +1829,395 @@
       | fp32 | webpgu
 - model: wmlt_testplans.stoptestrunstep
   pk: 104
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 110
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 98
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 87
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 13
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 19
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 25
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 31
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 37
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 43
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 54
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 60
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 174
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 73
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 142
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 149
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 156
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 48
-  fields: {}
+  fields:
+    reason: FINISHED
 - model: wmlt_testplans.runtestplanstep
   pk: 102
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 103
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 108
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 109
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 91
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 93
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 95
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 97
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 86
   fields:
     callee: 2
     override: false
-    max_tokens: null
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: false
-    delay: null
+    max_tokens: null
     timeout: null
 - model: wmlt_testplans.runtestplanstep
   pk: 11
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 12
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 17
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 18
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 23
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 24
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 29
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 30
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 35
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 36
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 41
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 42
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 52
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 53
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 58
   fields:
     callee: 3
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 59
   fields:
     callee: 4
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 77
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 78
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 79
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 80
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 81
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 82
   fields:
     callee: 10
     override: true
-    max_tokens: 500
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: true
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 47
   fields:
     callee: 2
     override: false
-    max_tokens: null
+    temperature: '0.00'
+    no_repetition: '0.00'
     sampling: false
-    delay: null
+    max_tokens: null
     timeout: null
 - model: wmlt_testplans.pagenavigationstep
   pk: 126
@@ -2259,50 +2629,44 @@
   pk: 139
   fields:
     query: ''
-    max_tokens: 75
     target_language: ''
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 75
+    timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 141
   fields:
     query: ''
-    max_tokens: 75
     target_language: ''
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: 75
+    timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 146
   fields:
     query: Wie funktioniert der Nachrichtenaustausch?
-    max_tokens: null
     target_language: ''
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: null
+    timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 148
   fields:
     query: Wie funktioniert der Nachrichtenaustausch?
-    max_tokens: null
     target_language: ''
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: null
+    timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 153
   fields:
     query: ''
-    max_tokens: null
     target_language: en
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: null
+    timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 155
   fields:
     query: ''
-    max_tokens: null
     target_language: en
-    delay: 00:00:05
-    timeout: 00:01:00
+    max_tokens: null
+    timeout: 60
 - model: wmlt_testplans.startchatstep
   pk: 111
   fields: {}
@@ -2319,6 +2683,9 @@
   pk: 128
   fields:
     user_message: Please summarize.
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "The Internet of Things (IoT) refers to a network of physical
       objects equipped with embedded computer systems, sensors, and actuators that
       communicate over the Internet. These devices can be uniquely identified, monitored,
@@ -2329,13 +2696,14 @@
       is driven by standardized components, secure and widely available network connectivity,
       reduced hardware and integration costs, and affordable automated digital services."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 129
   fields:
     user_message: Are IoT devices and embedded devices the same?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "No, IoT devices and embedded devices are not exactly the same,
       although they are closely related. An **embedded device** is an electronic system
       designed to perform specific tasks within a larger system. It typically consists
@@ -2352,13 +2720,14 @@
       how a device is designed and what it does, whereas IoT describes its connectivity
       and participation in a network of connected devices."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 131
   fields:
     user_message: Translate to German.
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "**Eingebettete Systeme**\r\n\r\nEingebettete Systeme sind kleine
       Mikrocomputer, die in der Regel unsichtbar in größere Geräte integriert sind,
       um deren Funktionen zu steuern und zu überwachen.\r\n\r\nIhre grundlegende Architektur
@@ -2369,13 +2738,14 @@
       Systeme sind in der Regel eigenständige Systeme mit deterministischem Verhalten.
       Sie laufen rund um die Uhr und erfüllen genau eine bestimmte Aufgabe."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 133
   fields:
     user_message: How does this relate to a generic laptop or PC?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "A generic laptop or PC contains the same basic components,
       but most are integrated into larger chips and circuits rather than being separate
       components. The **microprocessor** is the CPU, which executes instructions.
@@ -2393,25 +2763,27 @@
       integrate many formerly separate components into highly complex chips, reducing
       physical size, power consumption and manufacturing costs while increasing performance."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 135
   fields:
     user_message: Which HTML version was used for Beethoven's 5th symphony?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: The provided text does not mention Beethoven's 5th Symphony
       or any HTML version. It discusses the origins of the World Wide Web, hypertext,
       and Tim Berners-Lee's proposal in 1989. Therefore, the question cannot be answered
       based on the given context.
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 76
   fields:
     user_message: Was Einstein good at maths?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "Yes. Albert Einstein was exceptionally good at mathematics
       from a young age. He showed a strong aptitude for mathematics as a child and
       taught himself advanced mathematical concepts, including calculus, before his
@@ -2424,13 +2796,14 @@
       Marcel Grossmann, who helped him with the advanced mathematical framework needed
       for general relativity."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 113
   fields:
     user_message: What is HTML?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "HTML (HyperText Markup Language) is the standard markup language
       used to create and structure content on web pages. It defines the elements of
       a webpage, such as headings, paragraphs, images, links, tables, and forms, using
@@ -2443,13 +2816,14 @@
       it provides the structural foundation of websites and web applications and is
       supported by all modern web browsers."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 114
   fields:
     user_message: What is HTML?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "HTML (HyperText Markup Language) is the standard markup language
       used to create and structure content on web pages. It defines the elements of
       a webpage, such as headings, paragraphs, images, links, tables, and forms, using
@@ -2462,13 +2836,14 @@
       it provides the structural foundation of websites and web applications and is
       supported by all modern web browsers."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 115
   fields:
     user_message: What is CSS?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "CSS (Cascading Style Sheets) is a stylesheet language used
       to control the visual presentation and layout of web pages. While HTML defines
       the structure and content of a webpage, CSS determines how that content looks,
@@ -2481,13 +2856,14 @@
       It helps developers create consistent, maintainable, and visually appealing
       user interfaces across browsers and devices."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 116
   fields:
     user_message: What is JavaScript?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "JavaScript is a high-level, dynamically typed programming language
       primarily used to create interactive and dynamic content on websites. It runs
       directly in web browsers and can also execute outside the browser using environments
@@ -2499,13 +2875,14 @@
       and CSS (presentation). It is standardized as ECMAScript and is widely used
       across web, desktop, and mobile application development."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 118
   fields:
     user_message: What are parallel major/minor chords?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "Parallel major and minor chords are pairs of chords that share
       the same root note but differ in quality: one is major, the other minor. For
       example, C major (C–E–G) and C minor (C–E♭–G) are parallel chords because both
@@ -2518,13 +2895,14 @@
       a darker, more melancholic one. This technique is known as *modal mixture* or
       *mode mixture* when chords are borrowed between parallel major and minor keys."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 119
   fields:
     user_message: What are relative major/minor chords?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "Relative major and minor chords are pairs of chords that share
       the same notes but have different root notes and harmonic functions. A relative
       major chord and its relative minor chord are always separated by a minor third
@@ -2539,13 +2917,14 @@
       their roots and harmonic functions differ. Major chords generally have a brighter
       or more stable character, while minor chords tend to sound darker or more introspective."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 120
   fields:
     user_message: Explain the 2-5-1 chord progression using an example.
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "The **2-5-1 chord progression** (ii–V–I) is one of the most
       common chord progressions in jazz, pop, and soul music. The numbers refer to
       the chords built on the second, fifth, and first notes of a major scale. In
@@ -2557,13 +2936,14 @@
       it, giving the listener a feeling of arriving home. This makes the ii–V–I progression
       a fundamental building block of jazz harmony and improvisation."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 122
   fields:
     user_message: How are leap years calculated?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "A leap year is a year that contains 366 days instead of the
       usual 365. The additional day, February 29, compensates for the fact that Earth
       takes approximately 365.2422 days to complete one orbit around the Sun. Without
@@ -2577,13 +2957,14 @@
       a leap year because it is divisible by 400. This system keeps the calendar closely
       synchronized with Earth's orbital period."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 123
   fields:
     user_message: When did humans first land on the moon?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "Humans first landed on the Moon on **July 20, 1969**, during
       NASA's Apollo 11 mission. American astronauts Neil Armstrong and Buzz Aldrin
       became the first and second humans to walk on the lunar surface, respectively,
@@ -2592,13 +2973,14 @@
       UTC on July 21, 1969 (10:56 p.m. EDT on July 20). His historic first words were:
       \"That's one small step for [a] man, one giant leap for mankind.\""
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 124
   fields:
     user_message: How did the Yamaha DX7 work?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "The **Yamaha DX7**, released in 1983, was a digital synthesizer
       that used a technique called **Frequency Modulation (FM) synthesis** to generate
       sound. Unlike traditional analog synthesizers, which typically create sound
@@ -2620,13 +3002,14 @@
       The DX7 helped establish FM synthesis as a major approach to electronic sound
       design."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
   pk: 125
   fields:
     user_message: What happened to the rock band Dire Straits?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
     example_response: "Dire Straits did not break up because of a single dramatic
       event. The British rock band, formed in London in 1977, achieved enormous international
       success during the 1980s, particularly with their 1985 album *Brothers in Arms*,
@@ -2644,6 +3027,18 @@
       has repeatedly expressed little interest in a reunion, preferring his solo career.
       The band's music, however, remains popular across generations."
     max_tokens: null
-    sampling: true
-    delay: null
     timeout: null
+- model: wmlt_testplans.teststatus
+  pk: 1
+  fields:
+    access_code: 1
+    testplan: 1
+    timestamp: 2026-12-12 20:52:24+00:00
+    status: PAUSED
+- model: wmlt_testplans.callstack
+  pk: 1
+  fields:
+    parent: 1
+    nesting: 1
+    testplan: 1
+    teststep: 14

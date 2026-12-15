@@ -113,7 +113,14 @@ class StopTestRunStep(TestStepMixin, TestStep):
         verbose_name_plural = _("Steps – Stop Test Run")
 
     def parameters_str(self):
-        return self.get_reason_display() if self.reason else ""
+        result = [
+            self.get_reason_display()     if self.reason     else "",
+            str(self.post_delay)          if self.post_delay else "",
+            self.get_new_status_display() if self.new_status else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
     
     def save(self, *args, **kwargs):
         return super().save(self.StepType.STOP_TESTRUN, *args, **kwargs)

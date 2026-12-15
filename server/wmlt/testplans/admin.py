@@ -54,8 +54,8 @@ class TestPlanAdmin(admin.CustomModelAdmin):
         }),
     ]
 
-testplan_display  = ["testplan", "seqnr"]
-testplan_ordering = ["testplan", "seqnr"]
+testplan_display  = ["testplan", "seqnr", "post_delay"]
+testplan_ordering = ["testplan", "seqnr", "post_delay"]
 testplan_filter   = ["testplan"]
 testplan_readonly = ["testplan__name", "testplan__notes"]
 
