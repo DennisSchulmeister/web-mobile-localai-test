@@ -48,11 +48,11 @@ class TestStep(models.Model):
         CHAT_MESSAGE      = "CHAT_MESSAGE",      _("Chat Message")
 
     testplan   = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="steps")
-    seqnr      = models.IntegerField(_("Sequence Number"))
+    seqnr      = models.PositiveIntegerField(_("Sequence Number"))
     step_type  = models.CharField(_("Step Type"), max_length=30, choices=StepType)
     notes      = models.TextField(_("Notes"), blank=True, default="")
-    post_delay = models.PositiveSmallIntegerField(_("Delay (Seconds)"), default=0, blank=True, null=True)
-    new_status = models.CharField(_("Test Status"), max_length=15, choices=StatusChoices)
+    post_delay = models.PositiveSmallIntegerField(_("Adjacent Delay (Seconds)"), default=0, blank=True, null=True)
+    new_status = models.CharField(_("New Test Status"), max_length=15, choices=StatusChoices)
 
     class Meta:
         verbose_name        = _("Test Step")
@@ -60,7 +60,7 @@ class TestStep(models.Model):
         ordering            = ["testplan", "seqnr"]
 
     def __str__(self):
-        return f"{self.testplan} | {self.seqnr} | {self.get_step_type_display()}"
+        return f"{self.testplan} | {self.seqnr} | {self.get_step_type_display()} | {self.post_delay} | {self.get_new_status_display()}"
 
     def parameters_str(self):
         """Return parameters for display in the Django admin."""
@@ -120,11 +120,13 @@ class StopTestRunStep(TestStepMixin, TestStep):
 
 class RunTestPlanStep(TestStepMixin, TestStep):
     """Steps – Run Test Plan"""
-    callee     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.PROTECT, related_name="+", null=True, blank=True)
-    override   = models.BooleanField(_("Override pipeline or chat message options"), default=False)
-    max_tokens = models.IntegerField(_("Max Tokens"), blank=True, null=True)
-    sampling   = models.BooleanField(_("Sampling"), default=False)
-    timeout    = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
+    callee        = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.PROTECT, related_name="+", null=True, blank=True)
+    override      = models.BooleanField(_("Override pipeline or chat message options"), default=False)
+    temperature   = models.DecimalField(_("Temperature"), max_digits=4, decimal_places=2, default=0.0)
+    no_repetition = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
+    sampling      = models.BooleanField(_("Sampling"), default=False)
+    max_tokens    = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
+    timeout       = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Steps – Run Test Plan")
@@ -135,10 +137,11 @@ class RunTestPlanStep(TestStepMixin, TestStep):
 
         if self.override:
             result.extend([
-                str(self.max_tokens)  if self.override and self.max_tokens else "",
-                gettext("Sampling")   if self.sampling         else "",
-                str(self.delay)       if self.delay            else "",
-                str(self.timeout)     if self.timeout          else "",
+                str(self.temperature)   if self.temperature   else "",
+                str(self.no_repetition) if self.no_repetition else "",
+                gettext("Sampling")     if self.sampling      else "",
+                str(self.max_tokens)    if self.override and self.max_tokens else "",
+                str(self.timeout)       if self.timeout       else "",
             ])
 
         result = filter(lambda i: i != "", result)
@@ -223,8 +226,8 @@ class SemanticSearchStep(TestStepMixin, TestStep):
 class RunPipelineStep(TestStepMixin, TestStep):
     """Steps – Run Pipeline"""
     query           = models.CharField(_("Query"), max_length=255, blank=True)
-    max_tokens      = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
+    max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
     timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
 
     class Meta:
@@ -234,9 +237,8 @@ class RunPipelineStep(TestStepMixin, TestStep):
     def parameters_str(self):
         result = [
             self.query            if self.query else "",
-            str(self.max_tokens)  if self.max_tokens       else "",
             self.target_language  if self.target_language  else "",
-            str(self.delay)       if self.delay            else "",
+            str(self.max_tokens)  if self.max_tokens       else "",
             str(self.timeout)     if self.timeout          else "",
         ]
 
@@ -258,9 +260,11 @@ class StartChatStep(TestStepMixin, TestStep):
 class ChatMessageStep(TestStepMixin, TestStep):
     """Steps – Chat Message"""
     user_message     = models.TextField(_("User Message"), blank=True, default="")
-    example_response = models.TextField(_("Example Response"), blank=True, default="")
-    max_tokens       = models.IntegerField(_("Max Tokens"), blank=True, null=True)
+    temperature      = models.DecimalField(_("Temperature"), max_digits=4, decimal_places=2, default=0.0)
+    no_repetition    = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
     sampling         = models.BooleanField(_("Sampling"), default=False)
+    example_response = models.TextField(_("Example Response"), blank=True, default="")
+    max_tokens       = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
     timeout          = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
 
     class Meta:
@@ -269,11 +273,12 @@ class ChatMessageStep(TestStepMixin, TestStep):
 
     def parameters_str(self):
         result = [
-            self.user_message    if self.user_message else "",
-            str(self.max_tokens) if self.max_tokens   else "",
-            gettext("Sampling")  if self.sampling     else "",
-            str(self.delay)      if self.delay        else "",
-            str(self.timeout)    if self.timeout      else "",
+            self.user_message       if self.user_message  else "",
+            str(self.temperature)   if self.temperature   else "",
+            str(self.no_repetition) if self.no_repetition else "", 
+            gettext("Sampling")     if self.sampling      else "",
+            str(self.max_tokens)    if self.max_tokens    else "",
+            str(self.timeout)       if self.timeout       else "",
         ]
 
         result = filter(lambda i: i != "", result)
@@ -304,7 +309,7 @@ class CallStack(models.Model):
     sub-routine call, the numbered instances of this model resemble a call stack."""
     
     parent    = models.ForeignKey(TestStatus, verbose_name=_("Test Status"), on_delete=models.CASCADE, related_name="stack")
-    nesting   = models.IntegerField(_("Nesting Level"))
+    nesting   = models.PositiveIntegerField(_("Nesting Level"))
     testplan  = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
     teststep  = models.ForeignKey(TestStep, verbose_name=_("Current Step"), on_delete=models.CASCADE, related_name="+")
 

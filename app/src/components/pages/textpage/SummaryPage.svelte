@@ -12,7 +12,9 @@ AI use case: summarization.
 -->
 
 <script>
-    import MarkdownIt      from 'markdown-it'
+    import MarkdownIt      from "markdown-it";
+    import {onMount}       from "svelte";
+    import {onDestroy}     from "svelte";
 
     import IconText        from "../../basic/IconText.svelte";
     import Loading         from "../../basic/Loading.svelte";
@@ -31,6 +33,14 @@ AI use case: summarization.
 
     $effect(() => {
         navigationState.pageTitle = i18n.text.textPage?.summary?.pageTitle;
+    });
+
+    onMount(() => {
+        pageState.pageVisible = true;
+    });
+
+    onDestroy(() => {
+        pageState.pageVisible = false;
     });
 
     async function onSubmit(event) {

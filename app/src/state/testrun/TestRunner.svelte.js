@@ -247,9 +247,11 @@ export default class TestRunner {
                     case "CHAT_MESSAGE": {
                         let eventData = Object.assign({}, testStep);
     
-                        if (override.max_tokens) eventData.max_tokens = override.max_tokens;
-                        if (override.sampling)   eventData.sampling   = override.sampling;
-                        if (override.timeout)    eventData.timeout    = override.timeout;
+                        if (override.temperature)   eventData.temperature = override.temperature;
+                        if (override.no_repetition) eventData.no_repetition = override.no_repetition;
+                        if (override.sampling)      eventData.sampling    = override.sampling;
+                        if (override.max_tokens)    eventData.max_tokens  = override.max_tokens;
+                        if (override.timeout)       eventData.timeout     = override.timeout;
     
                         await eventEmitter.emit("testStep", eventData);
                         break;

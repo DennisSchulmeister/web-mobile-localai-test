@@ -12,7 +12,7 @@ AI use case: open-ended LLM chat.
 -->
 
 <script>
-    import MarkdownIt        from 'markdown-it'
+    import MarkdownIt        from "markdown-it";
     
     import IconText          from "../../basic/IconText.svelte";
     import ModelSelector     from "../../basic/ModelSelector.svelte"
@@ -228,10 +228,6 @@ AI use case: open-ended LLM chat.
             font-weight: bold;
             color: var(--color3);
         }
-
-        /* :global(.content p:last-child) {
-            margin-bottom: 0;
-        } */
 
         .stats {
             margin-top: 1em;

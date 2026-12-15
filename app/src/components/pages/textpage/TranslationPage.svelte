@@ -12,7 +12,9 @@ AI use case: translation.
 -->
 
 <script>
-    import MarkdownIt      from 'markdown-it'
+    import MarkdownIt      from "markdown-it";
+    import {onMount}       from "svelte";
+    import {onDestroy}     from "svelte";
 
     import IconText        from "../../basic/IconText.svelte";
     import Loading         from "../../basic/Loading.svelte";
@@ -32,6 +34,14 @@ AI use case: translation.
 
     $effect(() => {
         navigationState.pageTitle = i18n.text.textPage?.translation?.pageTitle;
+    });
+
+    onMount(() => {
+        pageState.pageVisible = true;
+    });
+
+    onDestroy(() => {
+        pageState.pageVisible = false;
     });
 
     async function onSubmit(event) {

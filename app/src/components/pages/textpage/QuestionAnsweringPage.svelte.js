@@ -14,6 +14,11 @@ import i18n             from "../../../state/i18n.svelte.js";
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
 
+const defaults = {
+    question:       "",
+    timeoutSeconds: 60,
+};
+
 /**
  * Persistent state for the "Question Answering" page so it is not lost during navigation.
  */
@@ -23,9 +28,17 @@ class QuestionAnsweringPageState {
     errorMessage    = $state("");
     stopWatchState  = new StopWatchState();
 
-    timeoutSeconds  = $state(60);
-    question        = $state("");
+    pageVisible     = $state(false);
+    question        = $state(defaults.question);
+    timeoutSeconds  = $state(defaults.timeoutSeconds);
     result          = $derived(textPageState.currentPage.file ? {} : {});
+
+    /**
+     * Register event listener.
+     */
+    constructor() {
+        eventEmitter.addListener("testStep", this.onTestStep.bind(this));
+    }
 
     /**
      * Answer the entered question.
@@ -76,11 +89,28 @@ class QuestionAnsweringPageState {
                 model:       modelState.loadedModel.event?.id || 0,
                 query:       this.question,
                 context:     textPageState.currentPage.simplified,
+                timeout:     this.timeoutSeconds,
                 result:      this.result.text,
                 runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
                 stop_reason: this.result.stopReason,
             },
         });
+    }
+
+    /**
+     * Execute "Run Pipeline" test steps.
+     */
+    async onTestStep(eventName, eventData) {
+        if (!this.pageVisible) return;
+        
+        switch (eventData.step_type) {
+            case "RUN_PIPELINE":
+                this.question       = eventData.user_message || defaults.question;
+                this.timeoutSeconds = eventData.timeout      || defaults.timeoutSeconds;
+
+                await this.execute();
+                break;
+        }
     }
 }
 

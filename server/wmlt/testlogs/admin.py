@@ -720,7 +720,8 @@ class RunPipelineEventAdmin(EventAdmin):
         (_("Model Input"), {
             "fields": (
                 "query",
-                ("max_tokens", "source_language", "target_language"),
+                ("source_language", "target_language"),
+                ("max_tokens", "timeout"),
             ),
         }),
         (_("Model Output"), {
@@ -747,7 +748,8 @@ class RunPipelineEventAdmin(EventAdmin):
         (_("Model Input"), {
             "fields": (
                 "query",
-                ("max_tokens", "source_language", "target_language"),
+                ("source_language", "target_language"),
+                ("max_tokens", "timeout"),
             ),
         }),
         (_("Model Output"), {
@@ -881,7 +883,8 @@ class ChatMessageEventAdmin(EventAdmin):
             "fields": (
                 ("user_message", "system_prompt"),
                 "context",
-                ("max_tokens", "sampling"),
+                ("temperature", "no_repetition", "sampling"),
+                ("max_tokens", "timeout"),
             ),
         }),
         (_("Model Output"), {
@@ -909,7 +912,8 @@ class ChatMessageEventAdmin(EventAdmin):
             "fields": (
                 ("user_message", "system_prompt"),
                 "context",
-                ("max_tokens", "sampling"),
+                ("temperature", "no_repetition", "sampling"),
+                ("max_tokens", "timeout"),
             ),
         }),
         (_("Model Output"), {

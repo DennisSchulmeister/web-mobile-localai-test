@@ -17,6 +17,15 @@ import {randomId}               from "../../../utils/id.js";
 import {formatDuration}         from "../../../utils/formatter.js";
 import eventEmitter             from "../../../utils/EventEmitter.js";
 
+const defaults = {
+    question:          "",
+    maxNewTokens:      500,
+    temperature:       0.3,
+    repetitionPenalty: 1.1,
+    doSample:          true,
+    timeoutSeconds:    60,
+};
+
 /**
  * Persistent state for the chat so it is not lost during navigation.
  */
@@ -24,12 +33,12 @@ class ChatPageState {
     TASKS             = ["text-generation", "text2text-generation"];
     working           = $state(false);
     disabled          = $derived(this.working || modelState.loadedModel.status !== "ready" || !this.TASKS.includes(modelState.loadedModel.task))   
-    question          = $state("");
-    maxNewTokens      = $state(500);
-    temperature       = $state(0.3);
-    repetitionPenalty = $state(1.1);
-    doSample          = $state(true);
-    timeoutSeconds    = $state(60);
+    question          = $state(defaults.question);
+    maxNewTokens      = $state(defaults.maxNewTokens);
+    temperature       = $state(defaults.temperature);
+    repetitionPenalty = $state(defaults.repetitionPenalty);
+    doSample          = $state(defaults.doSample);
+    timeoutSeconds    = $state(defaults.timeoutSeconds);
 
     /**
      * Required to make the arrays reactive. `$derived(... [])` does not return
@@ -68,6 +77,7 @@ class ChatPageState {
      */
     constructor() {
         eventEmitter.addListener("testEventSaved", this.onTestEventSaved.bind(this));
+        eventEmitter.addListener("testStep", this.onTestStep.bind(this));
     }
 
     /**
@@ -176,8 +186,11 @@ class ChatPageState {
                 user_message:      question,
                 system_prompt:     modelState.loadedModel.backend.getSystemPrompt(),
                 context:           context,
-                max_tokens:        this.maxNewTokens,
+                temperature:       this.temperature,
+                no_repetition:     this.repetitionPenalty,
                 sampling:          this.doSample,
+                max_tokens:        this.maxNewTokens,
+                timeout:           this.timeoutSeconds,
                 assistant_message: response?.content || "",
                 first_token:       measurements.firstToken,
                 runtime:           measurements.runtime,
@@ -231,6 +244,27 @@ class ChatPageState {
             this.#startChatEventIdTextPage = eventData?.data.id || 0;
         } else {
             this.#startChatEventIdHome = eventData?.data.id || 0;
+        }
+    }
+
+    /**
+     * Execute "Start Chat" and "Chat Message" test steps.
+     */
+    async onTestStep(eventName, eventData) {
+        switch (eventData.step_type) {
+            case "START_CHAT":
+                await this.reset();
+                break;
+            case "CHAT_MESSAGE":
+                this.question          = eventData.user_message  || defaults.question;
+                this.temperature       = eventData.temperature   || defaults.temperature;
+                this.repetitionPenalty = eventData.no_repetition || defaults.repetitionPenalty;
+                this.doSample          = eventData.sampling      || defaults.doSample;
+                this.maxNewTokens      = eventData.max_tokens    || defaults.maxNewTokens;
+                this.timeoutSeconds    = eventData.timeout       || defaults.timeoutSeconds;
+
+                await this.execute();
+                break;
         }
     }
 }

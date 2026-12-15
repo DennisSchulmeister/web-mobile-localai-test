@@ -37,6 +37,13 @@ class SemanticSearchPageState {
     items           = $state([]);
 
     /**
+     * Register event listener.
+     */
+    constructor() {
+        eventEmitter.addListener("testStep", this.onTestStep.bind(this));
+    }
+
+    /**
      * Run semantic search.
      */
     async executeSearch() {
@@ -207,6 +214,21 @@ class SemanticSearchPageState {
                 search:             measurements.search,
             },
         });
+    }
+
+    /**
+     * Execute "Semantic Search" test steps.
+     */
+    async onTestStep(eventName, eventData) {
+        switch (eventData.stepType) {
+            case "SEMANTIC_SEARCH":
+                this.query     = eventData.query || "";
+                this.searchAll = eventData.search_all ? true : false;
+                this.matchText = eventData.match_text ? true : false;
+
+                await this.executeSearch();
+                break;
+        }
     }
 }
 

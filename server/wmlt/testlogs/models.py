@@ -49,7 +49,7 @@ class TestRun(models.Model):
     app_type        = models.CharField(_("App Type"), max_length=25, choices=AppType)
     device_type     = models.CharField(_("Device Type"), max_length=25, choices=DeviceType)
     device_model    = models.CharField(_("Device Model"), max_length=100)
-    device_year     = models.IntegerField(_("Model Year"), null=True, blank=True)
+    device_year     = models.PositiveIntegerField(_("Model Year"), null=True, blank=True)
     device_cpu      = models.CharField(_("CPU"), max_length=100, blank=True)
     os_family       = models.CharField(_("Operating System Family"), max_length=25, choices=OperatingSystemFamily)
     os_version      = models.CharField(_("Operating System Version"), max_length=25)
@@ -137,7 +137,7 @@ class EventException(models.Model):
     """Catched exception. This is not an event in itself, but rather for any event
     a number of exceptions can be logged."""
     event   = models.ForeignKey(Event, verbose_name=_("Event"), on_delete=models.CASCADE)
-    seqnr   = models.IntegerField(_("Sequence Number"))
+    seqnr   = models.PositiveIntegerField(_("Sequence Number"))
     name    = models.CharField(_("Name"), max_length=50)
     message = models.TextField(_("Message"), blank=True)
     stack   = models.TextField(_("Stack Trace"), blank=True)
@@ -221,7 +221,7 @@ class GetInformationEvent(EventMixin, Event):
 class GetInformationLine(models.Model):
     """Event: Get engine information (lines)"""
     parent = models.ForeignKey(GetInformationEvent, verbose_name=_("Parent"), on_delete=models.CASCADE, related_name="lines")
-    seqnr  = models.IntegerField(_("Sequence Number"))
+    seqnr  = models.PositiveIntegerField(_("Sequence Number"))
     field  = models.CharField(_("Field"), max_length=50)
     icon   = models.CharField(_("Icon"), max_length=20)
     label  = models.CharField(_("Label"), max_length=100)
@@ -324,12 +324,12 @@ class SemanticSearchResult(models.Model):
         SENTENCE = "SENTENCE", _("Sentence")
 
     parent = models.ForeignKey(SemanticSearchEvent, verbose_name=_("Parent"), on_delete=models.CASCADE, related_name="results")
-    seqnr  = models.IntegerField(_("Sequence Number"))
+    seqnr  = models.PositiveIntegerField(_("Sequence Number"))
     file   = models.CharField(_("Page File"), max_length=50)
     title  = models.CharField(_("Page Title"), max_length=255)
     text   = models.CharField(_("Matched Text"), max_length=255)
     type   = models.CharField(_("Text Type"), max_length=15, choices=TextType)
-    fit    = models.SmallIntegerField(_("Similarity in %"), validators=[MinValueValidator(0), MaxValueValidator(100)], blank=True, null=True)
+    fit    = models.PositiveSmallIntegerField(_("Similarity in %"), validators=[MinValueValidator(0), MaxValueValidator(100)], blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Events – Semantic Search – Result Line")
@@ -347,9 +347,10 @@ class RunPipelineEvent(EventMixin, Event):
     model           = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
     query           = models.CharField(_("Query"), max_length=255, blank=True)
     context         = models.TextField(_("Context"), blank=True)
-    max_tokens      = models.IntegerField(_("Max Tokens"), blank=True, null=True)
     source_language = models.CharField(_("Source Language"), max_length=10, blank=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
+    max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
+    timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
     result          = models.TextField(_("Result"), blank=True)
     runtime         = models.DurationField(_("Run Time"), blank=True)
     stop_reason     = models.CharField(_("Stop Reason"), max_length=25, choices=StopReasonChoices)
@@ -406,12 +407,15 @@ class ChatMessageEvent(EventMixin, Event):
     user_message      = models.TextField(_("User Message"), blank=True, default="")
     system_prompt     = models.TextField(_("System Prompt"), blank=True, default="")
     context           = models.TextField(_("Context"), blank=True, default="")
-    max_tokens        = models.IntegerField(_("Max Tokens"), blank=True, null=True)
+    temperature       = models.DecimalField(_("Temperature"), max_digits=4, decimal_places=2, default=0.0)
+    no_repetition     = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
     sampling          = models.BooleanField(_("Sampling"), default=False)
+    max_tokens        = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
+    timeout           = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
     assistant_message = models.TextField(_("Assistant Message"), blank=True, default="")
     first_token       = models.DurationField(_("First Token"), blank=True)
     runtime           = models.DurationField(_("Run Time"), blank=True)
-    tokens            = models.IntegerField(_("Number of Tokens"), blank=True, null=True)
+    tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, null=True)
     tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
     stop_reason       = models.CharField(_("Stop Reason"), max_length=25, choices=StopReasonChoices)
 
@@ -421,10 +425,13 @@ class ChatMessageEvent(EventMixin, Event):
 
     def parameters_str(self):
         result = [
-            self.user_message              if self.user_message else "",
-            str(self.max_tokens)           if self.max_tokens   else "",
-            gettext("Sampling")            if self.sampling     else "",
-            self.get_stop_reason_display() if self.stop_reason  else "",
+            self.user_message              if self.user_message  else "",
+            str(self.temperature)          if self.temperature   else "",
+            str(self.no_repetition)        if self.no_repetition else "", 
+            gettext("Sampling")            if self.sampling      else "",
+            str(self.max_tokens)           if self.max_tokens    else "",
+            str(self.timeout)              if self.timeout       else "",
+            self.get_stop_reason_display() if self.stop_reason   else "",
         ]
 
         result = filter(lambda i: i != "", result)
@@ -464,15 +471,15 @@ class QualityAssessment(models.Model):
     judge_type               = models.CharField(_("Judge Type"), max_length=15, choices=JudgeType)
     judge_name               = models.CharField(_("Judge Name"), max_length=50, blank=True)
     ai_trace                 = models.ForeignKey("wmlt_ai.Trace", verbose_name=_("Message Trace"), on_delete=models.SET_NULL, null=True, blank=True)
-    correct_syntax_grade     = models.SmallIntegerField(_("Correct Syntax"), blank=True, null=True, choices=Correctness)
+    correct_syntax_grade     = models.PositiveSmallIntegerField(_("Correct Syntax"), blank=True, null=True, choices=Correctness)
     correct_syntax_note      = models.CharField(_("Explanation"), max_length=100, blank=True)
-    correct_lingua_grade     = models.SmallIntegerField(_("Correct Lingua"), blank=True, null=True, choices=Correctness)
+    correct_lingua_grade     = models.PositiveSmallIntegerField(_("Correct Lingua"), blank=True, null=True, choices=Correctness)
     correct_lingua_note      = models.CharField(_("Explanation"), max_length=100, blank=True)
-    correct_content_grade    = models.SmallIntegerField(_("Correct Content"), blank=True, null=True, choices=Correctness)
+    correct_content_grade    = models.PositiveSmallIntegerField(_("Correct Content"), blank=True, null=True, choices=Correctness)
     correct_content_note     = models.CharField(_("Explanation"), max_length=100, blank=True)
-    thematic_relevance_grade = models.SmallIntegerField(_("Thematic Relevance"), blank=True, null=True, choices=ThematicRelevance)
+    thematic_relevance_grade = models.PositiveSmallIntegerField(_("Thematic Relevance"), blank=True, null=True, choices=ThematicRelevance)
     thematic_relevance_note  = models.CharField(_("Explanation"), max_length=100, blank=True)
-    message_length_grade     = models.SmallIntegerField(_("Message Length"), blank=True, null=True, choices=MessageLength)
+    message_length_grade     = models.PositiveSmallIntegerField(_("Message Length"), blank=True, null=True, choices=MessageLength)
     message_length_note      = models.CharField(_("Explanation"), max_length=100, blank=True)
 
     class Meta:

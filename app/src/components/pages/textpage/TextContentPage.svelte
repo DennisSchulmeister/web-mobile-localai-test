@@ -12,7 +12,7 @@ Content of a text page.
 -->
 
 <script>
-    import MarkdownIt      from 'markdown-it'
+    import MarkdownIt      from "markdown-it";
     
     import navigationState from "../../../state/NavigationState.svelte.js";
     import textPageState   from "../../../state/TextPageState.svelte.js";

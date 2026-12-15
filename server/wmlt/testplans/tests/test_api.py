@@ -72,7 +72,7 @@ class TestPlanAPITests(TestCase):
         other_status = models.TestStatus.objects.create(
             access_code=self.second_access_code,
             testplan=self.testplan,
-            status=models.TestStatus.StatusChoices.RUNNING,
+            status=models.StatusChoices.RUNNING,
         )
         access_code = self.first_access_code.access_code
         self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code}")
@@ -86,7 +86,7 @@ class TestPlanAPITests(TestCase):
             {
                 "access_code": access_code,
                 "testplan": self.testplan.pk,
-                "status": models.TestStatus.StatusChoices.RUNNING,
+                "status": models.StatusChoices.RUNNING,
             },
             format="json",
         )
@@ -98,14 +98,14 @@ class TestPlanAPITests(TestCase):
 
         response = self.client.patch(
             reverse("test_status-detail", args=[first_status_id]),
-            {"status": models.TestStatus.StatusChoices.PAUSED},
+            {"status": models.StatusChoices.PAUSED},
             format="json",
         )
         self.assertEqual(response.status_code, 403)
 
         response = self.client.patch(
             reverse("test_status-detail", args=[first_status_id]),
-            {"access_code": "SECOND", "status": models.TestStatus.StatusChoices.PAUSED},
+            {"access_code": "SECOND", "status": models.StatusChoices.PAUSED},
             format="json",
         )
         self.assertEqual(response.status_code, 403, response.data)
@@ -129,12 +129,12 @@ class TestPlanAPITests(TestCase):
         first_status = models.TestStatus.objects.create(
             access_code=self.first_access_code,
             testplan=self.testplan,
-            status=models.TestStatus.StatusChoices.RUNNING,
+            status=models.StatusChoices.RUNNING,
         )
         models.TestStatus.objects.create(
             access_code=self.second_access_code,
             testplan=self.testplan,
-            status=models.TestStatus.StatusChoices.RUNNING,
+            status=models.StatusChoices.RUNNING,
         )
         self.client.credentials(
             HTTP_AUTHORIZATION=f"access-code {self.first_access_code.access_code}"
@@ -152,7 +152,7 @@ class TestPlanAPITests(TestCase):
         test_status = models.TestStatus.objects.create(
             access_code=self.first_access_code,
             testplan=self.testplan,
-            status=models.TestStatus.StatusChoices.RUNNING,
+            status=models.StatusChoices.RUNNING,
         )
         models.CallStack.objects.create(
             parent=test_status,
@@ -179,7 +179,7 @@ class TestPlanAPITests(TestCase):
         test_status = models.TestStatus.objects.create(
             access_code=self.first_access_code,
             testplan=self.testplan,
-            status=models.TestStatus.StatusChoices.RUNNING,
+            status=models.StatusChoices.RUNNING,
         )
         old_call_stack = models.CallStack.objects.create(
             parent=test_status,
@@ -196,7 +196,7 @@ class TestPlanAPITests(TestCase):
             status_url,
             {
                 "access_code": self.first_access_code.access_code,
-                "status": models.TestStatus.StatusChoices.PAUSED,
+                "status": models.StatusChoices.PAUSED,
                 "stack": [
                     {
                         "nesting": 2,

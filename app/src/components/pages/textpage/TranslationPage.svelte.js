@@ -14,6 +14,11 @@ import i18n             from "../../../state/i18n.svelte.js";
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
 
+const defaults = {
+    targetLanguage: "",
+    timeoutSeconds: 60,
+};
+
 /**
  * Persistent state for the "Translate" page so it is not lost during navigation.
  */
@@ -22,11 +27,19 @@ class TranslationPageState {
     disabled        = $derived(this.working || modelState.loadedModel.status !== "ready" || modelState.loadedModel.task !== "translation")
     errorMessage    = $state("");
     stopWatchState  = new StopWatchState();
-
+    
+    pageVisible     = $state(false);
     sourceLanguage  = $derived(textPageState.currentPage.language);
-    targetLanguage  = $state("");
-    timeoutSeconds  = $state(60);
+    targetLanguage  = $state(defaults.targetLanguage);
+    timeoutSeconds  = $state(defaults.timeoutSeconds);
     result          = $derived(textPageState.currentPage.file ? {} : {});
+
+    /**
+     * Register event listener.
+     */
+    constructor() {
+        eventEmitter.addListener("testStep", this.onTestStep.bind(this));
+    }
 
     /**
      * Translate text.
@@ -75,11 +88,28 @@ class TranslationPageState {
                 context:         textPageState.currentPage.simplified,
                 source_language: this.sourceLanguage,
                 target_language: this.targetLanguage,
+                timeout:         this.timeoutSeconds,
                 result:          this.result.text,
                 runtime:         formatDuration(this.stopWatchState.measurements[0].runtime),
                 stop_reason:     this.result.stopReason,
             },
         });
+    }
+
+    /**
+     * Execute "Run Pipeline" test steps.
+     */
+    async onTestStep(eventName, eventData) {
+        if (!this.pageVisible) return;
+        
+        switch (eventData.step_type) {
+            case "RUN_PIPELINE":
+                this.targetLanguage = eventData.target_language || defaults.targetLanguage;
+                this.timeoutSeconds = eventData.timeout         || defaults.timeoutSeconds;
+
+                await this.execute();
+                break;
+        }
     }
 }
 

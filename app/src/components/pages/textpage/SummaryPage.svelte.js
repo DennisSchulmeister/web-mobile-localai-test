@@ -14,6 +14,11 @@ import i18n             from "../../../state/i18n.svelte.js";
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
 
+const defaults = {
+    maxNewTokens:   100,
+    timeoutSeconds: 60,
+};
+
 /**
  * Persistent state for the "Summarize" page so it is not lost during navigation.
  */
@@ -23,9 +28,17 @@ class SummaryPageState {
     errorMessage    = $state("");
     stopWatchState  = new StopWatchState();
 
+    pageVisible     = $state(false);
     result          = $derived(textPageState.currentPage.file ? {} : {});
-    maxNewTokens    = $derived(Math.round(textPageState.wordCount * 0.5));
-    timeoutSeconds  = $state(60);
+    maxNewTokens    = $derived(defaults.maxNewTokens);
+    timeoutSeconds  = $state(defaults.timeoutSeconds);
+
+    /**
+     * Register event listener.
+     */
+    constructor() {
+        eventEmitter.addListener("testStep", this.onTestStep.bind(this));
+    }
 
     /**
      * Summarize text.
@@ -72,11 +85,28 @@ class SummaryPageState {
                 model:       modelState.loadedModel.event?.id || 0,
                 context:     textPageState.currentPage.simplified,
                 max_tokens:  this.maxNewTokens,
+                timeout:     this.timeoutSeconds,
                 result:      this.result.text,
                 runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
                 stop_reason: this.result.stopReason,
             },
         });
+    }
+
+    /**
+     * Execute "Run Pipeline" test steps.
+     */
+    async onTestStep(eventName, eventData) {
+        if (!this.pageVisible) return;
+        
+        switch (eventData.step_type) {
+            case "RUN_PIPELINE":
+                this.maxNewTokens   = eventData.max_tokens || defaults.maxNewTokens;
+                this.timeoutSeconds = eventData.timeout    || defaults.timeoutSeconds;
+
+                await this.execute();
+                break;
+        }
     }
 }
 

@@ -64,7 +64,7 @@ testplan_fieldsets = [
         "fields": (
             "testplan__name",
             "testplan__notes",
-            "seqnr",
+            ("seqnr", "post_delay", "new_status"),
         ),
     }),
 ]
@@ -72,12 +72,13 @@ testplan_fieldsets = [
 testplan_fieldsets_add = [
     (_("Test Plan"), {
         "fields": (
-            ("testplan", "seqnr"),
+            "testplan",
+            ("seqnr", "post_delay", "new_status"),
         ),
     }),
 ]
 
-notes_fieldsets = [
+common_fieldsets = [
     (_("Additional Information"), {
         "fields": (
             "notes",
@@ -85,12 +86,12 @@ notes_fieldsets = [
     }),
 ]
 
-notes_fieldsets_add = notes_fieldsets
+common_fieldsets_add = common_fieldsets
 
 class TestStepAdmin(admin.CustomModelAdmin):
     @display(description=_("Name"))
     def testplan__name(self, obj):
-        return obj.testplan.maname
+        return obj.testplan.name
 
     @display(description=_("Notes"))
     def testplan__notes(self, obj):
@@ -112,7 +113,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
                 ("manual_start", "backend_info"),
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -123,7 +124,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
                 ("manual_start", "backend_info"),
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class StopTestRunStepAdmin(TestStepAdmin):
@@ -133,13 +134,13 @@ class StopTestRunStepAdmin(TestStepAdmin):
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
-    fieldsets          = [*testplan_fieldsets, *notes_fieldsets]
-    fieldsets_add      = [*testplan_fieldsets_add, *notes_fieldsets_add]
+    fieldsets          = [*testplan_fieldsets, *common_fieldsets]
+    fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
 
 class RunTestPlanStepAdmin(TestStepAdmin):
     model              = models.RunTestPlanStep
-    list_display       = [*testplan_display, "callee", "override", "max_tokens", "sampling", "delay", "timeout"]
-    list_display_links = [*testplan_display, "callee", "override", "max_tokens", "sampling", "delay", "timeout"]
+    list_display       = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
+    list_display_links = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter, "override"]
     readonly_fields    = [*testplan_readonly]
@@ -154,11 +155,11 @@ class RunTestPlanStepAdmin(TestStepAdmin):
         }),
         (_("Override Options"), {
             "fields": (
-                ("max_tokens", "sampling"),
-                ("delay", "timeout"),
+                ("temperature", "no_repetition", "sampling"),
+                ("max_tokens", "timeout"),
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -171,11 +172,11 @@ class RunTestPlanStepAdmin(TestStepAdmin):
         }),
         (_("Override Options"), {
             "fields": (
-                ("max_tokens", "sampling"),
-                ("delay", "timeout"),
+                ("temperature", "no_repetition", "sampling"),
+                ("max_tokens", "timeout"),
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class PageNavigationStepAdmin(TestStepAdmin):
@@ -193,7 +194,7 @@ class PageNavigationStepAdmin(TestStepAdmin):
                 "page_url",
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -203,7 +204,7 @@ class PageNavigationStepAdmin(TestStepAdmin):
                 "page_url",
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class LoadModelStepAdmin(TestStepAdmin):
@@ -223,7 +224,7 @@ class LoadModelStepAdmin(TestStepAdmin):
                 ("dtype", "device"),
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -235,7 +236,7 @@ class LoadModelStepAdmin(TestStepAdmin):
                 ("dtype", "device"),
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class UnloadModelStepAdmin(TestStepAdmin):
@@ -245,8 +246,8 @@ class UnloadModelStepAdmin(TestStepAdmin):
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
-    fieldsets          = [*testplan_fieldsets, *notes_fieldsets]
-    fieldsets_add      = [*testplan_fieldsets_add, *notes_fieldsets_add]
+    fieldsets          = [*testplan_fieldsets, *common_fieldsets]
+    fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
 
 class SemanticSearchStepAdmin(TestStepAdmin):
     model              = models.SemanticSearchStep
@@ -264,7 +265,7 @@ class SemanticSearchStepAdmin(TestStepAdmin):
                 ("search_all", "match_text"),
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -275,13 +276,13 @@ class SemanticSearchStepAdmin(TestStepAdmin):
                 ("search_all", "match_text"),
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class RunPipelineStepAdmin(TestStepAdmin):
     model              = models.RunPipelineStep
-    list_display       = [*testplan_display, "query", "max_tokens", "target_language", "delay", "timeout"]
-    list_display_links = [*testplan_display, "query", "max_tokens", "target_language", "delay", "timeout"]
+    list_display       = [*testplan_display, "query", "max_tokens", "target_language", "timeout"]
+    list_display_links = [*testplan_display, "query", "max_tokens", "target_language", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
@@ -291,11 +292,10 @@ class RunPipelineStepAdmin(TestStepAdmin):
         (_("Model Input"), {
             "fields": (
                 "query",
-                ("max_tokens", "target_language"),
-                ("delay", "timeout"),
+                ("max_tokens", "timeout", "target_language"),
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -303,11 +303,10 @@ class RunPipelineStepAdmin(TestStepAdmin):
         (_("Model Input"), {
             "fields": (
                 "query",
-                ("max_tokens", "target_language"),
-                ("delay", "timeout"),
+                ("max_tokens", "timeout", "target_language"),
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class StartChatStepAdmin(TestStepAdmin):
@@ -317,13 +316,13 @@ class StartChatStepAdmin(TestStepAdmin):
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
-    fieldsets          = [*testplan_fieldsets, *notes_fieldsets]
-    fieldsets_add      = [*testplan_fieldsets_add, *notes_fieldsets_add]
+    fieldsets          = [*testplan_fieldsets, *common_fieldsets]
+    fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
 
 class ChatMessageStepAdmin(TestStepAdmin):
     model              = models.ChatMessageStep
-    list_display       = [*testplan_display, "user_message", "max_tokens", "sampling", "delay", "timeout"]
-    list_display_links = [*testplan_display, "user_message", "max_tokens", "sampling", "delay", "timeout"]
+    list_display       = [*testplan_display, "user_message", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
+    list_display_links = [*testplan_display, "user_message", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
@@ -333,11 +332,11 @@ class ChatMessageStepAdmin(TestStepAdmin):
         (_("Chat Message"), {
             "fields": (
                 ("user_message", "example_response"),
-                ("max_tokens", "sampling"),
-                ("delay", "timeout"),
+                ("temperature", "no_repetition", "sampling"),
+                ("max_tokens", "timeout"),
             ),
         }),
-        *notes_fieldsets,
+        *common_fieldsets,
     ]
 
     fieldsets_add = [
@@ -345,11 +344,11 @@ class ChatMessageStepAdmin(TestStepAdmin):
         (_("Chat Message"), {
             "fields": (
                 ("user_message", "example_response"),
-                ("max_tokens", "sampling"),
-                ("delay", "timeout"),
+                ("temperature", "no_repetition", "sampling"),
+                ("max_tokens", "timeout"),
             ),
         }),
-        *notes_fieldsets_add,
+        *common_fieldsets_add,
     ]
 
 class CallStackInline(TabularInline):

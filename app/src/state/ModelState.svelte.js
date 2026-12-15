@@ -54,6 +54,7 @@ class ModelState {
      */
     constructor() {
         eventEmitter.addListener("testEventSaved", this.onTestEventSaved.bind(this));
+        eventEmitter.addListener("testStep", this.onTestStep.bind(this));
     }
 
     /**
@@ -191,6 +192,29 @@ class ModelState {
     onTestEventSaved(eventName, eventData) {
         if (eventData.event !== "load_model") return;
         this.loadedModel.event = eventData.data;
+    }
+
+    /**
+     * Execute "Load Model" and "Unload Model" test steps.
+     */
+    async onTestStep(eventName, eventData) {
+        switch (eventData.stepType) {
+            case "LOAD_MODEL":
+                await this.loadModel({
+                    task:      eventData.pipeline,
+                    modelId:   eventData.model_id,
+                    backendId: eventData.engine_id,
+                    dtype:     eventData.dtype,
+                    device:    eventData.device,
+                });
+
+                await eventEmitter.emit("closeModelLoader");
+                break;
+            case "UNLOAD_MODEL":
+                await this.unloadModel();
+                await eventEmitter.emit("closeModelLoader");
+                break;
+        }
     }
 }
 
