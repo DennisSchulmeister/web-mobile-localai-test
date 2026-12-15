@@ -23,7 +23,7 @@ be automatically created on the server before starting the app.
         OPTIONS,
         testType,
         testPlanId,
-        currentStep = $bindable(),
+        currentForm = $bindable(),
         remarks,
         saveBackendInfo,
     } = $props();
@@ -87,7 +87,7 @@ be automatically created on the server before starting the app.
     }
 
     function onCancel() {
-        currentStep = OPTIONS.STEP_VERIFY_ACCESS_CODE;
+        currentForm = OPTIONS.FORM_VERIFY_ACCESS_CODE;
     }
 </script>
 

@@ -26,7 +26,7 @@ for manual testing. In either case the next step will be the start test run step
         OPTIONS,
         testType        = $bindable(),
         testPlanId      = $bindable(),
-        currentStep     = $bindable(),
+        currentForm     = $bindable(),
         remarks         = $bindable(),
         saveBackendInfo = $bindable(),
     } = $props();
@@ -35,7 +35,7 @@ for manual testing. In either case the next step will be the start test run step
     let testStatuses = $state([]);
     let errorMessage = $state("");
     let testTypes    = $state([]);
-    let statusText   = $state({status: "", currentStep: "", timestamp: ""});
+    let statusText   = $state({status: "", nextStep: "", timestamp: ""});
 
     /**
      * Filter test plans suitable for the selected test type.
@@ -90,28 +90,29 @@ for manual testing. In either case the next step will be the start test run step
      * Update visible test status when a new test plan is selected.
      */
     $effect(async () => {
-        statusText.status      = "";
-        statusText.currentStep = "";
-        statusText.timestamp   = "";
-        remarks                = "";
-        saveBackendInfo        = null;
+        statusText.status    = "";
+        statusText.nextStep  = "";
+        statusText.timestamp = "";
+        remarks              = "";
+        saveBackendInfo      = null;
 
+        if (testType === TEST_TYPE.MANUAL_TESTING) return;
         if (!testPlanId) return;
-        if (!testStatuses.length) return;
 
-        let testStatus = testStatuses.find(e => e.testplan === testPlanId);
-        if (!testStatus) return;
+        let testStatus = (testType === TEST_TYPE.RESUME_TEST_PLAN) ? testStatuses.find(e => e.testplan === testPlanId) : null;
+        let timestamp  = testStatus ? new Date(testStatus.timestamp) : null;
+        let nextStep   = await testRunState.getNextTestStep(testPlanId, testStatus?.stack);
 
-        let timestamp   = new Date(testStatus.timestamp);
-        let testStepId  = testStatus?.stack?.at(-1)?.teststep;
-        let currentStep = testStepId ? await testRunState.getTestStep(testStepId) : {};
+        statusText.status    = testStatus?.status ? i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status : "";
+        statusText.nextStep  = i18n.text?.testPlan.stepType[nextStep?.step_type] || nextStep?.step_type;
+        statusText.timestamp = testStatus?.status ? `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}` : "";
 
-        statusText.status      = i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status;
-        statusText.currentStep = currentStep?._parameters_str || null;
-        statusText.timestamp   = `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}`;
+        if (nextStep?._parameters_str) {
+            statusText.nextStep = `${statusText.nextStep} – ${nextStep?._parameters_str || ""}`.trim();
+        }
 
-        remarks         = currentStep?.remarks || "";
-        saveBackendInfo = Object.keys(currentStep).includes("backendInfo") ? currentStep.backendInfo : null;
+        remarks         = nextStep?.remarks || "";
+        saveBackendInfo = Object.keys(nextStep).includes("backend_info") ? nextStep.backend_info : null;
     });
 
     /**
@@ -152,7 +153,7 @@ for manual testing. In either case the next step will be the start test run step
     
             // Determine available options and initial field values
             if (testPlans.length < 1) {
-                currentStep = OPTIONS.STEP_CREATE_TEST_RUN;
+                currentForm = OPTIONS.FORM_CREATE_TEST_RUN;
                 return;
             }
     
@@ -184,14 +185,14 @@ for manual testing. In either case the next step will be the start test run step
         }
         
         if (!testType) return;
-        currentStep = OPTIONS.STEP_CREATE_TEST_RUN;
+        currentForm = OPTIONS.FORM_CREATE_TEST_RUN;
     }
 
     /**
      * Go back to the first step.
      */
     function onCancel() {
-        currentStep = OPTIONS.STEP_VERIFY_ACCESS_CODE;
+        currentForm = OPTIONS.FORM_VERIFY_ACCESS_CODE;
     }
 </script>
 
@@ -251,34 +252,44 @@ for manual testing. In either case the next step will be the start test run step
             </label>
         {/if}
 
-        {#if statusText.status}
+        {#if statusText.status || statusText.nextStep || statusText.timestamp}
             <small>
                 <table>
                     <tbody>
-                        <tr>
-                            <th scope="row">
-                                {i18n.text.welcomePage?.chooseTestPlan.currentStatus}
-                            </th>
-                            <td>
-                                {statusText.status}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                {i18n.text.welcomePage?.chooseTestPlan.currentStep}
-                            </th>
-                            <td>
-                                {statusText.currentStep}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                {i18n.text.welcomePage?.chooseTestPlan.timestamp}
-                            </th>
-                            <td>
-                                {statusText.timestamp}
-                            </td>
-                        </tr>
+                        {#if statusText.status}
+                            <tr>
+                                <th scope="row">
+                                    {i18n.text.welcomePage?.chooseTestPlan.currentStatus}
+                                </th>
+                                <td>
+                                    {statusText.status}
+                                </td>
+                            </tr>
+                        {/if}
+                        {#if statusText.nextStep}
+                            <tr>
+                                <th scope="row">
+                                    {#if testType === TEST_TYPE.RUN_TEST_PLAN}
+                                        {i18n.text.welcomePage?.chooseTestPlan.firstStep}
+                                    {:else}
+                                        {i18n.text.welcomePage?.chooseTestPlan.nextStep}
+                                    {/if}
+                                </th>
+                                <td>
+                                    {statusText.nextStep}
+                                </td>
+                            </tr>
+                        {/if}
+                        {#if statusText.timestamp}
+                            <tr>
+                                <th scope="row">
+                                    {i18n.text.welcomePage?.chooseTestPlan.timestamp}
+                                </th>
+                                <td>
+                                    {statusText.timestamp}
+                                </td>
+                            </tr>
+                        {/if}
                     </tbody>
                 </table>
             </small>

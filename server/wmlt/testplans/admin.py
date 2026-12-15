@@ -99,8 +99,8 @@ class TestStepAdmin(admin.CustomModelAdmin):
 
 class StartTestRunStepAdmin(TestStepAdmin):
     model              = models.StartTestRunStep
-    list_display       = [*testplan_display, "manual_start", "backend_info", "remarks"]
-    list_display_links = [*testplan_display, "manual_start", "backend_info", "remarks"]
+    list_display       = [*testplan_display, "backend_info", "remarks"]
+    list_display_links = [*testplan_display, "backend_info", "remarks"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
     readonly_fields    = [*testplan_readonly]
@@ -110,7 +110,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
         (_("Test Run"), {
             "fields": (
                 "remarks",
-                ("manual_start", "backend_info"),
+                "backend_info",
             ),
         }),
         *common_fieldsets,
@@ -121,7 +121,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
         (_("Test Run"), {
             "fields": (
                 "remarks",
-                ("manual_start", "backend_info"),
+                "backend_info",
             ),
         }),
         *common_fieldsets_add,

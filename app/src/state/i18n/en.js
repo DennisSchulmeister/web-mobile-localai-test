@@ -87,7 +87,8 @@ export default {
             manualTest:       "Manually without following a test plan",
             testPlan:         "Test Plan",
             currentStatus:    "Status",
-            currentStep:      "Step",
+            firstStep:        "First Step",
+            nextStep:         "Next Step",
             timestamp:        "Changed at",
             status: {
                 RUNNING:  "Running",
@@ -241,7 +242,7 @@ export default {
         confirmCancel:    "Do you really want to cancel execution of the test plan?",
         appRestarted:     "The application was restarted before the test plan finished execution.",
         waitForFinish:    "Test cancelled. Waiting for the current step to finish.",
-        keepInForeground: "Keep the application in foreground while test tests are running.",
+        keepInForeground: "Keep the application in foreground while the tests are running.",
         stepType: {
             START_TESTRUN:   "Start Test Run",
             STOP_TESTRUN:    "Stop Test Run",

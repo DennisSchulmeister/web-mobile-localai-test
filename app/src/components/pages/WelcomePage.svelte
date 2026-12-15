@@ -19,9 +19,9 @@ recording options.
     import {getLocalStorageItem} from "../../utils/LocalStorage.js";
     import {setLocalStorageItem} from "../../utils/LocalStorage.js";
     
-    import VerifyAccessCodeStep  from "./welcome/VerifyAccessCodeStep.svelte";
-    import ChooseTestPlanStep    from "./welcome/ChooseTestPlanStep.svelte";
-    import CreateTestRunStep     from "./welcome/CreateTestRunStep.svelte";
+    import VerifyAccessCodeForm  from "./welcome/VerifyAccessCodeForm.svelte";
+    import ChooseTestPlanForm    from "./welcome/ChooseTestPlanForm.svelte";
+    import CreateTestRunForm     from "./welcome/CreateTestRunForm.svelte";
 
     onMount(async () => {
         navigationState.pageTitle      = "";
@@ -32,12 +32,12 @@ recording options.
     });
 
     const OPTIONS = {
-        STEP_VERIFY_ACCESS_CODE: "STEP_VERIFY_ACCESS_CODE",
-        STEP_CHOOSE_TEST_PLAN:   "STEP_CHOOSE_TEST_PLAN",
-        STEP_CREATE_TEST_RUN:    "STEP_CREATE_TEST_RUN",
+        FORM_VERIFY_ACCESS_CODE: "FORM_VERIFY_ACCESS_CODE",
+        FORM_CHOOSE_TEST_PLAN:   "FORM_CHOOSE_TEST_PLAN",
+        FORM_CREATE_TEST_RUN:    "FORM_CREATE_TEST_RUN",
     };
 
-    let currentStep     = $state(OPTIONS.STEP_VERIFY_ACCESS_CODE);
+    let currentForm     = $state(OPTIONS.FORM_VERIFY_ACCESS_CODE);
     let accessCode      = $state(getLocalStorageItem("WelcomePage.accessCode", ""));
     let testType        = $state("");
     let testPlanId      = $state(0);
@@ -52,27 +52,27 @@ recording options.
 <div id="page">
     <h1>{i18n.text.welcomePage?.title}</h1>
 
-    {#if currentStep === OPTIONS.STEP_VERIFY_ACCESS_CODE}
-        <VerifyAccessCodeStep
+    {#if currentForm === OPTIONS.FORM_VERIFY_ACCESS_CODE}
+        <VerifyAccessCodeForm
             OPTIONS          = {OPTIONS}
             bind:accessCode  = {accessCode}
-            bind:currentStep = {currentStep}
+            bind:currentForm = {currentForm}
         />
-    {:else if currentStep === OPTIONS.STEP_CHOOSE_TEST_PLAN}
-        <ChooseTestPlanStep
+    {:else if currentForm === OPTIONS.FORM_CHOOSE_TEST_PLAN}
+        <ChooseTestPlanForm
             OPTIONS              = {OPTIONS}
             bind:testType        = {testType}
             bind:testPlanId      = {testPlanId}
-            bind:currentStep     = {currentStep}
+            bind:currentForm     = {currentForm}
             bind:remarks         = {remarks}
             bind:saveBackendInfo = {saveBackendInfo}
         />
-    {:else if currentStep === OPTIONS.STEP_CREATE_TEST_RUN}
-        <CreateTestRunStep
+    {:else if currentForm === OPTIONS.FORM_CREATE_TEST_RUN}
+        <CreateTestRunForm
             OPTIONS          = {OPTIONS}
             testType         = {testType}
             testPlanId       = {testPlanId}
-            bind:currentStep = {currentStep}
+            bind:currentForm = {currentForm}
             remarks          = {remarks}
             saveBackendInfo  = {saveBackendInfo}
         />

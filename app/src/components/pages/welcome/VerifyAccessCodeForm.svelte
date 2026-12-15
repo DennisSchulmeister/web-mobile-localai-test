@@ -22,7 +22,7 @@ is established and the welcome page will go to the choose test plan step.
     let {
         OPTIONS,
         accessCode  = $bindable(),
-        currentStep = $bindable(),
+        currentForm = $bindable(),
     } = $props();
 
     let errorMessage = $state("");
@@ -38,7 +38,7 @@ is established and the welcome page will go to the choose test plan step.
             if (!accessCode) {
                 await testRunState.startTestSession({testType: TEST_TYPE.MANUAL_TESTING});
             } else {
-                currentStep = OPTIONS.STEP_CHOOSE_TEST_PLAN;
+                currentForm = OPTIONS.FORM_CHOOSE_TEST_PLAN;
             }
         } catch (error) {
             console.error(error);

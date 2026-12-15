@@ -87,7 +87,8 @@ export default {
             manualTest:       "Manuell ohne einen Testplan zu befolgen",
             testPlan:         "Testplan",
             currentStatus:    "Status",
-            currentStep:      "Schritt",
+            firstStep:        "Erster Schritt",
+            nextStep:         "Nächster Schritt",
             timestamp:        "Geändert am",
             status: {
                 RUNNING:  "In Ausführung",

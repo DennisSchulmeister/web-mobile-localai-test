@@ -339,7 +339,9 @@ class TestRunState {
     async getTestPlan(testPlanId) {
         if (!this.accessCode) return {};
 
-        return (await this.#testClient.fetch("GET", `testplans/test_plans/${encodeURI(testPlanId)}/`)).json();
+        let response = await this.#testClient.fetch("GET", `testplans/test_plans/${encodeURI(testPlanId)}/`);
+        if (response.status >= 200 && response.status <= 299) return await response.json();
+        return {};
     }
 
     /**
@@ -355,7 +357,9 @@ class TestRunState {
         if (!this.accessCode) return [];
         if (!testPlanId) return [];
 
-        return (await this.#testClient.fetch("GET", `testplans/test_steps/testplan=${encodeURI(testPlanId)}`)).json();
+        let response = await this.#testClient.fetch("GET", `testplans/test_steps/?testplan=${encodeURI(testPlanId)}`);
+        if (response.status >= 200 && response.status <= 299) return await response.json();
+        return [];
     }
 
     /**
@@ -367,7 +371,63 @@ class TestRunState {
     async getTestStep(testStepId) {
         if (!this.accessCode) return {};
 
-        return (await this.#testClient.fetch("GET", `testplans/test_steps/${encodeURI(testStepId)}/`)).json();
+        let response = await this.#testClient.fetch("GET", `testplans/test_steps/${encodeURI(testStepId)}/`);
+        if (response.status >= 200 && response.status <= 299) return await response.json();
+        return {};
+    }
+
+    /**
+     * Given a test plan id and its current execution stack, read from server which would be
+     * the next step to be executed. This is used for preview in the UI when resuming execution
+     * of a test plan.
+     * 
+     * @param {number} testPlanId Test Plan Id
+     * @param {Array} stack Current execution stack
+     */
+    async getNextTestStep(testPlanId, stack = []) {
+        if (stack.length < 1) {
+            stack.push({
+                nesting:  1,
+                testplan: testPlanId,
+                testStep: null,
+            });
+        }
+
+        const _popStack = async (recursive) => {
+            let stackEntry = stack.pop();
+            if (!stackEntry) return {};
+
+            let testSteps = await this.getTestSteps(stackEntry.testplan);
+            let resumeAfterTestStepId = stackEntry.teststep || 0;
+
+            for (let testStep of testSteps || []) {
+                if (resumeAfterTestStepId) {
+                    if (testStep.id !== resumeAfterTestStepId) {
+                        continue;
+                    } else {
+                        resumeAfterTestStepId = 0;
+                        continue;
+                    }
+                }
+
+                if (testStep.step_type === "RUN_TESTPLAN" && testStep.callee) {
+                    stack.push({
+                        nesting:  stackEntry.nesting + 1,
+                        testplan: testStep.callee,
+                        testStep: null,
+                    });
+
+                    let nextStep = _popStack(false);
+                    if (nextStep) return nextStep;
+                } else {
+                    return testStep;
+                }
+            }
+
+            return recursive ? _popStack(true) : {};
+        };
+
+        return await _popStack();
     }
 
     /**
@@ -389,8 +449,9 @@ class TestRunState {
             params.append("testplan", testPlanId);
         }
 
-
-        return (await this.#testClient.fetch("GET", `testplans/test_statuses/?${params.toString()}`)).json();
+        let response = await this.#testClient.fetch("GET", `testplans/test_statuses/?${params.toString()}`);
+        if (response.status >= 200 && response.status <= 299) return await response.json();
+        return [];
     }
 }
 

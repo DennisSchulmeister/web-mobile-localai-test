@@ -53,7 +53,7 @@ class TestStep(models.Model):
     step_type  = models.CharField(_("Step Type"), max_length=30, choices=StepType)
     notes      = models.TextField(_("Notes"), blank=True, default="")
     post_delay = models.PositiveSmallIntegerField(_("Adjacent Delay (Seconds)"), default=0, blank=True, null=True)
-    new_status = models.CharField(_("New Test Status"), max_length=15, choices=StatusChoices)
+    new_status = models.CharField(_("New Test Status"), max_length=15, choices=StatusChoices, default=StatusChoices.RUNNING)
 
     class Meta:
         verbose_name        = _("Test Step")
@@ -87,7 +87,6 @@ class TestStepMixin:
 
 class StartTestRunStep(TestStepMixin, TestStep):
     """Steps – Start Test Run"""
-    manual_start = models.BooleanField(_("Must be manually started"), default=False, help_text=_("Enable this to allow manually restarting the app between test runs."))
     backend_info = models.BooleanField(_("Record AI backend information"), default=False)
     remarks      = models.CharField(_("Test Run Remarks"), max_length=255, blank=True, default="")
 
