@@ -86,7 +86,7 @@ class SummaryPageState {
                 context:     textPageState.currentPage.simplified,
                 max_tokens:  this.maxNewTokens,
                 timeout:     this.timeoutSeconds,
-                result:      this.result.text,
+                result:      this.result.text || "",
                 runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
                 stop_reason: this.result.stopReason,
             },

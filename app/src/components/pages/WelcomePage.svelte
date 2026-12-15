@@ -16,7 +16,6 @@ recording options.
     import {onMount}             from "svelte";
     import i18n                  from "../../state/i18n.svelte.js";
     import navigationState       from "../../state/NavigationState.svelte.js";
-    import testRunState          from "../../state/TestRunState.svelte.js";
     import {getLocalStorageItem} from "../../utils/LocalStorage.js";
     import {setLocalStorageItem} from "../../utils/LocalStorage.js";
     
@@ -30,8 +29,6 @@ recording options.
         navigationState.backLink       = false;
         navigationState.currentSubPage = "";
         navigationState.subPages       = [];
-
-        await testRunState.endTestSession();
     });
 
     const OPTIONS = {

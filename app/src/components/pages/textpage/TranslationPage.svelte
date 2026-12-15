@@ -84,7 +84,7 @@ AI use case: translation.
         />
     </form>
 
-    <label for="">
+    <label for="dummy">
         <small>
             {@html i18n.text?.backend?.unreliableTimeout}
         </small>

@@ -67,7 +67,7 @@ class TestRunState {
     #testClient     = new TestClient();
     #testRecorder   = new TestRecorder(this, this.#testClient);
     #testRunner     = new TestRunner(this, this.#testClient);
-    #testRunData    = $state(JSON.parse(getLocalStorageItem("TestRunState.testRunData", "{'data': null}")));
+    #testRunData    = $state(JSON.parse(getLocalStorageItem("TestRunState.testRunData", '{"data": null}')));
 
     testPlanId      = $derived(this.#testRunner.testPlanId);
     testPlanName    = $derived(this.#testRunner.testPlanName);

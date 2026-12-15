@@ -170,10 +170,16 @@ export default {
             backend: "Inferenz-Backend",
             model:   "Sprachmodell",
             dtype:   "Datentyp",
-            device:  "Ausführung",
+            device:  "Ausführungsart",
             load:    "Laden",
             unload:  "Entladen",
-        }
+        },
+        error: {
+            backendNotFound:   "Fehler beim Laden des Modells. Backend $BACKEND$ wird nicht unterstützt.",
+            deviceNotFound:    "Fehler beim Laden des Modells. Ausführungsart $DEVICE$ wird von Backend $BACKEND$ nicht unterstützt.",
+            modelNotFound:     "Fehler beim Laden des Modells. Konfiguration des angefragten Modells nicht gefunden.",
+            modelNotSupported: "Fehler beim Laden des Modells. Das Model wird von Backend $BACKEND$ nicht unterstützt.",
+        },
     },
     backend: {
         unreliableTimeout: "<b>Achtung:</b> Der Timeout-Mechanismus funktioniert hier nicht zuverlässig!",

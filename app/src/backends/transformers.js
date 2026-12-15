@@ -64,19 +64,11 @@ export default class TransformersBackend extends BaseBackend {
     }
 
     get devices() {
-        let result = [
-            {device: "webnn",  label: navigator.ml  ? "WebNN"  : "(WebNN)"},
-            {device: "webgpu", label: navigator.gpu ? "WebGPU" : "(WebGPU)"},
-            {device: "wasm",   label: "WASM"}
-        ];
-
-        if (!navigator.ml && !navigator.gpu) {
-            result.reverse();
-        } else if (!navigator.ml) {
-            result = [result[1], result[0], result[2]];
-        }
-
-        return result;
+        return [
+            navigator.ml  ? {device: "webnn",  label: "WebNN"}  : null,
+            navigator.gpu ? {device: "webgpu", label: "WebGPU"} : null,
+                            {device: "wasm",   label: "WASM"},
+        ].filter(e => e !== null);
     }
 
     async getInformation() {

@@ -173,7 +173,13 @@ export default {
             device:  "Execution",
             load:    "Load",
             unload:  "Unload",
-        }
+        },
+        error: {
+            backendNotFound:   "Unable to load model. Backend $BACKEND$ is not supported.",
+            deviceNotFound:    "Unable to load model. Device $DEVICE$ ist not supported by backend $BACKEND$",
+            modelNotFound:     "Unable to load model. No configuration found for the requested model.",
+            modelNotSupported: "Unable to load model. Model not supported by backend $BACKEND$.",
+        },
     },
     backend: {
         unreliableTimeout: "<b>Attention:</b> The timeout mechanism doesn't work reliably here!",

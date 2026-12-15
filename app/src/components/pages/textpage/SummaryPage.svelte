@@ -71,7 +71,7 @@ AI use case: summarization.
         />
     </form>
 
-    <label for="">
+    <label for="dummy">
         <small>
             {@html i18n.text?.backend?.unreliableTimeout}
         </small>

@@ -61,7 +61,7 @@ class Migration(migrations.Migration):
             model_name="stoptestrunstep",
             name="reason",
             field=models.CharField(
-                choices=wmlt.testplans.models.stopReasonChoices,
+                choices=wmlt.models.StopTestRunReasonChoices,
                 default="FINISHED",
                 max_length=10,
                 verbose_name="Reason",

@@ -199,8 +199,37 @@ class ModelState {
      */
     async onTestStep(eventName, eventData) {
         switch (eventData.stepType) {
-            case "LOAD_MODEL":
-                await this.loadModel({
+            case "LOAD_MODEL": {
+                // Check, if model can be loaded
+                let backend = this.backends.find(e => e.id === eventData.engine_id);
+
+                if (!backend) {
+                    throw new Error(
+                        i18n.text?.modelSelector?.error?.backendNotFound
+                            .replace("$BACKEND$", eventData.engine_id)
+                    );
+                }
+
+                let device = backend.devices.find(e => e.device === eventData.device);
+                
+                if (!device) {
+                    throw new Error(
+                        i18n.text?.modelSelector?.error?.deviceNotFound
+                            .replace("$BACKEND$", eventData.engine_id
+                            .replace("$DEVICE$", eventData.device)
+                        )
+                    );
+                }
+
+                let config = this.config.find(e => e.modelId === eventData.model_id);
+                if (!config) throw new Error(i18n.text?.modelSelector?.error?.modelNotFound);
+
+                if (!backend.supportsModel({task: eventData.pipeline, modelId: eventData.model_id, config: config})) {
+                    throw new Error(i18n.text?.modelSelector?.error?.modelNotSupported);
+                }
+
+                // Open model loader UI and load model
+                await eventEmitter.emit("openModelLoader", {
                     task:      eventData.pipeline,
                     modelId:   eventData.model_id,
                     backendId: eventData.engine_id,
@@ -208,12 +237,22 @@ class ModelState {
                     device:    eventData.device,
                 });
 
+                await this.loadModel({
+                    task:      eventData.pipeline,
+                    modelId:   eventData.model_id,
+                    backendId: eventData.engine_id,
+                    dtype:     eventData.dtype,
+                    device:    eventData.device,
+                });
+    
                 await eventEmitter.emit("closeModelLoader");
                 break;
-            case "UNLOAD_MODEL":
+            }
+            case "UNLOAD_MODEL": {
                 await this.unloadModel();
                 await eventEmitter.emit("closeModelLoader");
                 break;
+            }
         }
     }
 }

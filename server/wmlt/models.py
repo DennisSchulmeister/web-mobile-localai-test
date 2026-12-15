@@ -15,3 +15,8 @@ class PipelineType(models.TextChoices):
     FEATURE_EXTRACTION   = "feature-extraction",   _("Feature Extraction")
     TEXT_GENERATION      = "text-generation",      _("Text Generation")
     TEXT2TEXT_GENERATION = "text2text-generation", _("Text-to-Text Generation")
+
+class StopTestRunReasonChoices(models.TextChoices):
+    FINISHED   = "FINISHED",    _("Test finished")
+    ABORTED    = "ABORTED",     _("Test manually aborted")
+    APP_CLOSED = "APP_CLOSED",  _("Application closed or crashed")

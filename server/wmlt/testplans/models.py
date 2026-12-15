@@ -5,6 +5,7 @@
 # LICENSE file in the root directory of this source tree.
 
 from ..models                 import PipelineType
+from ..models                 import StopTestRunReasonChoices
 
 from django.core.exceptions   import ValidationError
 from django.db                import models
@@ -100,13 +101,9 @@ class StartTestRunStep(TestStepMixin, TestStep):
     def save(self, *args, **kwargs):
         return super().save(self.StepType.START_TESTRUN, *args, **kwargs)
 
-def stopReasonChoices():
-    from wmlt.testlogs.models import StopTestRunEvent
-    return StopTestRunEvent.Reason
-
 class StopTestRunStep(TestStepMixin, TestStep):
     """Steps – Stop Test Run"""
-    reason = models.CharField(_("Reason"), max_length=10, choices=stopReasonChoices)
+    reason = models.CharField(_("Reason"), max_length=10, choices=StopTestRunReasonChoices)
 
     class Meta:
         verbose_name        = _("Steps – Stop Test Run")

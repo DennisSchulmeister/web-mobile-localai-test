@@ -5,6 +5,7 @@
 # LICENSE file in the root directory of this source tree.
 
 from ..models                 import PipelineType
+from ..models                 import StopTestRunReasonChoices
 
 from django.db                import models
 from django.utils.formats     import date_format
@@ -166,12 +167,7 @@ class StartTestRunEvent(EventMixin, Event):
 
 class StopTestRunEvent(EventMixin, Event):
     """Event: Stop Testrun"""
-    class Reason(models.TextChoices):
-        FINISHED   = "FINISHED",    _("Test finished")
-        ABORTED    = "ABORTED",     _("Test manually aborted")
-        APP_CLOSED = "APP_CLOSED",  _("Application closed or crashed")
-
-    reason = models.CharField(_("Reason"), max_length=10, choices=Reason)
+    reason = models.CharField(_("Reason"), max_length=10, choices=StopTestRunReasonChoices)
 
     class Meta:
         verbose_name        = _("Events – Stop Test Run")
@@ -274,10 +270,7 @@ class UnloadModelEvent(EventMixin, Event):
         verbose_name_plural = _("Events – Unload Model")
 
     def parameters_str(self):
-        if self.testrun:
-            return self.testrun.remarks
-        else:
-            return ""
+        return ""
     
     def save(self, *args, **kwargs):
         return super().save(self.EventType.UNLOAD_MODEL, *args, **kwargs)

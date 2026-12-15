@@ -62,36 +62,30 @@ AI model selection
     let loadedDeviceColor = $derived(modelState.loadedModel.device.includes("wasm") ? "darkred" : "darkgreen");
     let detailsOpen       = $state(false);
 
-    function onTestStep(eventName, eventData) {
-        if (eventName === "testStep") {
-            switch (eventData.stepType) {
-                case "LOAD_MODEL":
-                    detailsOpen = true;
-    
-                    if (eventData.engine_id) selectedBackendId = eventData.engine_id;
-                    if (eventData.model_id)  selectedModelId   = eventData.model_id;
-                    if (eventData.pipeline)  selectedTask      = eventData.pipeline;
-                    if (eventData.dtype)     selectedDtype     = eventData.dtype;
-                    if (eventData.device)    selectedDevice    = eventData.device;
-    
-                    break;
-                case "UNLOAD_MODEL":
-                    detailsOpen = true;
-                    break;
-            }
-        } else if (eventName === "closeModelLoader") {
-            detailsOpen = false;
+    function onOpenCloseModelLoader(eventName, eventData) {
+        switch (eventName) {
+            case "openModelLoader":
+                detailsOpen       = true;
+                selectedTask      = eventData.task;
+                selectedModelId   = eventData.modelId;
+                selectedBackendId = eventData.backendId;
+                selectedDtype     = eventData.dtype;
+                selectedDevice    = eventData.device;
+                break;
+            case "closeModelLoader":
+                detailsOpen = false;
+                break;
         }
     }
 
     onMount(() => {
-        eventEmitter.addListener("testStep", onTestStep);
-        eventEmitter.addListener("closeModelLoader", onTestStep);
+        eventEmitter.addListener("openModelLoader",  onOpenCloseModelLoader);
+        eventEmitter.addListener("closeModelLoader", onOpenCloseModelLoader);
     });
 
     onDestroy(() => {
-        eventEmitter.removeListener("testStep", onTestStep);
-        eventEmitter.removeListener("closeModelLoader", onTestStep);
+        eventEmitter.removeListener("openModelLoader",  onOpenCloseModelLoader);
+        eventEmitter.removeListener("closeModelLoader", onOpenCloseModelLoader);
     });
 
     async function onLoadClicked() {
