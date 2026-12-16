@@ -236,7 +236,7 @@ export default {
     },
     testPlan: {
         testPlan:         "Test Plan",
-        step:             "Current Step",
+        step:             "Step",
         cancel:           "Cancel",
         confirmCancel:    "Do you really want to cancel execution of the test plan?",
         appRestarted:     "The application was restarted before the test plan finished execution.",

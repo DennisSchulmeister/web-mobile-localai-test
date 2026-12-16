@@ -33,7 +33,7 @@ export const WELL_KNOWN_ROUTES = {
  * Execute "Page Navigation" test steps.
  */
 eventEmitter.addListener("testStep", async (eventName, eventData) => {
-    switch (eventData.stepType) {
+    switch (eventData.step_type) {
         case "PAGE_NAVIGATION":
             if (!eventData.page_url) return;
             location.hash = eventData.page_url;

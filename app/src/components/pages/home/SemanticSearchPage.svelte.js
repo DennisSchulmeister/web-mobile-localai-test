@@ -220,7 +220,7 @@ class SemanticSearchPageState {
      * Execute "Semantic Search" test steps.
      */
     async onTestStep(eventName, eventData) {
-        switch (eventData.stepType) {
+        switch (eventData.step_type) {
             case "SEMANTIC_SEARCH":
                 this.query     = eventData.query || "";
                 this.searchAll = eventData.search_all ? true : false;

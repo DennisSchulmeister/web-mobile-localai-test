@@ -157,8 +157,9 @@ class TestRunState {
      * the welcome page, where a new test session can be started.
      * 
      * @param {string} appClosed Abort because app closed unexpectedly
+     * @param {boolean} stayOnPage Don't navigate to the welcome page
      */
-    async endTestSession(appClosed) {
+    async endTestSession({appClosed, stayOnPage} = {}) {
         if (this.testType === TEST_TYPE.MANUAL_TESTING) {
             await this.#stopTestRun(TEST_STOP_REASON.FINISHED);
         } else if (this.testPlanStatus === TEST_STATUS.RUNNING) {
@@ -176,7 +177,9 @@ class TestRunState {
             this.testType          = "";
             this.#testRunData.data = {};
     
-            location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
+            if (!stayOnPage) {
+                location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
+            }
         }
     }
 
@@ -192,7 +195,7 @@ class TestRunState {
      * @param {object} dataData Event data
      */
     async #onTestStep(eventName, eventData) {
-        switch (eventData.stepType) {
+        switch (eventData.step_type) {
             case "START_TESTRUN": {
                 let testRunData = Object.assign({}, this.#testRunData.data || {});
                 if (eventData.remarks) testRunData.remarks = eventData.remarks;

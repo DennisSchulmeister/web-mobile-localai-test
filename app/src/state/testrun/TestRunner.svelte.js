@@ -54,11 +54,16 @@ export default class TestRunner {
                     try {
                         // Application closed before a previously running test plan was finished.
                         // Log "Stop Test Run" event and set test plan execution status to aborted.
-                        this.message.type = "warning";
-                        this.message.text = i18n.text?.testPlan?.appRestarted || "";
-                        this.#testRunState.endTestSession(true);
+                        if (this.testPlanStatus === TEST_STATUS.RUNNING) {
+                            this.message.type = "warning";
+                            this.message.text = i18n.text?.testPlan?.appRestarted || "";
+                        }
+
+                        await this.#testRunState.endTestSession({appClosed: true, stayOnPage: true});
+                        await this.endTestSession();
                     } catch (error) {
                         console.error(error);
+                        
                         this.message.type = "error";
                         this.message.text = error.message || error.toString();
                     }
@@ -145,7 +150,7 @@ export default class TestRunner {
         this.testPlanId           = 0;
         this.testPlanName         = "";
         this.currentStepName      = "";
-        this.testPlanStatus       = TEST_STATUS.PAUSED;
+        this.testPlanStatus       = "";
         this.countdown.active     = false;
         this.countdown.value      = 0;
         this.message.type         = "";
@@ -174,13 +179,24 @@ export default class TestRunner {
 
         let keepRunning = true;
         let resumeAfterTestStepId = 0;
+        let testSteps;
 
         if (!testPlanId) {
             testPlanId = this.#testPlanStack[stackIndex].testplan || 0;
             resumeAfterTestStepId = this.#testPlanStack[stackIndex].teststep || 0;
         }
+        
+        try {
+            testSteps = await this.#testRunState.getTestSteps(testPlanId);
+        } catch (error) {
+            console.error(error);
 
-        let testSteps = await this.#testRunState.getTestSteps(testPlanId);
+            this.message.type = "error";
+            this.message.text = error.message || error.toString();
+
+            this.#nestingLevel--;
+            return false;
+        }
 
         if (!resumeAfterTestStepId) {
             this.#testPlanStack.push({
@@ -191,107 +207,126 @@ export default class TestRunner {
         }
 
         // Run test steps
-        executeTestSteps: for (let testStep of testSteps || []) {
-            // Skip previously finished steps when resuming execution
-            if (resumeAfterTestStepId) {
-                if (testStep.id !== resumeAfterTestStepId) {
-                    continue;
-                } else {
-                    if (this.#testPlanStack.length > stackIndex + 1) {
-                        keepRunning = await this.#executeTestPlan({stackIndex: stackIndex + 1});
-                        if (!keepRunning) break executeTestSteps;
-                    }
-
-                    resumeAfterTestStepId = 0;
-                    continue;
-                }
-            }
-
-            // Abort execution, if the abort flag is set
-            if (this.#abortExecution) {
-                keepRunning = false;
-                break executeTestSteps;
-            };
-
-            // Update status and displayed step name
-            let stepTypeName     = i18n.text?.testPlan?.stepType[testStep.step_type] || testStep.step_type;
-            this.currentStepName = `${stepTypeName} – ${testStep._parameters_str || ""}`;
-            this.testPlanStatus  = TEST_STATUS.RUNNING;
-
-            this.#testPlanStack.at(-1).teststep = testStep.id;
-            await this.#saveExecutionStatus();
-
-            // Execute step
-            if (!this.#abortExecution) {
-                switch (testStep.step_type) {
-                    case "RUN_TESTPLAN": {
-                        let override = {};
-    
-                        if (testStep.override) {
-                            if (testStep.max_tokens) override.max_tokens = testStep.max_tokens;
-                            if (testStep.sampling)   override.sampling   = testStep.sampling;
-                            if (testStep.timeout)    override.timeout    = testStep.timeout;
+        try {
+            executeTestSteps: for (let testStep of testSteps || []) {
+                // Skip previously finished steps when resuming execution
+                if (resumeAfterTestStepId) {
+                    if (testStep.id !== resumeAfterTestStepId) {
+                        continue;
+                    } else {
+                        if (this.#testPlanStack.length > stackIndex + 1) {
+                            keepRunning = await this.#executeTestPlan({stackIndex: stackIndex + 1});
+                            if (!keepRunning) break executeTestSteps;
                         }
-    
-                        keepRunning = await this.#executeTestPlan({testPlanId: testStep.callee, override});
-                        if (!keepRunning) break executeTestSteps;
-    
-                        break;
+
+                        resumeAfterTestStepId = 0;
+                        continue;
                     }
-                    
-                    case "RUN_PIPELINE": {
-                        let eventData = Object.assign({}, testStep);
-    
-                        if (override.max_tokens) eventData.max_tokens = override.max_tokens;
-                        if (override.timeout)    eventData.timeout    = override.timeout;
-    
-                        await eventEmitter.emit("testStep", eventData);
-                        break;
-                    }
-    
-                    case "CHAT_MESSAGE": {
-                        let eventData = Object.assign({}, testStep);
-    
-                        if (override.temperature)   eventData.temperature = override.temperature;
-                        if (override.no_repetition) eventData.no_repetition = override.no_repetition;
-                        if (override.sampling)      eventData.sampling    = override.sampling;
-                        if (override.max_tokens)    eventData.max_tokens  = override.max_tokens;
-                        if (override.timeout)       eventData.timeout     = override.timeout;
-    
-                        await eventEmitter.emit("testStep", eventData);
-                        break;
-                    }
-    
-                    default:
-                        await eventEmitter.emit("testStep", testStep);
-                }
-            }
-
-            // Delay next step and show countdown
-            if (!this.#abortExecution && testStep.post_delay) {
-                for (let i = Math.ceil(Math.abs(testStep.post_delay)); i >= 0; i--) {
-                    this.countdown.active = true;
-                    this.countdown.value  = i;
-
-                    await new Promise(resolve => window.setTimeout(resolve, 1000));
-                }
-            }
-
-            // Interrupt execution, if forced by the step definition
-            if (testStep.new_status && testStep.new_status !== TEST_STATUS.RUNNING) {
-                this.testPlanStatus = testStep.new_status;
-
-                if (testStep.new_status === TEST_STATUS.PAUSED) {
-                    // If execution is paused, the stack will not unwind and therefore no updated
-                    // status will be saved before leaving the method. In that case, save the status
-                    // here, so that execution can later be resumed from the existing stack.
-                    await this.#saveExecutionStatus();
-                } else if (testStep.new_status === TEST_STATUS.ABORTED) {
-                    this.#abortExecution = true;
                 }
 
-                break executeTestSteps;
+                // Abort execution, if the abort flag is set
+                if (this.#abortExecution) {
+                    keepRunning = false;
+                    break executeTestSteps;
+                };
+
+                // Update status and displayed step name
+                let stepTypeName     = i18n.text?.testPlan?.stepType[testStep.step_type] || testStep.step_type;
+                let stepParameters   = testStep._parameters_str || "";
+
+                if (stepParameters) {
+                    this.currentStepName = `${stepTypeName} – ${stepParameters}`;
+                } else {
+                    this.currentStepName = stepTypeName;
+                }
+
+                this.testPlanStatus = TEST_STATUS.RUNNING;
+
+                this.#testPlanStack.at(-1).teststep = testStep.id;
+                await this.#saveExecutionStatus();
+
+                // Execute step
+                if (!this.#abortExecution) {
+                    switch (testStep.step_type) {
+                        case "RUN_TESTPLAN": {
+                            let override = {};
+        
+                            if (testStep.override) {
+                                if (testStep.max_tokens) override.max_tokens = testStep.max_tokens;
+                                if (testStep.sampling)   override.sampling   = testStep.sampling;
+                                if (testStep.timeout)    override.timeout    = testStep.timeout;
+                            }
+        
+                            keepRunning = await this.#executeTestPlan({testPlanId: testStep.callee, override});
+                            if (!keepRunning) break executeTestSteps;
+        
+                            break;
+                        }
+                        
+                        case "RUN_PIPELINE": {
+                            let eventData = Object.assign({}, testStep);
+        
+                            if (override?.max_tokens) eventData.max_tokens = override.max_tokens;
+                            if (override?.timeout)    eventData.timeout    = override.timeout;
+        
+                            await eventEmitter.emit("testStep", eventData);
+                            break;
+                        }
+        
+                        case "CHAT_MESSAGE": {
+                            let eventData = Object.assign({}, testStep);
+        
+                            if (override?.temperature)   eventData.temperature   = override.temperature;
+                            if (override?.no_repetition) eventData.no_repetition = override.no_repetition;
+                            if (override?.sampling)      eventData.sampling      = override.sampling;
+                            if (override?.max_tokens)    eventData.max_tokens    = override.max_tokens;
+                            if (override?.timeout)       eventData.timeout       = override.timeout;
+        
+                            await eventEmitter.emit("testStep", eventData);
+                            break;
+                        }
+        
+                        default:
+                            await eventEmitter.emit("testStep", testStep);
+                    }
+                }
+
+                // Delay next step and show countdown
+                if (!this.#abortExecution && testStep.post_delay) {
+                    for (let i = Math.ceil(Math.abs(testStep.post_delay)); i >= 0; i--) {
+                        this.countdown.active = true;
+                        this.countdown.value  = i;
+
+                        await new Promise(resolve => window.setTimeout(resolve, 1000));
+                    }
+
+                    this.countdown.active = false;
+                }
+
+                // Interrupt execution, if forced by the step definition
+                if (testStep.new_status && testStep.new_status !== TEST_STATUS.RUNNING) {
+                    this.testPlanStatus = testStep.new_status;
+
+                    if (testStep.new_status === TEST_STATUS.PAUSED) {
+                        // If execution is paused, the stack will not unwind and therefore no updated
+                        // status will be saved before leaving the method. In that case, save the status
+                        // here, so that execution can later be resumed from the existing stack.
+                        await this.#saveExecutionStatus();
+                    } else if (testStep.new_status === TEST_STATUS.ABORTED) {
+                        this.#abortExecution = true;
+                    }
+
+                    break executeTestSteps;
+                }
             }
+        } catch (error) {
+            console.error(error);
+            
+            this.message.type = "error";
+            this.message.text = error.message || error.toString();
+
+            this.#abortExecution = true;
+            keepRunning = false;
         }
 
         // Pop stack and update test status, unless execution is paused only.
@@ -305,15 +340,22 @@ export default class TestRunner {
                 this.#nestingLevel  = 0;
                 this.testPlanStatus = this.#abortExecution ? TEST_STATUS.ABORTED : TEST_STATUS.FINISHED;
     
-                await this.#saveExecutionStatus();
-    
-                if (this.#executionFinishedCb) {
-                    this.#executionFinishedCb();
-                } else {
-                    // Orderly end session and return to start screen when no other test plan is started.
-                    // Since the test status has already been changed above, all this does is to reset
-                    // the `testRunState` state variables and go back to the welcome screen.
-                    this.#testRunState.endTestSession();
+                try {
+                    await this.#saveExecutionStatus();
+        
+                    if (this.#executionFinishedCb) {
+                        this.#executionFinishedCb();
+                    } else {
+                        // Orderly end session and return to start screen when no other test plan is started.
+                        // Since the test status has already been changed above, all this does is to reset
+                        // the `testRunState` state variables and go back to the welcome screen.
+                        this.#testRunState.endTestSession();
+                    }
+                } catch (error) {
+                    console.error(error);
+
+                    this.message.type = "error";
+                    this.message.text = error.message || error.toString();
                 }
             }
         }

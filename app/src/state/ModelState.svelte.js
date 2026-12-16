@@ -198,7 +198,7 @@ class ModelState {
      * Execute "Load Model" and "Unload Model" test steps.
      */
     async onTestStep(eventName, eventData) {
-        switch (eventData.stepType) {
+        switch (eventData.step_type) {
             case "LOAD_MODEL": {
                 // Check, if model can be loaded
                 let backend = this.backends.find(e => e.id === eventData.engine_id);
@@ -221,7 +221,7 @@ class ModelState {
                     );
                 }
 
-                let config = this.config.find(e => e.modelId === eventData.model_id);
+                let config = this.models[eventData.pipeline]?.find(e => e.modelId === eventData.model_id);
                 if (!config) throw new Error(i18n.text?.modelSelector?.error?.modelNotFound);
 
                 if (!backend.supportsModel({task: eventData.pipeline, modelId: eventData.model_id, config: config})) {
@@ -249,6 +249,7 @@ class ModelState {
                 break;
             }
             case "UNLOAD_MODEL": {
+                await eventEmitter.emit("openModelLoader");
                 await this.unloadModel();
                 await eventEmitter.emit("closeModelLoader");
                 break;

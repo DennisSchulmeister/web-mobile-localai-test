@@ -34,7 +34,7 @@ Top navigation bar
     </div>
 {/if}
 
-{#if testRunState.testPlanName}
+{#if testRunState.testPlanName || testRunState.message.text}
     <div id="testplan">
         <div class="icon">
             {#if testRunState.countdown.active}
@@ -49,27 +49,29 @@ Top navigation bar
                 <span class="bi bi-exclamation-triangle"></span>
             {/if}
         </div>
-        <div class="status">    
-            <table>
-                <tbody>
-                    <tr>
-                        <th scope="row">
-                            {i18n.text?.testPlan?.testPlan}:
-                        </th>
-                        <td>
-                            {testRunState.testPlanName}
-                        </td>
-                    </tr>
-                    <tr>
-                        <th scope="row">
-                        {i18n.text?.testPlan?.step}:
-                        </th>
-                        <td>
-                            {testRunState.currentStepName}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="status">
+            {#if testRunState.testPlanName}
+                <table>
+                    <tbody>
+                        <tr>
+                            <th scope="row">
+                                {i18n.text?.testPlan?.testPlan}:
+                            </th>
+                            <td>
+                                {testRunState.testPlanName}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                {i18n.text?.testPlan?.step}:
+                            </th>
+                            <td>
+                                {testRunState.currentStepName}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            {/if}
 
             {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
                 <div>
@@ -120,6 +122,7 @@ Top navigation bar
 
         .icon {
             font-size: 1.5em;
+            min-width: 1em;
         }
 
         .status {
@@ -136,6 +139,7 @@ Top navigation bar
                 background-color: transparent !important;
                 border: 0 !important;
                 padding: 0 !important;
+                padding-right: calc(var(--content-padding) / 2) !important;
             }
         
             th {

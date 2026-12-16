@@ -66,11 +66,11 @@ AI model selection
         switch (eventName) {
             case "openModelLoader":
                 detailsOpen       = true;
-                selectedTask      = eventData.task;
-                selectedModelId   = eventData.modelId;
-                selectedBackendId = eventData.backendId;
-                selectedDtype     = eventData.dtype;
-                selectedDevice    = eventData.device;
+                if (eventData?.task)      selectedTask      = eventData.task;
+                if (eventData?.modelId)   selectedModelId   = eventData.modelId;
+                if (eventData?.backendId) selectedBackendId = eventData.backendId;
+                if (eventData?.dtype)     selectedDtype     = eventData.dtype;
+                if (eventData?.device)    selectedDevice    = eventData.device;
                 break;
             case "closeModelLoader":
                 detailsOpen = false;
