@@ -20,6 +20,7 @@ for manual testing. In either case the next step will be the start test run step
     import IconText       from "../../basic/IconText.svelte";
     import i18n           from "../../../state/i18n.svelte.js";
     import testRunState   from "../../../state/TestRunState.svelte.js";
+    import {TEST_STATUS}  from "../../../state/TestRunState.svelte.js";
     import {TEST_TYPE}    from "../../../state/TestRunState.svelte.js";
 
     let {
@@ -36,96 +37,6 @@ for manual testing. In either case the next step will be the start test run step
     let errorMessage = $state("");
     let testTypes    = $state([]);
     let statusText   = $state({status: "", nextStep: "", timestamp: ""});
-
-    /**
-     * Filter test plans suitable for the selected test type.
-     */
-    let testPlanChoices = $derived.by(() => {
-        let result = [];
-
-        switch (testType) {
-            case TEST_TYPE.RUN_TEST_PLAN:
-                result = testPlans;
-                break;
-            case TEST_TYPE.RESUME_TEST_PLAN:
-                for (let testStatus_ of testStatuses.filter(e => e.status !== "FINISHED") || []) {
-                    let testPlan_ = testPlans.find(e => e.id === testStatus_.testplan);
-                    if (testPlan_) result.push(testPlan_);
-                }
-
-                break;
-        }
-
-        return result;
-    });
-
-    /**
-     * Update test plan selection when the test type changes.
-     */
-    $effect(() => {
-        switch (testType) {
-            case TEST_TYPE.RUN_TEST_PLAN:
-                testPlanId = testPlanChoices[0]?.id || null;
-                break;
-            case TEST_TYPE.RESUME_TEST_PLAN:
-                testPlanId = testStatuses.find(e => e.status !== "FINISHED")?.testplan || null;
-                break;
-            default:
-                testPlanId = null;
-        }
-    });
-
-    /**
-     * Update visible test plan details when a new test plan is selected.
-     */
-    let testPlan = $derived.by(() => {
-        if (!testPlanId) return {};
-        if (!testPlans.length) return {};
-
-        let result = testPlans.find(e => e.id === testPlanId);
-        return result;
-    });
-
-    /**
-     * Update visible test status when a new test plan is selected.
-     */
-    $effect(async () => {
-        statusText.status    = "";
-        statusText.nextStep  = "";
-        statusText.timestamp = "";
-        remarks              = "";
-        saveBackendInfo      = null;
-
-        if (testType === TEST_TYPE.MANUAL_TESTING) return;
-        if (!testPlanId) return;
-
-        let testStatus = (testType === TEST_TYPE.RESUME_TEST_PLAN) ? testStatuses.find(e => e.testplan === testPlanId) : null;
-        let timestamp  = testStatus ? new Date(testStatus.timestamp) : null;
-        let nextStep   = await testRunState.getNextTestStep(testPlanId, testStatus?.stack);
-
-        statusText.status    = testStatus?.status ? i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status : "";
-        statusText.nextStep  = i18n.text?.testPlan.stepType[nextStep?.step_type] || nextStep?.step_type;
-        statusText.timestamp = testStatus?.status ? `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}` : "";
-
-        if (nextStep?._parameters_str) {
-            statusText.nextStep = `${statusText.nextStep} – ${nextStep?._parameters_str || ""}`.trim();
-        }
-
-        remarks         = nextStep?.remarks || "";
-        saveBackendInfo = Object.keys(nextStep).includes("backend_info") ? nextStep.backend_info : null;
-    });
-
-    /**
-     * Update test plan notes when a new test plan is selected.
-     */
-    let notesHtml = $derived.by(() => {
-        if (testPlan?.notes) {
-            let md = new MarkdownIt();
-            return md.render(testPlan.notes);
-        }
-
-        return "";
-    });
 
     /**
      * Fetch data and determine initial field values.
@@ -160,7 +71,7 @@ for manual testing. In either case the next step will be the start test run step
             testTypes.push(TEST_TYPE.MANUAL_TESTING);
             testTypes.push(TEST_TYPE.RUN_TEST_PLAN);
     
-            if (testStatuses.some(e => e.status !== "FINISHED")) {
+            if (testStatuses.some(e => e.status === TEST_STATUS.PAUSED)) {
                 testTypes.push(TEST_TYPE.RESUME_TEST_PLAN);
                 testType = TEST_TYPE.RESUME_TEST_PLAN;
             } else {
@@ -170,6 +81,103 @@ for manual testing. In either case the next step will be the start test run step
             console.error(error);
             errorMessage = error.message || error.toString();
         }
+    });
+
+    /**
+     * Filter test plans suitable for the selected test type.
+     */
+    let testPlanChoices = $derived.by(() => {
+        let result = [];
+
+        switch (testType) {
+            case TEST_TYPE.RUN_TEST_PLAN:
+                result = testPlans;
+                break;
+            case TEST_TYPE.RESUME_TEST_PLAN:
+                for (let testStatus_ of testStatuses.filter(e => e.status === TEST_STATUS.PAUSED) || []) {
+                    let testPlan_ = testPlans.find(e => e.id === testStatus_.testplan);
+                    if (testPlan_) result.push(testPlan_);
+                }
+
+                break;
+        }
+
+        return result;
+    });
+
+    /**
+     * Update test plan selection when the test type changes.
+     */
+    $effect(() => {
+        switch (testType) {
+            case TEST_TYPE.RUN_TEST_PLAN:
+                testPlanId = testPlanChoices[0]?.id || null;
+                break;
+            case TEST_TYPE.RESUME_TEST_PLAN:
+                testPlanId = testStatuses.find(e => e.status === TEST_STATUS.PAUSED)?.testplan || null;
+                break;
+            default:
+                testPlanId = null;
+        }
+    });
+
+    /**
+     * Update visible test plan details when a new test plan is selected.
+     */
+    let testPlan = $derived.by(() => {
+        if (!testPlanId) return {};
+        if (!testPlans.length) return {};
+
+        let result = testPlans.find(e => e.id === testPlanId);
+        return result;
+    });
+
+    /**
+     * Update visible test status when a new test plan is selected.
+     */
+    $effect(async () => {
+        statusText.status    = "";
+        statusText.nextStep  = "";
+        statusText.timestamp = "";
+        remarks              = "";
+        saveBackendInfo      = null;
+
+        if (testType === TEST_TYPE.MANUAL_TESTING) return;
+        if (!testPlanId) return;
+
+        let nextStep;
+
+        if (testType === TEST_TYPE.RUN_TEST_PLAN) {
+            nextStep = await testRunState.getNextTestStep(testPlanId);
+        } else {
+            let testStatus = (testType === TEST_TYPE.RESUME_TEST_PLAN) ? testStatuses.find(e => e.testplan === testPlanId) : null;
+            let timestamp  = testStatus ? new Date(testStatus.timestamp) : null;
+
+            nextStep = await testRunState.getNextTestStep(testPlanId, JSON.parse(JSON.stringify(testStatus?.stack || [])));
+    
+            statusText.status    = testStatus?.status ? i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status : "";
+            statusText.nextStep  = i18n.text?.testPlan.stepType[nextStep?.step_type] || nextStep?.step_type;
+            statusText.timestamp = testStatus?.status ? `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}` : "";
+    
+            if (nextStep?._parameters_str) {
+                statusText.nextStep = `${statusText.nextStep} – ${nextStep?._parameters_str || ""}`.trim();
+            }
+        }
+
+        remarks         = nextStep?.remarks || "";
+        saveBackendInfo = Object.keys(nextStep).includes("backend_info") ? nextStep.backend_info : null;
+    });
+
+    /**
+     * Update test plan notes when a new test plan is selected.
+     */
+    let notesHtml = $derived.by(() => {
+        if (testPlan?.notes) {
+            let md = new MarkdownIt();
+            return md.render(testPlan.notes);
+        }
+
+        return "";
     });
 
     /**
@@ -269,11 +277,7 @@ for manual testing. In either case the next step will be the start test run step
                         {#if statusText.nextStep}
                             <tr>
                                 <th scope="row">
-                                    {#if testType === TEST_TYPE.RUN_TEST_PLAN}
-                                        {i18n.text.welcomePage?.chooseTestPlan.firstStep}
-                                    {:else}
-                                        {i18n.text.welcomePage?.chooseTestPlan.nextStep}
-                                    {/if}
+                                    {i18n.text.welcomePage?.chooseTestPlan.nextStep}
                                 </th>
                                 <td>
                                     {statusText.nextStep}

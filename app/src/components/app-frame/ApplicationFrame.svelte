@@ -116,6 +116,8 @@ SPA routing.
         display: flex;
         flex-direction: column;
         align-items: stretch;
+
+        position: relative;
     }
 
     :global(html.native-app body) {

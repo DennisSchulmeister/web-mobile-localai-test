@@ -50,13 +50,18 @@ export default class TestRunner {
                 setLocalStorageItem("TestRunner.testPlanStatus",  this.testPlanStatus);
                 setLocalStorageItem("TestRunner.testPlanStack",   JSON.stringify(this.#testPlanStack));
 
-                if (this.testType && this.testPlanId && (this.testPlanStatus === TEST_STATUS.RUNNING) && this.#pageReloaded) {
-                    // Application closed before a previously running test plan was finished.
-                    // Log "Stop Test Run" event and set test plan execution status to aborted.
-                    this.message.type   = "warning";
-                    this.message.text   = i18n.text?.testPlan?.appRestarted || "";
-                    
-                    await this.#testRunState.endTestSession(true);
+                if (this.testType && this.testPlanId && this.#pageReloaded) {
+                    try {
+                        // Application closed before a previously running test plan was finished.
+                        // Log "Stop Test Run" event and set test plan execution status to aborted.
+                        this.message.type = "warning";
+                        this.message.text = i18n.text?.testPlan?.appRestarted || "";
+                        this.#testRunState.endTestSession(true);
+                    } catch (error) {
+                        console.error(error);
+                        this.message.type = "error";
+                        this.message.text = error.message || error.toString();
+                    }
                 }
             });
         });
@@ -213,7 +218,7 @@ export default class TestRunner {
             this.currentStepName = `${stepTypeName} – ${testStep._parameters_str || ""}`;
             this.testPlanStatus  = TEST_STATUS.RUNNING;
 
-            this.#testPlanStack.at(-1).teststep = testStep.id();
+            this.#testPlanStack.at(-1).teststep = testStep.id;
             await this.#saveExecutionStatus();
 
             // Execute step

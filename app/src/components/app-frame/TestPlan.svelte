@@ -28,15 +28,17 @@ Top navigation bar
     }
 </script>
 
-{#if testRunState.testPlanName}
+{#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
     <div id="overlay">
         <!-- Overlay to prevent accidental user interaction while test plan is active -->
     </div>
+{/if}
 
+{#if testRunState.testPlanName}
     <div id="testplan">
-        <div class="status">
+        <div class="icon">
             {#if testRunState.countdown.active}
-                <span class="bi bi-hourglass-split"></span>
+                {testRunState.countdown.value}
             {:else if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
                 <Loading/>
             {:else if testRunState.testPlanStatus === TEST_STATUS.PAUSED}
@@ -46,7 +48,8 @@ Top navigation bar
             {:else if testRunState.testPlanStatus === TEST_STATUS.ABORTED}
                 <span class="bi bi-exclamation-triangle"></span>
             {/if}
-    
+        </div>
+        <div class="status">    
             <table>
                 <tbody>
                     <tr>
@@ -68,37 +71,28 @@ Top navigation bar
                 </tbody>
             </table>
 
-            {#if testRunState.countdown.active}
-                <h1 class="countdown">
-                    {testRunState.countdown.value}
-                </h1>
+            {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
+                <div>
+                    <IconText type="info" text={i18n.text?.testPlan?.keepInForeground}/>
+                </div>
+            {/if}
+
+            {#if testRunState.message.text}
+                <div>
+                    <IconText type={testRunState.message.type} text={testRunState.message.text}/>
+                </div>
+            {/if}
+
+            {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
+                <div>
+                    <a href="#abort" onclick={onCancelClicked}>{i18n.text?.testPlan?.cancel}</a>
+                </div>
             {/if}
         </div>
-
-        {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
-            <IconText type="info" text={i18n.text?.testPlan?.keepInForeground}/>
-        {/if}
-
-        {#if testRunState.message.text}
-            <IconText type={testRunState.message.type} text={testRunState.message.text}/>
-        {/if}
-
-        {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
-            <a href="#abort" onclick={onCancelClicked}>{i18n.text?.testPlan?.cancel}</a>
-        {/if}
     </div>
 {/if}
 
 <style>
-    #testplan {
-        background: var(--color6);
-        box-shadow: 0px 0px 4px rgba(0,0,0, 0.15);
-        z-index: 100;
-
-        padding: var(--content-padding);
-        font-size: 90%;
-    }
-
     #overlay {
         position: absolute;
         top: 0;
@@ -107,30 +101,46 @@ Top navigation bar
         right: 0;
 
         z-index: 99;
+        background-color: rgba(0,0,0, 0.25);
     }
 
-    .status {
+    #testplan {
+        position: relative;
+        z-index: 100;
+
+        background: var(--color6);
+        box-shadow: 0px 0px 4px rgba(0,0,0, 0.15);
+
+        padding: var(--content-padding);
+        font-size: 90%;
+
         display: flex;
         align-items: center;
-        gap: 1em;
+        gap: var(--content-padding);
 
-        .bi {
+        .icon {
             font-size: 1.5em;
         }
-    
-        table {
-            margin: 0 !important;
-            flex: 1;
-        }
+
+        .status {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--content-padding) / 2);
         
-        th, td {
-            background-color: transparent !important;
-            border: 0 !important;
-            padding: 0 !important;
-        }
-    
-        th {
-            font-weight: bold;
+            table {
+                margin: 0 !important;
+                flex: 1;
+            }
+            
+            th, td {
+                background-color: transparent !important;
+                border: 0 !important;
+                padding: 0 !important;
+            }
+        
+            th {
+                font-weight: bold;
+            }
         }
     }
 </style>

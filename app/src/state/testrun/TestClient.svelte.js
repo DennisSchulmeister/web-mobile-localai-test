@@ -209,14 +209,14 @@ export default class TestClient {
     async saveTestStatus(status) {
         if (!this.accessCode) return {};
 
-        let response = await this.fetch("HEAD", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
-        let existing = response.status >= 200 && response.status <= 299;
+        let response = await this.fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
+        let existing = await response.json();
         let now      = new Date().toISOString();
 
-        if (existing) {
-            response = this.fetch("PUT", `testplans/test_statuses/${encodeURI(existing.id)}/`, {...existing, ...status, timestamp: now});
+        if (existing.length > 0) {
+            response = await this.fetch("PUT", `testplans/test_statuses/${encodeURI(existing[0].id)}/`, {...existing[0], ...status, timestamp: now});
         } else {
-            response = this.fetch("POST", "testplans/test_statuses/", {...status, timestamp: now});
+            response = await this.fetch("POST", "testplans/test_statuses/", {...status, timestamp: now, access_code: this.accessCode});
         }
 
         return await response.json();

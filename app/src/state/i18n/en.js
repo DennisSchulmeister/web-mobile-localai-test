@@ -87,7 +87,6 @@ export default {
             manualTest:       "Manually without following a test plan",
             testPlan:         "Test Plan",
             currentStatus:    "Status",
-            firstStep:        "First Step",
             nextStep:         "Next Step",
             timestamp:        "Changed at",
             status: {
@@ -237,7 +236,7 @@ export default {
     },
     testPlan: {
         testPlan:         "Test Plan",
-        step:             "Step",
+        step:             "Current Step",
         cancel:           "Cancel",
         confirmCancel:    "Do you really want to cancel execution of the test plan?",
         appRestarted:     "The application was restarted before the test plan finished execution.",
