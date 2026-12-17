@@ -84,10 +84,6 @@ export default class TestRecorder {
             ...(eventData.data || {}),
         });
 
-        if (eventData.event === "stop_test_run") {
-            this.#testRunId = 0;
-        }
-
         let savedErrors = [];
 
         for (let error of eventData.errors || []) {

@@ -292,7 +292,7 @@ class ChatMessageStep(TestStepMixin, TestStep):
 
 class TestStatus(models.Model):
     """Current execution status of a test plan started with a given access code."""
-    access_code  = models.OneToOneField("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
+    access_code  = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
     testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
     timestamp    = models.DateTimeField(_("Timestamp"), default=timezone.now)
     status       = models.CharField(_("Status"), max_length=15, choices=StatusChoices)
@@ -302,6 +302,10 @@ class TestStatus(models.Model):
         verbose_name_plural = _("Test Status")
         ordering            = ["access_code", "testplan"]
         get_latest_by       = "timestamp"
+        
+        constraints = [
+            models.UniqueConstraint(fields=("access_code", "testplan"), name="teststatus_per_access_code_and_testplan")
+        ]
 
     def __str__(self):
         return f"{self.access_code} | {self.testplan}"

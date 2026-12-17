@@ -14,6 +14,7 @@ import eventEmitter                            from "../utils/EventEmitter.js";
 import {getLocalStorageItem}                   from "../utils/LocalStorage.js";
 import {setLocalStorageItem}                   from "../utils/LocalStorage.js";
 import {WELL_KNOWN_ROUTES}                     from "../components/routes.js";
+import modelState                              from "./ModelState.svelte.js";
 
 import {TEST_TYPE        as TEST_TYPE_}        from "./testrun/const.js";
 import {TEST_STATUS      as TEST_STATUS_}      from "./testrun/const.js";
@@ -178,6 +179,7 @@ class TestRunState {
             this.#testRunData.data = {};
     
             if (!stayOnPage) {
+                await modelState.unloadModel();
                 location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
             }
         }

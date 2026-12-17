@@ -61,7 +61,9 @@ export default class TestClient {
     async fetch(method, url, body, accessCode) {
         let options = {
             method:  method.toUpperCase(),
-            headers: {},
+            headers: {
+                "accept-language": i18n.language,
+            },
         };
 
         if (body) {
