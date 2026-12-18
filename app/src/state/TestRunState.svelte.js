@@ -29,17 +29,17 @@ export const TEST_STOP_REASON = TEST_STOP_REASON_;
  * the individual classes in the `testrun` directory and mediates between them to make
  * sure that connecting to the server, logging test events and executing automated test
  * steps occur in the right order.
- * 
+ *
  * Additionally, the class provides methods to fetch information from the server, that
  * is needed in other parts of the application.
- * 
+ *
  * This class and friends connect to the application mainly via two types of events
  * sent end received through the global `eventEmitter` instance:
- * 
+ *
  * 1. `testStep`: Raised by the test runner while executing an automated test plan to
  *     trigger concrete actions within the application, e.g. loading a model or sending
  *     a chat message. Doesn't occur in manual testing sessions, accordingly.
- * 
+ *
  * 2. `testEvent`: Raised in different places all over the application whenever a test
  *     action has been performed either by the user or in response to a `testStep` event.
  *     Caught by the test logger to log the action on the server.
@@ -84,7 +84,7 @@ class TestRunState {
     constructor() {
         this.#testRecorder;
         this.#testRunner;
-        
+
         $effect.root(() => {
             $effect(() => {
                 setLocalStorageItem("TestRunState.accessCode",  this.accessCode);
@@ -103,10 +103,10 @@ class TestRunState {
      * before starting a test session or trying to fetch data from the server. Also,
      * when a test session has ended, this method must be called again before starting
      * a new session.
-     * 
+     *
      * Even when starting a manual test session without server communication it makes
      * sens to call this method, to make sure server communication is really disabled.
-     * 
+     *
      * @param {String} accessCode Access code
      * @throws On connection error or invalid access code
      */
@@ -126,15 +126,15 @@ class TestRunState {
 
     /**
      * Start a new test session according to the given test type:
-     * 
+     *
      * - Manual testing: Simply raises "Start Test Run" and "Stop Test Run" events
      *   at the beginning and end of the testing session.
-     * 
+     *
      * - Automated testing: Execute the given test plan. In this case, the "Start Test Run"
      *   and "End Test Run" events are only raised when explicitly contained in the test plan.
-     * 
+     *
      * Additionally the application will navigate to the start page, where the tests can be run.
-     * 
+     *
      * @param {string} testType Test type (see `TEST_TYPE`)
      * @param {string} testPlanId Test plan id (required for automated tests)
      * @param {object} testRunData Data for the "Start Test Run" event
@@ -157,7 +157,7 @@ class TestRunState {
      * End test session by either raising a "Stop Test Run" event, when manually testing,
      * or aborting a still running test plan. Afterwards the application will return to
      * the welcome page, where a new test session can be started.
-     * 
+     *
      * @param {string} appClosed Abort because app closed unexpectedly
      * @param {boolean} stayOnPage Don't navigate to the welcome page
      */
@@ -174,11 +174,11 @@ class TestRunState {
         // that it is also called during back navigation or when the user directly enters the URL.
         if (this.testType) {
             this.#testClient.disconnect();
-    
+
             this.recording         = false;
             this.testType          = "";
             this.#testRunData.data = {};
-    
+
             if (!stayOnPage) {
                 await modelState.unloadModel();
                 location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
@@ -190,10 +190,10 @@ class TestRunState {
      * Handle "Start Test Run" and "Stop Test Run" test steps raised by the test runner.
      * This only calls the respective methods to raise and log the corresponding events
      * but doesn't cause anything besides that.
-     * 
+     *
      * This allows to use these two test steps to mark the beginning and ending of a test
      * case without necessarily stopping and restarting a test session.
-     *  
+     *
      * @param {string} eventName Event name (unused)
      * @param {object} dataData Event data
      */
@@ -274,7 +274,7 @@ class TestRunState {
      * other actions other than recording said event on the server. Because the start
      * and stop test run events act simply as markers in the recorded event stream to
      * separate different test cases.
-     * 
+     *
      * @param {string} reason Reason why the test run stopped (see `TEST_STOP_REASON`)
      */
     async #stopTestRun(reason) {
@@ -289,7 +289,7 @@ class TestRunState {
     /**
      * Get the last saved start test run event for the current access code. This
      * can be used to pre-fill the device information for the next test run.
-     * 
+     *
      * @returns Last test run or `null`
      */
     async getPreviousTestRun() {
@@ -308,7 +308,7 @@ class TestRunState {
      * Get all test plans available for automated tests. This includes all test plans that
      * can be directly started (where the `protected` flag is not set) and that target none
      * or at least one of the available inference backends.
-     * 
+     *
      * @returns {Promise<array>} List of test plan objects
      */
     async getAvailableTestPlans() {
@@ -338,7 +338,7 @@ class TestRunState {
 
     /**
      * Return details for a single test plan.
-     * 
+     *
      * @param {number} testPlanId Test Plan ID
      * @returns {Promise<object>} Test plan details
      */
@@ -355,7 +355,7 @@ class TestRunState {
      * works with all test plans, because a test plan may include protected test plans with
      * additional steps. But included test plans are not automatically resolved and need to be
      * resolved by the caller when needed.
-     * 
+     *
      * @param {number} testPlanId Test Plan ID
      * @returns {Promise<array>} List of test step objects
      */
@@ -370,7 +370,7 @@ class TestRunState {
 
     /**
      * Return details for a single test step.
-     * 
+     *
      * @param {number} testStepId Test Step Id
      * @returns {Promise<object>} Test step details
      */
@@ -386,7 +386,7 @@ class TestRunState {
      * Given a test plan id and its current execution stack, read from server which would be
      * the next step to be executed. This is used for preview in the UI when resuming execution
      * of a test plan.
-     * 
+     *
      * @param {number} testPlanId Test Plan Id
      * @param {Array} stack Current execution stack
      */
@@ -440,7 +440,7 @@ class TestRunState {
      * Get the status of all test plans that have been started with the current access code.
      * Returns an empty list if no access code has been set. Optionally, only the status of
      * a single test plan can be requested. But the result will still be a list.
-     * 
+     *
      * @param {number} testPlanId Test Plan ID (optional)
      * @returns {Promise<array>} List of test plan status objects
      */

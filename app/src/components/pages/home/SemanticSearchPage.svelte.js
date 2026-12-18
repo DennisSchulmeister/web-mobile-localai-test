@@ -27,11 +27,11 @@ class SemanticSearchPageState {
     embeddingPaths  = $derived(modelState.embeddingsPaths(modelState.loadedModel.modelId, modelState.loadedModel.dtype));
     errorMessage    = $state("");
     stopWatchState  = new StopWatchState();
-    
+
     query           = $state("");
     searchAll       = $state(false);
     matchText       = $state(false);
-    
+
     progressValue   = $state(0);
     progressMax     = $state(0);
     items           = $state([]);
@@ -54,88 +54,88 @@ class SemanticSearchPageState {
             if (!this.query) return;
             if (!modelState.loadedModel.status === "ready") return;
             if (!modelState.loadedModel.task === "feature-extraction") return;
-    
+
             this.working = true;
             this.errorMessage = "";
-            
+
             // Download the index files.
             this.stopWatchState.start(i18n.text.homePage?.search?.download, "bi-download");
-            
+
             let indexes = [];
             indexes.push({
                 type:  "KEYWORD",
                 files: await(await fetch(this.embeddingPaths.keywords)).json(),
             });
-    
+
             if (this.searchAll) {
                 indexes.push({
                     type:  "SENTENCE",
                     files: await(await fetch(this.embeddingPaths.sentences)).json(),
                 });
             }
-    
+
             // Calculate the embedding for the search term.
             this.stopWatchState.start(i18n.text.homePage?.search?.embedding, "bi-text-center");
-    
+
             let queryLower = this.query.toLowerCase();
             let queryEmbedding = await modelState.loadedModel.backend.runEmbeddingPipeline(this.query);
-    
+
             // Search the index.
             this.stopWatchState.start(i18n.text.homePage?.search?.search, "bi-search");
-    
+
             this.progressMax = 0;
-    
-            for (let index of indexes) {            
+
+            for (let index of indexes) {
                 for (let file in index.files) {
                     this.progressMax += index.files[file].length;
                 }
             }
-    
+
             for (let index of indexes) {
                 for (let file in index.files) {
                     let existingResult = true;
                     let searchResult   = searchResults.find(e => e.file === file);
-    
+
                     if (!searchResult) {
                         existingResult = false;
                         searchResult   = {file, title: "", fit: 0, texts: []};
                     }
-    
+
                     for (let entry of index.files[file]) {
                         this.progressValue += 1;
                         let fit = 0;
-    
+
                         if (this.matchText && entry.text.toLowerCase().includes(queryLower)) {
                             fit = 1;
                         } else {
                             fit = transformers.dot(queryEmbedding, decodeEmbedding(entry.embedding, modelState.loadedModel.dtype));
                         }
-    
+
                         if (fit < modelState.config.semanticSearch.fitThreshold) continue;
-    
+
                         searchResult.fit = Math.max(searchResult.fit, fit);
                         searchResult.texts.push({text: entry.text, fit, type: index.type});
                     }
-    
+
                     searchResult.texts.sort((a, b) => a.fit - b.fit).reverse();
-    
+
                     if (searchResult.fit > 0 && !existingResult) {
                         let textPage = textPageState.findTextPage(file);
                         searchResult.title = textPage.title || file;
-    
+
                         searchResults.push(searchResult);
                     }
                 }
             }
-    
+
             searchResults.sort((a, b) => a.fit - b.fit).reverse();
 
             this.stopWatchState.stop();
             this.working = false;
-    
+
             // Prepare the results for display.
             this.items = [];
-    
+
             for (let searchResult of searchResults) {
                 let item = {
                     type:  "link",
@@ -145,19 +145,19 @@ class SemanticSearchPageState {
                     href:  textPageState.getTextPageUrl(searchResult.file),
                     lines: [],
                 }
-    
+
                 for (let text of searchResult.texts) {
                     item.lines.push({
                         text:  text.text,
                         extra: `${Math.round(text.fit * 100)}%`,
                     });
                 }
-    
+
                 this.items.push(item);
             }
         } catch (error) {
             console.error(error);
-            
+
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 

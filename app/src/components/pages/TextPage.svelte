@@ -31,11 +31,11 @@ Selected text page.
         navigationState.currentSubPage = subPageId;
         await textPageState.setCurrentPage(textPageId)
     });
-    
+
     $effect(() => {
         navigationState.header   = true;
         navigationState.backLink = true;
-        
+
         navigationState.subPages = [
             {
                 id:     "content",

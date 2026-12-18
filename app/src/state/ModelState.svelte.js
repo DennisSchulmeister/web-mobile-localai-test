@@ -72,18 +72,18 @@ class ModelState {
 
     /**
      * See `/app/bin/utils.js → embeddingPaths()`
-     * 
+     *
      * Get directory paths for the text embeddings of all pages for a specific
      * AI model. Returns an object with the `dir`, `keywords`, and `sentences`
      * attributes. `dir` is the directory; the others are files within it.
-     * 
+     *
      * @param {string} modelId AI model ID
      * @param {string} dtype AI model data type (e.g. fp32, int8)
      * @returns {object} Directory paths
      */
     embeddingsPaths(modelId, dtype) {
         let dir = `${this.config.data.embeddingsDir}/${modelId}/${dtype}`;
-    
+
         return {
             dir:       dir,
             keywords:  `${dir}/keywords.json`,
@@ -95,13 +95,13 @@ class ModelState {
      * Load an AI model. Since models are very large, only the most recently
      * loaded model is kept in memory. The model is stored in the `model`
      * attribute, and `loadedModel` is updated with the corresponding metadata.
-     * 
+     *
      * Use the high-level pipeline API from transformers.js here because it
      * encapsulates the typical processing steps for each model type. If this
      * is insufficient for certain models, branch here by model type into a
      * new method that uses the low-level Model/Tokenizer/… classes that
      * transformers.js uses internally.
-     * 
+     *
      * @param {string} task Model type
      * @param {string} modelId Model ID
      * @param {string} backendId Backend ID
@@ -124,7 +124,7 @@ class ModelState {
                 }
 
                 await this.loadedModel.backend.loadModel({task, modelId, dtype, device, config: this.loadedModel.config});
-    
+
                 this.loadedModel.task    = task;
                 this.loadedModel.modelId = modelId;
                 this.loadedModel.dtype   = dtype;
@@ -136,7 +136,7 @@ class ModelState {
 
             this.loadedModel.status  = "error";
             this.loadedModel.message = error.message || error.toString();
-            
+
             errors.push(error);
         }
 
@@ -197,16 +197,16 @@ class ModelState {
                 try {
                     // Check, if model can be loaded
                     let backend = this.backends.find(e => e.id === eventData.engine_id);
-    
+
                     if (!backend) {
                         throw new Error(
                             i18n.text?.modelSelector?.error?.backendNotFound
                                 .replace("$BACKEND$", eventData.engine_id)
                         );
                     }
-    
+
                     let device = (await backend.devices).find(e => e.device === eventData.device);
-                    
+
                     if (!device) {
                         throw new Error(
                             i18n.text?.modelSelector?.error?.deviceNotFound
@@ -214,10 +214,10 @@ class ModelState {
                                 .replace("$DEVICE$", eventData.device)
                         );
                     }
-    
+
                     let config = this.models[eventData.pipeline]?.find(e => e.modelId === eventData.model_id);
                     if (!config) throw new Error(i18n.text?.modelSelector?.error?.modelNotFound);
-    
+
                     if (!backend.supportsModel({task: eventData.pipeline, modelId: eventData.model_id, config: config})) {
                         throw new Error(i18n.text?.modelSelector?.error?.modelNotSupported);
                     }
@@ -255,7 +255,7 @@ class ModelState {
                     dtype:     eventData.dtype,
                     device:    eventData.device,
                 });
-    
+
                 await eventEmitter.emit("closeModelLoader");
                 break;
             }

@@ -37,7 +37,7 @@ export default class TestRecorder {
     constructor(testRunState, testClient) {
         this.#testRunState = testRunState;
         this.#testClient   = testClient;
-        
+
         eventEmitter.addListener("testEvent", this.onTestEvent.bind(this));
 
         $effect.root(() => {
@@ -50,7 +50,7 @@ export default class TestRecorder {
     /**
      * Record a test event as it occurs in the application. Does nothing, if recording
      * is not active. The test event must receive a data object with the following shape:
-     * 
+     *
      * ```js
      * {
      *     event:  "start_test_run",            // Name of the test event (test step)
@@ -58,13 +58,13 @@ export default class TestRecorder {
      *     errors: [],                          // Error objects caught during the test step
      * }
      * ```
-     * 
+     *
      * The test run id and status will automatically be inserted into the event data.
      * All other fields expected by the server must be given in the event data.
-     * 
+     *
      * Note again that this method catches a generic event that transports information
      * about a test event, which is a testing action performed in the app.
-     * 
+     *
      * @param {string} eventName Event name (unused)
      * @param {object} dataData Event data
      */

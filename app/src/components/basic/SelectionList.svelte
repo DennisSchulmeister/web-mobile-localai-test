@@ -30,7 +30,7 @@ Simple Android-style selection list. Items are objects with the following attrib
 
             <div class="line">
                 <div class="text">{item.text}</div>
-    
+
                 {#if item.extra}
                     <div class="extra">{item.extra}</div>
                 {/if}
@@ -39,7 +39,7 @@ Simple Android-style selection list. Items are objects with the following attrib
             {#each item.lines as line}
                 <div class="line small">
                     <div class="text">{line.text}</div>
-        
+
                     {#if line.extra}
                         <div class="extra">{line.extra}</div>
                     {/if}

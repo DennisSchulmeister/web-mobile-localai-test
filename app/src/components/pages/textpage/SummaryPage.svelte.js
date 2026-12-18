@@ -13,7 +13,7 @@ import i18n             from "../../../state/i18n.svelte.js";
 
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
-import {STOP_REASON}    from "../../../backends/base.js";
+import {STOP_REASON}    from "../../../backends/BaseBackend.js";
 
 const defaults = {
     maxNewTokens:   100,
@@ -49,7 +49,7 @@ class SummaryPageState {
 
         try {
             if (this.disabled) return;
-    
+
             this.stopWatchState.start(i18n.text.textPage?.summary?.answer, "bi-pen");
 
             this.working      = true;
@@ -69,7 +69,7 @@ class SummaryPageState {
             this.working = false;
         } catch (error) {
             console.error(error);
-            
+
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 
@@ -99,7 +99,7 @@ class SummaryPageState {
      */
     async onTestStep(eventName, eventData) {
         if (!this.pageVisible) return;
-        
+
         switch (eventData.step_type) {
             case "RUN_PIPELINE":
                 this.maxNewTokens   = eventData.max_tokens || defaults.maxNewTokens;

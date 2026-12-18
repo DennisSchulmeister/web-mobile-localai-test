@@ -8,7 +8,7 @@
 
 /**
  * Generate a random ID, for example, for stable lists in Svelte.
- * 
+ *
  * @param {number} len Length (default: 6)
  * @returns {string} Random ID
  */

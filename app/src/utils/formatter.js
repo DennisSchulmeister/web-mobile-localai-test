@@ -18,7 +18,7 @@ export const integerFormatter = new Intl.NumberFormat("de-DE", {minimumFractionD
 
 /**
  * Format an integer.
- * 
+ *
  * @param {number} number Number
  * @returns {string} Formatted number
  */
@@ -28,7 +28,7 @@ export function formatInteger(number) {
 
 /**
  * Format a decimal number without conversion.
- * 
+ *
  * @param {number} number Number
  * @returns {string} Formatted number
  */
@@ -38,7 +38,7 @@ export function formatNumber(number) {
 
 /**
  * Format a time value measured in milliseconds as seconds.
- * 
+ *
  * @param {number} number Milliseconds
  * @returns {string} Seconds with two decimal places
  */
@@ -50,7 +50,7 @@ export function formatSeconds(number) {
 /**
  * Format a time value measured in milliseconds as a duration string expected
  * by the testrun API.
- * 
+ *
  * @param {number} number Milliseconds
  * @returns {string} Time duration string
  */

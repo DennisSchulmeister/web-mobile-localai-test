@@ -23,11 +23,11 @@ UI component for displaying a `StopWatchState`.
     {#each measurements as measurement}
         <div class="measurement">
             <span class="bi {measurement.icon || ''}"></span>
-            
+
             {#if measurement.name}
                 <span>{measurement.name}:</span>
             {/if}
-            
+
             <span class="value" class:muted style:minWidth={minWidth}>
                 {measurement.formatted}
             </span>
@@ -48,9 +48,9 @@ UI component for displaying a `StopWatchState`.
             display: inline-flex;
             align-items: top;
             gap: 0.25em;
-    
+
             color: grey;
-    
+
             .value {
                 min-width: 3em;
             }

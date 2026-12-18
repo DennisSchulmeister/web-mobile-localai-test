@@ -16,7 +16,7 @@ import textPageState            from "../../../state/TextPageState.svelte.js";
 import {randomId}               from "../../../utils/id.js";
 import {formatDuration}         from "../../../utils/formatter.js";
 import eventEmitter             from "../../../utils/EventEmitter.js";
-import {STOP_REASON}            from "../../../backends/base.js";
+import {STOP_REASON}            from "../../../backends/BaseBackend.js";
 
 const defaults = {
     question:          "",
@@ -33,7 +33,7 @@ const defaults = {
 class ChatPageState {
     TASKS             = ["text-generation", "text2text-generation"];
     working           = $state(false);
-    disabled          = $derived(this.working || modelState.loadedModel.status !== "ready" || !this.TASKS.includes(modelState.loadedModel.task))   
+    disabled          = $derived(this.working || modelState.loadedModel.status !== "ready" || !this.TASKS.includes(modelState.loadedModel.task))
     question          = $state(defaults.question);
     maxNewTokens      = $state(defaults.maxNewTokens);
     temperature       = $state(defaults.temperature);
@@ -60,11 +60,11 @@ class ChatPageState {
     }
 
     textPage                  = $state(false);
-    
+
     #messagesHome             = $derived.by(this.#messagesCallback);
     #messagesTextPage         = $derived.by(() => {textPageState.currentPage.file; return this.#messagesCallback()});
     messages                  = $derived(this.textPage ? this.#messagesTextPage : this.#messagesHome);
-    
+
     #errorHome                = $derived.by(this.#errorCallback);
     #errorTextPage            = $derived.by(() => {textPageState.currentPage.file; return this.#errorCallback()});
     error                     = $derived(this.textPage ? this.#errorTextPage : this.#errorHome);
@@ -122,7 +122,7 @@ class ChatPageState {
                 stopReason: "",
             });
 
-            response = this.messages.at(-1);            
+            response = this.messages.at(-1);
 
             let result = await modelState.loadedModel.backend.runTextGenerationPipeline({
                 question:           question,
@@ -145,7 +145,7 @@ class ChatPageState {
             this.question = "";
         } catch (error) {
             console.error(error);
-            
+
             this.error.message = error.message || error.toString();
             this.working       = false;
 
@@ -153,7 +153,7 @@ class ChatPageState {
                 response.stopWatch.stop();
                 response.stats.stop();
             }
-            
+
             errors.push(error);
         }
 
@@ -232,7 +232,7 @@ class ChatPageState {
 
     /**
      * Remember event Id when a "Start Chat" event was saved.
-     * 
+     *
      * @param {string} eventName Event name
      * @param {object} eventData Saved test event data
      */

@@ -14,7 +14,7 @@ export const TEST_TYPE = {
      * Manual testing with no automated test plan execution.
      */
     MANUAL_TESTING: "MANUAL_TESTING",
-    
+
     /**
      * Automated testing via pre-defined test plan. A new test run will be started
      * following all steps defined in the test plan. Execution status will be reset

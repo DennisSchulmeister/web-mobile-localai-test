@@ -15,7 +15,7 @@ import {formatSeconds} from "../utils/formatter.js";
 export default class StopWatchState {
     /**
      * Array of objects. Each object has the following attributes:
-     * 
+     *
      *  - `name`:      Measurement name
      *  - `icon`:      Measurement icon
      *  - `started`:   Measurement start time (ms since 1970)
@@ -53,7 +53,7 @@ export default class StopWatchState {
      * measure several steps. The previous measurement is stopped and a new one
      * is started. If no measurement is currently running, previous measurements
      * are discarded.
-     * 
+     *
      * @param {string} name Measurement name
      * @param {string} icon Measurement icon
      * @param {number?} interval UI update interval (default 100ms)

@@ -13,7 +13,7 @@
  * itself async. Event handlers always run in the order in which they were registered and have
  * always finished running by the time the `emit` function resolves. Likewise, exceptions
  * thrown in the event handlers must be caught by the sender.
- * 
+ *
  * **NOTE:** The events raised here are not to be confused with the test events to be logged
  * on the server. This class is rather a generic implementation of the GoF observer pattern
  * used to decouple parts of the application, even though it IS used to manage test events.
@@ -22,10 +22,10 @@ class AsyncEventEmitter {
     /**
      * Subscriptions by event name. Key is the event name, value an array of objects with the
      * following properties:
-     * 
+     *
      * - `callback`: Callback function
      * - `once`: Boolean to indicate a one-time subscription
-     * 
+     *
      * The callback receives two parameters with the event name and data.
      */
     #subscriptions = {};

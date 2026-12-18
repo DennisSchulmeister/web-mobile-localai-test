@@ -138,19 +138,19 @@ Top navigation bar
             flex-direction: column;
             gap: calc(var(--content-padding) / 2);
             flex: 1;
-        
+
             table {
                 margin: 0 !important;
                 flex: 1;
             }
-            
+
             th, td {
                 background-color: transparent !important;
                 border: 0 !important;
                 padding: 0 !important;
                 padding-right: calc(var(--content-padding) / 2) !important;
             }
-        
+
             th {
                 font-weight: bold;
             }

@@ -49,7 +49,7 @@ let prevPageUrl = "";
 
 window.addEventListener("hashchange", async () => {
     let pageUrl = location.hash || WELL_KNOWN_ROUTES.WELCOME_PAGE;
-    
+
     if (pageUrl === prevPageUrl) return;
     prevPageUrl = pageUrl;
 

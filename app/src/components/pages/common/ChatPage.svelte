@@ -13,17 +13,17 @@ AI use case: open-ended LLM chat.
 
 <script>
     import MarkdownIt        from "markdown-it";
-    
+
     import IconText          from "../../basic/IconText.svelte";
     import ModelSelector     from "../../basic/ModelSelector.svelte"
     import Section           from "../../basic/Section.svelte";
     import StopWatch         from "../../basic/StopWatch.svelte";
-    
+
     import navigationState   from "../../../state/NavigationState.svelte.js";
     import i18n              from "../../../state/i18n.svelte.js";
     import pageState         from "./ChatPage.svelte.js";
 
-    import {STOP_REASON}     from "../../../backends/base.js";
+    import {STOP_REASON}     from "../../../backends/BaseBackend.js";
 
     let {textPage = false} = $props();
 
@@ -107,7 +107,7 @@ AI use case: open-ended LLM chat.
                     {#if message.stats}
                         <StopWatch measurements={message.stats.values}/>
                     {/if}
-    
+
                     {#if message.stopWatch}
                         <StopWatch measurements={message.stopWatch.measurements}/>
                     {/if}
@@ -120,7 +120,7 @@ AI use case: open-ended LLM chat.
                 {#if pageState.error.message}
                     <IconText type="error" text={pageState.error.message}/>
                 {/if}
-        
+
                 <div>
                     {#if !pageState.working}
                         <a href="#reset" onclick={onReset}>{i18n.text.chatPage?.reset}</a>
@@ -180,7 +180,7 @@ AI use case: open-ended LLM chat.
         flex: 1;
         overflow: hidden;
     }
-    
+
     :global(.messages > *) {
         display: flex;
         flex-direction: column;

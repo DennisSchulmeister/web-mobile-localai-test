@@ -46,7 +46,7 @@ be automatically created on the server before starting the app.
     onMount(async () => {
         try {
             let previousTestRun = await testRunState.getPreviousTestRun();
-    
+
             if (previousTestRun) {
                 testRunData.app_type        = previousTestRun.app_type        || "";
                 testRunData.device_type     = previousTestRun.device_type     || "";
@@ -76,7 +76,7 @@ be automatically created on the server before starting the app.
             errorMessage = i18n.text.welcomePage?.obligatory;
             return;
         }
-        
+
         try {
             await testRunState.startTestSession({testType, testPlanId, testRunData, saveBackendInfo});
         } catch (error) {
@@ -167,7 +167,7 @@ be automatically created on the server before starting the app.
                 {i18n.text.welcomePage?.createTestRun.saveBackendInfo}
             </label>
         </div>
-        
+
         {#if errorMessage}
             <IconText type="error" text={errorMessage}/>
         {/if}

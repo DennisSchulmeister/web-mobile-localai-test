@@ -28,7 +28,7 @@ SPA routing.
         {#if navigationState.header}
             <NavBar/>
         {/if}
-        
+
         <TestPlan/>
     </header>
 
@@ -72,7 +72,7 @@ SPA routing.
     :global(h2) {
         text-shadow: 1px 1px 0px rgba(0,0,0, 0.25);
     }
-    
+
     :global(h1) {
         color: var(--color2);
         font-size: 130%;

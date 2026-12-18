@@ -18,7 +18,7 @@ recording options.
     import navigationState       from "../../state/NavigationState.svelte.js";
     import {getLocalStorageItem} from "../../utils/LocalStorage.js";
     import {setLocalStorageItem} from "../../utils/LocalStorage.js";
-    
+
     import VerifyAccessCodeForm  from "./welcome/VerifyAccessCodeForm.svelte";
     import ChooseTestPlanForm    from "./welcome/ChooseTestPlanForm.svelte";
     import CreateTestRunForm     from "./welcome/CreateTestRunForm.svelte";

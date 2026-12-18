@@ -20,12 +20,12 @@ class I18N {
         de: "Deutsch",
         en: "English",
     };
-    
+
     /**
      * Current language
      */
     language = $state(getLocalStorageItem("i18n.language", "en"));
-    
+
     /**
      * Shadow copy of the text catalogue to prevent flickering when the
      * language is changed.

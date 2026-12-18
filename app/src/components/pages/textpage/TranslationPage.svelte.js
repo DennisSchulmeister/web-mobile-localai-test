@@ -13,7 +13,7 @@ import i18n             from "../../../state/i18n.svelte.js";
 
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
-import {STOP_REASON}    from "../../../backends/base.js";
+import {STOP_REASON}    from "../../../backends/BaseBackend.js";
 
 const defaults = {
     targetLanguage: "",
@@ -28,7 +28,7 @@ class TranslationPageState {
     disabled        = $derived(this.working || modelState.loadedModel.status !== "ready" || modelState.loadedModel.task !== "translation")
     errorMessage    = $state("");
     stopWatchState  = new StopWatchState();
-    
+
     pageVisible     = $state(false);
     sourceLanguage  = $derived(textPageState.currentPage.language);
     targetLanguage  = $state(defaults.targetLanguage);
@@ -50,7 +50,7 @@ class TranslationPageState {
 
         try {
             if (this.disabled) return;
-    
+
             this.stopWatchState.start(i18n.text.textPage?.translation?.answer, "bi-pen");
 
             this.working      = true;
@@ -71,7 +71,7 @@ class TranslationPageState {
             this.working = false;
         } catch (error) {
             console.error(error);
-            
+
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 
@@ -102,7 +102,7 @@ class TranslationPageState {
      */
     async onTestStep(eventName, eventData) {
         if (!this.pageVisible) return;
-        
+
         switch (eventData.step_type) {
             case "RUN_PIPELINE":
                 this.targetLanguage = eventData.target_language || defaults.targetLanguage;

@@ -22,7 +22,7 @@ Section with a divider at the bottom.
 <style>
     .section {
         padding: var(--content-padding);
-        
+
         &.line {
             border: 0px solid color-mix(in srgb, var(--color5) 100%, black 5%);
             border-bottom-width: 1.5px;

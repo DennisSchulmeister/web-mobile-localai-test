@@ -17,11 +17,11 @@ AI use case: semantic search across text pages.
     import Section           from "../../basic/Section.svelte";
     import SelectionList     from "../../basic/SelectionList.svelte";
     import StopWatch         from "../../basic/StopWatch.svelte";
-    
+
     import navigationState   from "../../../state/NavigationState.svelte.js";
     import i18n              from "../../../state/i18n.svelte.js";
     import pageState         from "./SemanticSearchPage.svelte.js";
-    
+
     $effect(() => {
         navigationState.pageTitle = i18n.text.homePage?.search?.pageTitle;
     });
@@ -56,7 +56,7 @@ AI use case: semantic search across text pages.
             <input type="checkbox" role="switch" bind:checked={pageState.searchAll} disabled={pageState.disabled}/>
             {i18n.text.homePage?.search?.searchAll}
         </label>
-    
+
         <label>
             <input type="checkbox" role="switch" bind:checked={pageState.matchText} disabled={pageState.disabled}/>
             {i18n.text.homePage?.search?.matchText}

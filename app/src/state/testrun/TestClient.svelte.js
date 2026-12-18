@@ -48,10 +48,10 @@ export default class TestClient {
      * Internal wrapper around the raw `fetch()`API. Makes sure that common options
      * and HTTP headers, e.g. for the access code, are set. The access code is taken
      * from `this.accessCode` but can be overridden with the `accessCode` parameter.
-     * 
+     *
      * This is used internally by the other methods, but can also be used to make
      * server calls for which no direct method exists.
-     * 
+     *
      * @param {string} method Request method
      * @param {string} url URL suffix, e.g. "testlogs/test_runs"
      * @param {any} body Request body data (optional, will be JSON serialized)
@@ -83,14 +83,14 @@ export default class TestClient {
      * Test server connection and validity of the access code. This must be
      * called before all other methods. The access code will be remembered
      * internally to authenticate all subsequent webservice calls.
-     * 
+     *
      * @param {string} accessCode Access code
      * @throws On connection error or invalid access code
      */
     async connect(accessCode) {
         // Check access code exists and is valid (actually checked by the server)
         let urlFile = "api.url";
-        
+
         if (["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
             urlFile = "api-localhost.url";
         }
@@ -103,7 +103,7 @@ export default class TestClient {
         }
 
         await response.json();
-        
+
         // Confirm connection
         this.accessCode = accessCode;
     }
@@ -118,7 +118,7 @@ export default class TestClient {
     /**
      * Save a new test run for which the events can be recorded.
      * The access code will be automatically inserted into the test run data.
-     * 
+     *
      * @param {object} data Test run data
      * @returns Saved test run
      */
@@ -159,7 +159,7 @@ export default class TestClient {
     /**
      * Attach a caught exception to a previously saved event. Like `saveEvent()` has
      * no effect, when no access code is given or recording is disabled.
-     * 
+     *
      * @param {number} eventId Event ID
      * @param {Error} error Catch error object
      * @returns {Promise<object>} Saved exception data
@@ -184,7 +184,7 @@ export default class TestClient {
     /**
      * Save new or updated test status for the current access code and test plan. The test
      * status object must have the following properties:
-     * 
+     *
      * ```js
      * {
      *     testplan: 47,        // Test Plan ID
@@ -197,14 +197,14 @@ export default class TestClient {
      * }
      * ```
      * Status values can be:
-     * 
+     *
      * - `"RUNNING"`: Test is currently running
      * - `"PAUSED"`: Test plan waiting for manual restart
      * - `"FINISHED"`: All tests have been executed
      * - `"ABORTED"`: Test plan was aborted before execution finished
-     * 
+     *
      * Returns and empty object if no access code has been set.
-     * 
+     *
      * @param {object} status Current execution status
      * @returns {Promise<object>} Saved execution status
      */

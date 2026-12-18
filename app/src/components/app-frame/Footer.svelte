@@ -46,7 +46,7 @@ Container for a page footer.
 
         font-size: 90%;
     }
-    
+
     .footerItem {
         position: relative;
 
@@ -81,7 +81,7 @@ Container for a page footer.
         }
 
         &:hover {
-         background-color: rgba(0,0,0, 0.1);   
+         background-color: rgba(0,0,0, 0.1);
         }
     }
 </style>

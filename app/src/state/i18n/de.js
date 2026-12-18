@@ -193,10 +193,13 @@ export default {
             generationCanceled: "Textgenerierung abgebrochen.",
         },
         transformers: {
-            name:           "Transformers.js",
             alreadyRunning: "Textgenerierung läuft bereits.",
             invalidAnswer:  "Ungültige Antwort des Modells: $OUTPUT$",
             noTextOutput:   "Das Modell hat keinen Text erzeugt",
+            name: {
+                main:   "Transformers.js (Main Thread)",
+                worker: "Transformers.js (Web Worker)",
+            },
             info: {
                 notAvailable:                "Nicht verfügbar",
                 noWebGpuSupport:             "Nicht verfügbar (WebGPU wird nicht unterstützt)",

@@ -27,7 +27,7 @@ class TextPageState {
     /**
      * Load the Markdown file containing the current page's content.
      * This updates the reactive `currentPage` attribute.
-     * 
+     *
      * @param {string} pageFile Markdown path
      */
     async setCurrentPage(pageFile) {
@@ -40,7 +40,7 @@ class TextPageState {
             let pageDir = `data/${pageFile.split("/").slice(0, -1).join("/")}/`;
             let content = await (await fetch(`data/${pageFile}`)).text();
             let mdAst   = md.fixRelativeUrls(md.parseMarkdown(content), pageDir);
-            
+
             this.currentPage.content    = md.stringifyMarkdown(mdAst);
             this.currentPage.simplified = md.stringifyMarkdown(md.simplifyMarkdown(mdAst));
 
@@ -61,7 +61,7 @@ class TextPageState {
         let text       = (this.currentPage.content || "").replaceAll("\r\n", "\n").replaceAll("\r", "\n");
         let count      = 0;
         let whitespace = true;
-    
+
         for (let i = 0; i < text.length; i++) {
             let c = this.currentPage.content[i];
 
@@ -79,7 +79,7 @@ class TextPageState {
 
     /**
      * Find a page's index entry.
-     * 
+     *
      * @param {string} pageFile Page file name
      * @returns Index entry with the page title
      */
@@ -93,7 +93,7 @@ class TextPageState {
 
     /**
      * Get the URL for displaying a text page.
-     * 
+     *
      * @param {string} pageFile Page file name
      * @returns URL for display
      */

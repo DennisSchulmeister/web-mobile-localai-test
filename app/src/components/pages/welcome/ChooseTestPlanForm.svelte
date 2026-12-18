@@ -61,16 +61,16 @@ for manual testing. In either case the next step will be the start test run step
                 if (timestampA < timestampB) return -1;
                 return 1;
             });
-    
+
             // Determine available options and initial field values
             if (testPlans.length < 1) {
                 currentForm = OPTIONS.FORM_CREATE_TEST_RUN;
                 return;
             }
-    
+
             testTypes.push(TEST_TYPE.MANUAL_TESTING);
             testTypes.push(TEST_TYPE.RUN_TEST_PLAN);
-    
+
             if (testStatuses.some(e => e.status === TEST_STATUS.PAUSED)) {
                 testTypes.push(TEST_TYPE.RESUME_TEST_PLAN);
                 testType = TEST_TYPE.RESUME_TEST_PLAN;
@@ -154,11 +154,11 @@ for manual testing. In either case the next step will be the start test run step
             let timestamp  = testStatus ? new Date(testStatus.timestamp) : null;
 
             nextStep = await testRunState.getNextTestStep(testPlanId, JSON.parse(JSON.stringify(testStatus?.stack || [])));
-    
+
             statusText.status    = testStatus?.status ? i18n.text.welcomePage?.chooseTestPlan.status[testStatus.status] || testStatus.status : "";
             statusText.nextStep  = i18n.text?.testPlan.stepType[nextStep?.step_type] || nextStep?.step_type;
             statusText.timestamp = testStatus?.status ? `${timestamp.toDateString()} ${timestamp.toLocaleTimeString()}` : "";
-    
+
             if (nextStep?._parameters_str) {
                 statusText.nextStep = `${statusText.nextStep} – ${nextStep?._parameters_str || ""}`.trim();
             }
@@ -191,7 +191,7 @@ for manual testing. In either case the next step will be the start test run step
             errorMessage = i18n.text.welcomePage?.obligatory;
             return;
         }
-        
+
         if (!testType) return;
         currentForm = OPTIONS.FORM_CREATE_TEST_RUN;
     }
@@ -217,7 +217,7 @@ for manual testing. In either case the next step will be the start test run step
                         value      = {TEST_TYPE.RESUME_TEST_PLAN}
                         bind:group = {testType}
                     />
-                    
+
                     {i18n.text.welcomePage?.chooseTestPlan.continueTestPlan}
                 </label>
             {/if}
@@ -243,12 +243,12 @@ for manual testing. In either case the next step will be the start test run step
                         value      = {TEST_TYPE.MANUAL_TESTING}
                         bind:group = {testType}
                     />
-                    
+
                     {i18n.text.welcomePage?.chooseTestPlan.manualTest}
                 </label>
             {/if}
         </fieldset>
-        
+
         {#if testPlanChoices.length > 0}
             <label class="obligatory">
                 {i18n.text.welcomePage?.chooseTestPlan.testPlan}

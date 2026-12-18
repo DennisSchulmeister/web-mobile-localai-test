@@ -27,7 +27,7 @@ AI use case: translation.
     import i18n            from "../../../state/i18n.svelte.js";
     import pageState       from "./TranslationPage.svelte.js";
 
-    import {STOP_REASON}   from "../../../backends/base.js";
+    import {STOP_REASON}   from "../../../backends/BaseBackend.js";
 
     let md = new MarkdownIt();
     let htmlResult = $derived(md.render(pageState.result?.text || ""));

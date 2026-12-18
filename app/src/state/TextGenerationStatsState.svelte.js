@@ -87,7 +87,7 @@ export default class TextGenerationStatsState {
      * Update the measurement when new tokens are available. To save processing time,
      * `recalc` controls whether only the internal counters are updated or all metrics
      * are recalculated.
-     * 
+     *
      * @param {Array} numTokens Number of tokens generated in the meantime
      * @param {boolean} recalc Recalculate all metrics
      * @returns {this} Fluent API
@@ -121,7 +121,7 @@ export default class TextGenerationStatsState {
     #recalc() {
         this.numberTokens.value     = this.tokenCount;
         this.numberTokens.formatted = formatInteger(this.numberTokens.value);
-        
+
         if (this.firstTokenAt) {
             this.timeToFirstToken.value     = (this.firstTokenAt - this.startedAt);
             this.timeToFirstToken.formatted = formatSeconds(this.timeToFirstToken.value);

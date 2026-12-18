@@ -28,7 +28,7 @@ Top navigation bar
                 <i class="bi bi-arrow-left-square"></i>
             </a>
         {/if}
-    
+
         <h1>
             {navigationState.pageTitle}
         </h1>

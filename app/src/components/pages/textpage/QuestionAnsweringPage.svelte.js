@@ -13,7 +13,7 @@ import i18n             from "../../../state/i18n.svelte.js";
 
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
-import {STOP_REASON}    from "../../../backends/base.js";
+import {STOP_REASON}    from "../../../backends/BaseBackend.js";
 
 const defaults = {
     question:       "",
@@ -50,7 +50,7 @@ class QuestionAnsweringPageState {
         try {
             if (!this.question) return;
             if (this.disabled) return;
-    
+
             this.stopWatchState.start(i18n.text.textPage?.qa?.answer, "bi-pen");
 
             this.working      = true;
@@ -73,7 +73,7 @@ class QuestionAnsweringPageState {
             this.working = false;
         } catch (error) {
             console.error(error);
-            
+
             this.errorMessage = error.message || error.toString();
             this.working      = false;
 
@@ -103,7 +103,7 @@ class QuestionAnsweringPageState {
      */
     async onTestStep(eventName, eventData) {
         if (!this.pageVisible) return;
-        
+
         switch (eventData.step_type) {
             case "RUN_PIPELINE":
                 this.question       = eventData.query   || defaults.question;
