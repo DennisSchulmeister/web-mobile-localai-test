@@ -14,6 +14,7 @@ Top navigation bar
 <script>
     import IconText      from "../basic/IconText.svelte";
     import Loading       from "../basic/Loading.svelte";
+    import StopWatch     from "../basic/StopWatch.svelte";
 
     import i18n          from "../../state/i18n.svelte.js";
     import {TEST_STATUS} from "../../state/TestRunState.svelte.js";
@@ -86,8 +87,15 @@ Top navigation bar
             {/if}
 
             {#if testRunState.testPlanStatus === TEST_STATUS.RUNNING}
-                <div>
-                    <a href="#abort" onclick={onCancelClicked}>{i18n.text?.testPlan?.cancel}</a>
+                <div class="actions">
+                    <div>
+                        <a href="#abort" onclick={onCancelClicked}>{i18n.text?.testPlan?.cancel}</a>
+                    </div>
+                    <StopWatch
+                        measurements = {testRunState.stopWatch}
+                        minWidth     = "12em"
+                        muted        = {false}
+                    ></StopWatch>
                 </div>
             {/if}
         </div>
@@ -129,6 +137,7 @@ Top navigation bar
             display: flex;
             flex-direction: column;
             gap: calc(var(--content-padding) / 2);
+            flex: 1;
         
             table {
                 margin: 0 !important;
@@ -145,6 +154,13 @@ Top navigation bar
             th {
                 font-weight: bold;
             }
+        }
+
+        .actions {
+            display: flex;
+            gap: 1em;
+            justify-content: space-between;
+            align-items: center;
         }
     }
 </style>

@@ -140,7 +140,7 @@ TEST_STEP_SERIALIZERS_BY_MODEL = {
     models.LoadModelStep:        LoadModelStepSerializer,
     models.UnloadModelStep:      UnloadModelStepSerializer,
     models.SemanticSearchStep:   SemanticSearchStepSerializer,
-    models.RunPipelineStep:      RunTestPlanStepSerializer,
+    models.RunPipelineStep:      RunPipelineStepSerializer,
     models.StartChatStep:        StartChatStepSerializer,
     models.ChatMessageStep:      ChatMessageStepSerializer,
 }

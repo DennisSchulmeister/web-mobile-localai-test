@@ -175,10 +175,10 @@ export default {
             unload:  "Unload",
         },
         error: {
-            backendNotFound:   "Unable to load model. Backend $BACKEND$ is not supported.",
-            deviceNotFound:    "Unable to load model. Device $DEVICE$ ist not supported by backend $BACKEND$",
+            backendNotFound:   "Unable to load model. Backend '$BACKEND$' is not supported.",
+            deviceNotFound:    "Unable to load model. Device '$DEVICE$' ist not supported by backend '$BACKEND$'",
             modelNotFound:     "Unable to load model. No configuration found for the requested model.",
-            modelNotSupported: "Unable to load model. Model not supported by backend $BACKEND$.",
+            modelNotSupported: "Unable to load model. Model not supported by backend '$BACKEND$'.",
         },
     },
     backend: {
@@ -238,6 +238,7 @@ export default {
         testPlan:         "Test Plan",
         step:             "Step",
         cancel:           "Cancel",
+        runtime:          "Runtime",
         confirmCancel:    "Do you really want to cancel execution of the test plan?",
         appRestarted:     "The application was restarted before the test plan finished execution.",
         waitForFinish:    "Test cancelled. Waiting for the current step to finish.",

@@ -1,10 +1,11 @@
 - model: wmlt_testplans.testplan
   pk: 1
   fields:
-    name: transformers.js | Chat
+    name: transformers.js | Chat | text-generation
     notes: "This test plan tests context-free chat and chat with page using the transformers.js
       inference backend.\r\nFor each text-generation and text2text-generation model
-      the chat message banks are executed."
+      the chat message banks are executed.\r\nOnly \"text-generation\" models are
+      tested."
     protect: false
     engine_ids: transformers.js
 - model: wmlt_testplans.testplan
@@ -46,25 +47,25 @@
 - model: wmlt_testplans.testplan
   pk: 5
   fields:
-    name: ONNX Android | Chat
+    name: ONNX Android | Chat | text-generation
     notes: "This test plan tests context-free chat and chat with page using the Android
       native ONNX Runtime.\r\nFor each text-generation and text2text-generation model
-      the chat message banks are executed."
+      the chat message banks are executed.\r\nOnly \"text-generation\" models are
+      tested."
     protect: false
     engine_ids: onnx-android
 - model: wmlt_testplans.testplan
   pk: 6
   fields:
-    name: transformers.js | Memory Leaks
-    notes: "This test plan tests the transformers.js inference engine for memory leaks
-      by loading all text-generation models one after another without closing the
-      app.\r\n\r\nThe purpose of this test is to measure the performance degradation
-      due to memory leaks and memory consumption by loading and unloading different
-      models in the same session. To this end, on the context-free chat page, each
-      model is loaded and run with a single user message, before the next model is
-      loaded."
-    protect: false
-    engine_ids: transformers.js
+    name: INCLUDE | Memory Leaks | transformers.js
+    notes: "This test plan runs the actual memory stress test but loading all available
+      models and calling them with the same set of questions defined in the test plan
+      \"INCLUDE | Memory Leaks | Context-Free Chat\". To this end, the parent test
+      plan should:\r\n\r\n1. Start a test run\r\n2. Navigate to the context-free chat
+      page\r\n3. Call this test plan (at least once)\r\n5. End the test run\r\n\r\nThis
+      is the web variant using the models available for transformers.js"
+    protect: true
+    engine_ids: ''
 - model: wmlt_testplans.testplan
   pk: 7
   fields:
@@ -98,7 +99,7 @@
 - model: wmlt_testplans.testplan
   pk: 10
   fields:
-    name: INCLUDE | Context-Free Chat | Memory Leaks
+    name: INCLUDE | Memory Leaks | Context-Free Chat
     notes: "This test plan collects user messages for smoke testing the inference
       engines under memory pressure.\r\nThe parent test plan must repeat the following
       steps for a large number of chat models:\r\n\r\n1. Trigger page navigation to
@@ -121,6 +122,41 @@
     notes: This test plan tests the device and browser for compatibility with transfomers.js's
       WASM and WebGPU backends. To this end, for both backends a model is loaded.
       If the device is compatible, no exception should be logged.
+    protect: false
+    engine_ids: transformers.js
+- model: wmlt_testplans.testplan
+  pk: 14
+  fields:
+    name: transformers.js | Chat | text2text-generation
+    notes: "This test plan tests context-free chat and chat with page using the transformers.js
+      inference backend.\r\nFor each text-generation and text2text-generation model
+      the chat message banks are executed.\r\nOnly \"text2text-generation\" models
+      are tested."
+    protect: false
+    engine_ids: transformers.js
+- model: wmlt_testplans.testplan
+  pk: 15
+  fields:
+    name: INCLUDE | Memory Leaks | Android
+    notes: "This test plan runs the actual memory stress test but loading all available
+      models and calling them with the same set of questions defined in the test plan
+      \"INCLUDE | Memory Leaks | Context-Free Chat\". To this end, the parent test
+      plan should:\r\n\r\n1. Start a test run\r\n2. Navigate to the context-free chat
+      page\r\n3. Call this test plan (at least once)\r\n5. End the test run\r\n\r\nThis
+      is the Android variant using the models bundled with the Android Capacitor app."
+    protect: true
+    engine_ids: ''
+- model: wmlt_testplans.testplan
+  pk: 16
+  fields:
+    name: transformers.js | Memory Leaks
+    notes: "This test plan tests the transformers.js inference engine for memory leaks
+      by loading all text-generation models one after another without closing the
+      app.\r\n\r\nThe purpose of this test is to measure the performance degradation
+      due to memory leaks and memory consumption by loading and unloading different
+      models in the same session. To this end, on the context-free chat page, each
+      model is loaded and run with a single user message, before the next model is
+      loaded."
     protect: false
     engine_ids: transformers.js
 - model: wmlt_testplans.teststep
@@ -493,136 +529,10 @@
     post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
-  pk: 49
-  fields:
-    testplan: 1
-    seqnr: 430
-    step_type: START_TESTRUN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 50
-  fields:
-    testplan: 1
-    seqnr: 440
-    step_type: PAGE_NAVIGATION
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 51
-  fields:
-    testplan: 1
-    seqnr: 450
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 52
-  fields:
-    testplan: 1
-    seqnr: 460
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 53
-  fields:
-    testplan: 1
-    seqnr: 470
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 54
-  fields:
-    testplan: 1
-    seqnr: 490
-    step_type: STOP_TESTRUN
-    notes: ''
-    post_delay: 5
-    new_status: PAUSED
-- model: wmlt_testplans.teststep
-  pk: 55
-  fields:
-    testplan: 1
-    seqnr: 500
-    step_type: START_TESTRUN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 56
-  fields:
-    testplan: 1
-    seqnr: 510
-    step_type: PAGE_NAVIGATION
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 57
-  fields:
-    testplan: 1
-    seqnr: 520
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 58
-  fields:
-    testplan: 1
-    seqnr: 530
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 59
-  fields:
-    testplan: 1
-    seqnr: 540
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 60
-  fields:
-    testplan: 1
-    seqnr: 560
-    step_type: STOP_TESTRUN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 61
-  fields:
-    testplan: 6
-    seqnr: 10
-    step_type: START_TESTRUN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 62
-  fields:
-    testplan: 6
-    seqnr: 20
-    step_type: PAGE_NAVIGATION
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
   pk: 63
   fields:
     testplan: 6
-    seqnr: 30
+    seqnr: 10
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -631,7 +541,7 @@
   pk: 65
   fields:
     testplan: 6
-    seqnr: 50
+    seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -640,7 +550,7 @@
   pk: 67
   fields:
     testplan: 6
-    seqnr: 70
+    seqnr: 50
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -649,7 +559,7 @@
   pk: 69
   fields:
     testplan: 6
-    seqnr: 90
+    seqnr: 70
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -658,25 +568,16 @@
   pk: 71
   fields:
     testplan: 6
-    seqnr: 110
+    seqnr: 90
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
     new_status: RUNNING
 - model: wmlt_testplans.teststep
-  pk: 73
-  fields:
-    testplan: 6
-    seqnr: 150
-    step_type: STOP_TESTRUN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
   pk: 74
   fields:
     testplan: 6
-    seqnr: 130
+    seqnr: 110
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -699,52 +600,52 @@
   pk: 77
   fields:
     testplan: 6
-    seqnr: 40
+    seqnr: 20
     step_type: RUN_TESTPLAN
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 78
   fields:
     testplan: 6
-    seqnr: 60
+    seqnr: 40
     step_type: RUN_TESTPLAN
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 79
   fields:
     testplan: 6
-    seqnr: 80
+    seqnr: 60
     step_type: RUN_TESTPLAN
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 80
   fields:
     testplan: 6
-    seqnr: 100
+    seqnr: 80
     step_type: RUN_TESTPLAN
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 81
   fields:
     testplan: 6
-    seqnr: 120
+    seqnr: 100
     step_type: RUN_TESTPLAN
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 82
   fields:
     testplan: 6
-    seqnr: 140
+    seqnr: 120
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -813,82 +714,10 @@
     post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
-  pk: 90
-  fields:
-    testplan: 7
-    seqnr: 30
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 91
-  fields:
-    testplan: 7
-    seqnr: 40
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 92
-  fields:
-    testplan: 7
-    seqnr: 50
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 93
-  fields:
-    testplan: 7
-    seqnr: 60
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 94
-  fields:
-    testplan: 7
-    seqnr: 70
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 95
-  fields:
-    testplan: 7
-    seqnr: 80
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 96
-  fields:
-    testplan: 7
-    seqnr: 90
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 5
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 97
-  fields:
-    testplan: 7
-    seqnr: 100
-    step_type: RUN_TESTPLAN
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
   pk: 98
   fields:
     testplan: 7
-    seqnr: 110
+    seqnr: 90
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1000,7 +829,7 @@
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
-    new_status: RUNNING
+    new_status: PAUSED
 - model: wmlt_testplans.teststep
   pk: 111
   fields:
@@ -1241,7 +1070,7 @@
   pk: 128
   fields:
     testplan: 4
-    seqnr: 20
+    seqnr: 30
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Summary longer
       than the original text\r\n- Repeating similar paragraphs multiple times\r\n-
@@ -1259,7 +1088,7 @@
   pk: 129
   fields:
     testplan: 4
-    seqnr: 30
+    seqnr: 40
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       response to a simple question\r\n- Hallucinations beyond the page content\r\n-
@@ -1278,7 +1107,7 @@
   pk: 130
   fields:
     testplan: 4
-    seqnr: 40
+    seqnr: 50
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1287,7 +1116,7 @@
   pk: 131
   fields:
     testplan: 4
-    seqnr: 50
+    seqnr: 70
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- No direct
       or incomplete translation\r\n- Pseudo German response with wrong grammar and
@@ -1306,7 +1135,7 @@
   pk: 132
   fields:
     testplan: 4
-    seqnr: 60
+    seqnr: 80
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1315,7 +1144,7 @@
   pk: 133
   fields:
     testplan: 4
-    seqnr: 70
+    seqnr: 100
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Response fails
       to capture the essence of the question\r\n- Much longer response than the original
@@ -1334,7 +1163,7 @@
   pk: 134
   fields:
     testplan: 4
-    seqnr: 80
+    seqnr: 110
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1343,7 +1172,7 @@
   pk: 135
   fields:
     testplan: 4
-    seqnr: 90
+    seqnr: 130
     step_type: CHAT_MESSAGE
     notes: "This question has no relation to the actual page, but even without the
       page context it is nonsensical. This question tests whether the LLM recognizes
@@ -1741,24 +1570,6 @@
     post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
-  pk: 191
-  fields:
-    testplan: 1
-    seqnr: 550
-    step_type: UNLOAD_MODEL
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
-  pk: 192
-  fields:
-    testplan: 1
-    seqnr: 480
-    step_type: UNLOAD_MODEL
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
   pk: 193
   fields:
     testplan: 1
@@ -1857,17 +1668,315 @@
     notes: ''
     post_delay: 0
     new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 204
+  fields:
+    testplan: 4
+    seqnr: 20
+    step_type: START_CHAT
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 205
+  fields:
+    testplan: 4
+    seqnr: 60
+    step_type: START_CHAT
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 206
+  fields:
+    testplan: 4
+    seqnr: 90
+    step_type: START_CHAT
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 207
+  fields:
+    testplan: 4
+    seqnr: 120
+    step_type: START_CHAT
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 208
+  fields:
+    testplan: 14
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 209
+  fields:
+    testplan: 14
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 210
+  fields:
+    testplan: 14
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 211
+  fields:
+    testplan: 14
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 212
+  fields:
+    testplan: 14
+    seqnr: 50
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 213
+  fields:
+    testplan: 14
+    seqnr: 60
+    step_type: UNLOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 214
+  fields:
+    testplan: 14
+    seqnr: 70
+    step_type: STOP_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: PAUSED
+- model: wmlt_testplans.teststep
+  pk: 215
+  fields:
+    testplan: 14
+    seqnr: 80
+    step_type: START_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 216
+  fields:
+    testplan: 14
+    seqnr: 90
+    step_type: PAGE_NAVIGATION
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 217
+  fields:
+    testplan: 14
+    seqnr: 100
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 218
+  fields:
+    testplan: 14
+    seqnr: 110
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 219
+  fields:
+    testplan: 14
+    seqnr: 120
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 220
+  fields:
+    testplan: 14
+    seqnr: 130
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 221
+  fields:
+    testplan: 14
+    seqnr: 140
+    step_type: STOP_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: PAUSED
+- model: wmlt_testplans.teststep
+  pk: 222
+  fields:
+    testplan: 16
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 223
+  fields:
+    testplan: 16
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 224
+  fields:
+    testplan: 16
+    seqnr: 30
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 225
+  fields:
+    testplan: 16
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 226
+  fields:
+    testplan: 16
+    seqnr: 50
+    step_type: STOP_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 227
+  fields:
+    testplan: 15
+    seqnr: 10
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 228
+  fields:
+    testplan: 15
+    seqnr: 20
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 229
+  fields:
+    testplan: 15
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 230
+  fields:
+    testplan: 15
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 231
+  fields:
+    testplan: 7
+    seqnr: 30
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 232
+  fields:
+    testplan: 7
+    seqnr: 40
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 233
+  fields:
+    testplan: 7
+    seqnr: 50
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 234
+  fields:
+    testplan: 7
+    seqnr: 60
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 235
+  fields:
+    testplan: 7
+    seqnr: 70
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 236
+  fields:
+    testplan: 7
+    seqnr: 80
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
     backend_info: false
-    remarks: ONNX Android | Chat | onnx-community/SmolLM2-135M-Instruct-ONNX | q4
-      | xnnpack
+    remarks: ONNX Android | Chat | text-generation | onnx-community/SmolLM2-135M-Instruct-ONNX
+      | q4 | xnnpack
 - model: wmlt_testplans.starttestrunstep
   pk: 105
   fields:
     backend_info: false
-    remarks: ONNX Android | Chat | onnx-community/Qwen3-0.6B-ONNX | q4 | xnnpack
+    remarks: ONNX Android | Chat | text-generation | onnx-community/Qwen3-0.6B-ONNX
+      | q4 | xnnpack
 - model: wmlt_testplans.starttestrunstep
   pk: 88
   fields:
@@ -1883,52 +1992,57 @@
   pk: 8
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | onnx-community/SmolLM2-135M-Instruct-ONNX |
-      q4 | webpgu
+    remarks: transformers.js | Chat | text-generation | onnx-community/SmolLM2-135M-Instruct-ONNX
+      | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
   pk: 14
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | onnx-community/Qwen3-0.6B-ONNX | q4 | webpgu
+    remarks: transformers.js | Chat | text-generation | onnx-community/Qwen3-0.6B-ONNX
+      | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
   pk: 20
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    remarks: transformers.js | Chat | text-generation | onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
       | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
   pk: 26
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+    remarks: transformers.js | Chat | text-generation | onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
       | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
   pk: 32
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | LiquidAI/LFM2.5-1.2B-Instruct-ONNX | q4 | webpgu
+    remarks: transformers.js | Chat | text-generation | LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+      | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
   pk: 38
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | onnx-community/gemma-4-E2B-it-ONNX | q4 | webpgu
+    remarks: transformers.js | Chat | text-generation | onnx-community/gemma-4-E2B-it-ONNX
+      | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
-  pk: 49
+  pk: 208
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | Xenova/LaMini-Flan-T5-783M | q4 | webpgu
+    remarks: transformers.js | Chat | text2text-generation | Xenova/LaMini-Flan-T5-783M
+      | q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
-  pk: 55
+  pk: 215
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | teapotai/teapotllm | q4 | webpgu
+    remarks: transformers.js | Chat | text2text-generation | teapotai/teapotllm |
+      q4 | webpgu
 - model: wmlt_testplans.starttestrunstep
   pk: 170
   fields:
     backend_info: false
     remarks: transformers.js | Compatiblity Check
 - model: wmlt_testplans.starttestrunstep
-  pk: 61
+  pk: 222
   fields:
     backend_info: false
     remarks: transformers.js | Memory Leaks
@@ -1994,21 +2108,21 @@
   fields:
     reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
-  pk: 54
+  pk: 214
   fields:
-    reason: FINISHED
+    reason: ''
 - model: wmlt_testplans.stoptestrunstep
-  pk: 60
+  pk: 221
   fields:
-    reason: FINISHED
+    reason: ''
 - model: wmlt_testplans.stoptestrunstep
   pk: 174
   fields:
     reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
-  pk: 73
+  pk: 226
   fields:
-    reason: FINISHED
+    reason: ''
 - model: wmlt_testplans.stoptestrunstep
   pk: 142
   fields:
@@ -2026,6 +2140,86 @@
   fields:
     reason: FINISHED
 - model: wmlt_testplans.runtestplanstep
+  pk: 228
+  fields:
+    callee: 15
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 230
+  fields:
+    callee: 15
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 77
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 78
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 79
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 80
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 81
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 82
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
   pk: 102
   fields:
     callee: 3
@@ -2033,8 +2227,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 103
   fields:
@@ -2043,8 +2237,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 108
   fields:
@@ -2053,8 +2247,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 109
   fields:
@@ -2063,48 +2257,68 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 91
+  pk: 231
   fields:
-    callee: 10
-    override: true
+    callee: 15
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 93
+  pk: 232
   fields:
-    callee: 10
-    override: true
+    callee: 15
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 95
+  pk: 233
   fields:
-    callee: 10
-    override: true
+    callee: 15
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 97
+  pk: 234
   fields:
-    callee: 10
-    override: true
+    callee: 15
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 235
+  fields:
+    callee: 15
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 250
+    timeout: 30
+- model: wmlt_testplans.runtestplanstep
+  pk: 236
+  fields:
+    callee: 15
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 86
   fields:
@@ -2123,8 +2337,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 12
   fields:
@@ -2133,8 +2347,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 17
   fields:
@@ -2143,8 +2357,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 18
   fields:
@@ -2153,8 +2367,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 23
   fields:
@@ -2163,8 +2377,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 24
   fields:
@@ -2173,8 +2387,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 29
   fields:
@@ -2183,8 +2397,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 30
   fields:
@@ -2193,8 +2407,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 35
   fields:
@@ -2203,8 +2417,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 36
   fields:
@@ -2213,8 +2427,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 41
   fields:
@@ -2223,8 +2437,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 42
   fields:
@@ -2233,108 +2447,68 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 500
-    timeout: 60
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 52
+  pk: 211
   fields:
     callee: 3
-    override: true
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 53
+  pk: 212
   fields:
     callee: 4
-    override: true
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 58
+  pk: 218
   fields:
     callee: 3
-    override: true
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 59
+  pk: 219
   fields:
     callee: 4
-    override: true
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 77
+  pk: 224
   fields:
-    callee: 10
-    override: true
+    callee: 6
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
-  pk: 78
+  pk: 225
   fields:
-    callee: 10
-    override: true
+    callee: 6
+    override: false
     temperature: '0.00'
     no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
-- model: wmlt_testplans.runtestplanstep
-  pk: 79
-  fields:
-    callee: 10
-    override: true
-    temperature: '0.00'
-    no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
-- model: wmlt_testplans.runtestplanstep
-  pk: 80
-  fields:
-    callee: 10
-    override: true
-    temperature: '0.00'
-    no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
-- model: wmlt_testplans.runtestplanstep
-  pk: 81
-  fields:
-    callee: 10
-    override: true
-    temperature: '0.00'
-    no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
-- model: wmlt_testplans.runtestplanstep
-  pk: 82
-  fields:
-    callee: 10
-    override: true
-    temperature: '0.00'
-    no_repetition: '0.00'
-    sampling: true
-    max_tokens: 500
-    timeout: 60
+    sampling: false
+    max_tokens: 250
+    timeout: 30
 - model: wmlt_testplans.runtestplanstep
   pk: 47
   fields:
@@ -2402,11 +2576,11 @@
   fields:
     page_url: /chat
 - model: wmlt_testplans.pagenavigationstep
-  pk: 50
+  pk: 209
   fields:
     page_url: /chat
 - model: wmlt_testplans.pagenavigationstep
-  pk: 56
+  pk: 216
   fields:
     page_url: /chat
 - model: wmlt_testplans.pagenavigationstep
@@ -2414,7 +2588,7 @@
   fields:
     page_url: /search
 - model: wmlt_testplans.pagenavigationstep
-  pk: 62
+  pk: 223
   fields:
     page_url: /chat
 - model: wmlt_testplans.pagenavigationstep
@@ -2434,6 +2608,70 @@
   fields:
     page_url: /search
 - model: wmlt_testplans.loadmodelstep
+  pk: 227
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 229
+  fields:
+    pipeline: text-generation
+    engine_id: onnx-android
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 63
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 65
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 67
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 69
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 71
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 74
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/gemma-4-E2B-it-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
   pk: 101
   fields:
     pipeline: text-generation
@@ -2443,38 +2681,6 @@
     device: xnnpack
 - model: wmlt_testplans.loadmodelstep
   pk: 107
-  fields:
-    pipeline: text-generation
-    engine_id: onnx-android
-    model_id: onnx-community/Qwen3-0.6B-ONNX
-    dtype: q4
-    device: xnnpack
-- model: wmlt_testplans.loadmodelstep
-  pk: 90
-  fields:
-    pipeline: text-generation
-    engine_id: onnx-android
-    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
-    dtype: q4
-    device: xnnpack
-- model: wmlt_testplans.loadmodelstep
-  pk: 92
-  fields:
-    pipeline: text-generation
-    engine_id: onnx-android
-    model_id: onnx-community/Qwen3-0.6B-ONNX
-    dtype: q4
-    device: xnnpack
-- model: wmlt_testplans.loadmodelstep
-  pk: 94
-  fields:
-    pipeline: text-generation
-    engine_id: onnx-android
-    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
-    dtype: q4
-    device: xnnpack
-- model: wmlt_testplans.loadmodelstep
-  pk: 96
   fields:
     pipeline: text-generation
     engine_id: onnx-android
@@ -2538,7 +2744,7 @@
     dtype: q4
     device: webgpu
 - model: wmlt_testplans.loadmodelstep
-  pk: 51
+  pk: 210
   fields:
     pipeline: text2text-generation
     engine_id: transformers.js
@@ -2546,13 +2752,21 @@
     dtype: q4
     device: webgpu
 - model: wmlt_testplans.loadmodelstep
-  pk: 57
+  pk: 217
   fields:
     pipeline: text2text-generation
     engine_id: transformers.js
     model_id: teapotai/teapotllm
     dtype: q4
     device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 220
+  fields:
+    pipeline: ''
+    engine_id: ''
+    model_id: ''
+    dtype: ''
+    device: ''
 - model: wmlt_testplans.loadmodelstep
   pk: 172
   fields:
@@ -2577,54 +2791,6 @@
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
     device: webnn
-- model: wmlt_testplans.loadmodelstep
-  pk: 63
-  fields:
-    pipeline: text-generation
-    engine_id: transformers.js
-    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
-    dtype: q4
-    device: webgpu
-- model: wmlt_testplans.loadmodelstep
-  pk: 65
-  fields:
-    pipeline: text-generation
-    engine_id: transformers.js
-    model_id: onnx-community/Qwen3-0.6B-ONNX
-    dtype: q4
-    device: webgpu
-- model: wmlt_testplans.loadmodelstep
-  pk: 67
-  fields:
-    pipeline: text-generation
-    engine_id: transformers.js
-    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
-    dtype: q4
-    device: webgpu
-- model: wmlt_testplans.loadmodelstep
-  pk: 69
-  fields:
-    pipeline: text-generation
-    engine_id: transformers.js
-    model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
-    dtype: q4
-    device: webgpu
-- model: wmlt_testplans.loadmodelstep
-  pk: 71
-  fields:
-    pipeline: text-generation
-    engine_id: transformers.js
-    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
-    dtype: q4
-    device: webgpu
-- model: wmlt_testplans.loadmodelstep
-  pk: 74
-  fields:
-    pipeline: text-generation
-    engine_id: transformers.js
-    model_id: onnx-community/gemma-4-E2B-it-ONNX
-    dtype: q4
-    device: webgpu
 - model: wmlt_testplans.loadmodelstep
   pk: 138
   fields:
@@ -2709,10 +2875,7 @@
   pk: 193
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
-  pk: 192
-  fields: {}
-- model: wmlt_testplans.unloadmodelstep
-  pk: 191
+  pk: 213
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
   pk: 199
@@ -2847,7 +3010,16 @@
     max_tokens: null
     timeout: 60
 - model: wmlt_testplans.startchatstep
-  pk: 111
+  pk: 204
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 205
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 206
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 207
   fields: {}
 - model: wmlt_testplans.startchatstep
   pk: 112
@@ -2857,6 +3029,9 @@
   fields: {}
 - model: wmlt_testplans.startchatstep
   pk: 121
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 111
   fields: {}
 - model: wmlt_testplans.chatmessagestep
   pk: 128
@@ -2954,26 +3129,6 @@
       or any HTML version. It discusses the origins of the World Wide Web, hypertext,
       and Tim Berners-Lee's proposal in 1989. Therefore, the question cannot be answered
       based on the given context.
-    max_tokens: null
-    timeout: null
-- model: wmlt_testplans.chatmessagestep
-  pk: 76
-  fields:
-    user_message: Was Einstein good at maths?
-    temperature: '0.00'
-    no_repetition: '0.00'
-    sampling: true
-    example_response: "Yes. Albert Einstein was exceptionally good at mathematics
-      from a young age. He showed a strong aptitude for mathematics as a child and
-      taught himself advanced mathematical concepts, including calculus, before his
-      teenage years.\r\n\r\nHowever, the popular myth that Einstein struggled with
-      mathematics or failed maths at school is false. He consistently achieved excellent
-      results in mathematics. In fact, his mathematical abilities were essential to
-      developing his theories of special and general relativity.\r\n\r\nAlthough Einstein
-      was a gifted mathematician, he was not necessarily the greatest mathematician
-      of his time. He sometimes collaborated with professional mathematicians, particularly
-      Marcel Grossmann, who helped him with the advanced mathematical framework needed
-      for general relativity."
     max_tokens: null
     timeout: null
 - model: wmlt_testplans.chatmessagestep
@@ -3205,5 +3360,25 @@
       They were inducted into the Rock and Roll Hall of Fame in 2018. Mark Knopfler
       has repeatedly expressed little interest in a reunion, preferring his solo career.
       The band's music, however, remains popular across generations."
+    max_tokens: null
+    timeout: null
+- model: wmlt_testplans.chatmessagestep
+  pk: 76
+  fields:
+    user_message: Was Einstein good at maths?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "Yes. Albert Einstein was exceptionally good at mathematics
+      from a young age. He showed a strong aptitude for mathematics as a child and
+      taught himself advanced mathematical concepts, including calculus, before his
+      teenage years.\r\n\r\nHowever, the popular myth that Einstein struggled with
+      mathematics or failed maths at school is false. He consistently achieved excellent
+      results in mathematics. In fact, his mathematical abilities were essential to
+      developing his theories of special and general relativity.\r\n\r\nAlthough Einstein
+      was a gifted mathematician, he was not necessarily the greatest mathematician
+      of his time. He sometimes collaborated with professional mathematicians, particularly
+      Marcel Grossmann, who helped him with the advanced mathematical framework needed
+      for general relativity."
     max_tokens: null
     timeout: null

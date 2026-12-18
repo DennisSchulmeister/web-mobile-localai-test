@@ -13,6 +13,7 @@ import i18n             from "../../../state/i18n.svelte.js";
 
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
+import {STOP_REASON}    from "../../../backends/base.js";
 
 const defaults = {
     question:       "",
@@ -92,7 +93,7 @@ class QuestionAnsweringPageState {
                 timeout:     this.timeoutSeconds,
                 result:      this.result.text,
                 runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
-                stop_reason: this.result.stopReason,
+                stop_reason: this.result.stopReason || STOP_REASON.FINISHED,
             },
         });
     }
@@ -105,8 +106,8 @@ class QuestionAnsweringPageState {
         
         switch (eventData.step_type) {
             case "RUN_PIPELINE":
-                this.question       = eventData.user_message || defaults.question;
-                this.timeoutSeconds = eventData.timeout      || defaults.timeoutSeconds;
+                this.question       = eventData.query   || defaults.question;
+                this.timeoutSeconds = eventData.timeout || defaults.timeoutSeconds;
 
                 await this.execute();
                 break;

@@ -12,7 +12,11 @@ UI component for displaying a `StopWatchState`.
 -->
 
 <script>
-    let {measurements = []} = $props();
+    let {
+        measurements = [],
+        minWidth     = "",
+        muted        = true,
+    } = $props();
 </script>
 
 <div class="measurements">
@@ -24,7 +28,7 @@ UI component for displaying a `StopWatchState`.
                 <span>{measurement.name}:</span>
             {/if}
             
-            <span class="value">                
+            <span class="value" class:muted style:minWidth={minWidth}>
                 {measurement.formatted}
             </span>
         </div>
@@ -49,6 +53,9 @@ UI component for displaying a `StopWatchState`.
     
             .value {
                 min-width: 3em;
+            }
+
+            .muted {
                 color: lightgrey;
             }
         }

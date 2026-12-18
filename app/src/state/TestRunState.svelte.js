@@ -76,6 +76,7 @@ class TestRunState {
     currentStepName = $derived(this.#testRunner.currentStepName);
     countdown       = $derived(this.#testRunner.countdown);
     message         = $derived(this.#testRunner.message);
+    stopWatch       = $derived(this.#testRunner.stopWatchState.measurements);
 
     /**
      * Persist state in the browser's local storage.

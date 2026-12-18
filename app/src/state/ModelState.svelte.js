@@ -9,6 +9,7 @@
 import backends         from "../backends/index.js";
 import eventEmitter     from "../utils/EventEmitter.js";
 import {formatDuration} from "../utils/formatter.js";
+import i18n             from "./i18n.svelte.js";
 
 /**
  * Configured AI models.
@@ -200,47 +201,64 @@ class ModelState {
     async onTestStep(eventName, eventData) {
         switch (eventData.step_type) {
             case "LOAD_MODEL": {
-                // Check, if model can be loaded
-                let backend = this.backends.find(e => e.id === eventData.engine_id);
+                try {
+                    // Check, if model can be loaded
+                    let backend = this.backends.find(e => e.id === eventData.engine_id);
+    
+                    if (!backend) {
+                        throw new Error(
+                            i18n.text?.modelSelector?.error?.backendNotFound
+                                .replace("$BACKEND$", eventData.engine_id)
+                        );
+                    }
+    
+                    let device = backend.devices.find(e => e.device === eventData.device);
+                    
+                    if (!device) {
+                        throw new Error(
+                            i18n.text?.modelSelector?.error?.deviceNotFound
+                                .replace("$BACKEND$", eventData.engine_id)
+                                .replace("$DEVICE$", eventData.device)
+                        );
+                    }
+    
+                    let config = this.models[eventData.pipeline]?.find(e => e.modelId === eventData.model_id);
+                    if (!config) throw new Error(i18n.text?.modelSelector?.error?.modelNotFound);
+    
+                    if (!backend.supportsModel({task: eventData.pipeline, modelId: eventData.model_id, config: config})) {
+                        throw new Error(i18n.text?.modelSelector?.error?.modelNotSupported);
+                    }
+                } catch (error) {
+                    await eventEmitter.emit("testEvent", {
+                        event:  "load_model",
+                        errors: [error],
+                        data: {
+                            pipeline:  eventData.pipeline,
+                            engine_id: eventData.engine_id,
+                            model_id:  eventData.model_id,
+                            dtype:     eventData.dtype,
+                            device:    eventData.device,
+                            loadtime:  formatDuration(0),
+                        },
+                    });
 
-                if (!backend) {
-                    throw new Error(
-                        i18n.text?.modelSelector?.error?.backendNotFound
-                            .replace("$BACKEND$", eventData.engine_id)
-                    );
-                }
-
-                let device = backend.devices.find(e => e.device === eventData.device);
-                
-                if (!device) {
-                    throw new Error(
-                        i18n.text?.modelSelector?.error?.deviceNotFound
-                            .replace("$BACKEND$", eventData.engine_id
-                            .replace("$DEVICE$", eventData.device)
-                        )
-                    );
-                }
-
-                let config = this.models[eventData.pipeline]?.find(e => e.modelId === eventData.model_id);
-                if (!config) throw new Error(i18n.text?.modelSelector?.error?.modelNotFound);
-
-                if (!backend.supportsModel({task: eventData.pipeline, modelId: eventData.model_id, config: config})) {
-                    throw new Error(i18n.text?.modelSelector?.error?.modelNotSupported);
+                    await this.unloadModel();
+                    return;
                 }
 
                 // Open model loader UI and load model
                 await eventEmitter.emit("openModelLoader", {
                     task:      eventData.pipeline,
-                    modelId:   eventData.model_id,
                     backendId: eventData.engine_id,
+                    modelId:   eventData.model_id,
                     dtype:     eventData.dtype,
                     device:    eventData.device,
                 });
 
                 await this.loadModel({
                     task:      eventData.pipeline,
-                    modelId:   eventData.model_id,
                     backendId: eventData.engine_id,
+                    modelId:   eventData.model_id,
                     dtype:     eventData.dtype,
                     device:    eventData.device,
                 });

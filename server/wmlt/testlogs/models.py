@@ -395,7 +395,7 @@ class StartChatEvent(EventMixin, Event):
 class ChatMessageEvent(EventMixin, Event):
     """Event: Chat Message"""
     test_step         = models.ForeignKey("wmlt_testplans.ChatMessageStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
-    chat              = models.ForeignKey(StartChatEvent, verbose_name=_("Chat"), on_delete=models.CASCADE)
+    chat              = models.ForeignKey(StartChatEvent, verbose_name=_("Chat"), on_delete=models.CASCADE, blank=True, null=True)
     model             = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
     user_message      = models.TextField(_("User Message"), blank=True, default="")
     system_prompt     = models.TextField(_("System Prompt"), blank=True, default="")

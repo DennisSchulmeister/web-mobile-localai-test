@@ -13,6 +13,7 @@ import i18n             from "../../../state/i18n.svelte.js";
 
 import {formatDuration} from "../../../utils/formatter.js";
 import eventEmitter     from "../../../utils/EventEmitter.js";
+import {STOP_REASON}    from "../../../backends/base.js";
 
 const defaults = {
     maxNewTokens:   100,
@@ -88,7 +89,7 @@ class SummaryPageState {
                 timeout:     this.timeoutSeconds,
                 result:      this.result.text || "",
                 runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
-                stop_reason: this.result.stopReason,
+                stop_reason: this.result.stopReason || STOP_REASON.FINISHED,
             },
         });
     }

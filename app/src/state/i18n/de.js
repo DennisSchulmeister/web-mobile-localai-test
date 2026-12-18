@@ -175,10 +175,10 @@ export default {
             unload:  "Entladen",
         },
         error: {
-            backendNotFound:   "Fehler beim Laden des Modells. Backend $BACKEND$ wird nicht unterstützt.",
-            deviceNotFound:    "Fehler beim Laden des Modells. Ausführungsart $DEVICE$ wird von Backend $BACKEND$ nicht unterstützt.",
+            backendNotFound:   "Fehler beim Laden des Modells. Backend '$BACKEND$' wird nicht unterstützt.",
+            deviceNotFound:    "Fehler beim Laden des Modells. Ausführungsart '$DEVICE$' wird von Backend '$BACKEND$' nicht unterstützt.",
             modelNotFound:     "Fehler beim Laden des Modells. Konfiguration des angefragten Modells nicht gefunden.",
-            modelNotSupported: "Fehler beim Laden des Modells. Das Model wird von Backend $BACKEND$ nicht unterstützt.",
+            modelNotSupported: "Fehler beim Laden des Modells. Das Model wird von Backend '$BACKEND$' nicht unterstützt.",
         },
     },
     backend: {
@@ -238,6 +238,7 @@ export default {
         testPlan:         "Testplan",
         step:             "Schritt",
         cancel:           "Abbrechen",
+        runtime:          "Laufzeit",
         confirmCancel:    "Wollen Sie wirklich die Ausführung des Testplans abbrechen?",
         appRestarted:     "Die Anwendung wurde neugestartet, bevor der Testplan zuende laufen konnte.",
         waitForFinish:    "Test abgebrochen. Warte auf das Ende des aktuellen Schritts.",

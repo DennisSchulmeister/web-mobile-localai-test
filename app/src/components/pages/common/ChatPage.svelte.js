@@ -16,6 +16,7 @@ import textPageState            from "../../../state/TextPageState.svelte.js";
 import {randomId}               from "../../../utils/id.js";
 import {formatDuration}         from "../../../utils/formatter.js";
 import eventEmitter             from "../../../utils/EventEmitter.js";
+import {STOP_REASON}            from "../../../backends/base.js";
 
 const defaults = {
     question:          "",
@@ -196,7 +197,7 @@ class ChatPageState {
                 runtime:           measurements.runtime,
                 tokens:            measurements.numberTokens,
                 tokens_per_second: measurements.tokensPerSecond,
-                stop_reason:       response?.stopReason || "",
+                stop_reason:       response?.stopReason || STOP_REASON.FINISHED,
             },
         });
     }

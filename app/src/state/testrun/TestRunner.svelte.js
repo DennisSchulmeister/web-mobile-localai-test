@@ -8,10 +8,12 @@
 
 import {TEST_STATUS}         from "./const.js";
 import {TEST_TYPE}           from "./const.js";
-import i18n                  from "../i18n.svelte.js";
+
 import eventEmitter          from "../../utils/EventEmitter.js";
 import {getLocalStorageItem} from "../../utils/LocalStorage.js";
 import {setLocalStorageItem} from "../../utils/LocalStorage.js";
+import i18n                  from "../i18n.svelte.js";
+import StopWatchState        from "../StopWatchState.svelte.js";
 
 /**
  * Test runner that iterates over the steps of a test plan and triggers to
@@ -26,6 +28,7 @@ export default class TestRunner {
     countdown            = $state({active: false, value: 0});
     message              = $state({type: "", text: ""});
     #testPlanStack       = $state(JSON.parse(getLocalStorageItem("TestRunner.testPlanStack", "[]")));
+    stopWatchState       = new StopWatchState();
 
     #pageReloaded        = true;
     #testRunState        = null;
@@ -117,6 +120,9 @@ export default class TestRunner {
         }
 
         // Start execution (deliberately without awaiting the result!)
+        this.stopWatchState.stop();
+        this.stopWatchState.reset();
+
         if (testType === TEST_TYPE.RUN_TEST_PLAN) {
             this.#executeTestPlan({testPlanId});
         } else if (testType === TEST_TYPE.RESUME_TEST_PLAN) {
@@ -160,6 +166,9 @@ export default class TestRunner {
         this.#executionFinishedCb = null;
         this.#nestingLevel        = 0;
         this.#abortExecution      = false;
+
+        this.stopWatchState.stop();
+        this.stopWatchState.reset();
     }
 
     /**
@@ -173,6 +182,11 @@ export default class TestRunner {
      * @returns {Promise<boolean>} `true`, when execution shall continue, `false` when it shall be aborted
      */
     async #executeTestPlan({stackIndex, testPlanId, override}) {
+        // Start runtime measurement
+        if (!this.stopWatchState.running) {
+            this.stopWatchState.start(i18n.text?.testPlan?.runtime, "bi-stopwatch");
+        }
+
         // Branch into a new test plan: Push it on the call-stack
         // Resume execution: Stack is already restored, recover test plan
         this.#nestingLevel++;
@@ -358,6 +372,11 @@ export default class TestRunner {
                     this.message.text = error.message || error.toString();
                 }
             }
+        }
+
+        // Stop runtime measurement
+        if (this.testPlanStatus !== TEST_STATUS.RUNNING) {
+            this.stopWatchState.stop();
         }
 
         return keepRunning;
