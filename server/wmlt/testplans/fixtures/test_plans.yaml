@@ -159,6 +159,20 @@
       loaded."
     protect: false
     engine_ids: transformers.js
+- model: wmlt_testplans.testplan
+  pk: 17
+  fields:
+    name: transformers.js | std::bad_alloc
+    notes: "This test plan reproduces a crash in the transformers.js library: `Can't
+      create a session. ERROR_CODE: 6, ERROR_MESSAGE: std::bad_alloc`. After this
+      crash occurs, no more models can be loaded and executed.\r\n\r\nThe sequence
+      to trigger the error is:\r\n\r\n1. Go to chat\r\n2. Load model Qwen3-0.6B-ONNX\r\n3.
+      Load model SmolLM2-135M-Instruct-ONNX\r\n4. Send a chat message\r\n5. Load model
+      Qwen3-0.6B-ONNX again\r\n\r\nIt doesn't seem to be a pure memory problem, though.
+      Because other load sequences like Qwen3-0.6B-ONNX → gemma-4-E2B-it-ONNX →SmolLM2-135M-Instruct-ONNX
+      don't seem to crash even after multiple repetitions."
+    protect: false
+    engine_ids: transformers.js
 - model: wmlt_testplans.teststep
   pk: 8
   fields:
@@ -594,7 +608,7 @@
       the response should not be longer then three paragraphs at most. Please provide
       an example baseline response for the following question:\r\n\r\nWas Einstein
       good at maths?\r\n~~~"
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 77
@@ -1965,6 +1979,69 @@
     notes: ''
     post_delay: 0
     new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 237
+  fields:
+    testplan: 17
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 238
+  fields:
+    testplan: 17
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 239
+  fields:
+    testplan: 17
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 241
+  fields:
+    testplan: 17
+    seqnr: 40
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 242
+  fields:
+    testplan: 17
+    seqnr: 60
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 248
+  fields:
+    testplan: 17
+    seqnr: 120
+    step_type: STOP_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 250
+  fields:
+    testplan: 17
+    seqnr: 50
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
@@ -2067,6 +2144,11 @@
     backend_info: false
     remarks: transformers.js | Semantic Search | sentence-transformers/all-MiniLM-L6-v2
       | fp32 | webpgu
+- model: wmlt_testplans.starttestrunstep
+  pk: 237
+  fields:
+    backend_info: false
+    remarks: transformers.js | std::bad_alloc
 - model: wmlt_testplans.stoptestrunstep
   pk: 104
   fields:
@@ -2139,6 +2221,10 @@
   pk: 48
   fields:
     reason: FINISHED
+- model: wmlt_testplans.stoptestrunstep
+  pk: 248
+  fields:
+    reason: ''
 - model: wmlt_testplans.runtestplanstep
   pk: 228
   fields:
@@ -2519,6 +2605,16 @@
     sampling: false
     max_tokens: null
     timeout: null
+- model: wmlt_testplans.runtestplanstep
+  pk: 250
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.pagenavigationstep
   pk: 126
   fields:
@@ -2607,6 +2703,10 @@
   pk: 45
   fields:
     page_url: /search
+- model: wmlt_testplans.pagenavigationstep
+  pk: 238
+  fields:
+    page_url: /chat
 - model: wmlt_testplans.loadmodelstep
   pk: 227
   fields:
@@ -2846,6 +2946,30 @@
     engine_id: transformers.js
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 239
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 241
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 242
+  fields:
+    pipeline: text-generation
+    engine_id: transformers.js
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
     device: webgpu
 - model: wmlt_testplans.unloadmodelstep
   pk: 189
