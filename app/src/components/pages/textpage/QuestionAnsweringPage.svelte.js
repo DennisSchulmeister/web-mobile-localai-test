@@ -93,7 +93,7 @@ class QuestionAnsweringPageState {
                 timeout:     this.timeoutSeconds,
                 result:      this.result.text,
                 runtime:     formatDuration(this.stopWatchState.measurements[0].runtime),
-                stop_reason: this.result.stopReason || STOP_REASON.FINISHED,
+                stop_reason: this.result.stopReason || STOP_REASON.ERROR,
             },
         });
     }

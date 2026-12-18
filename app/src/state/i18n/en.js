@@ -239,6 +239,8 @@ export default {
         step:             "Step",
         cancel:           "Cancel",
         runtime:          "Runtime",
+        start:            "Testplan started '$TESTPLAN$' at $NOW$.",
+        end:              "Testplan finished at $NOW$ after $RUNTIME$. Status: $STATUS$",
         confirmCancel:    "Do you really want to cancel execution of the test plan?",
         appRestarted:     "The application was restarted before the test plan finished execution.",
         waitForFinish:    "Test cancelled. Waiting for the current step to finish.",

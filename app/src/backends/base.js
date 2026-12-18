@@ -31,6 +31,11 @@ export const STOP_REASON = {
      * Timeout exceeded
      */
     TIMEOUT: "TIMEOUT",
+
+    /**
+     * Error occurred.
+     */
+    ERROR: "ERROR",
 }
 
 /**

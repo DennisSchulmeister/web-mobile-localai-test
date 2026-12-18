@@ -133,6 +133,7 @@ class StopReasonChoices(models.TextChoices):
     MANUAL     = "MANUAL",     _("Generation manually stopped")
     MAX_TOKENS = "MAX_TOKENS", _("Maximum number of tokens reached")
     TIMEOUT    = "TIMEOUT",    _("Timeout exceeded")
+    ERROR      = "ERROR",      _("Error occurred")
 
 class EventException(models.Model):
     """Catched exception. This is not an event in itself, but rather for any event

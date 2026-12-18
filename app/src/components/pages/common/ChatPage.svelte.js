@@ -79,6 +79,7 @@ class ChatPageState {
     constructor() {
         eventEmitter.addListener("testEventSaved", this.onTestEventSaved.bind(this));
         eventEmitter.addListener("testStep", this.onTestStep.bind(this));
+        eventEmitter.addListener("testAbort", this.onTestAbort.bind(this));
     }
 
     /**
@@ -197,7 +198,7 @@ class ChatPageState {
                 runtime:           measurements.runtime,
                 tokens:            measurements.numberTokens,
                 tokens_per_second: measurements.tokensPerSecond,
-                stop_reason:       response?.stopReason || STOP_REASON.FINISHED,
+                stop_reason:       response?.stopReason || STOP_REASON.ERROR,
             },
         });
     }
@@ -267,6 +268,13 @@ class ChatPageState {
                 await this.execute();
                 break;
         }
+    }
+
+    /**
+     * Cancel running chat completion when a test plan is aborted.
+     */
+    async onTestAbort() {
+        await this.stop();
     }
 }
 

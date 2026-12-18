@@ -142,6 +142,8 @@ export default class TestRunner {
                 this.message.type = "info";
                 this.message.text = i18n.text?.testPlan?.waitForFinish;
     
+                await eventEmitter.emit("testAbort");   // Cancel running chat completion
+                
                 this.#abortExecution = true;
                 await new Promise(resolve => this.#executionFinishedCb = resolve);
                 this.#abortExecution = false;
@@ -184,6 +186,12 @@ export default class TestRunner {
     async #executeTestPlan({stackIndex, testPlanId, override}) {
         // Start runtime measurement
         if (!this.stopWatchState.running) {
+            console.log(
+                i18n.text?.testPlan?.start
+                    .replace("$TESTPLAN$", this.testPlanName)
+                    .replace("$NOW$", new Date())
+            );
+
             this.stopWatchState.start(i18n.text?.testPlan?.runtime, "bi-stopwatch");
         }
 
@@ -376,6 +384,14 @@ export default class TestRunner {
 
         // Stop runtime measurement
         if (this.testPlanStatus !== TEST_STATUS.RUNNING) {
+            console.log(
+                i18n.text?.testPlan?.end
+                    .replace("$TESTPLAN$", this.testPlanName)
+                    .replace("$NOW$", new Date())
+                    .replace("$RUNTIME$", this.stopWatchState.measurements[0].formatted)
+                    .replace("$STATUS$", this.testPlanStatus)
+            );
+
             this.stopWatchState.stop();
         }
 

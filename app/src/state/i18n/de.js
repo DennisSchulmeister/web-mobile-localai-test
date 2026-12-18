@@ -239,6 +239,8 @@ export default {
         step:             "Schritt",
         cancel:           "Abbrechen",
         runtime:          "Laufzeit",
+        start:            "Testplan gestartet '$TESTPLAN$' um $NOW$.",
+        end:              "Testplan beendet um $NOW$ nach $RUNTIME$. Status: $STATUS$",
         confirmCancel:    "Wollen Sie wirklich die Ausführung des Testplans abbrechen?",
         appRestarted:     "Die Anwendung wurde neugestartet, bevor der Testplan zuende laufen konnte.",
         waitForFinish:    "Test abgebrochen. Warte auf das Ende des aktuellen Schritts.",

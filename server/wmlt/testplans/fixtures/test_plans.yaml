@@ -535,7 +535,7 @@
     seqnr: 10
     step_type: LOAD_MODEL
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 65
@@ -544,7 +544,7 @@
     seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 67
@@ -553,7 +553,7 @@
     seqnr: 50
     step_type: LOAD_MODEL
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 69
@@ -562,7 +562,7 @@
     seqnr: 70
     step_type: LOAD_MODEL
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 71
@@ -571,7 +571,7 @@
     seqnr: 90
     step_type: LOAD_MODEL
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 74
@@ -580,7 +580,7 @@
     seqnr: 110
     step_type: LOAD_MODEL
     notes: ''
-    post_delay: 5
+    post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
   pk: 76
@@ -2143,22 +2143,22 @@
   pk: 228
   fields:
     callee: 15
-    override: false
+    override: true
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 230
   fields:
     callee: 15
-    override: false
+    override: true
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 77
   fields:
@@ -2167,8 +2167,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 78
   fields:
@@ -2177,8 +2177,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 79
   fields:
@@ -2187,8 +2187,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 80
   fields:
@@ -2197,8 +2197,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 81
   fields:
@@ -2207,8 +2207,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 82
   fields:
@@ -2217,8 +2217,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: true
-    max_tokens: 250
-    timeout: 30
+    max_tokens: 100
+    timeout: 15
 - model: wmlt_testplans.runtestplanstep
   pk: 102
   fields:
@@ -2453,7 +2453,7 @@
   pk: 211
   fields:
     callee: 3
-    override: false
+    override: true
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
@@ -2463,7 +2463,7 @@
   pk: 212
   fields:
     callee: 4
-    override: false
+    override: true
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
@@ -2473,7 +2473,7 @@
   pk: 218
   fields:
     callee: 3
-    override: false
+    override: true
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
@@ -2483,7 +2483,7 @@
   pk: 219
   fields:
     callee: 4
-    override: false
+    override: true
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
