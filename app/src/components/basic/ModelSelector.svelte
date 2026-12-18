@@ -52,15 +52,22 @@ AI model selection
         return result;
     });
 
+    let availableDevices  = $state([]);
     let selectedModelId   = $derived(availableModels[0]?.modelId || "");
     let selectedIndex     = $derived(availableModels.findIndex(e => e.modelId === selectedModelId));
     let selectedTask      = $derived(availableModels[selectedIndex]?.task || "");
     let selectedDtypes    = $derived(availableModels[selectedIndex]?.dtypes || []);
     let selectedDtype     = $derived(availableModels[selectedIndex]?.dtypes?.[0] || "");
-    let selectedDevice    = $derived(modelState.devices[0]?.device);
-    let loadedDeviceText  = $derived(modelState.devices.find(e => e.device === modelState.loadedModel.device)?.label || modelState.loadedModel.device);
+    let selectedDevice    = $state("");
+    let loadedDeviceText  = $derived(modelState.devices?.find(e => e.device === modelState.loadedModel.device)?.label || modelState.loadedModel.device);
     let loadedDeviceColor = $derived(modelState.loadedModel.device.includes("wasm") ? "darkred" : "darkgreen");
     let detailsOpen       = $state(false);
+
+    $effect(async () => {
+        let backend = modelState.backends.find(e => e.id === selectedBackendId);
+        availableDevices = await backend.devices;
+        selectedDevice   = availableDevices?.[0]?.device || "";
+    });
 
     function onOpenCloseModelLoader(eventName, eventData) {
         switch (eventName) {
@@ -184,7 +191,7 @@ AI model selection
                 <label>
                     <span>{i18n.text.modelSelector?.load?.device}</span>
                     <select bind:value={selectedDevice} {disabled}>
-                        {#each modelState.devices as device}
+                        {#each availableDevices as device}
                             <option value={device.device}>{device.label}</option>
                         {/each}
                     </select>

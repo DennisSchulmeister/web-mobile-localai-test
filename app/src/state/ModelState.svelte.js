@@ -31,11 +31,6 @@ class ModelState {
     backends = $state([]);
 
     /**
-     * Available execution environments: list of `{device: "", label: ""}` objects
-     */
-    devices = $state([]);
-
-    /**
      * Metadata of the currently loaded model
      */
     loadedModel = $state({
@@ -66,14 +61,12 @@ class ModelState {
         this.models = await (await fetch(this.config.models.config)).json();
 
         this.backends = [];
-        this.devices  = [];
 
         for (let backend of backends) {
             if (!backend.isSupported) continue;
             backend.setConfig({config: this.config, models: this.models});
 
             this.backends.push(backend);
-            this.devices = backend.devices;
         }
     }
 
@@ -212,7 +205,7 @@ class ModelState {
                         );
                     }
     
-                    let device = backend.devices.find(e => e.device === eventData.device);
+                    let device = (await backend.devices).find(e => e.device === eventData.device);
                     
                     if (!device) {
                         throw new Error(

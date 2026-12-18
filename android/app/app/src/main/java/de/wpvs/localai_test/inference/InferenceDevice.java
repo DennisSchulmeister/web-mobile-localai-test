@@ -36,7 +36,6 @@ public enum InferenceDevice {
      */
     public static List<InferenceDevice> available() {
         List<InferenceDevice> result = new ArrayList<>();
-        result.add(CPU);
 
         try {
             EnumSet<OrtProvider> providers = OrtEnvironment.getAvailableProviders();
@@ -45,6 +44,7 @@ public enum InferenceDevice {
             // Native library could not be loaded: report CPU only.
         }
 
+        result.add(CPU);
         return result;
     }
 
