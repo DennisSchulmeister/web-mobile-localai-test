@@ -100,7 +100,7 @@ class Event(models.Model):
         """Return parameters for display in the Django admin."""
         return ""
 
-    def __str__(self):    
+    def __str__(self):
         testrun   = f"{self.testrun}" if self.testrun else ""
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
 
@@ -162,7 +162,7 @@ class StartTestRunEvent(EventMixin, Event):
             return self.testrun.remarks
         else:
             return ""
-    
+
     def save(self, *args, **kwargs):
         return super().save(self.EventType.START_TESTRUN, *args, **kwargs)
 
@@ -190,7 +190,7 @@ class PageNavigationEvent(EventMixin, Event):
 
     def parameters_str(self):
         return self.page_url
-    
+
     def __str__(self):
         return self.page_url
 
@@ -200,7 +200,7 @@ class PageNavigationEvent(EventMixin, Event):
 class GetInformationEvent(EventMixin, Event):
     """Event: Get engine information (head)"""
     engine_id   = models.CharField(_("Technical Id"), max_length=25)
-    engine_name = models.CharField(_("Name"), max_length=25)
+    engine_name = models.CharField(_("Name"), max_length=50)
 
     class Meta:
         verbose_name        = _("Events – Information")
@@ -208,7 +208,7 @@ class GetInformationEvent(EventMixin, Event):
 
     def parameters_str(self):
         return self.engine_name
-    
+
     def __str__(self):
         return self.engine_name
 
@@ -260,7 +260,7 @@ class LoadModelEvent(EventMixin, Event):
 
     def __str__(self):
         return self.parameters_str()
-    
+
     def save(self, *args, **kwargs):
         return super().save(self.EventType.LOAD_MODEL, *args, **kwargs)
 
@@ -272,10 +272,10 @@ class UnloadModelEvent(EventMixin, Event):
 
     def parameters_str(self):
         return ""
-    
+
     def save(self, *args, **kwargs):
         return super().save(self.EventType.UNLOAD_MODEL, *args, **kwargs)
-    
+
 class SemanticSearchEvent(EventMixin, Event):
     """Event: Semantic Search"""
     test_step          = models.ForeignKey("wmlt_testplans.SemanticSearchStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
@@ -304,7 +304,7 @@ class SemanticSearchEvent(EventMixin, Event):
 
         result = filter(lambda i: i != "", result)
         return " | ".join(result)
-    
+
     def __str__(self):
         return self.query
 
@@ -364,7 +364,7 @@ class RunPipelineEvent(EventMixin, Event):
 
         result = filter(lambda i: i != "", result)
         return " | ".join(result)
-    
+
     def __str__(self):
         if self.model and self.model.pipeline:
             return f"{self.page_file} | {self.model.pipeline}"
@@ -384,12 +384,12 @@ class StartChatEvent(EventMixin, Event):
 
     def __str__(self):
         timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
-        
+
         if self.page_file:
             return f"{self.page_file} | {timestamp}"
         else:
             return timestamp
-    
+
     def save(self, *args, **kwargs):
         return super().save(self.EventType.START_CHAT, *args, **kwargs)
 
@@ -421,7 +421,7 @@ class ChatMessageEvent(EventMixin, Event):
         result = [
             self.user_message              if self.user_message  else "",
             str(self.temperature)          if self.temperature   else "",
-            str(self.no_repetition)        if self.no_repetition else "", 
+            str(self.no_repetition)        if self.no_repetition else "",
             gettext("Sampling")            if self.sampling      else "",
             str(self.max_tokens)           if self.max_tokens    else "",
             str(self.timeout)              if self.timeout       else "",

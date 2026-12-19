@@ -291,7 +291,8 @@ export default class TestRunner {
                             break;
                         }
 
-                        case "LOAD_MODEL": {
+                        case "LOAD_MODEL":
+                        case "START_TESTRUN": {
                             let eventData = Object.assign({}, testStep);
 
                             eventData.engine_id = this.backendId;
