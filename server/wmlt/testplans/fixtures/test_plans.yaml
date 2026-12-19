@@ -7,7 +7,7 @@
       the chat message banks are executed.\r\nOnly \"text-generation\" models are
       tested."
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.testplan
   pk: 2
   fields:
@@ -87,7 +87,7 @@
       backend.\r\nFor each feature-extraction model the semantic search query bank
       is executed."
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.testplan
   pk: 9
   fields:
@@ -114,7 +114,7 @@
     notes: This test plan tests the other language models which are not chat models
       using the transformers.js inference engine.
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.testplan
   pk: 12
   fields:
@@ -123,7 +123,7 @@
       WASM and WebGPU backends. To this end, for both backends a model is loaded.
       If the device is compatible, no exception should be logged.
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.testplan
   pk: 14
   fields:
@@ -133,7 +133,7 @@
       the chat message banks are executed.\r\nOnly \"text2text-generation\" models
       are tested."
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.testplan
   pk: 15
   fields:
@@ -158,7 +158,7 @@
       model is loaded and run with a single user message, before the next model is
       loaded."
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.testplan
   pk: 17
   fields:
@@ -172,7 +172,7 @@
       Because other load sequences like Qwen3-0.6B-ONNX → gemma-4-E2B-it-ONNX →SmolLM2-135M-Instruct-ONNX
       don't seem to crash even after multiple repetitions."
     protect: false
-    engine_ids: transformers.js
+    engine_ids: transformers.js-main, transformers.js-worker
 - model: wmlt_testplans.teststep
   pk: 8
   fields:
@@ -2711,7 +2711,6 @@
   pk: 227
   fields:
     pipeline: text-generation
-    engine_id: onnx-android
     model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
     dtype: q4
     device: xnnpack
@@ -2719,7 +2718,6 @@
   pk: 229
   fields:
     pipeline: text-generation
-    engine_id: onnx-android
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: xnnpack
@@ -2727,7 +2725,6 @@
   pk: 63
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
     dtype: q4
     device: webgpu
@@ -2735,7 +2732,6 @@
   pk: 65
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: webgpu
@@ -2743,7 +2739,6 @@
   pk: 67
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
     dtype: q4
     device: webgpu
@@ -2751,7 +2746,6 @@
   pk: 69
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
     dtype: q4
     device: webgpu
@@ -2759,7 +2753,6 @@
   pk: 71
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
     dtype: q4
     device: webgpu
@@ -2767,7 +2760,6 @@
   pk: 74
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/gemma-4-E2B-it-ONNX
     dtype: q4
     device: webgpu
@@ -2775,7 +2767,6 @@
   pk: 101
   fields:
     pipeline: text-generation
-    engine_id: onnx-android
     model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
     dtype: q4
     device: xnnpack
@@ -2783,7 +2774,6 @@
   pk: 107
   fields:
     pipeline: text-generation
-    engine_id: onnx-android
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: xnnpack
@@ -2791,7 +2781,6 @@
   pk: 85
   fields:
     pipeline: feature-extraction
-    engine_id: onnx-android
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
     device: xnnpack
@@ -2799,7 +2788,6 @@
   pk: 10
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
     dtype: q4
     device: webgpu
@@ -2807,7 +2795,6 @@
   pk: 16
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: webgpu
@@ -2815,7 +2802,6 @@
   pk: 22
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
     dtype: q4
     device: webgpu
@@ -2823,7 +2809,6 @@
   pk: 28
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
     dtype: q4
     device: webgpu
@@ -2831,7 +2816,6 @@
   pk: 34
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
     dtype: q4
     device: webgpu
@@ -2839,7 +2823,6 @@
   pk: 40
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/gemma-4-E2B-it-ONNX
     dtype: q4
     device: webgpu
@@ -2847,7 +2830,6 @@
   pk: 210
   fields:
     pipeline: text2text-generation
-    engine_id: transformers.js
     model_id: Xenova/LaMini-Flan-T5-783M
     dtype: q4
     device: webgpu
@@ -2855,7 +2837,6 @@
   pk: 217
   fields:
     pipeline: text2text-generation
-    engine_id: transformers.js
     model_id: teapotai/teapotllm
     dtype: q4
     device: webgpu
@@ -2863,7 +2844,6 @@
   pk: 220
   fields:
     pipeline: ''
-    engine_id: ''
     model_id: ''
     dtype: ''
     device: ''
@@ -2871,7 +2851,6 @@
   pk: 172
   fields:
     pipeline: feature-extraction
-    engine_id: transformers.js
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
     device: wasm
@@ -2879,7 +2858,6 @@
   pk: 173
   fields:
     pipeline: feature-extraction
-    engine_id: transformers.js
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
     device: webgpu
@@ -2887,7 +2865,6 @@
   pk: 182
   fields:
     pipeline: feature-extraction
-    engine_id: transformers.js
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
     device: webnn
@@ -2895,7 +2872,6 @@
   pk: 138
   fields:
     pipeline: summarization
-    engine_id: transformers.js
     model_id: onnx-community/t5-small-german-ONNX
     dtype: q4
     device: webgpu
@@ -2903,7 +2879,6 @@
   pk: 140
   fields:
     pipeline: summarization
-    engine_id: transformers.js
     model_id: onnx-community/bart-german-ONNX
     dtype: q4
     device: webgpu
@@ -2911,7 +2886,6 @@
   pk: 145
   fields:
     pipeline: question-answering
-    engine_id: transformers.js
     model_id: onnx-community/all-MiniLM-L12-v2-qa-all-ONNX
     dtype: q4
     device: webgpu
@@ -2919,7 +2893,6 @@
   pk: 147
   fields:
     pipeline: question-answering
-    engine_id: transformers.js
     model_id: dewdev/mdeberta-v3-base-squad2-onnx
     dtype: int8
     device: webgpu
@@ -2927,7 +2900,6 @@
   pk: 152
   fields:
     pipeline: translation
-    engine_id: transformers.js
     model_id: huggingworld/m2m100_418M
     dtype: q8
     device: webgpu
@@ -2935,7 +2907,6 @@
   pk: 154
   fields:
     pipeline: translation
-    engine_id: transformers.js
     model_id: casawolice/small100-onnx
     dtype: fp32
     device: webgpu
@@ -2943,7 +2914,6 @@
   pk: 46
   fields:
     pipeline: feature-extraction
-    engine_id: transformers.js
     model_id: sentence-transformers/all-MiniLM-L6-v2
     dtype: fp32
     device: webgpu
@@ -2951,7 +2921,6 @@
   pk: 239
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: webgpu
@@ -2959,7 +2928,6 @@
   pk: 241
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
     dtype: q4
     device: webgpu
@@ -2967,7 +2935,6 @@
   pk: 242
   fields:
     pipeline: text-generation
-    engine_id: transformers.js
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: webgpu

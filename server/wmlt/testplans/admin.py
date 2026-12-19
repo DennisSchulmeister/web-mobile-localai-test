@@ -19,7 +19,7 @@ class TestStepInline(TabularInline):
     readonly_fields = ["parameters"]
     ordering        = ["seqnr"]
     extra           = 0
-    
+
     @display(description=_("Parameters"))
     def parameters(self, obj):
         if obj.pk:
@@ -209,18 +209,17 @@ class PageNavigationStepAdmin(TestStepAdmin):
 
 class LoadModelStepAdmin(TestStepAdmin):
     model              = models.LoadModelStep
-    list_display       = [*testplan_display, "pipeline", "engine_id", "model_id", "dtype", "device"]
-    list_display_links = [*testplan_display, "pipeline", "engine_id", "model_id", "dtype", "device"]
+    list_display       = [*testplan_display, "pipeline", "model_id", "dtype", "device"]
+    list_display_links = [*testplan_display, "pipeline", "model_id", "dtype", "device"]
     ordering           = [*testplan_ordering]
-    list_filter        = [*testplan_filter, "pipeline", "engine_id"]
+    list_filter        = [*testplan_filter, "pipeline"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
         *testplan_fieldsets,
         (_("Load Model"), {
             "fields": (
-                "pipeline",
-                ("engine_id", "model_id"),
+                ("pipeline", "model_id"),
                 ("dtype", "device"),
             ),
         }),
@@ -231,8 +230,7 @@ class LoadModelStepAdmin(TestStepAdmin):
         *testplan_fieldsets_add,
         (_("Load Model"), {
             "fields": (
-                "pipeline",
-                ("engine_id", "model_id"),
+                ("pipeline", "model_id"),
                 ("dtype", "device"),
             ),
         }),

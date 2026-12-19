@@ -86,6 +86,7 @@ export default {
             startNewTestPlan: "Automatically by starting or restarting a test plan",
             manualTest:       "Manually without following a test plan",
             testPlan:         "Test Plan",
+            backend:          "Inference Engine",
             currentStatus:    "Status",
             nextStep:         "Next Step",
             timestamp:        "Changed at",

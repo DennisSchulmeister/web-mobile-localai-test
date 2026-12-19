@@ -21,8 +21,8 @@ is established and the welcome page will go to the choose test plan step.
 
     let {
         OPTIONS,
-        accessCode  = $bindable(),
         currentForm = $bindable(),
+        accessCode  = $bindable(),
     } = $props();
 
     let errorMessage = $state("");

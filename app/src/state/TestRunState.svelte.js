@@ -137,10 +137,11 @@ class TestRunState {
      *
      * @param {string} testType Test type (see `TEST_TYPE`)
      * @param {string} testPlanId Test plan id (required for automated tests)
+     * @param {string} backendId Inference backend id (required for automated tests)
      * @param {object} testRunData Data for the "Start Test Run" event
      * @param {Promise<boolean>} saveBackendInfo Flag whether to record a "Get Information" event
      */
-    async startTestSession({testType, testPlanId, testRunData, saveBackendInfo} = {}) {
+    async startTestSession({testType, testPlanId, backendId, testRunData, saveBackendInfo} = {}) {
         location.href = WELL_KNOWN_ROUTES.APP_START_PAGE;
 
         this.testType          = testType;
@@ -149,7 +150,7 @@ class TestRunState {
         if (testType === TEST_TYPE.MANUAL_TESTING) {
             return this.#startTestRun({testRunData, saveBackendInfo});
         } else {
-            return this.#testRunner.startTestSession(testType, testPlanId);
+            return this.#testRunner.startTestSession(testType, testPlanId, backendId);
         }
     }
 

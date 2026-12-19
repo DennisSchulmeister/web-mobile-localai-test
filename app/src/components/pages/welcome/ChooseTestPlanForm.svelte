@@ -15,19 +15,22 @@ for manual testing. In either case the next step will be the start test run step
 
 <script>
     import MarkdownIt     from 'markdown-it'
-
     import {onMount}      from "svelte";
+
     import IconText       from "../../basic/IconText.svelte";
+
     import i18n           from "../../../state/i18n.svelte.js";
     import testRunState   from "../../../state/TestRunState.svelte.js";
     import {TEST_STATUS}  from "../../../state/TestRunState.svelte.js";
     import {TEST_TYPE}    from "../../../state/TestRunState.svelte.js";
+    import backends       from "../../../backends/index.js";
 
     let {
         OPTIONS,
+        currentForm     = $bindable(),
         testType        = $bindable(),
         testPlanId      = $bindable(),
-        currentForm     = $bindable(),
+        backendId       = $bindable(),
         remarks         = $bindable(),
         saveBackendInfo = $bindable(),
     } = $props();
@@ -130,6 +133,34 @@ for manual testing. In either case the next step will be the start test run step
 
         let result = testPlans.find(e => e.id === testPlanId);
         return result;
+    });
+
+    /**
+     * Update available backends when a new test plan is selected.
+     */
+    let backendChoices = $derived.by(() => {
+        let result     = [];
+        let backendIds = testPlan?.engine_ids?.split(",").map(e => e.trim()) || [];
+
+        for (let backendId of backendIds) {
+            for (let backend of backends) {
+                if (backend.id !== backendId) continue;
+                result.push({id: backend.id, name: backend.name});
+            }
+        }
+
+        return result;
+    });
+
+    /**
+     * Pre-select first available backend.
+     */
+    $effect(() => {
+        if (backendId && backendChoices.some(e => e.id === backendId)) {
+            return;
+        }
+
+        backendId = backendChoices?.[0]?.id || "";
     });
 
     /**
@@ -255,6 +286,17 @@ for manual testing. In either case the next step will be the start test run step
                 <select bind:value={testPlanId} class="mb0">
                     {#each testPlanChoices as testPlanChoice}
                         <option value={testPlanChoice.id}>{testPlanChoice.name}</option>
+                    {/each}
+                </select>
+            </label>
+        {/if}
+
+        {#if backendChoices.length > 0}
+            <label class="obligatory">
+                {i18n.text.welcomePage?.chooseTestPlan.backend}
+                <select bind:value={backendId} class="mb0">
+                    {#each backendChoices as backendChoice}
+                        <option value={backendChoice.id}>{backendChoice.name}</option>
                     {/each}
                 </select>
             </label>

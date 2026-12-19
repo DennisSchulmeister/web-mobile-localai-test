@@ -41,6 +41,7 @@ recording options.
     let accessCode      = $state(getLocalStorageItem("WelcomePage.accessCode", ""));
     let testType        = $state("");
     let testPlanId      = $state(0);
+    let backendId       = $state("");
     let remarks         = $state(null);
     let saveBackendInfo = $state(null);
 
@@ -55,24 +56,26 @@ recording options.
     {#if currentForm === OPTIONS.FORM_VERIFY_ACCESS_CODE}
         <VerifyAccessCodeForm
             OPTIONS          = {OPTIONS}
-            bind:accessCode  = {accessCode}
             bind:currentForm = {currentForm}
+            bind:accessCode  = {accessCode}
         />
     {:else if currentForm === OPTIONS.FORM_CHOOSE_TEST_PLAN}
         <ChooseTestPlanForm
             OPTIONS              = {OPTIONS}
+            bind:currentForm     = {currentForm}
             bind:testType        = {testType}
             bind:testPlanId      = {testPlanId}
-            bind:currentForm     = {currentForm}
+            bind:backendId       = {backendId}
             bind:remarks         = {remarks}
             bind:saveBackendInfo = {saveBackendInfo}
         />
     {:else if currentForm === OPTIONS.FORM_CREATE_TEST_RUN}
         <CreateTestRunForm
             OPTIONS          = {OPTIONS}
+            bind:currentForm = {currentForm}
             testType         = {testType}
             testPlanId       = {testPlanId}
-            bind:currentForm = {currentForm}
+            backendId        = {backendId}
             remarks          = {remarks}
             saveBackendInfo  = {saveBackendInfo}
         />

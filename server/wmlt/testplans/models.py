@@ -170,7 +170,6 @@ class PageNavigationStep(TestStepMixin, TestStep):
 class LoadModelStep(TestStepMixin, TestStep):
     """Steps – Load Model"""
     pipeline  = models.CharField(_("Pipeline"), max_length=50, choices=PipelineType)
-    engine_id = models.CharField(_("Engine ID"), max_length=25, blank=True, default="")
     model_id  = models.CharField(_("Model ID"), max_length=100, blank=True, default="")
     dtype     = models.CharField(_("Quantization"), max_length=10, blank=True, default="")
     device    = models.CharField(_("Device"), max_length=20, blank=True, default="")
@@ -181,7 +180,6 @@ class LoadModelStep(TestStepMixin, TestStep):
 
     def parameters_str(self):
         result = [
-            self.engine_id if self.engine_id else "",
             self.pipeline  if self.pipeline  else "",
             self.model_id  if self.model_id  else "",
             self.dtype     if self.dtype     else "",

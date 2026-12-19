@@ -21,9 +21,10 @@ be automatically created on the server before starting the app.
 
     let {
         OPTIONS,
+        currentForm = $bindable(),
         testType,
         testPlanId,
-        currentForm = $bindable(),
+        backendId,
         remarks,
         saveBackendInfo,
     } = $props();
@@ -78,7 +79,7 @@ be automatically created on the server before starting the app.
         }
 
         try {
-            await testRunState.startTestSession({testType, testPlanId, testRunData, saveBackendInfo});
+            await testRunState.startTestSession({testType, testPlanId, backendId, testRunData, saveBackendInfo});
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();

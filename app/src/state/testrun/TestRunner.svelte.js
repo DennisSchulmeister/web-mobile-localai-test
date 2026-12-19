@@ -22,6 +22,7 @@ import StopWatchState        from "../StopWatchState.svelte.js";
 export default class TestRunner {
     testType             = $state(getLocalStorageItem("TestRunner.testType", ""));
     testPlanId           = $state(parseInt(getLocalStorageItem("TestRunner.testPlanId", "0")));
+    backendId            = $state(parseInt(getLocalStorageItem("TestRunner.backendId", "0")));
     testPlanName         = $state(getLocalStorageItem("TestRunner.testPlanName", ""));
     currentStepName      = $state(getLocalStorageItem("TestRunner.currentTestStepName", ""));
     testPlanStatus       = $state(getLocalStorageItem("TestRunner.testPlanStatus", TEST_STATUS.PAUSED));
@@ -48,6 +49,7 @@ export default class TestRunner {
             $effect(async () => {
                 setLocalStorageItem("TestRunner.testType",        this.testType);
                 setLocalStorageItem("TestRunner.testPlanId",      this.testPlanId);
+                setLocalStorageItem("TestRunner.backendId",       this.backendId);
                 setLocalStorageItem("TestRunner.testPlanName",    this.testPlanName);
                 setLocalStorageItem("TestRunner.currentStepName", this.currentStepName);
                 setLocalStorageItem("TestRunner.testPlanStatus",  this.testPlanStatus);
@@ -66,7 +68,7 @@ export default class TestRunner {
                         await this.endTestSession();
                     } catch (error) {
                         console.error(error);
-                        
+
                         this.message.type = "error";
                         this.message.text = error.message || error.toString();
                     }
@@ -91,14 +93,15 @@ export default class TestRunner {
      * `TEST_TYPE.MANUAL_TESTING`. Note, that test execution will not block or defer the
      * returned `Promise` but will continue in background as to not block the UI. If a
      * test plan is already running, it will be aborted.
-     * 
+     *
      * @param {string} testType Test type (see `TEST_TYPE`)
-     * @param {string} testPlanId Test plan id (required for automated tests)
+     * @param {string} testPlanId Test plan id
+     * @param {string} backendId Inference engine Id
      */
-    async startTestSession(testType, testPlanId) {
+    async startTestSession(testType, testPlanId, backendId) {
         // Abort still running test plan and reset state
         await this.endTestSession();
-        
+
         // Load test plan name when automated testing is active
         let testPlan = await this.#testRunState.getTestPlan(testPlanId);
         if (!testPlan) return;
@@ -106,6 +109,7 @@ export default class TestRunner {
         this.testPlanName = testPlan.name || `${testPlan.id}`;
         this.testType     = testType;
         this.testPlanId   = testPlanId;
+        this.backendId    = backendId;
 
         // Restore or setup new call-stack
         if (testType === TEST_TYPE.RESUME_TEST_PLAN) {
@@ -141,14 +145,14 @@ export default class TestRunner {
             if (this.#nestingLevel) {
                 this.message.type = "info";
                 this.message.text = i18n.text?.testPlan?.waitForFinish;
-    
+
                 await eventEmitter.emit("testAbort");   // Cancel running chat completion
-                
+
                 this.#abortExecution = true;
                 await new Promise(resolve => this.#executionFinishedCb = resolve);
                 this.#abortExecution = false;
                 this.#executionFinishedCb = null;
-    
+
                 this.message.type = "";
                 this.message.text = "";
             }
@@ -177,7 +181,7 @@ export default class TestRunner {
      * Actual execution of a test plan. Maintains the call-stack, loads the test steps,
      * executes each step (by raising `testStep` events) and updates the client-side and
      * server-side execution status accordingly.
-     * 
+     *
      * @param {number} stackIndex Stack index to resume previous automated test run
      * @param {number} testPlanId Test plan id to launch a new test plan
      * @param {object} override Overrides for pipeline and chat messages (optional, only when launching new test plan)
@@ -207,7 +211,7 @@ export default class TestRunner {
             testPlanId = this.#testPlanStack[stackIndex].testplan || 0;
             resumeAfterTestStepId = this.#testPlanStack[stackIndex].teststep || 0;
         }
-        
+
         try {
             testSteps = await this.#testRunState.getTestSteps(testPlanId);
         } catch (error) {
@@ -230,6 +234,8 @@ export default class TestRunner {
 
         // Run test steps
         try {
+            if (!override) override = {};
+
             executeTestSteps: for (let testStep of testSteps || []) {
                 // Skip previously finished steps when resuming execution
                 if (resumeAfterTestStepId) {
@@ -271,43 +277,52 @@ export default class TestRunner {
                 if (!this.#abortExecution) {
                     switch (testStep.step_type) {
                         case "RUN_TESTPLAN": {
-                            let override = {};
-        
+                            let override1 = Object.assign({}, override);
+
                             if (testStep.override) {
-                                if (testStep.max_tokens) override.max_tokens = testStep.max_tokens;
-                                if (testStep.sampling)   override.sampling   = testStep.sampling;
-                                if (testStep.timeout)    override.timeout    = testStep.timeout;
+                                if (testStep.max_tokens) override1.max_tokens = testStep.max_tokens;
+                                if (testStep.sampling)   override1.sampling   = testStep.sampling;
+                                if (testStep.timeout)    override1.timeout    = testStep.timeout;
                             }
-        
-                            keepRunning = await this.#executeTestPlan({testPlanId: testStep.callee, override});
+
+                            keepRunning = await this.#executeTestPlan({testPlanId: testStep.callee, override: override1});
                             if (!keepRunning) break executeTestSteps;
-        
+
                             break;
                         }
-                        
-                        case "RUN_PIPELINE": {
+
+                        case "LOAD_MODEL": {
                             let eventData = Object.assign({}, testStep);
-        
-                            if (override?.max_tokens) eventData.max_tokens = override.max_tokens;
-                            if (override?.timeout)    eventData.timeout    = override.timeout;
-        
+
+                            eventData.engine_id = this.backendId;
+
                             await eventEmitter.emit("testStep", eventData);
                             break;
                         }
-        
+
+                        case "RUN_PIPELINE": {
+                            let eventData = Object.assign({}, testStep);
+
+                            if (override?.max_tokens) eventData.max_tokens = override.max_tokens;
+                            if (override?.timeout)    eventData.timeout    = override.timeout;
+
+                            await eventEmitter.emit("testStep", eventData);
+                            break;
+                        }
+
                         case "CHAT_MESSAGE": {
                             let eventData = Object.assign({}, testStep);
-        
+
                             if (override?.temperature)   eventData.temperature   = override.temperature;
                             if (override?.no_repetition) eventData.no_repetition = override.no_repetition;
                             if (override?.sampling)      eventData.sampling      = override.sampling;
                             if (override?.max_tokens)    eventData.max_tokens    = override.max_tokens;
                             if (override?.timeout)       eventData.timeout       = override.timeout;
-        
+
                             await eventEmitter.emit("testStep", eventData);
                             break;
                         }
-        
+
                         default:
                             await eventEmitter.emit("testStep", testStep);
                     }
@@ -343,7 +358,7 @@ export default class TestRunner {
             }
         } catch (error) {
             console.error(error);
-            
+
             this.message.type = "error";
             this.message.text = error.message || error.toString();
 
@@ -356,15 +371,15 @@ export default class TestRunner {
         if (this.testPlanStatus !== TEST_STATUS.PAUSED) {
             this.#testPlanStack.pop();
             this.#nestingLevel--;
-    
+
             if (this.#testPlanStack.length === 0 || this.#nestingLevel < 1) {
                 this.#testPlanStack = [];
                 this.#nestingLevel  = 0;
                 this.testPlanStatus = this.#abortExecution ? TEST_STATUS.ABORTED : TEST_STATUS.FINISHED;
-    
+
                 try {
                     await this.#saveExecutionStatus();
-        
+
                     if (this.#executionFinishedCb) {
                         this.#executionFinishedCb();
                     } else {
