@@ -57,6 +57,7 @@ class TestRun(models.Model):
     browser_family  = models.CharField(_("Browser Family"), max_length=25, choices=BrowserFamily)
     browser_version = models.CharField(_("Browser Version"), max_length=25)
     remarks         = models.CharField(_("Remarks"), max_length=255, blank=True)
+    engine_id       = models.CharField(_("Engine Id"), max_length=25, blank=True)
 
     class Meta:
         verbose_name        = _("Test Run")

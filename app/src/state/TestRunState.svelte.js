@@ -69,7 +69,6 @@ class TestRunState {
     #testRecorder    = new TestRecorder(this, this.#testClient);
     #testRunner      = new TestRunner(this, this.#testClient);
     #testRunData     = $state(JSON.parse(getLocalStorageItem("TestRunState.testRunData", '{"data": null}')));
-    #saveBackendInfo = $state(getLocalStorageItem("TestRunState.saveBackendInfo", "") ? true : false);
 
     testPlanId       = $derived(this.#testRunner.testPlanId);
     testPlanName     = $derived(this.#testRunner.testPlanName);
@@ -88,11 +87,10 @@ class TestRunState {
 
         $effect.root(() => {
             $effect(() => {
-                setLocalStorageItem("TestRunState.accessCode",      this.accessCode);
-                setLocalStorageItem("TestRunState.testType",        this.testType);
-                setLocalStorageItem("TestRunState.recording",       this.recording ? "true" : "");
-                setLocalStorageItem("TestRunState.testRunData",     JSON.stringify(this.#testRunData));
-                setLocalStorageItem("TestRunState.saveBackendInfo", this.#saveBackendInfo ? "true" : "");
+                setLocalStorageItem("TestRunState.accessCode",  this.accessCode);
+                setLocalStorageItem("TestRunState.testType",    this.testType);
+                setLocalStorageItem("TestRunState.recording",   this.recording ? "true" : "");
+                setLocalStorageItem("TestRunState.testRunData", JSON.stringify(this.#testRunData));
             });
         });
 
@@ -148,7 +146,6 @@ class TestRunState {
 
         this.testType          = testType;
         this.#testRunData.data = testRunData || {};
-        this.#saveBackendInfo  = saveBackendInfo;
 
         if (testType === TEST_TYPE.MANUAL_TESTING) {
             return this.#startTestRun({testRunData, saveBackendInfo});
@@ -204,13 +201,15 @@ class TestRunState {
     async #onTestStep(eventName, eventData) {
         switch (eventData.step_type) {
             case "START_TESTRUN": {
+                let testRunData = Object.assign({}, this.#testRunData.data || {});
+                if (eventData.remarks) testRunData.remarks = eventData.remarks;
+                testRunData.engine_id = eventData.engine_id;
+
                 await this.#startTestRun({
-                    testRunData:     this.#testRunData.data,
-                    saveBackendInfo: eventData.backend_info ? true : this.#saveBackendInfo,
-                    backendId:       eventData.engine_id,
+                    testRunData:     testRunData,
+                    saveBackendInfo: eventData.backend_info ? true : false,
                 });
 
-                this.#saveBackendInfo = false;
                 break;
             }
             case "STOP_TESTRUN": {
@@ -228,9 +227,8 @@ class TestRunState {
      *
      * @param {object} testRunData Data for the "Start Test Run" event
      * @param {boolean} saveBackendInfo Flag whether to record a "Get Information" event
-     * @param {number} backendId Inference engine id (optional)
      */
-    async #startTestRun({testRunData, saveBackendInfo, backendId} = {}) {
+    async #startTestRun({testRunData, saveBackendInfo} = {}) {
         if (!this.accessCode) return;
 
         await eventEmitter.emit("testEvent", {
@@ -241,7 +239,7 @@ class TestRunState {
 
         if (saveBackendInfo) {
             for (let backend of backends) {
-                if (backendId && backend.id !== backendId) continue;
+                if (testRunData.engine_id && backend.id !== testRunData.engine_id) continue;
 
                 let lines  = [];
                 let seqnr  = 0;

@@ -16,6 +16,7 @@ be automatically created on the server before starting the app.
 <script>
     import {onMount}    from "svelte";
     import testRunState from "../../../state/TestRunState.svelte.js";
+    import {TEST_TYPE}  from "../../../state/TestRunState.svelte.js";
     import i18n         from "../../../state/i18n.svelte.js";
     import IconText     from "../../basic/IconText.svelte";
 
@@ -25,8 +26,6 @@ be automatically created on the server before starting the app.
         testType,
         testPlanId,
         backendId,
-        remarks,
-        saveBackendInfo,
     } = $props();
 
     let testRunData = $state({
@@ -42,6 +41,7 @@ be automatically created on the server before starting the app.
         remarks:         "",
     });
 
+    let saveBackendInfo = $state(true);
     let errorMessage    = $state("");
 
     onMount(async () => {
@@ -60,9 +60,6 @@ be automatically created on the server before starting the app.
                 testRunData.browser_version = previousTestRun.browser_version || "";
                 testRunData.remarks         = previousTestRun.remarks         || "";
             }
-
-            if (remarks) testRunData.remarks = remarks;
-            if (saveBackendInfo === null) saveBackendInfo = true;
         } catch (error) {
             console.error(error);
             errorMessage = error.message || error.toString();
@@ -156,18 +153,22 @@ be automatically created on the server before starting the app.
                 <input bind:value={testRunData.browser_version}/>
             </label>
         </div>
-        <div class="grid">
-            <label>
-                {i18n.text.welcomePage?.createTestRun.remarks}
-                <input bind:value={testRunData.remarks}/>
-            </label>
-        </div>
-        <div class="grid">
-            <label>
-                <input type="checkbox" role="switch" bind:checked={saveBackendInfo}/>
-                {i18n.text.welcomePage?.createTestRun.saveBackendInfo}
-            </label>
-        </div>
+
+        {#if testType === TEST_TYPE.MANUAL_TESTING}
+            <div class="grid">
+                <label>
+                    {i18n.text.welcomePage?.createTestRun.remarks}
+                    <input bind:value={testRunData.remarks}/>
+                </label>
+            </div>
+
+            <div class="grid">
+                <label>
+                    <input type="checkbox" role="switch" bind:checked={saveBackendInfo}/>
+                    {i18n.text.welcomePage?.createTestRun.saveBackendInfo}
+                </label>
+            </div>
+        {/if}
 
         {#if errorMessage}
             <IconText type="error" text={errorMessage}/>

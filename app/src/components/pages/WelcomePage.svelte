@@ -42,8 +42,6 @@ recording options.
     let testType        = $state("");
     let testPlanId      = $state(0);
     let backendId       = $state("");
-    let remarks         = $state(null);
-    let saveBackendInfo = $state(null);
 
     $effect(() => {
         setLocalStorageItem("WelcomePage.accessCode", accessCode);
@@ -66,8 +64,6 @@ recording options.
             bind:testType        = {testType}
             bind:testPlanId      = {testPlanId}
             bind:backendId       = {backendId}
-            bind:remarks         = {remarks}
-            bind:saveBackendInfo = {saveBackendInfo}
         />
     {:else if currentForm === OPTIONS.FORM_CREATE_TEST_RUN}
         <CreateTestRunForm
@@ -76,8 +72,6 @@ recording options.
             testType         = {testType}
             testPlanId       = {testPlanId}
             backendId        = {backendId}
-            remarks          = {remarks}
-            saveBackendInfo  = {saveBackendInfo}
         />
     {/if}
 </div>

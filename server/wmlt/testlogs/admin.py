@@ -68,18 +68,17 @@ class TestRunEventInline(TabularInline):
 class TestRunAdmin(admin.CustomModelAdmin):
     model              = models.TestRun
     inlines             = [TestRunEventInline]
-    list_display       = ["start_date", "access_code", "app_type", "device_type", "device_model", "os_family", "os_version", "browser_family", "browser_version", "remarks"]
-    list_display_links = ["start_date", "access_code", "app_type", "device_type", "device_model", "os_family", "os_version", "browser_family", "browser_version", "remarks"]
+    list_display       = ["start_date", "access_code", "app_type", "device_type", "device_model", "os_family", "os_version", "browser_family", "browser_version", "engine_id", "remarks"]
+    list_display_links = ["start_date", "access_code", "app_type", "device_type", "device_model", "os_family", "os_version", "browser_family", "browser_version", "engine_id", "remarks"]
     ordering           = ["-start_date", "id"]
-    list_filter        = ["start_date", "app_type", "device_type", "os_family", "browser_family"]
+    list_filter        = ["start_date", "app_type", "device_type", "os_family", "browser_family", "engine_id"]
     date_hierarchy     = "start_date"
 
     fieldsets = [
         (None, {
             "fields": (
                 "start_date",
-                ("access_code", "app_type"),
-                
+                ("access_code", "app_type", "engine_id"),
             ),
         }),
         (_("Device Information"), {
@@ -97,8 +96,8 @@ class TestRunAdmin(admin.CustomModelAdmin):
         }),
     ]
 
-testrun_display  = ["testrun__access_code", "testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__os_family"]
-testrun_filter   = ["testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__os_family"]
+testrun_display  = ["testrun__access_code", "testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__os_family", "testrun__engine_id"]
+testrun_filter   = ["testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__os_family", "testrun__engine_id"]
 
 testrun_readonly = [
     "testrun__start_date",
@@ -115,6 +114,7 @@ testrun_readonly = [
     "testrun__browser_family",
     "testrun__browser_family_display",
     "testrun__browser_version",
+    "testrun__engine_id",
     "testrun__remarks",
 ]
 
@@ -126,7 +126,7 @@ testrun_fieldsets = [
             ("testrun__device_type_display", "testrun__device_model"),
             ("testrun__os_family_display", "testrun__os_version"),
             ("testrun__browser_family_display", "testrun__browser_version"),
-            "testrun__remarks",
+            ("testrun__engine_id", "testrun__remarks"),
         ),
     }),
 ]
@@ -178,7 +178,7 @@ class EventAdmin(admin.CustomModelAdmin):
     @display(description=_("Start Date"))
     def testrun__start_date(self, obj):
         return obj.testrun.start_date
-    
+
     @display(description=_("Start Date"))
     def testrun__start_date_display(self, obj):
         return date_format(obj.testrun.start_date, "DATETIME_FORMAT")
@@ -210,7 +210,7 @@ class EventAdmin(admin.CustomModelAdmin):
     @display(description=_("Operating System Family"))
     def testrun__os_family(self, obj):
         return obj.testrun.os_family
-    
+
     @display(description=_("Operating System Family"))
     def testrun__os_family_display(self, obj):
         return obj.testrun.get_os_family_display()
@@ -226,10 +226,14 @@ class EventAdmin(admin.CustomModelAdmin):
     @display(description=_("Browser Family"))
     def testrun__browser_family_display(self, obj):
         return obj.testrun.get_browser_family_display()
-    
+
     @display(description=_("Browser Version"))
     def testrun__browser_version(self, obj):
         return obj.testrun.browser_version
+
+    @display(description=_("Engine ID"))
+    def testrun__engine_id(self, obj):
+        return obj.testrun.engine_id
 
     @display(description=_("Remarks"))
     def testrun__remarks(self, obj):
@@ -302,6 +306,7 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
         "event__testrun__browser_family",
         "event__testrun__browser_family_display",
         "event__testrun__browser_version",
+        "event__testrun__engine_id",
         "event__testrun__remarks",
     ]
 
@@ -313,7 +318,7 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
                 ("event__testrun__device_type_display", "event__testrun__device_model"),
                 ("event__testrun__os_family_display", "event__testrun__os_version"),
                 ("event__testrun__browser_family_display", "event__testrun__browser_version"),
-                "event__testrun__remarks",
+                ("event__testrun__engine_id", "event__testrun__remarks"),
             ),
         }),
         (_("Event"), {
@@ -348,11 +353,11 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
     @display(description=_("Test Run"))
     def event__testrun(self, obj):
         return obj.event.testrun
-    
+
     @display(description=_("Start Date"))
     def event__testrun__start_date(self, obj):
         return obj.event.testrun.start_date
-    
+
     @display(description=_("Start Date"))
     def event__testrun__start_date_display(self, obj):
         return date_format(obj.event.testrun.start_date, "DATETIME_FORMAT")
@@ -364,7 +369,7 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
     @display(description=_("App Type"))
     def event__testrun__app_type(self, obj):
         return obj.event.testrun.app_type
-    
+
     @display(description=_("App Type"))
     def event__testrun__app_type_display(self, obj):
         return obj.event.testrun.get_app_type_display()
@@ -372,7 +377,7 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
     @display(description=_("Device Type"))
     def event__testrun__device_type(self, obj):
         return obj.event.testrun.device_type
-    
+
     @display(description=_("Device Type"))
     def event__testrun__device_type_display(self, obj):
         return obj.event.testrun.get_device_type_display()
@@ -384,7 +389,7 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
     @display(description=_("Operating System Family"))
     def event__testrun__os_family(self, obj):
         return obj.event.testrun.os_family
-    
+
     @display(description=_("Operating System Family"))
     def event__testrun__os_family_display(self, obj):
         return obj.event.testrun.get_os_family_display()
@@ -396,7 +401,7 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
     @display(description=_("Browser Family"))
     def event__testrun__browser_family(self, obj):
         return obj.event.testrun.browser_family
-    
+
     @display(description=_("Browser Family"))
     def event__testrun__browser_family_display(self, obj):
         return obj.event.testrun.get_browser_family_display()
@@ -404,6 +409,10 @@ class EventExceptionAdmin(admin.CustomModelAdmin):
     @display(description=_("Browser Version"))
     def event__testrun__browser_version(self, obj):
         return obj.event.testrun.browser_version
+
+    @display(description=_("Engine ID"))
+    def event__testrun__engine_id(self, obj):
+        return obj.event.testrun.engine_id
 
     @display(description=_("Remarks"))
     def event__testrun__remarks(self, obj):
@@ -690,7 +699,7 @@ class RunPipelineEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["testrun", "timestamp", "model__pipeline", "model__model_id", "stop_reason", *testrun_filter]
-    
+
     readonly_fields = [
         *EventAdmin.readonly_fields,
         "model__pipeline",
@@ -791,7 +800,7 @@ class RunPipelineEventAdmin(EventAdmin):
     @display(description=_("Device"))
     def model__device(self, obj):
         return obj.model.device
-    
+
 class StartChatEventAdmin(EventAdmin):
     model              = models.StartChatEvent
     list_display       = ["testrun", "timestamp", "page_file", *testrun_display]

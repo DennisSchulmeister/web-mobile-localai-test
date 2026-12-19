@@ -31,8 +31,6 @@ for manual testing. In either case the next step will be the start test run step
         testType        = $bindable(),
         testPlanId      = $bindable(),
         backendId       = $bindable(),
-        remarks         = $bindable(),
-        saveBackendInfo = $bindable(),
     } = $props();
 
     let testPlans    = $state([]);
@@ -170,8 +168,6 @@ for manual testing. In either case the next step will be the start test run step
         statusText.status    = "";
         statusText.nextStep  = "";
         statusText.timestamp = "";
-        remarks              = "";
-        saveBackendInfo      = null;
 
         if (testType === TEST_TYPE.MANUAL_TESTING) return;
         if (!testPlanId) return;
@@ -194,9 +190,6 @@ for manual testing. In either case the next step will be the start test run step
                 statusText.nextStep = `${statusText.nextStep} – ${nextStep?._parameters_str || ""}`.trim();
             }
         }
-
-        remarks         = nextStep?.remarks || "";
-        saveBackendInfo = Object.keys(nextStep).includes("backend_info") ? nextStep.backend_info : null;
     });
 
     /**
