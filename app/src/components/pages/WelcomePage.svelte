@@ -26,7 +26,7 @@ recording options.
     onMount(async () => {
         navigationState.pageTitle      = "";
         navigationState.header         = false;
-        navigationState.backLink       = false;
+        navigationState.backLink       = "";
         navigationState.currentSubPage = "";
         navigationState.subPages       = [];
     });

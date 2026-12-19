@@ -27,7 +27,7 @@ Home page for selecting and searching text pages.
     $effect(() => {
         navigationState.currentSubPage = subPageId;
         navigationState.header         = true;
-        navigationState.backLink       = true;
+        navigationState.backLink       = "#/";
 
         navigationState.subPages = [
             {

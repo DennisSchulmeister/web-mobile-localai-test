@@ -34,7 +34,7 @@ Selected text page.
 
     $effect(() => {
         navigationState.header   = true;
-        navigationState.backLink = true;
+        navigationState.backLink = "#/index";
 
         navigationState.subPages = [
             {

@@ -19,7 +19,7 @@ Error page for invalid URLs
     $effect(() => {
         navigationState.pageTitle      = i18n.text.notFoundPage?.pageTitle;
         navigationState.header         = true;
-        navigationState.backLink       = true;
+        navigationState.backLink       = "#/index";
         navigationState.currentSubPage = "";
         navigationState.subPages       = [];
     });

@@ -17,7 +17,7 @@ Top navigation bar
 
     function onBackClicked(event) {
         event.preventDefault();
-        history.back();
+        location.hash = navigationState.backLink;
     }
 </script>
 

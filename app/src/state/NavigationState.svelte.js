@@ -17,9 +17,10 @@ const navigationState = $state({
     header: false,
 
     /**
-     * Show the back arrow in the navigation bar.
+     * URL for the back arrow in the navigation bar. The button will be hidden, when
+     * an empty URL is set.
      */
-    backLink: false,
+    backLink: "",
 
     /**
      * Page heading.
