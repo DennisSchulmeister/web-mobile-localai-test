@@ -36,12 +36,17 @@ The repository contains:
 <table>
     <tr>
         <td><a href="./doc/img/welcome.png"><img src="./doc/img/welcome.png" width="200" alt="Welcome page"></a></td>
+        <td><a href="./doc/img/choose-testplan.png"><img src="./doc/img/choose-testplan.png" width="200" alt="Choose test plan"></a></td>
+        <td><a href="./doc/img/start-testrun.png"><img src="./doc/img/start-testrun.png" width="200" alt="Start test run"></a></td>
+        <td><a href="./doc/img/testplan-running.png"><img src="./doc/img/testplan-running.png" width="200" alt="Running automated tests"></a></td>
+    </tr>
+    <tr>
         <td><a href="./doc/img/index.png"><img src="./doc/img/index.png" width="200" alt="Select a text page"></a></td>
         <td><a href="./doc/img/text-page.png"><img src="./doc/img/text-page.png" width="200" alt="View a text page"></a></td>
         <td><a href="./doc/img/semantic-search.png"><img src="./doc/img/semantic-search.png" width="200" alt="Semantic search"></a></td>
+        <td><a href="./doc/img/chat-new.png"><img src="./doc/img/chat-new.png" width="200" alt="Chat introduction"></a></td>
     </tr>
     <tr>
-        <td><a href="./doc/img/chat-new.png"><img src="./doc/img/chat-new.png" width="200" alt="Chat introduction"></a></td>
         <td><a href="./doc/img/chat-load-model.png"><img src="./doc/img/chat-load-model.png" width="200" alt="Load a language model"></a></td>
         <td><a href="./doc/img/chat-message.png"><img src="./doc/img/chat-message.png" width="200" alt="Ongoing chat"></a></td>
         <td><a href="./doc/img/backend-info.png"><img src="./doc/img/backend-info.png" width="200" alt="System information"></a></td>
