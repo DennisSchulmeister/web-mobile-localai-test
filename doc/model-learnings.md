@@ -68,8 +68,10 @@ small language models. Model support and runtime behavior can change between ver
   remains in memory. If this is problematic, running inference in a web worker can
   help, because the web worker can be easily terminated and fully removed from memory.
 
-  But, since real-world applications would typically use the same model for a long time
-  and not switch between models much (or at all), this is not implemented here.
+* Speaking of web workers: For comparison both variantes have been implemented here –
+  running transformers.js on the main thread and in a separate web worker. Running in
+  a web worker has a small performance cost due to the involved message passing and
+  data copying.
 
 * Models not yet in ONNX format can be converted with the
   [Convert to ONNX HuggingFace Space](https://huggingface.co/spaces/onnx-community/convert-to-onnx).

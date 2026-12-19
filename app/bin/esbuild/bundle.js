@@ -9,10 +9,7 @@
 import * as esbuild  from "esbuild";
 import esbuildSvelte from "esbuild-svelte";
 
-esbuild.build({
-    entryPoints: [`src/index.js`],
-    outdir: "static/_bundle/",    
-
+let config = {
     bundle:    true,
     splitting: true,
     minify:    true,
@@ -38,13 +35,30 @@ esbuild.build({
     ],
 
     loader: {
-        ".svg": "text",
-        ".ttf": "dataurl",
-        ".woff": "dataurl",
+        ".svg":   "text",
+        ".ttf":   "dataurl",
+        ".woff":  "dataurl",
         ".woff2": "dataurl",
-        ".eot": "dataurl",
-        ".jpg": "dataurl",
-        ".png": "dataurl",
-        ".gif": "dataurl",
+        ".eot":   "dataurl",
+        ".jpg":   "dataurl",
+        ".png":   "dataurl",
+        ".gif":   "dataurl",
     },
-});
+};
+
+await Promise.all([
+    // Main bundle
+    esbuild.build({
+        ...config,
+        entryPoints: [`src/index.js`],
+        outdir:      "static/_bundle/index/",
+    }),
+
+    // Transformer.js backend web worker
+    esbuild.build({
+        ...config,
+        entryPoints: [`src/backends/transformers/worker.js`],
+        outfile:     "static/_bundle/worker/transformers.js",
+        splitting:   false,
+    }),
+]);

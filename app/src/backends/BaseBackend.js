@@ -40,7 +40,7 @@ export const STOP_REASON = {
 
 /**
  * Base class for all inference backends.
- * 
+ *
  * The `device` and `dtype` parameters used to load a model, as well as the specific
  * pipeline parameters, should not really be part of the API because they expose the
  * transformers.js API. Instead, each backend should be able to define a dynamic list
@@ -58,7 +58,7 @@ export default class BaseBackend {
      * Configuration of all available models.
      */
     models = {};
-    
+
     /**
      * Configuration of the currently loaded model.
      */
@@ -91,7 +91,7 @@ export default class BaseBackend {
     /**
      * Supported execution environments as name/value pairs. The value is passed
      * to the `device` parameter of `loadModel()` when a model is loaded.
-     * 
+     *
      * Callers must await the result.
      * @returns {Array|Promise<Array>} List of `{device: "", label: ""}` objects
      */
@@ -102,7 +102,7 @@ export default class BaseBackend {
     /**
      * Return backend diagnostic information as a list of name/value pairs, for example
      * whether execution on the GPU or TPU is supported.
-     * 
+     *
      * @returns {Promise<Array>} List of `{field: "", icon: "", label: "", text: ""}` objects
      */
     async getInformation() {
@@ -111,11 +111,11 @@ export default class BaseBackend {
 
     /**
      * Set the configuration.
-     * 
+     *
      * @param {Object} config Global configuration from `app/static/config.json`
      * @param {Object} models Model configuration from `app/static/models/index.json`
      */
-    setConfig({config, models} = {}) {
+    async setConfig({config, models} = {}) {
         this.config = config || {};
         this.models = models || {};
     }
@@ -133,7 +133,7 @@ export default class BaseBackend {
     /**
      * Check whether the backend can load and run the requested AI model with the
      * given configuration.
-     * 
+     *
      * @param {string} task Model type
      * @param {string} modelId Model ID
      * @param {object} config Model configuration
@@ -146,7 +146,7 @@ export default class BaseBackend {
     /**
      * Load an AI model. Since the models are very large, only the most recently
      * loaded model is kept in memory.
-     * 
+     *
      * @param {string} task Model type
      * @param {string} modelId Model ID
      * @param {string} dtype Data type
@@ -154,6 +154,12 @@ export default class BaseBackend {
      * @param {object} config Model configuration
      */
     async loadModel({task, modelId, dtype, device, config} = {}) {
+        let backends = await import("./index.js");
+
+        for (let backend of backends.default) {
+            await backend.unloadModel();
+        }
+
         this.modelConfig = config;
     }
 
@@ -169,7 +175,7 @@ export default class BaseBackend {
      * text generation or text to text pipeline. Returns either the system prompt
      * from the model configuration of an empty string. Returns an empty string for
      * all other pipelines, as they don't use a system prompt.
-     * 
+     *
      * @returns {string} System prompt for the current model
      */
     getSystemPrompt() {
@@ -178,7 +184,7 @@ export default class BaseBackend {
 
     /**
      * AI inference: normalized word embeddings for cosine similarity
-     * 
+     *
      * @param {string} input Input text
      * @returns {Promise<Array>} Numeric embeddings
      */
@@ -188,7 +194,7 @@ export default class BaseBackend {
 
     /**
      * AI inference: answer a question about text
-     * 
+     *
      * @param {string} question Question
      * @param {string} context Text context
      * @param {number} timeoutSeconds Timeout in seconds
@@ -200,7 +206,7 @@ export default class BaseBackend {
 
     /**
      * AI inference: summarize text
-     * 
+     *
      * @param {string} input Input text
      * @param {number} maxNewTokens Maximum number of tokens
      * @param {number} timeoutSeconds Timeout in seconds
@@ -212,7 +218,7 @@ export default class BaseBackend {
 
     /**
      * AI inference: translate text
-     * 
+     *
      * @param {string} input Input text
      * @param {sourceLanguage} input Source language
      * @param {targetLanguage} input Target language
@@ -225,17 +231,17 @@ export default class BaseBackend {
 
     /**
      * AI inference: text generation / chat
-     * 
+     *
      * The two callback functions can be used for real-time UI updates. They are
      * called with an array of the most recently generated tokens or a string
      * containing the most recently generated text fragment.
-     * 
+     *
      * @param {string} question Question
      * @param {string} context Text context
      * @param {Function} tokenCallback Streaming callback: generated tokens
      * @param {Function} textCallback Streaming callback: generated text
      * @param {number} maxLength Maximum response length
-     * @param {boolean} doSample Whether to use sampling
+     * @param {boolean} doSample Use sampling
      * @param {number} temperature Temperature
      * @param {number} repetitionPenalty Penalty for verbatim repetitions
      * @param {number} maxNewTokens Maximum number of tokens to generate
@@ -251,7 +257,7 @@ export default class BaseBackend {
 
     /**
      * Stop the current text generation.
-     * 
+     *
      * @param {string} reason Reason for stopping the generation (see `STOP_REASON` constants)
      */
     stopTextGeneration(reason = STOP_REASON.MANUAL) {

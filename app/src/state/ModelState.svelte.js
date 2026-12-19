@@ -64,7 +64,7 @@ class ModelState {
 
         for (let backend of backends) {
             if (!backend.isSupported) continue;
-            backend.setConfig({config: this.config, models: this.models});
+            await backend.setConfig({config: this.config, models: this.models});
 
             this.backends.push(backend);
         }

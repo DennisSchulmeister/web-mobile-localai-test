@@ -7,7 +7,8 @@
  */
 export function getLocalStorageItem(key, fallback = "") {
     try {
-        return window.localStorage.getItem(key) ?? fallback;
+        // Using self.localStorage? for web worker compatibility
+        return self.localStorage?.getItem(key) ?? fallback;
     } catch {
         return fallback;
     }
@@ -23,7 +24,8 @@ export function getLocalStorageItem(key, fallback = "") {
  */
 export function setLocalStorageItem(key, value) {
     try {
-        window.localStorage.setItem(key, value);
+        // Using self.localStorage? for web worker compatibility
+        self.localStorage?.setItem(key, value);
     } catch (error) {
         // The app can continue with in-memory state if storage is unavailable or full.
         console.error(`Cannot set local storage item '${key}' with value '${value}'.\n`, error);

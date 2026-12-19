@@ -6,10 +6,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import AndroidBackend      from "./android.js";
-import TransformersBackend from "./transformers.js";
+import AndroidBackend            from "./AndroidBackend.js";
+import TransformersMainBackend   from "./transformers/TransformersMainBackend.js";
+import TransformersWorkerBackend from "./transformers/TransformersWorkerBackend.js";
 
-let backendClasses      = [TransformersBackend, AndroidBackend];
+let backendClasses      = [AndroidBackend, TransformersMainBackend, TransformersWorkerBackend];
 const supportedBackends = [];
 
 for (let backendClass of backendClasses) {

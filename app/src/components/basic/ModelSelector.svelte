@@ -27,7 +27,7 @@ AI model selection
     } = $props();
 
     let availableTasks    = $derived(Array.isArray(task) ? task : [task]);
-    let selectedBackendId = $derived(modelState.backends[0]?.id || "");
+    let selectedBackendId = $derived(modelState.loadedModel?.backend?.id || modelState.backends[0]?.id || "");
 
     let availableModels = $derived.by(() => {
         let result = [];

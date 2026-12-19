@@ -9,8 +9,8 @@
 import {Capacitor}      from "@capacitor/core";
 import {registerPlugin} from "@capacitor/core";
 
-import BaseBackend      from "./base.js";
-import {STOP_REASON}    from "./base.js";
+import BaseBackend      from "./BaseBackend.js";
+import {STOP_REASON}    from "./BaseBackend.js";
 import i18n             from "../state/i18n.svelte.js";
 
 const nativeInference = registerPlugin("NativeInference");
@@ -20,7 +20,7 @@ let nextRequestId = 0;
  * Additional inference backend for the Android app. It communicates with native
  * Java code through a Capacitor plugin to run inference with a native library
  * outside the WebView. This should theoretically have several benefits:
- * 
+ *
  * 1. Fewer memory issues because it avoids the browser's memory model.
  * 2. Faster execution, especially when TPU devices can be used.
  */
@@ -74,7 +74,7 @@ export default class AndroidBackend extends BaseBackend {
 
     async loadModel({task, modelId, dtype, device, config} = {}) {
         await super.loadModel({task, modelId, dtype, device, config})
-        
+
         await nativeInference.loadModel({
             task:        task,
             modelId:     modelId,

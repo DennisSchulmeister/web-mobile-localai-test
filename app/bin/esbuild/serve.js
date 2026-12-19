@@ -9,10 +9,8 @@
 import * as esbuild  from "esbuild";
 import esbuildSvelte from "esbuild-svelte";
 
-let ctx = await esbuild.context({
-    entryPoints: [`src/index.js`],
-    outdir: "static/_bundle/",
-
+// Main bundle
+let config = {
     bundle:    true,
     splitting: true,
     minify:    false,
@@ -38,18 +36,34 @@ let ctx = await esbuild.context({
     ],
 
     loader: {
-        ".svg": "text",
-        ".ttf": "dataurl",
-        ".woff": "dataurl",
+        ".svg":   "text",
+        ".ttf":   "dataurl",
+        ".woff":  "dataurl",
         ".woff2": "dataurl",
-        ".eot": "dataurl",
-        ".jpg": "dataurl",
-        ".png": "dataurl",
-        ".gif": "dataurl",
+        ".eot":   "dataurl",
+        ".jpg":   "dataurl",
+        ".png":   "dataurl",
+        ".gif":   "dataurl",
     }
+};
+
+let indexCtx = await esbuild.context({
+    ...config,
+    entryPoints: [`src/index.js`],
+    outdir:      "static/_bundle/index/",
 });
 
-let { host, port } = await ctx.serve({
+// Transformer.js backend web worker
+let workerCtx = await esbuild.context({
+    ...config,
+    entryPoints: [`src/backends/transformers/worker.js`],
+    outfile:     "static/_bundle/worker/transformers.js",
+    splitting:   false,
+});
+
+await workerCtx.watch();
+
+let { host, port } = await indexCtx.serve({
     servedir: "static",
     port: 8888,
 });
