@@ -129,13 +129,31 @@ class StartTestRunStepAdmin(TestStepAdmin):
 
 class StopTestRunStepAdmin(TestStepAdmin):
     model              = models.StopTestRunStep
-    list_display       = [*testplan_display]
-    list_display_links = [*testplan_display]
+    list_display       = [*testplan_display, "reason"]
+    list_display_links = [*testplan_display, "reason"]
     ordering           = [*testplan_ordering]
-    list_filter        = [*testplan_filter]
+    list_filter        = [*testplan_filter, "reason"]
     readonly_fields    = [*testplan_readonly]
-    fieldsets          = [*testplan_fieldsets, *common_fieldsets]
-    fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
+
+    fieldsets = [
+        *testplan_fieldsets,
+        (_("Test Run"), {
+            "fields": (
+                "reason",
+            ),
+        }),
+        *common_fieldsets,
+    ]
+
+    fieldsets_add = [
+        *testplan_fieldsets_add,
+        (_("Test Run"), {
+            "fields": (
+                "reason",
+            ),
+        }),
+        *common_fieldsets_add,
+    ]
 
 class RunTestPlanStepAdmin(TestStepAdmin):
     model              = models.RunTestPlanStep

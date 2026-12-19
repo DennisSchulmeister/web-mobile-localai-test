@@ -15,7 +15,11 @@ const supportedBackends = [];
 
 for (let backendClass of backendClasses) {
     let backend = new backendClass();
-    if (backend.isSupported) supportedBackends.push(backend);
+
+    if (backend.isSupported) {
+        supportedBackends.push(backend);
+        console.log(`${backend.id}: ${JSON.stringify(await backend.devices)}`);
+    }
 }
 
 export default supportedBackends;

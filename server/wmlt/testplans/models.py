@@ -102,7 +102,7 @@ class StartTestRunStep(TestStepMixin, TestStep):
 
 class StopTestRunStep(TestStepMixin, TestStep):
     """Steps – Stop Test Run"""
-    reason = models.CharField(_("Reason"), max_length=10, choices=StopTestRunReasonChoices)
+    reason = models.CharField(_("Reason"), max_length=10, choices=StopTestRunReasonChoices, default=StopTestRunReasonChoices.FINISHED)
 
     class Meta:
         verbose_name        = _("Steps – Stop Test Run")
@@ -117,7 +117,7 @@ class StopTestRunStep(TestStepMixin, TestStep):
 
         result = filter(lambda i: i != "", result)
         return " | ".join(result)
-    
+
     def save(self, *args, **kwargs):
         return super().save(self.StepType.STOP_TESTRUN, *args, **kwargs)
 

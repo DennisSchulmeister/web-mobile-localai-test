@@ -120,7 +120,7 @@
   fields:
     name: transformers.js | Compatiblity Check
     notes: This test plan tests the device and browser for compatibility with transfomers.js's
-      WASM and WebGPU backends. To this end, for both backends a model is loaded.
+      WASM, WebGPU and WebNN runtime. To this end, for each runtime a model is loaded.
       If the device is compatible, no exception should be logged.
     protect: false
     engine_ids: transformers.js-main, transformers.js-worker
@@ -173,6 +173,15 @@
       don't seem to crash even after multiple repetitions."
     protect: false
     engine_ids: transformers.js-main, transformers.js-worker
+- model: wmlt_testplans.testplan
+  pk: 18
+  fields:
+    name: ONNX Android | Compatibility Check
+    notes: This test plan tests the device and for compatibility with ONNX Runtime's
+      "CPU XNNPACK" and CPU runtimes. To this end, for each runtime a model is loaded.
+      If the device is compatible, no exception should be logged.
+    protect: false
+    engine_ids: ''
 - model: wmlt_testplans.teststep
   pk: 8
   fields:
@@ -1515,7 +1524,7 @@
   pk: 170
   fields:
     testplan: 12
-    seqnr: 1
+    seqnr: 10
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1524,7 +1533,7 @@
   pk: 171
   fields:
     testplan: 12
-    seqnr: 2
+    seqnr: 20
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1533,7 +1542,7 @@
   pk: 172
   fields:
     testplan: 12
-    seqnr: 3
+    seqnr: 30
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1542,7 +1551,7 @@
   pk: 173
   fields:
     testplan: 12
-    seqnr: 4
+    seqnr: 40
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1551,7 +1560,7 @@
   pk: 174
   fields:
     testplan: 12
-    seqnr: 6
+    seqnr: 70
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1560,7 +1569,7 @@
   pk: 182
   fields:
     testplan: 12
-    seqnr: 5
+    seqnr: 50
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -2042,6 +2051,69 @@
     notes: ''
     post_delay: 0
     new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 251
+  fields:
+    testplan: 18
+    seqnr: 10
+    step_type: START_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 252
+  fields:
+    testplan: 18
+    seqnr: 20
+    step_type: PAGE_NAVIGATION
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 253
+  fields:
+    testplan: 18
+    seqnr: 30
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 5
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 254
+  fields:
+    testplan: 18
+    seqnr: 40
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 5
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 255
+  fields:
+    testplan: 18
+    seqnr: 50
+    step_type: UNLOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 256
+  fields:
+    testplan: 18
+    seqnr: 60
+    step_type: STOP_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 257
+  fields:
+    testplan: 12
+    seqnr: 60
+    step_type: UNLOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
@@ -2054,6 +2126,11 @@
     backend_info: false
     remarks: ONNX Android | Chat | text-generation | onnx-community/Qwen3-0.6B-ONNX
       | q4 | xnnpack
+- model: wmlt_testplans.starttestrunstep
+  pk: 251
+  fields:
+    backend_info: true
+    remarks: ONNX Android | Compatibility Check
 - model: wmlt_testplans.starttestrunstep
   pk: 88
   fields:
@@ -2116,7 +2193,7 @@
 - model: wmlt_testplans.starttestrunstep
   pk: 170
   fields:
-    backend_info: false
+    backend_info: true
     remarks: transformers.js | Compatiblity Check
 - model: wmlt_testplans.starttestrunstep
   pk: 222
@@ -2158,6 +2235,10 @@
   fields:
     reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
+  pk: 256
+  fields:
+    reason: FINISHED
+- model: wmlt_testplans.stoptestrunstep
   pk: 98
   fields:
     reason: FINISHED
@@ -2192,11 +2273,11 @@
 - model: wmlt_testplans.stoptestrunstep
   pk: 214
   fields:
-    reason: ''
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 221
   fields:
-    reason: ''
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 174
   fields:
@@ -2204,7 +2285,7 @@
 - model: wmlt_testplans.stoptestrunstep
   pk: 226
   fields:
-    reason: ''
+    reason: FINISHED
 - model: wmlt_testplans.stoptestrunstep
   pk: 142
   fields:
@@ -2224,7 +2305,7 @@
 - model: wmlt_testplans.stoptestrunstep
   pk: 248
   fields:
-    reason: ''
+    reason: FINISHED
 - model: wmlt_testplans.runtestplanstep
   pk: 228
   fields:
@@ -2640,6 +2721,10 @@
   fields:
     page_url: /chat
 - model: wmlt_testplans.pagenavigationstep
+  pk: 252
+  fields:
+    page_url: /search
+- model: wmlt_testplans.pagenavigationstep
   pk: 89
   fields:
     page_url: /chat
@@ -2776,6 +2861,20 @@
     pipeline: text-generation
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 253
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: cpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 254
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
     device: xnnpack
 - model: wmlt_testplans.loadmodelstep
   pk: 85
@@ -2945,6 +3044,9 @@
   pk: 190
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
+  pk: 255
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
   pk: 203
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
@@ -2967,6 +3069,9 @@
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
   pk: 213
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 257
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
   pk: 199
