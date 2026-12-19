@@ -64,6 +64,12 @@ locally. However, this could change in the future:
   Snapdragon devices, `onnxruntime-android-qnn` and models compiled specifically for it
   may help, but this is not a general solution.
 
+  More specifically, ONNX Runtime on Android supports Android's NNAPI which provides
+  and abstraction over CPU, GPU, NPU hardware. But [NNAPI is deprecated](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide)
+  since Android 15 in favor of library specific implementations like TF Lite or
+  [AICore](https://developer.android.com/ml/aicore) which provides foundation models
+  based on Gemini Nano as part of the Android OS itself.
+
 * ONNX GenAI currently has to be built from source, and its API is still evolving.
 
 * The ONNX Runtime GenAI Java interface crashes if `null` is passed as the template to
