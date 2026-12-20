@@ -48,6 +48,13 @@ export default class TestRecorder {
     }
 
     /**
+     * Abort still running test plan (if any) and reset internal state.
+     */
+    async endTestSession() {
+        this.#testRunId = 0;
+    }
+
+    /**
      * Record a test event as it occurs in the application. Does nothing, if recording
      * is not active. The test event must receive a data object with the following shape:
      *

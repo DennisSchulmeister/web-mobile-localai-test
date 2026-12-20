@@ -54,7 +54,8 @@ window.addEventListener("hashchange", async () => {
     prevPageUrl = pageUrl;
 
     if (pageUrl === WELL_KNOWN_ROUTES.WELCOME_PAGE) {
-        // Raise event to avoid circular import!
+        // Raise event to avoid circular import! Clear test session state to prevent
+        // logging events for previous testrun when the application is restarted.
         await eventEmitter.emit("endTestSession");
     } else {
         await eventEmitter.emit("testEvent", {
@@ -64,6 +65,8 @@ window.addEventListener("hashchange", async () => {
         });
     }
 });
+
+location.hash = "/";        // Trigger hashchange to app start
 
 // Route: Welcome page
 routes.set("/", wrap({

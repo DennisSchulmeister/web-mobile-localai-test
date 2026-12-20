@@ -170,11 +170,12 @@ class TestRunState {
             await this.#stopTestRun(appClosed ? TEST_STOP_REASON.APP_CLOSED : TEST_STOP_REASON.ABORTED);
         }
 
-        // Do nothing, if no test session is active. This is important, since this method will
-        // called again when the app navigates to `WELL_KNOWN_ROUTES.WELCOME_PAGE`, to make sure
-        // that it is also called during back navigation or when the user directly enters the URL.
-        if (this.testType) {
+        // // Do nothing, if no test session is active. This is important, since this method will
+        // // called again when the app navigates to `WELL_KNOWN_ROUTES.WELCOME_PAGE`, to make sure
+        // // that it is also called during back navigation or when the user directly enters the URL.
+        // if (this.testType) {
             this.#testClient.disconnect();
+            this.#testRecorder.endTestSession();
 
             this.recording         = false;
             this.testType          = "";
@@ -184,7 +185,7 @@ class TestRunState {
                 await modelState.unloadModel();
                 location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
             }
-        }
+        // }
     }
 
     /**
