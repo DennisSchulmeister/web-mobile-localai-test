@@ -150,7 +150,7 @@ class RunTestPlanStep(TestStepMixin, TestStep):
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.RUN_TESTPLAN, *args, **kwargs)
-    
+
 class PageNavigationStep(TestStepMixin, TestStep):
     """Steps – Page Navigation"""
     page_url = models.CharField(_("Page URL"), max_length=50, blank=True, default="")
@@ -198,7 +198,7 @@ class UnloadModelStep(TestStepMixin, TestStep):
 
     def save(self, *args, **kwargs):
         return super().save(self.StepType.UNLOAD_MODEL, *args, **kwargs)
-    
+
 class SemanticSearchStep(TestStepMixin, TestStep):
     """Steps – Semantic Search"""
     query      = models.CharField(_("Query"), max_length=255, blank=True, default="")
@@ -243,7 +243,7 @@ class RunPipelineStep(TestStepMixin, TestStep):
 
         result = filter(lambda i: i != "", result)
         return " | ".join(result)
-    
+
     def save(self, *args, **kwargs):
         return super().save(self.StepType.RUN_PIPELINE, *args, **kwargs)
 
@@ -274,7 +274,7 @@ class ChatMessageStep(TestStepMixin, TestStep):
         result = [
             self.user_message       if self.user_message  else "",
             str(self.temperature)   if self.temperature   else "",
-            str(self.no_repetition) if self.no_repetition else "", 
+            str(self.no_repetition) if self.no_repetition else "",
             gettext("Sampling")     if self.sampling      else "",
             str(self.max_tokens)    if self.max_tokens    else "",
             str(self.timeout)       if self.timeout       else "",
@@ -290,6 +290,7 @@ class TestStatus(models.Model):
     """Current execution status of a test plan started with a given access code."""
     access_code  = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
     testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
+    engine_id    = models.CharField(_("Engine Id"), max_length=25, blank=False)
     timestamp    = models.DateTimeField(_("Timestamp"), default=timezone.now)
     status       = models.CharField(_("Status"), max_length=15, choices=StatusChoices)
 
@@ -298,9 +299,9 @@ class TestStatus(models.Model):
         verbose_name_plural = _("Test Status")
         ordering            = ["access_code", "testplan"]
         get_latest_by       = "timestamp"
-        
+
         constraints = [
-            models.UniqueConstraint(fields=("access_code", "testplan"), name="teststatus_per_access_code_and_testplan")
+            models.UniqueConstraint(fields=("access_code", "engine_id", "testplan"), name="teststatus_per_access_code_and_testplan")
         ]
 
     def __str__(self):
@@ -310,7 +311,7 @@ class CallStack(models.Model):
     """Simple stack-like model that tracks which test step of which test plan is
     currently running. Since test plans can include other test plans much like a
     sub-routine call, the numbered instances of this model resemble a call stack."""
-    
+
     parent    = models.ForeignKey(TestStatus, verbose_name=_("Test Status"), on_delete=models.CASCADE, related_name="stack")
     nesting   = models.PositiveIntegerField(_("Nesting Level"))
     testplan  = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")

@@ -357,16 +357,17 @@ class CallStackInline(TabularInline):
 
 class TestStatusAdmin(admin.CustomModelAdmin):
     model              = models.TestStatus
-    list_display       = ["access_code", "testplan", "status", "timestamp"]
-    list_display_links = ["access_code", "testplan", "status", "timestamp"]
-    ordering           = ["access_code", "testplan"]
+    list_display       = ["access_code", "testplan", "engine_id", "status", "timestamp"]
+    list_display_links = ["access_code", "testplan", "engine_id", "status", "timestamp"]
+    ordering           = ["access_code", "testplan", "engine_id"]
+    list_filter        = ["access_code", "testplan", "engine_id", "status"]
     inlines            = [CallStackInline]
 
     fieldsets = [
         (_("Test Status"), {
             "fields": (
-                ("access_code", "testplan"),
-                ("status", "timestamp"),
+                ("access_code", "testplan", "engine_id"),
+                ("timestamp", "status"),
             ),
         }),
     ]

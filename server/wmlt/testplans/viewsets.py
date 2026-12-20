@@ -30,7 +30,7 @@ class TestStatusFilter(filters.FilterSet):
 
     class Meta:
         model  = models.TestStatus
-        fields = ["access_code", "testplan"]
+        fields = ["access_code", "testplan", "engine_id"]
 
 class TestStatusViewSet(viewsets.ModelViewSet):
     queryset         = models.TestStatus.objects.all()

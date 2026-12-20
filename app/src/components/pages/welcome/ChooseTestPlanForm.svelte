@@ -143,6 +143,17 @@ for manual testing. In either case the next step will be the start test run step
         for (let backendId of backendIds) {
             for (let backend of backends) {
                 if (backend.id !== backendId) continue;
+
+                if (testType === TEST_TYPE.RESUME_TEST_PLAN) {
+                    if (!testStatuses.some(
+                        e => e.testplan  === testPlanId
+                          && e.status    === TEST_STATUS.PAUSED
+                          && e.engine_id === backend.id
+                    )) {
+                        continue;
+                    }
+                }
+
                 result.push({id: backend.id, name: backend.name});
             }
         }

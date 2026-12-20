@@ -211,7 +211,7 @@ export default class TestClient {
     async saveTestStatus(status) {
         if (!this.accessCode) return {};
 
-        let response = await this.fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}`);
+        let response = await this.fetch("GET", `testplans/test_statuses/?access_code=${encodeURI(this.accessCode)}&testplan=${encodeURI(status.testplan)}&engine_id=${encodeURI(status.engine_id)}`);
         let existing = await response.json();
         let now      = new Date().toISOString();
 

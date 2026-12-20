@@ -432,9 +432,10 @@ export default class TestRunner {
      */
     async #saveExecutionStatus() {
         await this.#testClient.saveTestStatus({
-            testplan: this.testPlanId,
-            status:   this.testPlanStatus,
-            stack:    this.#testPlanStack,
+            testplan:  this.testPlanId,
+            engine_id: this.backendId,
+            status:    this.testPlanStatus,
+            stack:     this.#testPlanStack,
         });
     }
 }
