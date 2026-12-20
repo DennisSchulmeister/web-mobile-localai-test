@@ -187,6 +187,7 @@
   fields:
     testplan: 1
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -196,6 +197,7 @@
   fields:
     testplan: 1
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -205,6 +207,7 @@
   fields:
     testplan: 1
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -214,6 +217,7 @@
   fields:
     testplan: 1
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -223,6 +227,7 @@
   fields:
     testplan: 1
     seqnr: 50
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -232,6 +237,7 @@
   fields:
     testplan: 1
     seqnr: 70
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -241,6 +247,7 @@
   fields:
     testplan: 1
     seqnr: 80
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -250,6 +257,7 @@
   fields:
     testplan: 1
     seqnr: 90
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -259,6 +267,7 @@
   fields:
     testplan: 1
     seqnr: 100
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -268,6 +277,7 @@
   fields:
     testplan: 1
     seqnr: 110
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -277,6 +287,7 @@
   fields:
     testplan: 1
     seqnr: 120
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -286,6 +297,7 @@
   fields:
     testplan: 1
     seqnr: 140
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -295,6 +307,7 @@
   fields:
     testplan: 1
     seqnr: 150
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -304,6 +317,7 @@
   fields:
     testplan: 1
     seqnr: 160
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -313,6 +327,7 @@
   fields:
     testplan: 1
     seqnr: 170
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -322,6 +337,7 @@
   fields:
     testplan: 1
     seqnr: 180
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -331,6 +347,7 @@
   fields:
     testplan: 1
     seqnr: 190
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -340,6 +357,7 @@
   fields:
     testplan: 1
     seqnr: 210
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -349,6 +367,7 @@
   fields:
     testplan: 1
     seqnr: 220
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -358,6 +377,7 @@
   fields:
     testplan: 1
     seqnr: 230
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -367,6 +387,7 @@
   fields:
     testplan: 1
     seqnr: 240
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -376,6 +397,7 @@
   fields:
     testplan: 1
     seqnr: 250
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -385,6 +407,7 @@
   fields:
     testplan: 1
     seqnr: 260
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -394,6 +417,7 @@
   fields:
     testplan: 1
     seqnr: 280
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -403,6 +427,7 @@
   fields:
     testplan: 1
     seqnr: 290
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -412,6 +437,7 @@
   fields:
     testplan: 1
     seqnr: 300
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -421,6 +447,7 @@
   fields:
     testplan: 1
     seqnr: 310
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -430,6 +457,7 @@
   fields:
     testplan: 1
     seqnr: 320
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -439,6 +467,7 @@
   fields:
     testplan: 1
     seqnr: 330
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -448,6 +477,7 @@
   fields:
     testplan: 1
     seqnr: 350
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -457,6 +487,7 @@
   fields:
     testplan: 1
     seqnr: 360
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -466,6 +497,7 @@
   fields:
     testplan: 1
     seqnr: 370
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -475,6 +507,7 @@
   fields:
     testplan: 1
     seqnr: 380
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -484,6 +517,7 @@
   fields:
     testplan: 1
     seqnr: 390
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -493,6 +527,7 @@
   fields:
     testplan: 1
     seqnr: 400
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -502,6 +537,7 @@
   fields:
     testplan: 1
     seqnr: 420
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -511,6 +547,7 @@
   fields:
     testplan: 8
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -520,6 +557,7 @@
   fields:
     testplan: 8
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -529,6 +567,7 @@
   fields:
     testplan: 8
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -538,6 +577,7 @@
   fields:
     testplan: 8
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -547,6 +587,7 @@
   fields:
     testplan: 8
     seqnr: 60
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -556,6 +597,7 @@
   fields:
     testplan: 6
     seqnr: 10
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -565,6 +607,7 @@
   fields:
     testplan: 6
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -574,6 +617,7 @@
   fields:
     testplan: 6
     seqnr: 50
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -583,6 +627,7 @@
   fields:
     testplan: 6
     seqnr: 70
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -592,6 +637,7 @@
   fields:
     testplan: 6
     seqnr: 90
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -601,6 +647,7 @@
   fields:
     testplan: 6
     seqnr: 110
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -610,6 +657,7 @@
   fields:
     testplan: 10
     seqnr: 20
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "The example response was generated with GPT 6.2 using the following prompt:\r\n\r\n~~~\r\nI
       am currently benchmarking different small and medium-sized LLMs for quality
@@ -624,6 +672,7 @@
   fields:
     testplan: 6
     seqnr: 20
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -633,6 +682,7 @@
   fields:
     testplan: 6
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -642,6 +692,7 @@
   fields:
     testplan: 6
     seqnr: 60
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -651,6 +702,7 @@
   fields:
     testplan: 6
     seqnr: 80
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -660,6 +712,7 @@
   fields:
     testplan: 6
     seqnr: 100
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -669,6 +722,7 @@
   fields:
     testplan: 6
     seqnr: 120
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -678,6 +732,7 @@
   fields:
     testplan: 9
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -687,6 +742,7 @@
   fields:
     testplan: 9
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -696,6 +752,7 @@
   fields:
     testplan: 9
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -705,6 +762,7 @@
   fields:
     testplan: 9
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -714,6 +772,7 @@
   fields:
     testplan: 9
     seqnr: 60
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -723,6 +782,7 @@
   fields:
     testplan: 7
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -732,6 +792,7 @@
   fields:
     testplan: 7
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -741,6 +802,7 @@
   fields:
     testplan: 7
     seqnr: 90
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -750,6 +812,7 @@
   fields:
     testplan: 5
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -759,6 +822,7 @@
   fields:
     testplan: 5
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -768,6 +832,7 @@
   fields:
     testplan: 5
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -777,6 +842,7 @@
   fields:
     testplan: 5
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -786,6 +852,7 @@
   fields:
     testplan: 5
     seqnr: 50
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -795,6 +862,7 @@
   fields:
     testplan: 5
     seqnr: 70
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 5
@@ -804,6 +872,7 @@
   fields:
     testplan: 5
     seqnr: 80
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -813,6 +882,7 @@
   fields:
     testplan: 5
     seqnr: 90
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -822,6 +892,7 @@
   fields:
     testplan: 5
     seqnr: 100
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -831,6 +902,7 @@
   fields:
     testplan: 5
     seqnr: 110
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -840,6 +912,7 @@
   fields:
     testplan: 5
     seqnr: 120
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -849,6 +922,7 @@
   fields:
     testplan: 5
     seqnr: 140
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -858,6 +932,7 @@
   fields:
     testplan: 10
     seqnr: 10
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -867,6 +942,7 @@
   fields:
     testplan: 3
     seqnr: 10
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -876,6 +952,7 @@
   fields:
     testplan: 3
     seqnr: 20
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -893,6 +970,7 @@
   fields:
     testplan: 3
     seqnr: 30
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -910,6 +988,7 @@
   fields:
     testplan: 3
     seqnr: 40
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -927,6 +1006,7 @@
   fields:
     testplan: 3
     seqnr: 50
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -944,6 +1024,7 @@
   fields:
     testplan: 3
     seqnr: 60
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -953,6 +1034,7 @@
   fields:
     testplan: 3
     seqnr: 70
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -970,6 +1052,7 @@
   fields:
     testplan: 3
     seqnr: 80
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -987,6 +1070,7 @@
   fields:
     testplan: 3
     seqnr: 90
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       and detailed response to a simple question\r\n- Answer generation never stops\r\n-
@@ -1005,6 +1089,7 @@
   fields:
     testplan: 3
     seqnr: 100
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -1014,6 +1099,7 @@
   fields:
     testplan: 3
     seqnr: 110
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Varying answer
       quality from pure nonsense to almost right answers\r\n- Incomplete explanation
@@ -1031,6 +1117,7 @@
   fields:
     testplan: 3
     seqnr: 120
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Most models get the date right, responding with \"July 20, 1969\". But
       sometimes they hallucinate the astronaut names.\r\n\r\nThe example response
@@ -1047,6 +1134,7 @@
   fields:
     testplan: 3
     seqnr: 130
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- The Yamaha
       DX7 is almost never recognized as a synthesizer but as a motorcycle.\r\n- Long
@@ -1065,6 +1153,7 @@
   fields:
     testplan: 3
     seqnr: 140
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Smaller and medium-sized LLMs don't know Dire Straits, Europe's most popular
       rock band of the 1980s together with Queen. Sometimes the stories vaguely resemble
@@ -1085,6 +1174,7 @@
   fields:
     testplan: 4
     seqnr: 10
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1094,6 +1184,7 @@
   fields:
     testplan: 4
     seqnr: 30
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Summary longer
       than the original text\r\n- Repeating similar paragraphs multiple times\r\n-
@@ -1112,6 +1203,7 @@
   fields:
     testplan: 4
     seqnr: 40
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Overly long
       response to a simple question\r\n- Hallucinations beyond the page content\r\n-
@@ -1131,6 +1223,7 @@
   fields:
     testplan: 4
     seqnr: 50
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1140,6 +1233,7 @@
   fields:
     testplan: 4
     seqnr: 70
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- No direct
       or incomplete translation\r\n- Pseudo German response with wrong grammar and
@@ -1159,6 +1253,7 @@
   fields:
     testplan: 4
     seqnr: 80
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1168,6 +1263,7 @@
   fields:
     testplan: 4
     seqnr: 100
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "Typical failure modes that have been observed are:\r\n\r\n- Response fails
       to capture the essence of the question\r\n- Much longer response than the original
@@ -1187,6 +1283,7 @@
   fields:
     testplan: 4
     seqnr: 110
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1196,6 +1293,7 @@
   fields:
     testplan: 4
     seqnr: 130
+    enabled: true
     step_type: CHAT_MESSAGE
     notes: "This question has no relation to the actual page, but even without the
       page context it is nonsensical. This question tests whether the LLM recognizes
@@ -1219,6 +1317,7 @@
   fields:
     testplan: 11
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1228,6 +1327,7 @@
   fields:
     testplan: 11
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1237,6 +1337,7 @@
   fields:
     testplan: 11
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1246,6 +1347,7 @@
   fields:
     testplan: 11
     seqnr: 40
+    enabled: true
     step_type: RUN_PIPELINE
     notes: ''
     post_delay: 0
@@ -1255,6 +1357,7 @@
   fields:
     testplan: 11
     seqnr: 50
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1264,6 +1367,7 @@
   fields:
     testplan: 11
     seqnr: 60
+    enabled: true
     step_type: RUN_PIPELINE
     notes: ''
     post_delay: 0
@@ -1273,6 +1377,7 @@
   fields:
     testplan: 11
     seqnr: 80
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1282,6 +1387,7 @@
   fields:
     testplan: 11
     seqnr: 90
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1291,6 +1397,7 @@
   fields:
     testplan: 11
     seqnr: 100
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1300,6 +1407,7 @@
   fields:
     testplan: 11
     seqnr: 110
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1309,6 +1417,7 @@
   fields:
     testplan: 11
     seqnr: 120
+    enabled: true
     step_type: RUN_PIPELINE
     notes: ''
     post_delay: 0
@@ -1318,6 +1427,7 @@
   fields:
     testplan: 11
     seqnr: 130
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1327,6 +1437,7 @@
   fields:
     testplan: 11
     seqnr: 140
+    enabled: true
     step_type: RUN_PIPELINE
     notes: ''
     post_delay: 0
@@ -1336,6 +1447,7 @@
   fields:
     testplan: 11
     seqnr: 160
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1345,6 +1457,7 @@
   fields:
     testplan: 11
     seqnr: 170
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1354,6 +1467,7 @@
   fields:
     testplan: 11
     seqnr: 180
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1363,6 +1477,7 @@
   fields:
     testplan: 11
     seqnr: 190
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1372,6 +1487,7 @@
   fields:
     testplan: 11
     seqnr: 200
+    enabled: true
     step_type: RUN_PIPELINE
     notes: ''
     post_delay: 0
@@ -1381,6 +1497,7 @@
   fields:
     testplan: 11
     seqnr: 210
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1390,6 +1507,7 @@
   fields:
     testplan: 11
     seqnr: 220
+    enabled: true
     step_type: RUN_PIPELINE
     notes: ''
     post_delay: 0
@@ -1399,6 +1517,7 @@
   fields:
     testplan: 11
     seqnr: 240
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1408,6 +1527,7 @@
   fields:
     testplan: 2
     seqnr: 10
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1417,6 +1537,7 @@
   fields:
     testplan: 2
     seqnr: 20
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1426,6 +1547,7 @@
   fields:
     testplan: 2
     seqnr: 30
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1435,6 +1557,7 @@
   fields:
     testplan: 2
     seqnr: 40
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1444,6 +1567,7 @@
   fields:
     testplan: 2
     seqnr: 50
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1453,6 +1577,7 @@
   fields:
     testplan: 2
     seqnr: 60
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1462,6 +1587,7 @@
   fields:
     testplan: 2
     seqnr: 70
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1471,6 +1597,7 @@
   fields:
     testplan: 2
     seqnr: 80
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1480,6 +1607,7 @@
   fields:
     testplan: 2
     seqnr: 90
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1489,6 +1617,7 @@
   fields:
     testplan: 2
     seqnr: 100
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1498,6 +1627,7 @@
   fields:
     testplan: 2
     seqnr: 110
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1507,6 +1637,7 @@
   fields:
     testplan: 2
     seqnr: 120
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1516,6 +1647,7 @@
   fields:
     testplan: 2
     seqnr: 130
+    enabled: true
     step_type: SEMANTIC_SEARCH
     notes: ''
     post_delay: 0
@@ -1525,6 +1657,7 @@
   fields:
     testplan: 12
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1534,6 +1667,7 @@
   fields:
     testplan: 12
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1543,6 +1677,7 @@
   fields:
     testplan: 12
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1552,6 +1687,7 @@
   fields:
     testplan: 12
     seqnr: 40
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -1561,6 +1697,7 @@
   fields:
     testplan: 12
     seqnr: 70
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1570,6 +1707,7 @@
   fields:
     testplan: 12
     seqnr: 50
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1579,6 +1717,7 @@
   fields:
     testplan: 5
     seqnr: 60
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1588,6 +1727,7 @@
   fields:
     testplan: 5
     seqnr: 130
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1597,6 +1737,7 @@
   fields:
     testplan: 1
     seqnr: 410
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1606,6 +1747,7 @@
   fields:
     testplan: 1
     seqnr: 60
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1615,6 +1757,7 @@
   fields:
     testplan: 1
     seqnr: 130
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1624,6 +1767,7 @@
   fields:
     testplan: 1
     seqnr: 200
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1633,6 +1777,7 @@
   fields:
     testplan: 1
     seqnr: 270
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1642,6 +1787,7 @@
   fields:
     testplan: 1
     seqnr: 340
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1651,6 +1797,7 @@
   fields:
     testplan: 11
     seqnr: 70
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1660,6 +1807,7 @@
   fields:
     testplan: 11
     seqnr: 150
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1669,6 +1817,7 @@
   fields:
     testplan: 11
     seqnr: 230
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1678,6 +1827,7 @@
   fields:
     testplan: 8
     seqnr: 50
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1687,6 +1837,7 @@
   fields:
     testplan: 9
     seqnr: 50
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1696,6 +1847,7 @@
   fields:
     testplan: 4
     seqnr: 20
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -1705,6 +1857,7 @@
   fields:
     testplan: 4
     seqnr: 60
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -1714,6 +1867,7 @@
   fields:
     testplan: 4
     seqnr: 90
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -1723,6 +1877,7 @@
   fields:
     testplan: 4
     seqnr: 120
+    enabled: true
     step_type: START_CHAT
     notes: ''
     post_delay: 0
@@ -1732,6 +1887,7 @@
   fields:
     testplan: 14
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1741,6 +1897,7 @@
   fields:
     testplan: 14
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1750,6 +1907,7 @@
   fields:
     testplan: 14
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1759,6 +1917,7 @@
   fields:
     testplan: 14
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1768,6 +1927,7 @@
   fields:
     testplan: 14
     seqnr: 50
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1777,6 +1937,7 @@
   fields:
     testplan: 14
     seqnr: 60
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1786,6 +1947,7 @@
   fields:
     testplan: 14
     seqnr: 70
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1795,6 +1957,7 @@
   fields:
     testplan: 14
     seqnr: 80
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1804,6 +1967,7 @@
   fields:
     testplan: 14
     seqnr: 90
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1813,6 +1977,7 @@
   fields:
     testplan: 14
     seqnr: 100
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1822,6 +1987,7 @@
   fields:
     testplan: 14
     seqnr: 110
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1831,6 +1997,7 @@
   fields:
     testplan: 14
     seqnr: 120
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1840,6 +2007,7 @@
   fields:
     testplan: 14
     seqnr: 140
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1849,6 +2017,7 @@
   fields:
     testplan: 16
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1858,6 +2027,7 @@
   fields:
     testplan: 16
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -1867,6 +2037,7 @@
   fields:
     testplan: 16
     seqnr: 30
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1876,6 +2047,7 @@
   fields:
     testplan: 16
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1885,6 +2057,7 @@
   fields:
     testplan: 16
     seqnr: 50
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -1894,6 +2067,7 @@
   fields:
     testplan: 15
     seqnr: 10
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1903,6 +2077,7 @@
   fields:
     testplan: 15
     seqnr: 20
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1912,6 +2087,7 @@
   fields:
     testplan: 15
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -1921,6 +2097,7 @@
   fields:
     testplan: 15
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1930,6 +2107,7 @@
   fields:
     testplan: 7
     seqnr: 30
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1939,6 +2117,7 @@
   fields:
     testplan: 7
     seqnr: 40
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1948,6 +2127,7 @@
   fields:
     testplan: 7
     seqnr: 50
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1957,6 +2137,7 @@
   fields:
     testplan: 7
     seqnr: 60
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1966,6 +2147,7 @@
   fields:
     testplan: 7
     seqnr: 70
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1975,6 +2157,7 @@
   fields:
     testplan: 7
     seqnr: 80
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -1984,6 +2167,7 @@
   fields:
     testplan: 17
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -1993,6 +2177,7 @@
   fields:
     testplan: 17
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -2002,6 +2187,7 @@
   fields:
     testplan: 17
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -2011,6 +2197,7 @@
   fields:
     testplan: 17
     seqnr: 40
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -2020,6 +2207,7 @@
   fields:
     testplan: 17
     seqnr: 60
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -2029,6 +2217,7 @@
   fields:
     testplan: 17
     seqnr: 120
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -2038,6 +2227,7 @@
   fields:
     testplan: 17
     seqnr: 50
+    enabled: true
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -2047,6 +2237,7 @@
   fields:
     testplan: 18
     seqnr: 10
+    enabled: true
     step_type: START_TESTRUN
     notes: ''
     post_delay: 0
@@ -2056,6 +2247,7 @@
   fields:
     testplan: 18
     seqnr: 20
+    enabled: true
     step_type: PAGE_NAVIGATION
     notes: ''
     post_delay: 0
@@ -2065,6 +2257,7 @@
   fields:
     testplan: 18
     seqnr: 30
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -2074,6 +2267,7 @@
   fields:
     testplan: 18
     seqnr: 40
+    enabled: true
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 5
@@ -2083,6 +2277,7 @@
   fields:
     testplan: 18
     seqnr: 50
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -2092,6 +2287,7 @@
   fields:
     testplan: 18
     seqnr: 60
+    enabled: true
     step_type: STOP_TESTRUN
     notes: ''
     post_delay: 0
@@ -2101,6 +2297,7 @@
   fields:
     testplan: 12
     seqnr: 60
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -2110,6 +2307,7 @@
   fields:
     testplan: 14
     seqnr: 130
+    enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
     post_delay: 0
@@ -3554,38 +3752,3 @@
       for general relativity."
     max_tokens: null
     timeout: null
-- model: wmlt_testplans.teststatus
-  pk: 1
-  fields:
-    access_code: 1
-    testplan: 8
-    timestamp: 2026-12-20 13:40:23.520000+00:00
-    status: FINISHED
-- model: wmlt_testplans.teststatus
-  pk: 2
-  fields:
-    access_code: 1
-    testplan: 12
-    timestamp: 2026-12-20 13:21:23.604000+00:00
-    status: FINISHED
-- model: wmlt_testplans.teststatus
-  pk: 3
-  fields:
-    access_code: 1
-    testplan: 17
-    timestamp: 2026-12-20 12:52:49.235000+00:00
-    status: FINISHED
-- model: wmlt_testplans.teststatus
-  pk: 4
-  fields:
-    access_code: 1
-    testplan: 14
-    timestamp: 2026-12-20 17:52:20.917000+00:00
-    status: PAUSED
-- model: wmlt_testplans.callstack
-  pk: 226
-  fields:
-    parent: 4
-    nesting: 1
-    testplan: 14
-    teststep: 221

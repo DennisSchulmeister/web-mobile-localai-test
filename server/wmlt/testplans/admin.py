@@ -15,7 +15,7 @@ class TestStepInline(TabularInline):
     model           = models.TestStep
     form            = forms.TestStepInlineAdminForm
     formset         = forms.TestStepInlineAdminFormSet
-    fields          = ["seqnr", "step_type", "parameters"]
+    fields          = ["seqnr", "enabled", "step_type", "parameters"]
     readonly_fields = ["parameters"]
     ordering        = ["seqnr"]
     extra           = 0
@@ -54,9 +54,9 @@ class TestPlanAdmin(admin.CustomModelAdmin):
         }),
     ]
 
-testplan_display  = ["testplan", "seqnr", "post_delay"]
-testplan_ordering = ["testplan", "seqnr", "post_delay"]
-testplan_filter   = ["testplan"]
+testplan_display  = ["testplan", "seqnr", "enabled", "post_delay"]
+testplan_ordering = ["testplan", "seqnr", "enabled", "post_delay"]
+testplan_filter   = ["testplan", "enabled"]
 testplan_readonly = ["testplan__name", "testplan__notes"]
 
 testplan_fieldsets = [
@@ -64,7 +64,7 @@ testplan_fieldsets = [
         "fields": (
             "testplan__name",
             "testplan__notes",
-            ("seqnr", "post_delay", "new_status"),
+            ("seqnr", "post_delay", "new_status", "enabled"),
         ),
     }),
 ]
@@ -73,7 +73,7 @@ testplan_fieldsets_add = [
     (_("Test Plan"), {
         "fields": (
             "testplan",
-            ("seqnr", "post_delay", "new_status"),
+            ("seqnr", "post_delay", "new_status", "enabled"),
         ),
     }),
 ]

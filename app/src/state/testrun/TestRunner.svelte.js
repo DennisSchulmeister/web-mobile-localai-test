@@ -235,6 +235,11 @@ export default class TestRunner {
         // Run test steps
         try {
             if (!override) override = {};
+            let lastStep = null;
+
+            for (let testStep of testSteps || []) {
+                if (testStep.enabled) lastStep = testStep;
+            }
 
             executeTestSteps: for (let testStep of testSteps || []) {
                 // Skip previously finished steps when resuming execution
@@ -251,6 +256,8 @@ export default class TestRunner {
                         continue;
                     }
                 }
+
+                if (!testStep.enabled) continue;
 
                 // Abort execution, if the abort flag is set
                 if (this.#abortExecution) {
@@ -340,6 +347,11 @@ export default class TestRunner {
                     }
 
                     this.countdown.active = false;
+                }
+
+                // Force FINISHED status after the last step
+                if (this.#nestingLevel === 1 && testStep === lastStep) {
+                    testStep.new_status = TEST_STATUS.RUNNING;
                 }
 
                 // Interrupt execution, if forced by the step definition

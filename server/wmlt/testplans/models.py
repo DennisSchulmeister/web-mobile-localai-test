@@ -50,6 +50,7 @@ class TestStep(models.Model):
 
     testplan   = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="steps")
     seqnr      = models.PositiveIntegerField(_("Sequence Number"))
+    enabled    = models.BooleanField(_("Enabled"), default=True)
     step_type  = models.CharField(_("Step Type"), max_length=30, choices=StepType)
     notes      = models.TextField(_("Notes"), blank=True, default="")
     post_delay = models.PositiveSmallIntegerField(_("Adjacent Delay (Seconds)"), default=0, blank=True, null=True)

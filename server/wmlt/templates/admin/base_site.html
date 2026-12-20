@@ -14,12 +14,12 @@
             display: block;
             padding: 0;
         }
-    
+
         legend {
             float: none !important;
             padding: 0;
         }
-    
+
         .help {
             margin-bottom: 1em;
         }
@@ -30,14 +30,14 @@
             justify-content: flex-start;
             align-items: flex-start;
             gap: 2em;
-    
+
             max-width: 80em;
         }
-    
+
         .form-row:not(tr) > * {
             flex: 1;
         }
-    
+
         .datetime {
             display: flex;
             align-items: first baseline;
@@ -47,7 +47,7 @@
         .flex-container legend {
             padding-top: 0;
         }
-    
+
         select, input:not([type="submit"]):not([type="checkbox"]) {
             box-sizing: border-box;
             width: calc(100% - 0.5em);
@@ -68,7 +68,7 @@
         .checkbox {
             align-items: center;
         }
-        
+
         .checkbox-row {
             align-items: flex-start !important;
         }
@@ -81,12 +81,12 @@
         .flex-container .help {
             order: 10;
         }
-    
+
         /* Fix clock dialog width */
         .clockbox {
             width: 20em !important;
         }
-    
+
         .calendarbox {
             width: 30em !important;
         }
@@ -146,6 +146,10 @@
 
         & > td.field-seqnr {
             width: 5em;
+        }
+
+        & > td.field-enabled {
+            width: 3em;
         }
     }
 </style>
