@@ -147,6 +147,8 @@ class TestRunState {
         this.testType          = testType;
         this.#testRunData.data = testRunData || {};
 
+        await this.#testRunner.endTestSession();
+
         if (testType === TEST_TYPE.MANUAL_TESTING) {
             return this.#startTestRun({testRunData, saveBackendInfo});
         } else {
