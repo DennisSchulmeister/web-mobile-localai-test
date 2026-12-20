@@ -83,7 +83,7 @@ MEDIA_URL = "media/"
 USE_TZ = True
 TIME_ZONE = "Europe/Berlin"
 
-LANGUAGE_CODE = "de-de"
+LANGUAGE_CODE = "de"
 USE_THOUSAND_SEPARATOR = True
 
 SITE_ID = 1
