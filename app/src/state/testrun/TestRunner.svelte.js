@@ -313,6 +313,7 @@ export default class TestRunner {
 
                         case "CHAT_MESSAGE": {
                             let eventData = Object.assign({}, testStep);
+                            eventData.test_step = testStep.id;
 
                             if (override?.temperature)   eventData.temperature   = override.temperature;
                             if (override?.no_repetition) eventData.no_repetition = override.no_repetition;

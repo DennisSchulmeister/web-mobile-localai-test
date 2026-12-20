@@ -73,6 +73,8 @@ class ChatPageState {
     #startChatEventIdTextPage = $derived.by(() => {textPageState.currentPage.file; return 0});
     #startChatEventId         = $derived(this.textPage ? this.#startChatEventIdTextPage : this.#startChatEventIdHome);
 
+    #testStepId               = 0;
+
     /**
      * Register event listeners.
      */
@@ -183,6 +185,7 @@ class ChatPageState {
             event:  "chat_message",
             errors: errors,
             data: {
+                test_step:         this.#testStepId,
                 chat:              this.#startChatEventId,
                 model:             modelState.loadedModel.event?.id || 0,
                 user_message:      question,
@@ -264,8 +267,11 @@ class ChatPageState {
                 this.doSample          = eventData.sampling      || defaults.doSample;
                 this.maxNewTokens      = eventData.max_tokens    || defaults.maxNewTokens;
                 this.timeoutSeconds    = eventData.timeout       || defaults.timeoutSeconds;
+                this.#testStepId       = eventData.test_step;
 
                 await this.execute();
+
+                this.#testStepId = 0;
                 break;
         }
     }
