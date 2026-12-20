@@ -223,7 +223,7 @@ class GetInformationLine(models.Model):
     field  = models.CharField(_("Field"), max_length=50)
     icon   = models.CharField(_("Icon"), max_length=20)
     label  = models.CharField(_("Label"), max_length=100)
-    value  = models.CharField(_("Value"), max_length=100)
+    value  = models.CharField(_("Value"), max_length=100, blank=True)
 
     class Meta:
         verbose_name        = _("Events – Information – Line")

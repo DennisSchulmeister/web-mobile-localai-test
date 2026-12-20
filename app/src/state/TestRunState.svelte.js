@@ -164,7 +164,7 @@ class TestRunState {
      */
     async endTestSession({appClosed, stayOnPage} = {}) {
         if (this.testType === TEST_TYPE.MANUAL_TESTING) {
-            await this.#stopTestRun(TEST_STOP_REASON.FINISHED);
+            await this.#stopTestRun();
         } else if (this.testPlanStatus === TEST_STATUS.RUNNING) {
             await this.#testRunner.endTestSession();
             await this.#stopTestRun(appClosed ? TEST_STOP_REASON.APP_CLOSED : TEST_STOP_REASON.ABORTED);
@@ -287,7 +287,7 @@ class TestRunState {
 
         await eventEmitter.emit("testEvent", {
             event: "stop_test_run",
-            data:  {reason},
+            data:  {reason: reason || TEST_STOP_REASON.FINISHED},
         });
     }
 

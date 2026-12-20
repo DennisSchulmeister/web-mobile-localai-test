@@ -102,15 +102,12 @@ class StartTestRunStep(TestStepMixin, TestStep):
 
 class StopTestRunStep(TestStepMixin, TestStep):
     """Steps – Stop Test Run"""
-    reason = models.CharField(_("Reason"), max_length=10, choices=StopTestRunReasonChoices, default=StopTestRunReasonChoices.FINISHED)
-
     class Meta:
         verbose_name        = _("Steps – Stop Test Run")
         verbose_name_plural = _("Steps – Stop Test Run")
 
     def parameters_str(self):
         result = [
-            self.get_reason_display()     if self.reason     else "",
             str(self.post_delay)          if self.post_delay else "",
             self.get_new_status_display() if self.new_status else "",
         ]
