@@ -124,49 +124,49 @@ export default class TransformersMainBackend extends TransformersBaseBackend {
                 field: "backendType",
                 icon:  "bi-terminal",
                 label: i18n.text.backend?.transformers?.info?.backendType,
-                text:  i18n.text.backend?.transformers?.info?.browserMain
+                text:  i18n.text.backend?.transformers?.info?.browserMain,
             },
             {
                 field: "devices",
                 icon:  "bi-cpu",
                 label: i18n.text.backend?.transformers?.info?.devices,
-                text:  devices.join(", ")
+                text:  devices.join(", "),
             },
             {
                 field: "deviceMemory",
                 icon:  "bi-memory",
                 label: i18n.text.backend?.transformers?.info?.deviceMemory,
-                text:  deviceMemory
+                text:  deviceMemory,
             },
             {
                 field: "hardwareConcurrency",
                 icon:  "bi-cpu",
                 label: i18n.text.backend?.transformers?.info?.hardwareConcurrency,
-                text:  hardwareConcurrency
+                text:  hardwareConcurrency,
             },
             {
                 field: "gpuCount",
                 icon:  "bi-gpu-card",
                 label: i18n.text.backend?.transformers?.info?.gpuCount,
-                text:  gpuCount
+                text:  gpuCount,
             },
             {
                 field: "gpuDescription",
                 icon:  "bi-gpu-card",
                 label: i18n.text.backend?.transformers?.info?.gpuDescription,
-                text:  gpuDescription
+                text:  gpuDescription,
             },
             {
                 field: "maxBufferSize",
                 icon:  "bi-memory",
                 label: i18n.text.backend?.transformers?.info?.maxBufferSize,
-                text:  maxBufferSize
+                text:  maxBufferSize,
             },
             {
                 field: "maxStorageBufferBindingSize",
                 icon:  "bi-memory",
                 label: i18n.text.backend?.transformers?.info?.maxStorageBufferBindingSize,
-                text:  maxStorageBufferBindingSize
+                text:  maxStorageBufferBindingSize,
             },
         ];
     }

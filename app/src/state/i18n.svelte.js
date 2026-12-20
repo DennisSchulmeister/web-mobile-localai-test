@@ -27,6 +27,12 @@ class I18N {
     language = $state(getLocalStorageItem("i18n.language", "en"));
 
     /**
+     * Texts have been loaded.
+     */
+    #initialized   = false;
+    #initResolveCb = null;
+
+    /**
      * Shadow copy of the text catalogue to prevent flickering when the
      * language is changed.
      */
@@ -43,10 +49,26 @@ class I18N {
             for (let key of Object.keys(module.default)) {
                 result[key] = module.default[key];
             }
+
+            this.initialized = true;
+            if (this.#initResolveCb) this.#initResolveCb();
         });
 
         return result;
     });
+
+    /**
+     * Web Worker: Make sure that texts are loaded before first access.
+     */
+    async init() {
+        let _ = this.text;
+
+        await new Promise(resolve => {
+            this.#initResolveCb = resolve;
+        });
+
+        this.#initResolveCb = null;
+    }
 };
 
 export default new I18N();

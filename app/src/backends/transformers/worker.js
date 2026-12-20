@@ -13,6 +13,8 @@ import * as transformers               from '@huggingface/transformers';
 import i18n                            from "../../state/i18n.svelte.js";
 import {formatNumber}                  from "../../utils/formatter.js";
 
+await i18n.init();
+
 /**
  * Mirrored and slightly modified copy of the `TransformersMainBackend` class. Different from
  * the original is the relative model loading path. Other than that, both classes are mostly
