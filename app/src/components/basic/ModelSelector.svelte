@@ -72,7 +72,7 @@ AI model selection
     function onOpenCloseModelLoader(eventName, eventData) {
         switch (eventName) {
             case "openModelLoader":
-                detailsOpen       = true;
+                detailsOpen = true;
                 if (eventData?.task)      selectedTask      = eventData.task;
                 if (eventData?.modelId)   selectedModelId   = eventData.modelId;
                 if (eventData?.backendId) selectedBackendId = eventData.backendId;

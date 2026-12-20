@@ -172,22 +172,17 @@ class TestRunState {
             await this.#stopTestRun(appClosed ? TEST_STOP_REASON.APP_CLOSED : TEST_STOP_REASON.ABORTED);
         }
 
-        // // Do nothing, if no test session is active. This is important, since this method will
-        // // called again when the app navigates to `WELL_KNOWN_ROUTES.WELCOME_PAGE`, to make sure
-        // // that it is also called during back navigation or when the user directly enters the URL.
-        // if (this.testType) {
-            this.#testClient.disconnect();
-            this.#testRecorder.endTestSession();
+        this.#testClient.disconnect();
+        this.#testRecorder.endTestSession();
 
-            this.recording         = false;
-            this.testType          = "";
-            this.#testRunData.data = {};
+        this.recording         = false;
+        this.testType          = "";
+        this.#testRunData.data = {};
 
-            if (!stayOnPage) {
-                await modelState.unloadModel();
-                location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
-            }
-        // }
+        if (!stayOnPage) {
+            await modelState.unloadModel();
+            location.href = WELL_KNOWN_ROUTES.WELCOME_PAGE;
+        }
     }
 
     /**
@@ -449,18 +444,18 @@ class TestRunState {
      * a single test plan can be requested. But the result will still be a list.
      *
      * @param {number} testPlanId Test Plan ID (optional)
+     * @param {string} backendId Inference backend id (optional)
      * @returns {Promise<array>} List of test plan status objects
      */
-    async getTestStatus(testPlanId) {
+    async getTestStatus(testPlanId, backendId) {
         if (!this.accessCode) return [];
 
         let params = new URLSearchParams([
             ["access_code", this.accessCode],
         ]);
 
-        if (testPlanId) {
-            params.append("testplan", testPlanId);
-        }
+        if (testPlanId) params.append("testplan",  testPlanId);
+        if (backendId)  params.append("engine_id", backendId);
 
         let response = await this.#testClient.fetch("GET", `testplans/test_statuses/?${params.toString()}`);
         if (response.status >= 200 && response.status <= 299) return await response.json();

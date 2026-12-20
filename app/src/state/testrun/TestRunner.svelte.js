@@ -113,7 +113,7 @@ export default class TestRunner {
 
         // Restore or setup new call-stack
         if (testType === TEST_TYPE.RESUME_TEST_PLAN) {
-            let testStatus = (await this.#testRunState.getTestStatus(testPlanId))?.[0];
+            let testStatus = (await this.#testRunState.getTestStatus(testPlanId, backendId))?.[0];
 
             this.testPlanStatus = testStatus?.status || TEST_STATUS.PAUSED;
             this.#testPlanStack = testStatus?.stack  || [];
