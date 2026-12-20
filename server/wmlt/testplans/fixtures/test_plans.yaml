@@ -1836,15 +1836,6 @@
     post_delay: 0
     new_status: RUNNING
 - model: wmlt_testplans.teststep
-  pk: 220
-  fields:
-    testplan: 14
-    seqnr: 130
-    step_type: LOAD_MODEL
-    notes: ''
-    post_delay: 0
-    new_status: RUNNING
-- model: wmlt_testplans.teststep
   pk: 221
   fields:
     testplan: 14
@@ -2114,6 +2105,15 @@
     notes: ''
     post_delay: 0
     new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 258
+  fields:
+    testplan: 14
+    seqnr: 130
+    step_type: UNLOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
@@ -2228,84 +2228,64 @@
     remarks: transformers.js | std::bad_alloc
 - model: wmlt_testplans.stoptestrunstep
   pk: 104
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 110
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 256
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 98
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 87
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 13
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 19
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 25
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 31
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 37
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 43
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 214
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 221
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 174
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 226
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 142
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 149
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 156
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 48
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.stoptestrunstep
   pk: 248
-  fields:
-    reason: FINISHED
+  fields: {}
 - model: wmlt_testplans.runtestplanstep
   pk: 228
   fields:
@@ -2940,13 +2920,6 @@
     dtype: q4
     device: webgpu
 - model: wmlt_testplans.loadmodelstep
-  pk: 220
-  fields:
-    pipeline: ''
-    model_id: ''
-    dtype: ''
-    device: ''
-- model: wmlt_testplans.loadmodelstep
   pk: 172
   fields:
     pipeline: feature-extraction
@@ -3069,6 +3042,9 @@
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
   pk: 213
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 258
   fields: {}
 - model: wmlt_testplans.unloadmodelstep
   pk: 257
@@ -3578,3 +3554,38 @@
       for general relativity."
     max_tokens: null
     timeout: null
+- model: wmlt_testplans.teststatus
+  pk: 1
+  fields:
+    access_code: 1
+    testplan: 8
+    timestamp: 2026-12-20 13:40:23.520000+00:00
+    status: FINISHED
+- model: wmlt_testplans.teststatus
+  pk: 2
+  fields:
+    access_code: 1
+    testplan: 12
+    timestamp: 2026-12-20 13:21:23.604000+00:00
+    status: FINISHED
+- model: wmlt_testplans.teststatus
+  pk: 3
+  fields:
+    access_code: 1
+    testplan: 17
+    timestamp: 2026-12-20 12:52:49.235000+00:00
+    status: FINISHED
+- model: wmlt_testplans.teststatus
+  pk: 4
+  fields:
+    access_code: 1
+    testplan: 14
+    timestamp: 2026-12-20 17:52:20.917000+00:00
+    status: PAUSED
+- model: wmlt_testplans.callstack
+  pk: 226
+  fields:
+    parent: 4
+    nesting: 1
+    testplan: 14
+    teststep: 221

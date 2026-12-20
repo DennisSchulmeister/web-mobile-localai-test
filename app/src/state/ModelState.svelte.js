@@ -226,11 +226,11 @@ class ModelState {
                         event:  "load_model",
                         errors: [error],
                         data: {
-                            pipeline:  eventData.pipeline,
-                            engine_id: eventData.engine_id,
-                            model_id:  eventData.model_id,
-                            dtype:     eventData.dtype,
-                            device:    eventData.device,
+                            pipeline:  eventData.pipeline  || "--",
+                            engine_id: eventData.engine_id || "--",
+                            model_id:  eventData.model_id  || "--",
+                            dtype:     eventData.dtype     || "--",
+                            device:    eventData.device    || "--",
                             loadtime:  formatDuration(0),
                         },
                     });
