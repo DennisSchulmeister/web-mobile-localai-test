@@ -188,7 +188,7 @@ for manual testing. In either case the next step will be the start test run step
         if (testType === TEST_TYPE.RUN_TEST_PLAN) {
             nextStep = await testRunState.getNextTestStep(testPlanId);
         } else {
-            let testStatus = (testType === TEST_TYPE.RESUME_TEST_PLAN) ? testStatuses.find(e => e.testplan === testPlanId) : null;
+            let testStatus = (testType === TEST_TYPE.RESUME_TEST_PLAN) ? testStatuses.find(e => e.testplan === testPlanId && e.engine_id === backendId) : null;
             let timestamp  = testStatus ? new Date(testStatus.timestamp) : null;
 
             nextStep = await testRunState.getNextTestStep(testPlanId, JSON.parse(JSON.stringify(testStatus?.stack || [])));

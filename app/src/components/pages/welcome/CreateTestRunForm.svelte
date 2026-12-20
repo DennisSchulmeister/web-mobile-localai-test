@@ -126,31 +126,31 @@ be automatically created on the server before starting the app.
             </label>
         </div>
         <div class="grid">
-            <label>
+            <label class="obligatory">
                 {i18n.text.welcomePage?.createTestRun.osFamily}
-                <select bind:value={testRunData.os_family}>
+                <select bind:value={testRunData.os_family} aria-invalid={!testRunData.os_family.trim() || null}>
                     {#each Object.keys(i18n.text.welcomePage?.createTestRun.operatingSystemFamilies) as key}
                         <option value={key}>{i18n.text.welcomePage?.createTestRun.operatingSystemFamilies[key]}</option>
                     {/each}
                 </select>
             </label>
-            <label>
+            <label class="obligatory">
                 {i18n.text.welcomePage?.createTestRun.osVersion}
-                <input bind:value={testRunData.os_version}/>
+                <input bind:value={testRunData.os_version} aria-invalid={!testRunData.os_version.trim() || null}/>
             </label>
         </div>
         <div class="grid">
-            <label>
+            <label class="obligatory">
                 {i18n.text.welcomePage?.createTestRun.browserFamily}
-                <select bind:value={testRunData.browser_family}>
+                <select bind:value={testRunData.browser_family} aria-invalid={!testRunData.browser_family.trim() || null}>
                     {#each Object.keys(i18n.text.welcomePage?.createTestRun.browserFamilies) as key}
                         <option value={key}>{i18n.text.welcomePage?.createTestRun.browserFamilies[key]}</option>
                     {/each}
                 </select>
             </label>
-            <label>
+            <label class="obligatory">
                 {i18n.text.welcomePage?.createTestRun.browserVersion}
-                <input bind:value={testRunData.browser_version}/>
+                <input bind:value={testRunData.browser_version} aria-invalid={!testRunData.browser_version.trim() || null}/>
             </label>
         </div>
 
