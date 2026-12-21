@@ -81,14 +81,18 @@ locally. However, this could change in the future:
   with crashes and missing WASM SIMD support on older devices.
 
 * On desktop Linux, Firefox 155+ performed significantly better than Chromium 154 in
-  the tested setup. WebGPU support had to be enabled through `chrome://flags` in
-  Chromium, and performance was about 0.2 tokens/second versus about 9 tokens/second
-  in Firefox.
+  the tested setup. WebGPU support had to be enabled through `chrome://flags`
+  (`chrome://flags/#enable-unsafe-webgpu`) in Chromium, and performance was about
+  0.2 tokens/second versus ~10 tokens/second in Firefox. No difference in Chrome 159
+  on Fedora 45.
 
 * On Windows, Firefox had a slow cold start: the first Qwen3 request took about five
   seconds and semantic search about 1.5 seconds. Later requests were closer to Linux
   performance, but Qwen3 was slower at about six tokens/second. Chrome on Windows did
   not show the same cold-start issue and reached about ten tokens/second for Qwen3.
+
+  Starting with Firefox 162, performance on Windows degenerated to 5 tokens/second
+  overall.
 
 * Older mobile devices may partially support WASM and WebGPU, but loading and running
   models fails for one of the following reasons:
