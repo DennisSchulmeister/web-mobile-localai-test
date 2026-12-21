@@ -107,7 +107,7 @@ The Apache example below skips their sidecars and excludes them from Apache's `m
 and `mod_brotli` output filters if those are enabled elsewhere in the site configuration.
 
 Note, that upstream proxy servers might still compress the HTTP traffic. For this
-optimization to work best, disable HTTP compression for ONXX files there, too.
+optimization to work best, disable HTTP compression for ONNX files there, too.
 
 Set `STATIC_PRECOMPRESS=false` in `.env` to disable pre-compression entirely.
 
@@ -214,7 +214,7 @@ Alias /srv/static/ /path/to/web-mobile-localai-test/server/static/
     RewriteCond %{REQUEST_FILENAME} -f
     RewriteCond %{REQUEST_FILENAME}.zst -f
     RewriteRule ^(.+)$ $1.zst [END]
-    
+
     RewriteCond %{REQUEST_FILENAME} !\.(onnx|onnx_data(?:_[0-9]+)?)$ [NC]
     RewriteCond %{HTTP:Accept-Encoding} \bgzip\b [NC]
     RewriteCond %{HTTP:Accept-Encoding} !\bgzip\s*;\s*q=0(?:\.0*)?(?:\s*,|$) [NC]

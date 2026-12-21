@@ -90,13 +90,34 @@ locally. However, this could change in the future:
   performance, but Qwen3 was slower at about six tokens/second. Chrome on Windows did
   not show the same cold-start issue and reached about ten tokens/second for Qwen3.
 
+* Older mobile devices may partially support WASM and WebGPU, but loading and running
+  models fails for one of the following reasons:
+
+  * WASM: Missing SIMD support
+  * WASM: Unable to allocate enough memory
+  * WebGPU: GPU adaptor not supported
+
+* Browsers on mobile devices tend to crash under memory pressure, which is extremely
+  likely on older devices.
+
+* Unlike mobile devices, older notebooks and desktop computers going back to at least
+  2018 can load and run models even with WebGPU. Performance differs, though from shy
+  of 5 tokens/second to about 10 tokens/second.
+
+* Conclusion: Until now it was easily possible to run modern software even on older
+  computers from 10 years ago with moderate performance. GenAI and LLMs shift the
+  picture where older devices, depending on type, may only run the smallest models,
+  if any at all, and even those often with poor performance. Unlike before, only the
+  most recent, most powerful systems and most expensive systems are able to deliver
+  better results.
+
 ## Optimizing download times
 
 For web applications, downloading the huge model data files is a real issue, even more
 so on mobile devices. The obvious elephant in the room is client and server bandwidth.
 Addition strategies to consider:
 
-1. Disable HTTP transport compression for ONXX data files: The bandwidth saving is
+1. Disable HTTP transport compression for ONNX data files: The bandwidth saving is
    minimal (if any), but compression consumes lots of CPU cycles on both sides.
 
 2. Pre-compress all other static files: Most production web servers apply transport
