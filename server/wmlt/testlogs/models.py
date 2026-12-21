@@ -14,6 +14,7 @@ from django.utils.translation import gettext_lazy as _
 from django.utils             import timezone
 from django.core.validators   import MaxValueValidator
 from django.core.validators   import MinValueValidator
+from datetime                 import timedelta
 
 class TestRun(models.Model):
     """A single testrun: Root for all other information"""
@@ -241,7 +242,7 @@ class LoadModelEvent(EventMixin, Event):
     model_id  = models.CharField(_("Model ID"), max_length=100)
     dtype     = models.CharField(_("Quantization"), max_length=10, blank=True)
     device    = models.CharField(_("Device"), max_length=20, blank=True)
-    loadtime  = models.DurationField(_("Loading Duration"), blank=True)
+    loadtime  = models.DurationField(_("Loading Duration"), blank=True, default=timedelta(0))
 
     class Meta:
         verbose_name        = _("Events – Load Model")
@@ -286,9 +287,9 @@ class SemanticSearchEvent(EventMixin, Event):
     include_sentences  = models.BooleanField(_("Include Sentences"), default=False)
     compare_embeddings = models.BooleanField(_("Compare Embeddings"), default=False)
     compare_strings    = models.BooleanField(_("Compare Strings"), default=False)
-    download           = models.DurationField(_("Download Duration"), blank=True, null=True)
-    embedding          = models.DurationField(_("Embedding Duration"), blank=True, null=True)
-    search             = models.DurationField(_("Search Duration"), blank=True, null=True)
+    download           = models.DurationField(_("Download Duration"), blank=True, default=timedelta(0))
+    embedding          = models.DurationField(_("Embedding Duration"), blank=True, default=timedelta(0))
+    search             = models.DurationField(_("Search Duration"), blank=True, default=timedelta(0))
 
     class Meta:
         verbose_name        = _("Events – Semantic Search")
@@ -347,7 +348,7 @@ class RunPipelineEvent(EventMixin, Event):
     max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
     timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
     result          = models.TextField(_("Result"), blank=True)
-    runtime         = models.DurationField(_("Run Time"), blank=True)
+    runtime         = models.DurationField(_("Run Time"), blank=True, default=timedelta(0))
     stop_reason     = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices)
 
     class Meta:
@@ -408,8 +409,8 @@ class ChatMessageEvent(EventMixin, Event):
     max_tokens        = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
     timeout           = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
     assistant_message = models.TextField(_("Assistant Message"), blank=True, default="")
-    first_token       = models.DurationField(_("First Token"), blank=True)
-    runtime           = models.DurationField(_("Run Time"), blank=True)
+    first_token       = models.DurationField(_("First Token"), blank=True, default=timedelta(0))
+    runtime           = models.DurationField(_("Run Time"), blank=True, default=timedelta(0))
     tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, null=True)
     tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
     stop_reason       = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices)
