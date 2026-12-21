@@ -15,7 +15,7 @@ from django.utils.translation import gettext_lazy as _
 
 class TestPlan(models.Model):
     """Test plan: Collection of automated test steps"""
-    name       = models.CharField(_("Name"),  max_length=255, unique=True)
+    name       = models.CharField(_("Name"),  max_length=505, unique=True)
     notes      = models.TextField(_("Notes"), blank=True, default="")
     protect    = models.BooleanField(_("Test plan can only be started as a step within another test plan"), default=False)
     engine_ids = models.CharField(_("Inference Backends"), help_text=_("Comma-separated list of AI inference backends that must be available"), max_length=100, blank=True, default="")
@@ -89,7 +89,7 @@ class TestStepMixin:
 class StartTestRunStep(TestStepMixin, TestStep):
     """Steps – Start Test Run"""
     backend_info = models.BooleanField(_("Record AI backend information"), default=False)
-    remarks      = models.CharField(_("Test Run Remarks"), max_length=255, blank=True, default="")
+    remarks      = models.CharField(_("Test Run Remarks"), max_length=505, blank=True, default="")
 
     class Meta:
         verbose_name        = _("Steps – Start Test Run")
@@ -201,7 +201,7 @@ class UnloadModelStep(TestStepMixin, TestStep):
 
 class SemanticSearchStep(TestStepMixin, TestStep):
     """Steps – Semantic Search"""
-    query      = models.CharField(_("Query"), max_length=255, blank=True, default="")
+    query      = models.CharField(_("Query"), max_length=505, blank=True, default="")
     search_all = models.BooleanField(_("Full-text Search"), default=False)
     match_text = models.BooleanField(_("Direct String Comparison"), default=False)
 
@@ -224,7 +224,7 @@ class SemanticSearchStep(TestStepMixin, TestStep):
 
 class RunPipelineStep(TestStepMixin, TestStep):
     """Steps – Run Pipeline"""
-    query           = models.CharField(_("Query"), max_length=255, blank=True)
+    query           = models.CharField(_("Query"), max_length=505, blank=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
     max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
     timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
@@ -290,7 +290,7 @@ class TestStatus(models.Model):
     """Current execution status of a test plan started with a given access code."""
     access_code  = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, related_name="test_status")
     testplan     = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+")
-    engine_id    = models.CharField(_("Engine Id"), max_length=25, blank=False)
+    engine_id    = models.CharField(_("Engine Id"), max_length=50, blank=False)
     timestamp    = models.DateTimeField(_("Timestamp"), default=timezone.now)
     status       = models.CharField(_("Status"), max_length=15, choices=StatusChoices)
 

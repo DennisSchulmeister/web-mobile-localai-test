@@ -47,17 +47,17 @@ class TestRun(models.Model):
 
     start_date      = models.DateTimeField(_("Started at"), default=timezone.now)
     access_code     = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, null=True)
-    app_type        = models.CharField(_("App Type"), max_length=25, choices=AppType)
-    device_type     = models.CharField(_("Device Type"), max_length=25, choices=DeviceType)
+    app_type        = models.CharField(_("App Type"), max_length=50, choices=AppType)
+    device_type     = models.CharField(_("Device Type"), max_length=50, choices=DeviceType)
     device_model    = models.CharField(_("Device Model"), max_length=100)
     device_year     = models.PositiveIntegerField(_("Model Year"), null=True, blank=True)
     device_cpu      = models.CharField(_("CPU"), max_length=100, blank=True)
-    os_family       = models.CharField(_("Operating System Family"), max_length=25, choices=OperatingSystemFamily)
-    os_version      = models.CharField(_("Operating System Version"), max_length=25)
-    browser_family  = models.CharField(_("Browser Family"), max_length=25, choices=BrowserFamily)
-    browser_version = models.CharField(_("Browser Version"), max_length=25)
-    remarks         = models.CharField(_("Remarks"), max_length=255, blank=True)
-    engine_id       = models.CharField(_("Engine Id"), max_length=25, blank=True)
+    os_family       = models.CharField(_("Operating System Family"), max_length=50, choices=OperatingSystemFamily)
+    os_version      = models.CharField(_("Operating System Version"), max_length=50)
+    browser_family  = models.CharField(_("Browser Family"), max_length=50, choices=BrowserFamily)
+    browser_version = models.CharField(_("Browser Version"), max_length=50)
+    remarks         = models.CharField(_("Remarks"), max_length=505, blank=True)
+    engine_id       = models.CharField(_("Engine Id"), max_length=50, blank=True)
 
     class Meta:
         verbose_name        = _("Test Run")
@@ -200,7 +200,7 @@ class PageNavigationEvent(EventMixin, Event):
 
 class GetInformationEvent(EventMixin, Event):
     """Event: Get engine information (head)"""
-    engine_id   = models.CharField(_("Technical Id"), max_length=25)
+    engine_id   = models.CharField(_("Technical Id"), max_length=50)
     engine_name = models.CharField(_("Name"), max_length=50)
 
     class Meta:
@@ -237,7 +237,7 @@ class GetInformationLine(models.Model):
 class LoadModelEvent(EventMixin, Event):
     """Event: Load Model"""
     pipeline  = models.CharField(_("Pipeline"), max_length=50, choices=PipelineType)
-    engine_id = models.CharField(_("Engine ID"), max_length=25)
+    engine_id = models.CharField(_("Engine ID"), max_length=50)
     model_id  = models.CharField(_("Model ID"), max_length=100)
     dtype     = models.CharField(_("Quantization"), max_length=10, blank=True)
     device    = models.CharField(_("Device"), max_length=20, blank=True)
@@ -281,7 +281,7 @@ class SemanticSearchEvent(EventMixin, Event):
     """Event: Semantic Search"""
     test_step          = models.ForeignKey("wmlt_testplans.SemanticSearchStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
     model              = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
-    query              = models.CharField(_("Query"), max_length=255, blank=True)
+    query              = models.CharField(_("Query"), max_length=505, blank=True)
     include_keywords   = models.BooleanField(_("Include Keywords"), default=False)
     include_sentences  = models.BooleanField(_("Include Sentences"), default=False)
     compare_embeddings = models.BooleanField(_("Compare Embeddings"), default=False)
@@ -321,8 +321,8 @@ class SemanticSearchResult(models.Model):
     parent = models.ForeignKey(SemanticSearchEvent, verbose_name=_("Parent"), on_delete=models.CASCADE, related_name="results")
     seqnr  = models.PositiveIntegerField(_("Sequence Number"))
     file   = models.CharField(_("Page File"), max_length=50)
-    title  = models.CharField(_("Page Title"), max_length=255)
-    text   = models.CharField(_("Matched Text"), max_length=255)
+    title  = models.CharField(_("Page Title"), max_length=505)
+    text   = models.CharField(_("Matched Text"), max_length=505)
     type   = models.CharField(_("Text Type"), max_length=15, choices=TextType)
     fit    = models.PositiveSmallIntegerField(_("Similarity in %"), validators=[MinValueValidator(0), MaxValueValidator(100)], blank=True, null=True)
 
@@ -340,7 +340,7 @@ class RunPipelineEvent(EventMixin, Event):
     test_step       = models.ForeignKey("wmlt_testplans.RunPipelineStep", verbose_name=_("Test Step"), on_delete=models.SET_NULL, blank=True, null=True)
     page_file       = models.CharField(_("Page File"), max_length=50)
     model           = models.ForeignKey(LoadModelEvent, verbose_name=_("Model"), on_delete=models.SET_NULL, blank=True, null=True)
-    query           = models.CharField(_("Query"), max_length=255, blank=True)
+    query           = models.CharField(_("Query"), max_length=505, blank=True)
     context         = models.TextField(_("Context"), blank=True)
     source_language = models.CharField(_("Source Language"), max_length=10, blank=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
@@ -348,7 +348,7 @@ class RunPipelineEvent(EventMixin, Event):
     timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
     result          = models.TextField(_("Result"), blank=True)
     runtime         = models.DurationField(_("Run Time"), blank=True)
-    stop_reason     = models.CharField(_("Stop Reason"), max_length=25, choices=StopReasonChoices)
+    stop_reason     = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices)
 
     class Meta:
         verbose_name        = _("Events – Run Pipeline")
@@ -412,7 +412,7 @@ class ChatMessageEvent(EventMixin, Event):
     runtime           = models.DurationField(_("Run Time"), blank=True)
     tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, null=True)
     tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
-    stop_reason       = models.CharField(_("Stop Reason"), max_length=25, choices=StopReasonChoices)
+    stop_reason       = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices)
 
     class Meta:
         verbose_name        = _("Events – Chat Message")
