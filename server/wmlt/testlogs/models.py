@@ -91,6 +91,7 @@ class Event(models.Model):
     timestamp  = models.DateTimeField(_("Timestamp"), default=timezone.now)
     event_type = models.CharField(_("Event Type"), max_length=30, choices=EventType, editable=False)
     status     = models.CharField(_("Status"), max_length=10, choices=Status)
+    notes      = models.TextField(_("Notes"), blank=True, default="")
 
     class Meta:
         verbose_name        = _("Event")
@@ -477,6 +478,7 @@ class QualityAssessment(models.Model):
     thematic_relevance_note  = models.CharField(_("Explanation"), max_length=100, blank=True)
     message_length_grade     = models.PositiveSmallIntegerField(_("Message Length"), blank=True, null=True, choices=MessageLength)
     message_length_note      = models.CharField(_("Explanation"), max_length=100, blank=True)
+    notes                    = models.TextField(_("Additional Notes"), blank=True, default="")
 
     class Meta:
         verbose_name        = _("Quality Assessment")

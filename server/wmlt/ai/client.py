@@ -15,7 +15,7 @@ class AIClient:
 
     def __init__(self, ai_model):
         """Constructor:
-        
+
         Parameters:
             ai_model: ``AIModel`` instance
         """

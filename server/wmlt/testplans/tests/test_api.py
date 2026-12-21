@@ -28,7 +28,7 @@ class TestPlanAPITests(TestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code}")
 
         expected_fields_by_step_id = {
-            self.step.pk: ("manual_start", "backend_info"),
+            self.step.pk: ("backend_info",),
             models.StopTestRunStep.objects.create(testplan=self.testplan, seqnr=2).pk: (),
             models.PageNavigationStep.objects.create(testplan=self.testplan, seqnr=3, page_url="/test").pk: ("page_url",),
             models.LoadModelStep.objects.create(testplan=self.testplan, seqnr=4, model_id="model").pk: ("model_id",),
@@ -72,6 +72,7 @@ class TestPlanAPITests(TestCase):
         other_status = models.TestStatus.objects.create(
             access_code=self.second_access_code,
             testplan=self.testplan,
+            engine_id="second-engine",
             status=models.StatusChoices.RUNNING,
         )
         access_code = self.first_access_code.access_code
@@ -86,6 +87,7 @@ class TestPlanAPITests(TestCase):
             {
                 "access_code": access_code,
                 "testplan": self.testplan.pk,
+                "engine_id": "first-engine",
                 "status": models.StatusChoices.RUNNING,
             },
             format="json",
@@ -129,11 +131,13 @@ class TestPlanAPITests(TestCase):
         first_status = models.TestStatus.objects.create(
             access_code=self.first_access_code,
             testplan=self.testplan,
+            engine_id="first-engine",
             status=models.StatusChoices.RUNNING,
         )
         models.TestStatus.objects.create(
             access_code=self.second_access_code,
             testplan=self.testplan,
+            engine_id="second-engine",
             status=models.StatusChoices.RUNNING,
         )
         self.client.credentials(
@@ -152,6 +156,7 @@ class TestPlanAPITests(TestCase):
         test_status = models.TestStatus.objects.create(
             access_code=self.first_access_code,
             testplan=self.testplan,
+            engine_id="first-engine",
             status=models.StatusChoices.RUNNING,
         )
         models.CallStack.objects.create(
@@ -179,6 +184,7 @@ class TestPlanAPITests(TestCase):
         test_status = models.TestStatus.objects.create(
             access_code=self.first_access_code,
             testplan=self.testplan,
+            engine_id="first-engine",
             status=models.StatusChoices.RUNNING,
         )
         old_call_stack = models.CallStack.objects.create(
@@ -196,6 +202,7 @@ class TestPlanAPITests(TestCase):
             status_url,
             {
                 "access_code": self.first_access_code.access_code,
+                "engine_id": "first-engine",
                 "status": models.StatusChoices.PAUSED,
                 "stack": [
                     {
@@ -216,6 +223,7 @@ class TestPlanAPITests(TestCase):
             status_url,
             {
                 "access_code": self.first_access_code.access_code,
+                "engine_id": "first-engine",
                 "stack": [],
             },
             format="json",

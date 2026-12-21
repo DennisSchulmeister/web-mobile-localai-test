@@ -5,7 +5,6 @@
 # LICENSE file in the root directory of this source tree.
 
 from ..models                 import PipelineType
-from ..models                 import StopTestRunReasonChoices
 
 from django.core.exceptions   import ValidationError
 from django.db                import models
@@ -52,7 +51,7 @@ class TestStep(models.Model):
     seqnr      = models.PositiveIntegerField(_("Sequence Number"))
     enabled    = models.BooleanField(_("Enabled"), default=True)
     step_type  = models.CharField(_("Step Type"), max_length=30, choices=StepType)
-    notes      = models.TextField(_("Notes"), blank=True, default="")
+    notes      = models.TextField(_("Additional Notes"), blank=True, default="")
     post_delay = models.PositiveSmallIntegerField(_("Adjacent Delay (Seconds)"), default=0, blank=True, null=True)
     new_status = models.CharField(_("New Test Status"), max_length=15, choices=StatusChoices, default=StatusChoices.RUNNING)
 

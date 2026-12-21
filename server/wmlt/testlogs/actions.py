@@ -95,9 +95,11 @@ class QualityAssessment(BaseModel):
         )
     )
 
+    notes: str = Field(description="Additional notes")
+
 def iter_ai_quality_assessment(queryset):
     """Add missing AI quality assessments for the given chat messages.
-    
+
     Parameters:
         queryset: ``ChatMessage`` query set
 
@@ -141,7 +143,7 @@ def iter_ai_quality_assessment(queryset):
                     model_id = ai_client.model_id,
                     use_case = PromptTemplate.UseCase.QUALITY_ASSESSMENT
                 )
-                
+
                 response = ai_client.create(
                     messages       = [template.apply_template({"msg": chat_message}) for template in templates],
                     response_model = QualityAssessment,
@@ -164,6 +166,7 @@ def iter_ai_quality_assessment(queryset):
                     thematic_relevance_note  = response.relevance.note,
                     message_length_grade     = response.length.grade,
                     message_length_note      = response.length.note,
+                    notes                    = response.notes,
                 ).save()
 
                 yield {
@@ -184,7 +187,7 @@ def iter_ai_quality_assessment(queryset):
 
 def run_ai_quality_assessment(queryset):
     """Add missing AI quality assessments for the given chat messages.
-    
+
     Parameters:
         queryset: ``ChatMessage`` query set
 

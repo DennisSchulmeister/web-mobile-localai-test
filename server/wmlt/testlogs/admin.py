@@ -35,8 +35,8 @@ def _event_admin_url(admin_site, obj):
 
 class TestRunEventInline(TabularInline):
     model           = models.Event
-    fields          = ["timestamp", "event_type_link", "parameters"]
-    readonly_fields = ["timestamp", "event_type_link", "parameters"]
+    fields          = ["timestamp", "event_type_link", "parameters", "notes"]
+    readonly_fields = ["timestamp", "event_type_link", "parameters", "notes"]
     ordering        = ["timestamp", "id"]
     extra           = 0
 
@@ -170,6 +170,7 @@ class EventAdmin(admin.CustomModelAdmin):
             "fields": (
                 "timestamp",
                 ("event_type", "status"),
+                "notes",
             ),
         }),
     ]
@@ -241,7 +242,7 @@ class EventAdmin(admin.CustomModelAdmin):
 
 class ReadOnlyEventAdmin(EventAdmin):
     inlines            = [ReadOnlyEventExceptionInline]
-    list_display       = [EventAdmin.list_display[0], EventAdmin.list_display[1], "event_type_link", *EventAdmin.list_display[3:]]
+    list_display       = [EventAdmin.list_display[0], EventAdmin.list_display[1], "event_type_link", "notes", *EventAdmin.list_display[3:]]
     list_display_links = ["event_type_link"]
     readonly_fields    = ["event_type_link"]
 
@@ -282,6 +283,16 @@ event_teststep_fieldsets = [
 
 event_fieldsets_add = event_fieldsets
 event_teststep_fieldsets_add = event_teststep_fieldsets
+
+event_notes_fieldsets = [
+    (_("Additional Information"), {
+        "fields": (
+            "notes",
+        ),
+    }),
+]
+
+event_notes_fieldsets_add = event_notes_fieldsets
 
 class EventExceptionAdmin(admin.CustomModelAdmin):
     model              = models.EventException
@@ -428,11 +439,13 @@ class StartTestRunEventAdmin(EventAdmin):
     fieldsets = [
         *testrun_fieldsets,
         *event_fieldsets,
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
         *testrun_fieldsets_add,
         *event_fieldsets_add,
+        *event_notes_fieldsets_add,
     ]
 
 class StopTestRunEventAdmin(EventAdmin):
@@ -450,6 +463,7 @@ class StopTestRunEventAdmin(EventAdmin):
                 "reason",
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -460,6 +474,7 @@ class StopTestRunEventAdmin(EventAdmin):
                 "reason",
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
 class PageNavigationEventAdmin(EventAdmin):
@@ -477,6 +492,7 @@ class PageNavigationEventAdmin(EventAdmin):
                 "page_url",
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -487,6 +503,7 @@ class PageNavigationEventAdmin(EventAdmin):
                 "page_url",
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
 class GetInformationLineInline(TabularInline):
@@ -510,6 +527,7 @@ class GetInformationEventAdmin(EventAdmin):
                 ("engine_id", "engine_name"),
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -520,6 +538,7 @@ class GetInformationEventAdmin(EventAdmin):
                 ("engine_id", "engine_name"),
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
 class GetInformationLineAdmin(admin.CustomModelAdmin):
@@ -562,6 +581,7 @@ class LoadModelEventAdmin(EventAdmin):
                 "loadtime",
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -579,6 +599,7 @@ class LoadModelEventAdmin(EventAdmin):
                 "loadtime",
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
 class UnloadModelEventAdmin(EventAdmin):
@@ -591,11 +612,13 @@ class UnloadModelEventAdmin(EventAdmin):
     fieldsets = [
         *testrun_fieldsets,
         *event_fieldsets,
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
         *testrun_fieldsets_add,
         *event_fieldsets_add,
+        *event_notes_fieldsets_add,
     ]
 
 class SemanticSearchResultInline(TabularInline):
@@ -642,6 +665,7 @@ class SemanticSearchEventAdmin(EventAdmin):
                 ("download", "embedding", "search"),
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -663,6 +687,7 @@ class SemanticSearchEventAdmin(EventAdmin):
                 ("download", "embedding", "search"),
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
     @display(description=_("Model ID"))
@@ -743,6 +768,7 @@ class RunPipelineEventAdmin(EventAdmin):
                 ("runtime", "stop_reason"),
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -771,6 +797,7 @@ class RunPipelineEventAdmin(EventAdmin):
                 ("runtime", "stop_reason"),
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
     @display(description=_("Model ID"))
@@ -816,6 +843,7 @@ class StartChatEventAdmin(EventAdmin):
                 "page_file",
             )
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -826,6 +854,7 @@ class StartChatEventAdmin(EventAdmin):
                 "page_file",
             )
         }),
+        *event_notes_fieldsets_add,
     ]
 
 quality_assessment_fieldsets = [
@@ -842,6 +871,11 @@ quality_assessment_fieldsets = [
             ("correct_content_grade", "correct_content_note"),
             ("thematic_relevance_grade", "thematic_relevance_note"),
             ("message_length_grade", "message_length_note"),
+        ),
+    }),
+    (_("Additional Information"), {
+        "fields": (
+            "notes",
         ),
     }),
 ]
@@ -907,6 +941,7 @@ class ChatMessageEventAdmin(EventAdmin):
                 ("runtime", "stop_reason"),
             ),
         }),
+        *event_notes_fieldsets,
     ]
 
     fieldsets_add = [
@@ -936,6 +971,7 @@ class ChatMessageEventAdmin(EventAdmin):
                 ("runtime", "stop_reason"),
             ),
         }),
+        *event_notes_fieldsets_add,
     ]
 
     @display(description=_("Page File"))

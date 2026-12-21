@@ -16,7 +16,7 @@ class TestResponse(BaseModel):
 def test_ai_models(queryset):
     """Test the connection to the given AI models by sending and tracing
     a test message.
-    
+
     Parameters:
         queryset: ``AIModel`` query set
 

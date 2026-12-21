@@ -15,8 +15,8 @@ class TestStepInline(TabularInline):
     model           = models.TestStep
     form            = forms.TestStepInlineAdminForm
     formset         = forms.TestStepInlineAdminFormSet
-    fields          = ["seqnr", "enabled", "step_type", "parameters"]
-    readonly_fields = ["parameters"]
+    fields          = ["seqnr", "enabled", "step_type", "parameters", "notes"]
+    readonly_fields = ["parameters", "notes"]
     ordering        = ["seqnr"]
     extra           = 0
 
