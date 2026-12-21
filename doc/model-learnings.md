@@ -77,6 +77,13 @@ small language models. Model support and runtime behavior can change between ver
   [Convert to ONNX HuggingFace Space](https://huggingface.co/spaces/onnx-community/convert-to-onnx).
   Without a write token, converted models are uploaded under `onnx-community`.
 
+* The test plan `transformers.js: std::bad_alloc` tests for a crash in transformers.js,
+  that can be easily reproduced on different browsers and operating systems. At least
+  Firefox and Chrome on Linux and Windows produce the expected error, where it becomes
+  impossible to run any inference even after loading another model. As a workaround,
+  inference can be run in a separate web worker, that is terminated and recreated for
+  each loaded model.
+
 ## Semantic search
 
 * A feature-extraction pipeline produces contextual token representations, but not all
@@ -181,6 +188,16 @@ small language models. Model support and runtime behavior can change between ver
 
 * Small models are generally not good at processing or generating Markdown syntax;
   among the tested chat LLMs, `teapotai/teapotllm` was the exception.
+
+* `onnx-community/gemma-4-E2B-it-ONNX`: This model, being the only tested model with
+  more then 2 GB size (approx. 3.7 GB), produces much less hallucinations than the
+  others, often given somewhat useful responses.
+
+  e.g. it is the only model that correctly recognizes the Yamaha DX7 as an groundbreaking
+  FM synthesizer or that names Mark Knopfler as the front man of the band Dire Straits.
+  But then it claim that the band broke up after his passing in 2017, which is plain wrong.
+  Half-truths are still plenty, but are obviously harder to detect without the necessary
+  background knowledge.
 
 ## Model architecture and execution
 
