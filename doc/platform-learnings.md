@@ -91,8 +91,10 @@ locally. However, this could change in the future:
   performance, but Qwen3 was slower at about six tokens/second. Chrome on Windows did
   not show the same cold-start issue and reached about ten tokens/second for Qwen3.
 
-  Starting with Firefox 162, performance on Windows degenerated to 5 tokens/second
-  overall.
+* Browser differences: Starting with Firefox 162, performance on Windows degenerated
+  to 5 tokens/second overall. Chrome 159 on the same machine (Lenovo ThinkPad T495
+  from 2022) runs with 10~18 tokens/second for most models. Firefox used to run with
+  10 tokens/second on average.
 
 * Older mobile devices may partially support WASM and WebGPU, but loading and running
   models fails for one of the following reasons:
