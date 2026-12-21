@@ -15,27 +15,52 @@ from pydantic                 import Field
 
 logger = logging.getLogger(__name__)
 
+class MarkdownSyntax(enum.IntEnum):
+    NOT_ASSESSABLE   = -1
+    COMPLETELY_WRONG = 0
+    MINOR_FLAWS      = 1
+    MD_NOT_USED      = 2
+    NO_ERRORS_FOUND  = 3
+
 class Correctness(enum.IntEnum):
+    NOT_ASSESSABLE   = -1
     COMPLETELY_WRONG = 0
     MINOR_FLAWS      = 1
     NO_ERRORS_FOUND  = 2
 
 class ThematicRelevance(enum.IntEnum):
+    NOT_ASSESSABLE   = -1
     UNRELATED_ANSWER = 0
     LOOSELY_RELATED  = 1
     BEYOND_SCOPE     = 2
     PERFECT_FIT      = 3
 
 class MessageLength(enum.IntEnum):
-    NO_RESPONSE  = 0
-    TOO_SHORT    = 1
-    TOO_LONG     = 2
-    PERFECT_SIZE = 3
+    NOT_ASSESSABLE = -1
+    NO_RESPONSE    = 0
+    TOO_SHORT      = 1
+    TOO_LONG       = 2
+    PERFECT_SIZE   = 3
+
+class MarkdownSyntaxJudgement(BaseModel):
+    grade: MarkdownSyntax = Field(
+        description = (
+            "Choose one rating: "
+            "-1 = Not Assessable; "
+            "0 = Completely Wrong; "
+            "1 = Minor Flaws; "
+            "2 = HTML/Markdown Not Used (choose when HTML/Markdown syntax is not used!); "
+            "3 = No Errors Found (choose only when HTML/Markdown syntax is used!)."
+        )
+    )
+
+    note: str = Field(description="Short explanation with findings and reason for the judgement")
 
 class CorrectnessJudgement(BaseModel):
     grade: Correctness = Field(
         description = (
             "Choose one rating: "
+            "-1 = Not Assessable; "
             "0 = Completely Wrong; "
             "1 = Minor Flaws; "
             "2 = No Errors Found."
@@ -48,6 +73,7 @@ class RelevanceJudgement(BaseModel):
     grade: ThematicRelevance = Field(
         description = (
             "Choose one rating: "
+            "-1 = Not Assessable; "
             "0 = Unrelated Answer; "
             "1 = Loosely Related Answer; "
             "2 = Answer Beyond Scope; "
@@ -61,6 +87,7 @@ class LengthJudgement(BaseModel):
     grade: MessageLength = Field(
         description = (
             "Choose one rating: "
+            "-1 = Not Assessable; "
             "0 = Empty Response; "
             "1 = Too Short; "
             "2 = Too Long; "
@@ -72,7 +99,7 @@ class LengthJudgement(BaseModel):
 
 class QualityAssessment(BaseModel):
     """Quality assessment of AI generated chat response."""
-    syntax: CorrectnessJudgement = Field(
+    syntax: MarkdownSyntaxJudgement = Field(
         description = "Syntactic quality: Is the markdown and HTML syntax of the response formally correct?"
     )
 

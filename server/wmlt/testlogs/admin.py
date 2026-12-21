@@ -861,7 +861,8 @@ quality_assessment_fieldsets = [
     (_("Meta-data"), {
         "fields": (
             "timestamp",
-            ("judge_type", "judge_name", "ai_trace"),
+            ("judge_type", "judge_name"),
+            ("message", "ai_trace"),
         ),
     }),
     (_("Assessment"), {

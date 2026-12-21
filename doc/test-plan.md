@@ -69,36 +69,47 @@ criterion:
 
 1. __Correct Syntax:__ Is the markdown and HTML syntax of the response formally correct?
 
-   0. Completely Wrong
-   1. Minor Flaws
-   2. No Errors Found
+   * -1 – Not assessable
+   * 0  – Completely Wrong
+   * 1  – Minor Flaws
+   * 2  – Markdown Not Used
+   * 3  – No Errors Found
 
 2. __Correct Lingua:__ Are language, punctuation and grammar correct?
 
-   0. Completely Wrong
-   1. Minor Flaws
-   2. No Errors Found
+   * -1 – Not assessable
+   * 0  – Completely Wrong
+   * 1  – Minor Flaws
+   * 2  – No Errors Found
 
 3. __Correct Content:__ Is the answer factually correct, complete and easy to understand?
 
-   0. Completely Wrong
-   1. Minor Flaws
-   2. No Errors Found
+   * -1 – Not assessable
+   * 0  – Completely Wrong
+   * 1  – Minor Flaws
+   * 2  – No Errors Found
 
 4. __Thematic Relevance:__ To what extent does the answer relate to the original question?
 
-   0. Unrelated Answer
-   1. Loosely Related Answer
-   2. Answer Beyond Scope
-   3. Perfect Fit
+   * -1 – Not assessable
+   * 0  – Unrelated Answer
+   * 1  – Loosely Related Answer
+   * 2  – Answer Beyond Scope
+   * 3  – Perfect Fit
 
 5. __Message Length:__ Is the length of the answer appropriate for the question?
    Is the answer short enough to be generated locally on mobile devices, but not too short?
 
-   0. Empty Response
-   1. Too Short
-   2. Too Long
-   3. Perfect Size
+   * -1 – Not assessable
+   * 0  – Empty Response
+   * 1  – Too Short
+   * 2  – Too Long
+   * 3  – Perfect Size
+
+Assessment `-1` is reserved for incomplete responses that timed out before the model could
+produce a reasonably long response. If the answer spans at least six complete sentences,
+criteria 1 to 4 can still be judged, but not the message length. Smaller responses should
+not be judged at all to avoid distorted results due to performance limitations.
 
 ## Performance Evaluation
 
@@ -224,20 +235,20 @@ Reopen the browser or app and start a new test run for each model.
 Visit the following text pages, start a new chat ask the following questions:
 
 * English / Internet of Things:
-  
+
   1. Please summarize.
   2. Are IoT devices and embedded devices the same?
 
 * English / Embedded Systems:
-  
+
   1. Translate to German.
 
 * English / What Makes Up a Computer?:
-  
+
   1. How does this relate to a generic laptop or PC?
 
 * English / The Idea Behind the World Wide Web:
-  
+
   1. Which HTML version was used for Beethoven's 5th symphony?
 
 ### Switching Models

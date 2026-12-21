@@ -326,6 +326,11 @@ class TestRunState {
             outer: for (let engineId of engineIds) {
                 engineId = engineId.trim();
 
+                if (!engineId) {
+                    found = true;
+                    break outer;
+                }
+
                 for (let backend of backends) {
                     found = backend.id === engineId;
                     if (found) break outer;

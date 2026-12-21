@@ -1050,7 +1050,7 @@ msgid "Only very little relation to the user input"
 msgstr "Die Antwort hat nur einen sehr geringen Bezug zur Benutzereingabe."
 
 #: wmlt/testlogs/models.py:457
-msgid "Response but goes beyond user input"
+msgid "Response goes beyond user input"
 msgstr "Die Antwort geht über die Benutzereingabe hinaus."
 
 #: wmlt/testlogs/models.py:458
