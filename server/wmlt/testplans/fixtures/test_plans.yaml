@@ -181,6 +181,15 @@
       "CPU XNNPACK" and CPU runtimes. To this end, for each runtime a model is loaded.
       If the device is compatible, no exception should be logged.
     protect: false
+    engine_ids: onnx-android
+- model: wmlt_testplans.testplan
+  pk: 19
+  fields:
+    name: All Engines | Chat | text-generation | One Model Only
+    notes: Use this test plan to run the context-free chat message bank through a
+      single chat model. Change the model in the test plan accordingly before running
+      the test.
+    protect: false
     engine_ids: ''
 - model: wmlt_testplans.teststep
   pk: 8
@@ -2312,6 +2321,71 @@
     notes: ''
     post_delay: 0
     new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 259
+  fields:
+    testplan: 19
+    seqnr: 10
+    enabled: true
+    step_type: START_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 260
+  fields:
+    testplan: 19
+    seqnr: 20
+    enabled: true
+    step_type: PAGE_NAVIGATION
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 261
+  fields:
+    testplan: 19
+    seqnr: 30
+    enabled: true
+    step_type: LOAD_MODEL
+    notes: ''
+    post_delay: 5
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 262
+  fields:
+    testplan: 19
+    seqnr: 40
+    enabled: true
+    step_type: RUN_TESTPLAN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 263
+  fields:
+    testplan: 19
+    seqnr: 50
+    enabled: true
+    step_type: UNLOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 264
+  fields:
+    testplan: 19
+    seqnr: 60
+    enabled: true
+    step_type: STOP_TESTRUN
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.starttestrunstep
+  pk: 259
+  fields:
+    backend_info: false
+    remarks: All Engines | Chat | text-generation | One Model Only
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
@@ -2425,6 +2499,9 @@
     backend_info: false
     remarks: transformers.js | std::bad_alloc
 - model: wmlt_testplans.stoptestrunstep
+  pk: 264
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
   pk: 104
   fields: {}
 - model: wmlt_testplans.stoptestrunstep
@@ -2484,6 +2561,16 @@
 - model: wmlt_testplans.stoptestrunstep
   pk: 248
   fields: {}
+- model: wmlt_testplans.runtestplanstep
+  pk: 262
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
 - model: wmlt_testplans.runtestplanstep
   pk: 228
   fields:
@@ -2875,6 +2962,10 @@
     max_tokens: 100
     timeout: 15
 - model: wmlt_testplans.pagenavigationstep
+  pk: 260
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
   pk: 126
   fields:
     page_url: /page/english/internet-of-things.md/chat
@@ -2970,6 +3061,13 @@
   pk: 238
   fields:
     page_url: /chat
+- model: wmlt_testplans.loadmodelstep
+  pk: 261
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
 - model: wmlt_testplans.loadmodelstep
   pk: 227
   fields:
@@ -3208,6 +3306,9 @@
     model_id: onnx-community/Qwen3-0.6B-ONNX
     dtype: q4
     device: webgpu
+- model: wmlt_testplans.unloadmodelstep
+  pk: 263
+  fields: {}
 - model: wmlt_testplans.unloadmodelstep
   pk: 189
   fields: {}
