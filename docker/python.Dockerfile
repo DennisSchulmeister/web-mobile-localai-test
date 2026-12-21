@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     POETRY_VIRTUALENVS_IN_PROJECT=true
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends brotli gzip zstd \
+    && apt-get install -y --no-install-recommends brotli gzip zstd xxhash \
     && if [ "$DATABASE_DRIVER" = "mysql" ]; then \
         apt-get install -y --no-install-recommends gcc pkg-config default-libmysqlclient-dev; \
     fi \

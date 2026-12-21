@@ -42,6 +42,7 @@ find "$static_root" -type f \
     ! -name '*.br' \
     ! -name '*.zst' \
     ! -name '*.gz' \
+    ! -name '*.xxh3' \
     -exec sh -c '
     set -eu
 
@@ -58,19 +59,35 @@ find "$static_root" -type f \
                 ;;
         esac
 
-        if [ ! -f "$file.br" ] || [ "$file" -nt "$file.br" ]; then
+        hash_file="$file.xxh3"
+        current_hash=$(xxhsum -H3 < "$file")
+        current_hash=${current_hash%% *}
+        previous_hash=
+        if [ -f "$hash_file" ]; then
+            previous_hash=$(cat "$hash_file")
+        fi
+        hash_changed=false
+        if [ "$current_hash" != "$previous_hash" ]; then
+            hash_changed=true
+        fi
+
+        if [ "$hash_changed" = true ] || [ ! -f "$file.br" ]; then
             printf "Compressing %s with Brotli...\n" "$file"
             brotli -q 11 -k -f "$file"
         fi
 
-        if [ ! -f "$file.zst" ] || [ "$file" -nt "$file.zst" ]; then
+        if [ "$hash_changed" = true ] || [ ! -f "$file.zst" ]; then
             printf "Compressing %s with Zstandard...\n" "$file"
             zstd -19 -q -f "$file" -o "$file.zst"
         fi
 
-        if [ ! -f "$file.gz" ] || [ "$file" -nt "$file.gz" ]; then
+        if [ "$hash_changed" = true ] || [ ! -f "$file.gz" ]; then
             printf "Compressing %s with gzip...\n" "$file"
             gzip -9 -k -f "$file"
+        fi
+
+        if [ "$hash_changed" = true ]; then
+            printf "%s\n" "$current_hash" > "$hash_file"
         fi
     done
 ' sh {} +
