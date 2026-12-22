@@ -287,9 +287,11 @@ export default class TestRunner {
                             let override1 = Object.assign({}, override);
 
                             if (testStep.override) {
-                                if (testStep.max_tokens) override1.max_tokens = testStep.max_tokens;
-                                if (testStep.sampling)   override1.sampling   = testStep.sampling;
-                                if (testStep.timeout)    override1.timeout    = testStep.timeout;
+                                if (testStep.temperature)   override1.temperature   = testStep.temperature;
+                                if (testStep.no_repetition) override1.no_repetition = testStep.no_repetition;
+                                if (testStep.sampling)      override1.sampling      = testStep.sampling;
+                                if (testStep.max_tokens)    override1.max_tokens    = testStep.max_tokens;
+                                if (testStep.timeout)       override1.timeout       = testStep.timeout;
                             }
 
                             keepRunning = await this.#executeTestPlan({testPlanId: testStep.callee, override: override1});
