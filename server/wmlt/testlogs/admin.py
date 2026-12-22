@@ -6,7 +6,7 @@
 
 import logging
 
-from .  import actions, models
+from .  import actions, forms, models
 from .. import admin
 
 from django.contrib           import messages
@@ -33,17 +33,14 @@ def _event_admin_url(admin_site, obj):
         )
     return ""
 
-class TestRunEventInline(TabularInline):
+class EventInline(TabularInline):
     model           = models.Event
-    fields          = ["timestamp", "event_type_link", "parameters", "notes"]
-    readonly_fields = ["timestamp", "event_type_link", "parameters", "notes"]
+    form            = forms.EventInlineAdminForm
+    formset         = forms.EventInlineAdminFormSet
+    fields          = ["timestamp", "event_type", "parameters", "notes"]
+    readonly_fields = ["timestamp", "parameters", "notes"]
     ordering        = ["timestamp", "id"]
     extra           = 0
-
-    @display(description=_("Event"))
-    def event_type_link(self, obj):
-        url = _event_admin_url(self.admin_site, obj)
-        return format_html('<a href="{}">➡️ &nbsp; {}</a>', url, obj.get_event_type_display()) if url else ""
 
     @display(description=_("Parameters"))
     def parameters(self, obj):
@@ -56,18 +53,9 @@ class TestRunEventInline(TabularInline):
 
         return ""
 
-    def has_add_permission(self, request, obj=None):
-        return False
-
-    def has_change_permission(self, request, obj=None):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
-
 class TestRunAdmin(admin.CustomModelAdmin):
     model              = models.TestRun
-    inlines             = [TestRunEventInline]
+    inlines            = [EventInline]
     list_display       = ["start_date", "access_code", "app_type", "device_type", "device_model", "os_family", "os_version", "browser_family", "browser_version", "engine_id", "remarks"]
     list_display_links = ["start_date", "access_code", "app_type", "device_type", "device_model", "os_family", "os_version", "browser_family", "browser_version", "engine_id", "remarks"]
     ordering           = ["-start_date", "id"]

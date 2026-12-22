@@ -2699,8 +2699,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 232
   fields:
@@ -2709,8 +2709,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 233
   fields:
@@ -2719,8 +2719,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 234
   fields:
@@ -2729,8 +2729,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 235
   fields:
@@ -2739,8 +2739,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 236
   fields:
@@ -2749,8 +2749,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 86
   fields:
@@ -2759,8 +2759,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 11
   fields:
@@ -2929,8 +2929,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 225
   fields:
@@ -2939,8 +2939,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 47
   fields:
@@ -2949,8 +2949,8 @@
     temperature: '0.00'
     no_repetition: '0.00'
     sampling: false
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.runtestplanstep
   pk: 250
   fields:
@@ -3457,28 +3457,28 @@
   fields:
     query: Wie funktioniert der Nachrichtenaustausch?
     target_language: ''
-    max_tokens: null
+    max_tokens: 0
     timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 148
   fields:
     query: Wie funktioniert der Nachrichtenaustausch?
     target_language: ''
-    max_tokens: null
+    max_tokens: 0
     timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 153
   fields:
     query: ''
     target_language: en
-    max_tokens: null
+    max_tokens: 0
     timeout: 60
 - model: wmlt_testplans.runpipelinestep
   pk: 155
   fields:
     query: ''
     target_language: en
-    max_tokens: null
+    max_tokens: 0
     timeout: 60
 - model: wmlt_testplans.startchatstep
   pk: 204
@@ -3520,8 +3520,8 @@
       and backend services that enable communication and management.\r\n\r\nIts development
       is driven by standardized components, secure and widely available network connectivity,
       reduced hardware and integration costs, and affordable automated digital services."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 129
   fields:
@@ -3544,8 +3544,8 @@
       systems, but not all embedded devices are IoT devices. Embedded systems describe
       how a device is designed and what it does, whereas IoT describes its connectivity
       and participation in a network of connected devices."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 131
   fields:
@@ -3562,8 +3562,8 @@
       Das Leitprinzip lautet: „So viel wie nötig, so wenig wie möglich.“\r\n\r\nEingebettete
       Systeme sind in der Regel eigenständige Systeme mit deterministischem Verhalten.
       Sie laufen rund um die Uhr und erfüllen genau eine bestimmte Aufgabe."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 133
   fields:
@@ -3587,8 +3587,8 @@
       essence, the architecture remains fundamentally the same. Modern computers simply
       integrate many formerly separate components into highly complex chips, reducing
       physical size, power consumption and manufacturing costs while increasing performance."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 135
   fields:
@@ -3600,8 +3600,8 @@
       or any HTML version. It discusses the origins of the World Wide Web, hypertext,
       and Tim Berners-Lee's proposal in 1989. Therefore, the question cannot be answered
       based on the given context.
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 113
   fields:
@@ -3620,8 +3620,8 @@
       a programming language because it does not implement logic or algorithms. Instead,
       it provides the structural foundation of websites and web applications and is
       supported by all modern web browsers."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 114
   fields:
@@ -3640,8 +3640,8 @@
       a programming language because it does not implement logic or algorithms. Instead,
       it provides the structural foundation of websites and web applications and is
       supported by all modern web browsers."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 115
   fields:
@@ -3660,8 +3660,8 @@
       is a fundamental technology of web development, alongside HTML and JavaScript.
       It helps developers create consistent, maintainable, and visually appealing
       user interfaces across browsers and devices."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 116
   fields:
@@ -3679,8 +3679,8 @@
       one of the core technologies of modern web development, alongside HTML (structure)
       and CSS (presentation). It is standardized as ECMAScript and is widely used
       across web, desktop, and mobile application development."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 118
   fields:
@@ -3699,8 +3699,8 @@
       C minor can create a dramatic shift from a brighter, more consonant sound to
       a darker, more melancholic one. This technique is known as *modal mixture* or
       *mode mixture* when chords are borrowed between parallel major and minor keys."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 119
   fields:
@@ -3721,8 +3721,8 @@
       relative major and minor chords share two notes, they sound different because
       their roots and harmonic functions differ. Major chords generally have a brighter
       or more stable character, while minor chords tend to sound darker or more introspective."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 120
   fields:
@@ -3740,8 +3740,8 @@
       resolution. Dm7 establishes tension, G7 increases that tension, and Cmaj7 resolves
       it, giving the listener a feeling of arriving home. This makes the ii–V–I progression
       a fundamental building block of jazz harmony and improvisation."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 122
   fields:
@@ -3761,8 +3761,8 @@
       not a leap year because it is divisible by 100 but not by 400. **2000** was
       a leap year because it is divisible by 400. This system keeps the calendar closely
       synchronized with Earth's orbital period."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 123
   fields:
@@ -3777,8 +3777,8 @@
       Armstrong was the first person to step onto the Moon, at approximately 02:56
       UTC on July 21, 1969 (10:56 p.m. EDT on July 20). His historic first words were:
       \"That's one small step for [a] man, one giant leap for mankind.\""
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 124
   fields:
@@ -3806,8 +3806,8 @@
       digitally stored patches made it highly influential in 1980s music production.
       The DX7 helped establish FM synthesis as a major approach to electronic sound
       design."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 125
   fields:
@@ -3831,8 +3831,8 @@
       They were inducted into the Rock and Roll Hall of Fame in 2018. Mark Knopfler
       has repeatedly expressed little interest in a reunion, preferring his solo career.
       The band's music, however, remains popular across generations."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0
 - model: wmlt_testplans.chatmessagestep
   pk: 76
   fields:
@@ -3851,5 +3851,5 @@
       of his time. He sometimes collaborated with professional mathematicians, particularly
       Marcel Grossmann, who helped him with the advanced mathematical framework needed
       for general relativity."
-    max_tokens: null
-    timeout: null
+    max_tokens: 0
+    timeout: 0

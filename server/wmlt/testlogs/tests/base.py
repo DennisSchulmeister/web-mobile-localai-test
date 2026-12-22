@@ -15,6 +15,11 @@ from wmlt.testlogs.models import Event
 from wmlt.testlogs.models import TestRun
 
 class NestedObjectsAPITestCase(TestCase):
+    EVENT_TYPES_BY_ROUTE = {
+        "get_information_event": Event.EventType.GET_INFORMATION,
+        "semantic_search_event": Event.EventType.SEMANTIC_SEARCH,
+    }
+
     def setUp(self):
         """Set up test case: Authenticate with fake user and create mock access
         code and mock testrun."""
@@ -48,6 +53,7 @@ class NestedObjectsAPITestCase(TestCase):
             {
                 "testrun": self.testrun.pk,
                 "status": Event.Status.SUCCESS,
+                "event_type": self.EVENT_TYPES_BY_ROUTE[route_name],
                 **payload,
             },
             format="json",

@@ -51,7 +51,7 @@ class TestRun(models.Model):
     app_type        = models.CharField(_("App Type"), max_length=50, choices=AppType)
     device_type     = models.CharField(_("Device Type"), max_length=50, choices=DeviceType)
     device_model    = models.CharField(_("Device Model"), max_length=100)
-    device_year     = models.PositiveIntegerField(_("Model Year"), null=True, blank=True)
+    device_year     = models.PositiveIntegerField(_("Model Year"), blank=True, default=0)
     device_cpu      = models.CharField(_("CPU"), max_length=100, blank=True)
     os_family       = models.CharField(_("Operating System Family"), max_length=50, choices=OperatingSystemFamily)
     os_version      = models.CharField(_("Operating System Version"), max_length=50)
@@ -89,7 +89,7 @@ class Event(models.Model):
 
     testrun    = models.ForeignKey(TestRun, verbose_name=_("Test Run"), on_delete=models.CASCADE)
     timestamp  = models.DateTimeField(_("Timestamp"), default=timezone.now)
-    event_type = models.CharField(_("Event Type"), max_length=30, choices=EventType, editable=False)
+    event_type = models.CharField(_("Event Type"), max_length=30, choices=EventType)
     status     = models.CharField(_("Status"), max_length=10, choices=Status)
     notes      = models.TextField(_("Notes"), blank=True, default="")
 
@@ -139,7 +139,7 @@ class StopReasonChoices(models.TextChoices):
     ERROR      = "ERROR",      _("Error occurred")
 
 class EventException(models.Model):
-    """Catched exception. This is not an event in itself, but rather for any event
+    """Caught exception. This is not an event in itself, but rather for any event
     a number of exceptions can be logged."""
     event   = models.ForeignKey(Event, verbose_name=_("Event"), on_delete=models.CASCADE)
     seqnr   = models.PositiveIntegerField(_("Sequence Number"))
@@ -326,7 +326,7 @@ class SemanticSearchResult(models.Model):
     title  = models.CharField(_("Page Title"), max_length=505)
     text   = models.CharField(_("Matched Text"), max_length=505)
     type   = models.CharField(_("Text Type"), max_length=15, choices=TextType)
-    fit    = models.PositiveSmallIntegerField(_("Similarity in %"), validators=[MinValueValidator(0), MaxValueValidator(100)], blank=True, null=True)
+    fit    = models.PositiveSmallIntegerField(_("Similarity in %"), validators=[MinValueValidator(0), MaxValueValidator(100)], blank=True, default=0)
 
     class Meta:
         verbose_name        = _("Events – Semantic Search – Result Line")
@@ -346,8 +346,8 @@ class RunPipelineEvent(EventMixin, Event):
     context         = models.TextField(_("Context"), blank=True)
     source_language = models.CharField(_("Source Language"), max_length=10, blank=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
-    max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
-    timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
+    max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, default=0)
+    timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True)
     result          = models.TextField(_("Result"), blank=True)
     runtime         = models.DurationField(_("Run Time"), blank=True, default=timedelta(0))
     stop_reason     = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices)
@@ -372,7 +372,7 @@ class RunPipelineEvent(EventMixin, Event):
         if self.model and self.model.pipeline:
             return f"{self.page_file} | {self.model.pipeline}"
         else:
-            return self.page_title
+            return self.page_file
 
     def save(self, *args, **kwargs):
         return super().save(self.EventType.RUN_PIPELINE, *args, **kwargs)
@@ -407,14 +407,14 @@ class ChatMessageEvent(EventMixin, Event):
     temperature       = models.DecimalField(_("Temperature"), max_digits=4, decimal_places=2, default=0.0)
     no_repetition     = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
     sampling          = models.BooleanField(_("Sampling"), default=False)
-    max_tokens        = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
-    timeout           = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
+    max_tokens        = models.PositiveIntegerField(_("Max Tokens"), blank=True, default=0)
+    timeout           = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True)
     assistant_message = models.TextField(_("Assistant Message"), blank=True, default="")
     first_token       = models.DurationField(_("First Token"), blank=True, default=timedelta(0))
     runtime           = models.DurationField(_("Run Time"), blank=True, default=timedelta(0))
-    tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, null=True)
-    tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True)
-    stop_reason       = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices)
+    tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, default=0)
+    tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True, default=0.0)
+    stop_reason       = models.CharField(_("Stop Reason"), max_length=50, choices=StopReasonChoices, blank=True, null=True)
 
     class Meta:
         verbose_name        = _("Events – Chat Message")

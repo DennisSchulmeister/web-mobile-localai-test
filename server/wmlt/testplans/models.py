@@ -52,7 +52,7 @@ class TestStep(models.Model):
     enabled    = models.BooleanField(_("Enabled"), default=True)
     step_type  = models.CharField(_("Step Type"), max_length=30, choices=StepType)
     notes      = models.TextField(_("Additional Notes"), blank=True, default="")
-    post_delay = models.PositiveSmallIntegerField(_("Adjacent Delay (Seconds)"), default=0, blank=True, null=True)
+    post_delay = models.PositiveSmallIntegerField(_("Adjacent Delay (Seconds)"), default=0, blank=True)
     new_status = models.CharField(_("New Test Status"), max_length=15, choices=StatusChoices, default=StatusChoices.RUNNING)
 
     class Meta:
@@ -125,8 +125,8 @@ class RunTestPlanStep(TestStepMixin, TestStep):
     temperature   = models.DecimalField(_("Temperature"), max_digits=4, decimal_places=2, default=0.0)
     no_repetition = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
     sampling      = models.BooleanField(_("Sampling"), default=False)
-    max_tokens    = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
-    timeout       = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
+    max_tokens    = models.PositiveIntegerField(_("Max Tokens"), blank=True, default=0)
+    timeout       = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True)
 
     class Meta:
         verbose_name        = _("Steps – Run Test Plan")
@@ -225,8 +225,8 @@ class RunPipelineStep(TestStepMixin, TestStep):
     """Steps – Run Pipeline"""
     query           = models.CharField(_("Query"), max_length=505, blank=True)
     target_language = models.CharField(_("Target Language"), max_length=10, blank=True)
-    max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
-    timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
+    max_tokens      = models.PositiveIntegerField(_("Max Tokens"), blank=True, default=0)
+    timeout         = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), blank=True, default=0)
 
     class Meta:
         verbose_name        = _("Steps – Run Pipeline")
@@ -262,8 +262,8 @@ class ChatMessageStep(TestStepMixin, TestStep):
     no_repetition    = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
     sampling         = models.BooleanField(_("Sampling"), default=False)
     example_response = models.TextField(_("Example Response"), blank=True, default="")
-    max_tokens       = models.PositiveIntegerField(_("Max Tokens"), blank=True, null=True)
-    timeout          = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), default=0, blank=True, null=True)
+    max_tokens       = models.PositiveIntegerField(_("Max Tokens"), blank=True, default=0)
+    timeout          = models.PositiveSmallIntegerField(_("Response Timeout (Seconds)"), blank=True, default=0)
 
     class Meta:
         verbose_name        = _("Steps – Chat Message")

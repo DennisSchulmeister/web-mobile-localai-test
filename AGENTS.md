@@ -8,3 +8,4 @@
 * When updating documentation, also update the Table of Contents (links) at the top.
 * When writing utility scripts: Log each step of the script on the console.
 * When updating Django translations: Always check and fix fuzzy matches.
+* When fixing unit tests, don't change app behavior! It is the tests that need to be changed.
