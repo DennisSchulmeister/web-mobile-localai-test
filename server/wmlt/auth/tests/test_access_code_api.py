@@ -16,8 +16,8 @@ from wmlt.auth.models           import AccessCode
 class AccessCodeAPITests(TestCase):
     def setUp(self):
         self.client             = APIClient()
-        self.first_access_code  = AccessCode.objects.create(access_code="FIRST")
-        self.second_access_code = AccessCode.objects.create(access_code="SECOND")
+        self.first_access_code  = AccessCode.objects.create(access_code="FIRST", enabled=True)
+        self.second_access_code = AccessCode.objects.create(access_code="SECOND", enabled=True)
 
     def test_access_code_header_limits_read_access_to_matching_code(self):
         self.client.credentials(HTTP_AUTHORIZATION="access-code FIRST")

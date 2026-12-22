@@ -71,7 +71,6 @@ class Migration(migrations.Migration):
                 (
                     "valid_until",
                     models.DateTimeField(
-                        default=wmlt.auth.models.default_valid_until,
                         verbose_name="Valid Until",
                     ),
                 ),

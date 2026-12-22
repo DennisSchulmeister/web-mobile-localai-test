@@ -25,8 +25,8 @@ class RelatedObjectPermissionTests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
-        first_access_code   = AccessCode.objects.create(access_code="FIRST")
-        second_access_code  = AccessCode.objects.create(access_code="SECOND")
+        first_access_code   = AccessCode.objects.create(access_code="FIRST", enabled=True)
+        second_access_code  = AccessCode.objects.create(access_code="SECOND", enabled=True)
         first_testrun       = self.create_testrun(first_access_code)
         second_testrun      = self.create_testrun(second_access_code)
 

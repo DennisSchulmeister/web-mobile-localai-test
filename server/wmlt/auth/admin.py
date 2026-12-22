@@ -25,18 +25,19 @@ class GroupAdmin(DjangoGroupAdmin):
 
 class AccessCodeAdmin(ModelAdmin):
     model              = models.AccessCode
-    list_display       = ["access_code", "valid_from", "valid_until", "remarks"]
-    list_display_links = ["access_code", "valid_from", "valid_until", "remarks"]
-    ordering           = ["-valid_from", "-valid_until"]
+    list_display       = ["access_code", "remarks", "enabled"]
+    list_display_links = ["access_code", "remarks"]
+    list_editable      = ["enabled"]
+    ordering           = ["access_code"]
     search_fields      = ["access_code", "remarks"]
-    list_filter        = ["valid_from", "valid_until"]
+    list_filter        = ["enabled"]
 
     fieldsets = [
         (None, {
             "fields": (
-                "access_code",
-                ("valid_from", "valid_until"),
-                "remarks",
+                ("access_code", "remarks"),
+                "enabled",
+                "notes",
             )
         })
     ]

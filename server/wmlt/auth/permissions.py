@@ -31,7 +31,7 @@ class IsValidAccessCode(BasePermission):
     ::
 
         Authorization access-code A1B2C3
-    
+
     Otherwise require and authenticated user and check Django model permissions.
     """
     keyword = "access-code"
@@ -39,13 +39,13 @@ class IsValidAccessCode(BasePermission):
     def has_permission(self, request, view):
         if request.method == "OPTIONS":
             return True
-        
+
         authorization_header = get_authorization_header(request).split()
 
         if authorization_header and authorization_header[0].lower() == self.keyword.lower().encode():
             if len(authorization_header) != 2:
                 raise PermissionDenied(_("Invalid access code received."))
-            
+
             try:
                 access_code = authorization_header[1].decode()
             except UnicodeError:
@@ -53,8 +53,7 @@ class IsValidAccessCode(BasePermission):
 
             from .models import AccessCode
 
-            now   = timezone.now()
-            count = AccessCode.objects.filter(access_code=access_code, valid_from__lte=now, valid_until__gte=now).count()
+            count = AccessCode.objects.filter(access_code=access_code, enabled=True).count()
 
             if count > 0:
                 request.access_code = access_code

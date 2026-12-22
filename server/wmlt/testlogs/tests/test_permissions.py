@@ -21,8 +21,8 @@ class PermissionTests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
-        self.first_access_code  = AccessCode.objects.create(access_code="FIRST")
-        self.second_access_code = AccessCode.objects.create(access_code="SECOND")
+        self.first_access_code  = AccessCode.objects.create(access_code="FIRST", enabled=True)
+        self.second_access_code = AccessCode.objects.create(access_code="SECOND", enabled=True)
         self.first_testrun      = self.create_testrun(self.first_access_code)
         self.second_testrun     = self.create_testrun(self.second_access_code)
 
@@ -83,7 +83,7 @@ class PermissionTests(TestCase):
         self.assertEqual(response.data["id"], latest_testrun.pk)
 
     def test_last_test_run_returns_null_when_access_code_has_no_runs(self):
-        access_code = AccessCode.objects.create(access_code="EMPTY")
+        access_code = AccessCode.objects.create(access_code="EMPTY", enabled=True)
         self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code.access_code}")
 
         response = self.client.get(reverse("test_run-last"))
@@ -91,16 +91,13 @@ class PermissionTests(TestCase):
         self.assertEqual(response.status_code, 200, response.data)
         self.assertIsNone(response.data)
 
-    def test_invalid_and_expired_access_codes_are_denied(self):
-        now = timezone.now()
-
-        expired_access_code = AccessCode.objects.create(
-            access_code = "EXPIRED",
-            valid_from  = now - datetime.timedelta(days=2),
-            valid_until = now - datetime.timedelta(days=1),
+    def test_invalid_and_disabled_access_codes_are_denied(self):
+        disabled_access_code = AccessCode.objects.create(
+            access_code = "DISABLED",
+            enabled     = False,
         )
 
-        for access_code in ("UNKNOWN", expired_access_code.access_code):
+        for access_code in ("UNKNOWN", disabled_access_code.access_code):
             with self.subTest(access_code=access_code):
                 self.client.credentials(HTTP_AUTHORIZATION=f"access-code {access_code}")
 

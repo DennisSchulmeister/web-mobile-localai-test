@@ -14,8 +14,8 @@ from rest_framework.test import APIClient
 class TestPlanAPITests(TestCase):
     def setUp(self):
         self.client = APIClient()
-        self.first_access_code = AccessCode.objects.create(access_code="FIRST")
-        self.second_access_code = AccessCode.objects.create(access_code="SECOND")
+        self.first_access_code = AccessCode.objects.create(access_code="FIRST", enabled=True)
+        self.second_access_code = AccessCode.objects.create(access_code="SECOND", enabled=True)
         self.testplan = models.TestPlan.objects.create(name="Plan")
         self.step = models.StartTestRunStep.objects.create(
             testplan=self.testplan,

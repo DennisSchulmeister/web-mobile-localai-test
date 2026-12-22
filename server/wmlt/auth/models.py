@@ -12,13 +12,10 @@ from django.db                  import models
 from django.utils               import timezone
 from django.utils.translation   import gettext_lazy as _
 
-def default_valid_until():
-    return timezone.now() + datetime.timedelta(days=7)
-
 def random_access_code():
     alphabet = string.ascii_uppercase + string.digits
     return "".join(random.choice(alphabet) for _ in range(6))
-    
+
 class Group(DjangoGroup):
     """Own group model to pull it into this app"""
     pass
@@ -43,27 +40,22 @@ class User(AbstractUser):
 
 class AccessCode(models.Model):
     """API Access code"""
-    access_code = models.CharField(_("Access Code"), max_length=10, default=random_access_code, unique=True)
-    valid_from  = models.DateTimeField(_("Valid From"), default=timezone.now)
-    valid_until = models.DateTimeField(_("Valid Until"), default=default_valid_until)
+    access_code = models.CharField(_("Access Code"), max_length=10, default=random_access_code, unique=True, help_text=_("It is recommended to create one access code per device"))
+    enabled     = models.BooleanField(_("Enabled"), default=False)
     remarks     = models.CharField(_("Remarks"), max_length=255, blank=True)
-    
+    notes       = models.TextField(_("Additional Notes"), blank=True, default="")
+
     class Meta:
         verbose_name        = _("Access Code")
         verbose_name_plural = _("Access Codes")
-        ordering            = ["-valid_from", "valid_until", "access_code"]
+        ordering            = ["access_code"]
 
         indexes = [
             models.Index(fields=["access_code"])
         ]
 
-        constraints = [
-            models.CheckConstraint(
-                condition = models.Q(valid_until__gt=models.F("valid_from")),
-                name      = "access_code_valid_until_after_valid_from",
-                violation_error_message = _("Valid Until must be later than Valid From."),
-            ),
-        ]
-
     def __str__(self):
-        return self.access_code
+        return (
+            f"{self.access_code} | "
+            f"{_("Enabled") if self.enabled else _("Disabled")}"
+        )
