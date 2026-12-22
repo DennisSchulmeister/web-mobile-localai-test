@@ -18,6 +18,7 @@ class NestedObjectsAPITestCase(TestCase):
     EVENT_TYPES_BY_ROUTE = {
         "get_information_event": Event.EventType.GET_INFORMATION,
         "semantic_search_event": Event.EventType.SEMANTIC_SEARCH,
+        "chat_message_event": Event.EventType.CHAT_MESSAGE,
     }
 
     def setUp(self):

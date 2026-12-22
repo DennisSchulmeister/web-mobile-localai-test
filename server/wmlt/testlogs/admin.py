@@ -871,6 +871,10 @@ quality_assessment_fieldsets = [
     }),
 ]
 
+class ChatMessageTimeSeriesInline(TabularInline):
+    model = models.ChatMessageTimeSeries
+    extra = 0
+
 class QualityAssessmentInline(StackedInline):
     model = models.QualityAssessment
     extra = 0
@@ -885,7 +889,7 @@ class ChatMessageEventAdmin(EventAdmin):
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["timestamp", "model__model_id", "stop_reason", *testrun_filter]
     actions            = ["run_ai_quality_assessment"]
-    inlines            = [QualityAssessmentInline, *EventAdmin.inlines]
+    inlines            = [ChatMessageTimeSeriesInline, *EventAdmin.inlines, QualityAssessmentInline]
 
     readonly_fields = [
         *EventAdmin.readonly_fields,

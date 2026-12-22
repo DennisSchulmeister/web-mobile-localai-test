@@ -440,6 +440,24 @@ class ChatMessageEvent(EventMixin, Event):
     def save(self, *args, **kwargs):
         return super().save(self.EventType.CHAT_MESSAGE, *args, **kwargs)
 
+class ChatMessageTimeSeries(models.Model):
+    """AI generation speed over time for tracking warm-up and thermal throttling"""
+    chat_message      = models.ForeignKey(ChatMessageEvent, verbose_name=_("Chat Message"), related_name="time_series", on_delete=models.CASCADE)
+    seconds           = models.FloatField(_("Seconds after First Token"), blank=True, default=0.0)
+    tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, default=0)
+    tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True, default=0.0)
+
+    class Meta:
+        verbose_name        = _("Events – Chat Message – Time Series")
+        verbose_name_plural = _("Events – Chat Message – Time Series")
+
+    def __str__(self):
+        return gettext("%(seconds)s Seconds | ∑ %(tokens)s Tokens | ⌀ %(tokens_per_second)s Tokens / Second") % {
+            "seconds": self.seconds,
+            "tokens":  self.tokens,
+            "tokens_per_second": self.tokens_per_second,
+        }
+
 class QualityAssessment(models.Model):
     """Quality evaluation of a generated chat message"""
     class JudgeType(models.TextChoices):

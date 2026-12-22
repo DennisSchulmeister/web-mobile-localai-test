@@ -92,7 +92,7 @@
         }
     }
 
-    /* Model-specific: Testlogs -> Testrun -> Event Inline */
+    /* Model-specific: Test Logs -> Test Run -> Event Inline */
     tr.dynamic-event_set {
         & > td.original > p {
             display: none;
@@ -108,7 +108,25 @@
         }
     }
 
-    /* Model-specific:Testplans -> Message Catalogue */
+    /* Model-specific: Test Logs -> Chat Message Events -> Time Series Inline */
+    tr.dynamic-chatmessagetimeseries_set {
+        & > td.original > p {
+            display: none;
+        }
+
+        & > td {
+            padding-top: 0.5em !important;
+            vertical-align: middle !important;
+        }
+
+        & > td.field-seconds,
+        & > td.field-tokens,
+        & > td.field-tokens_per_second {
+            width: 10em;
+        }
+    }
+
+    /* Model-specific:Test Plans -> Message Catalogue */
     #result_list .field-catalogue {
         width: 20em !important;
     }
@@ -117,7 +135,7 @@
         width: 12em !important;
     }
 
-    /* Model-specific:Testplans -> Message Catalogue -> Chat Message Inline */
+    /* Model-specific:Test Plans -> Message Catalogue -> Chat Message Inline */
     tr.dynamic-messages {
         & > td.original > p {
             display: none;
@@ -133,7 +151,7 @@
         }
     }
 
-    /* Model-specific:Testplans -> Test Plan -> Test Step Inline */
+    /* Model-specific:Test Plans -> Test Plan -> Test Step Inline */
     tr.dynamic-steps {
         & > td.original > p {
             display: none;

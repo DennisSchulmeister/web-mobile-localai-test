@@ -217,12 +217,43 @@ class StartChatEventSerializer(AbstractEventSerializer):
         model  = models.StartChatEvent
         fields = "__all__"
 
+class ChatMessageTimeSeriesSerializer(ModelSerializer):
+    class Meta:
+        model  = models.ChatMessageTimeSeries
+        fields = ["seconds", "tokens", "tokens_per_second"]
+
 class ChatMessageEventSerializer(AbstractEventSerializer):
     event_type = serializers.HiddenField(default=models.Event.EventType.CHAT_MESSAGE)
 
     class Meta:
         model  = models.ChatMessageEvent
         fields = "__all__"
+
+    # Must match the related_name of the relation
+    time_series = ChatMessageTimeSeriesSerializer(many=True, required=False)
+
+    @staticmethod
+    def create_time_series(event, time_series_data):
+        for item_data in time_series_data:
+            event.time_series.create(**item_data)
+
+    @transaction.atomic
+    def create(self, validated_data):
+        time_series_data = validated_data.pop("time_series", [])
+        event = super().create(validated_data)
+        self.create_time_series(event, time_series_data)
+        return event
+
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        time_series_data = validated_data.pop("time_series", None)
+        event = super().update(instance, validated_data)
+
+        if time_series_data is not None:
+            event.time_series.all().delete()
+            self.create_time_series(event, time_series_data)
+
+        return event
 
 class QualityAssessmentSerializer(AbstractEventSerializer):
     class Meta:
