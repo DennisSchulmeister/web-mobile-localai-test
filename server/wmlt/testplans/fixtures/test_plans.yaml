@@ -185,7 +185,7 @@
 - model: wmlt_testplans.testplan
   pk: 19
   fields:
-    name: All Engines | Chat | text-generation | One Model Only
+    name: All Engines | Chat | One Model Only
     notes: Use this test plan to run the context-free chat message bank through a
       single chat model. Change the model in the test plan accordingly before running
       the test.
@@ -2385,7 +2385,7 @@
   pk: 259
   fields:
     backend_info: false
-    remarks: All Engines | Chat | text-generation | One Model Only
+    remarks: All Engines | Chat | One Model Only
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
