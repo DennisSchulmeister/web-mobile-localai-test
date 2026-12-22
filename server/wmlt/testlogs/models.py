@@ -440,20 +440,23 @@ class ChatMessageEvent(EventMixin, Event):
     def save(self, *args, **kwargs):
         return super().save(self.EventType.CHAT_MESSAGE, *args, **kwargs)
 
-class ChatMessageTimeSeries(models.Model):
+class ChatMessageTimeFrame(models.Model):
     """AI generation speed over time for tracking warm-up and thermal throttling"""
-    chat_message      = models.ForeignKey(ChatMessageEvent, verbose_name=_("Chat Message"), related_name="time_series", on_delete=models.CASCADE)
-    seconds           = models.FloatField(_("Seconds after First Token"), blank=True, default=0.0)
-    tokens            = models.PositiveIntegerField(_("Number of Tokens"), blank=True, default=0)
-    tokens_per_second = models.FloatField(_("Tokens / Second"), blank=True, default=0.0)
+    chat_message           = models.ForeignKey(ChatMessageEvent, verbose_name=_("Chat Message"), related_name="time_frames", on_delete=models.CASCADE)
+    start_time             = models.FloatField(_("Start Time (Seconds)"), blank=True, default=0.0)
+    window_size            = models.FloatField(_("Window Size (Seconds)"), blank=True, default=0.0)
+    tokens                 = models.PositiveIntegerField(_("Number of Tokens"), blank=True, default=0)
+    tokens_per_second      = models.FloatField(_("Tokens / Second"), blank=True, default=0.0)
+    running_tokens         = models.PositiveIntegerField(_("Running Number of Tokens"), blank=True, default=0)
+    running_tokens_per_sec = models.FloatField(_("Running Tokens / Second"), blank=True, default=0.0)
 
     class Meta:
-        verbose_name        = _("Events – Chat Message – Time Series")
-        verbose_name_plural = _("Events – Chat Message – Time Series")
+        verbose_name        = _("Time Frame")
+        verbose_name_plural = _("Time Frames")
 
     def __str__(self):
-        return gettext("%(seconds)s Seconds | ∑ %(tokens)s Tokens | ⌀ %(tokens_per_second)s Tokens / Second") % {
-            "seconds": self.seconds,
+        return gettext("%(start_time)s Seconds | %(tokens)s Tokens | %(tokens_per_second)s Tokens / Second") % {
+            "start_time": self.start_time,
             "tokens":  self.tokens,
             "tokens_per_second": self.tokens_per_second,
         }

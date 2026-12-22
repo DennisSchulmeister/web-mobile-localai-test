@@ -161,12 +161,8 @@ class UnloadModelEventSerializer(AbstractEventSerializer):
 
 class SemanticSearchResultSerializer(ModelSerializer):
     class Meta:
-        model  = models.SemanticSearchResult
-
-        # Cannot use "__all__" here because that would mark the parent attribute as required.
-        # But the parent shall be invisible to the client and be added during saving, instead.
-        fields = ["seqnr", "file", "title", "text", "type", "fit"]
-        read_only_fields = ["id"]
+        model   = models.SemanticSearchResult
+        exclude = ["parent"]
 
 class SemanticSearchEventSerializer(AbstractEventSerializer):
     event_type = serializers.HiddenField(default=models.Event.EventType.SEMANTIC_SEARCH)
@@ -217,10 +213,10 @@ class StartChatEventSerializer(AbstractEventSerializer):
         model  = models.StartChatEvent
         fields = "__all__"
 
-class ChatMessageTimeSeriesSerializer(ModelSerializer):
+class ChatMessageTimeFrameSerializer(ModelSerializer):
     class Meta:
-        model  = models.ChatMessageTimeSeries
-        fields = ["seconds", "tokens", "tokens_per_second"]
+        model   = models.ChatMessageTimeFrame
+        exclude = ["chat_message"]
 
 class ChatMessageEventSerializer(AbstractEventSerializer):
     event_type = serializers.HiddenField(default=models.Event.EventType.CHAT_MESSAGE)
@@ -230,28 +226,28 @@ class ChatMessageEventSerializer(AbstractEventSerializer):
         fields = "__all__"
 
     # Must match the related_name of the relation
-    time_series = ChatMessageTimeSeriesSerializer(many=True, required=False)
+    time_frames = ChatMessageTimeFrameSerializer(many=True, required=False)
 
     @staticmethod
-    def create_time_series(event, time_series_data):
-        for item_data in time_series_data:
-            event.time_series.create(**item_data)
+    def create_time_frames(event, time_frames_data):
+        for item_data in time_frames_data:
+            event.time_frames.create(**item_data)
 
     @transaction.atomic
     def create(self, validated_data):
-        time_series_data = validated_data.pop("time_series", [])
+        time_frames_data = validated_data.pop("time_frames", [])
         event = super().create(validated_data)
-        self.create_time_series(event, time_series_data)
+        self.create_time_frames(event, time_frames_data)
         return event
 
     @transaction.atomic
     def update(self, instance, validated_data):
-        time_series_data = validated_data.pop("time_series", None)
+        time_frames_data = validated_data.pop("time_frames", None)
         event = super().update(instance, validated_data)
 
-        if time_series_data is not None:
-            event.time_series.all().delete()
-            self.create_time_series(event, time_series_data)
+        if time_frames_data is not None:
+            event.time_frames.all().delete()
+            self.create_time_frames(event, time_frames_data)
 
         return event
 

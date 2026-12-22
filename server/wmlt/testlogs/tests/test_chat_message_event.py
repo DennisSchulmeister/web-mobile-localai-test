@@ -13,62 +13,91 @@ from wmlt.testlogs.models import ChatMessageEvent
 class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
     route_name = "chat_message_event"
 
-    def test_create_saves_and_returns_nested_time_series(self):
+    def test_create_saves_and_returns_nested_time_frames(self):
         response = self.create_event(
             self.route_name,
             {
-                "time_series": [
+                "time_frames": [
                     {
-                        "seconds":           0.5,
-                        "tokens":            4,
-                        "tokens_per_second": 8.0,
+                        "seconds":                0.5,
+                        "tokens":                 4,
+                        "tokens_per_second":      8.0,
+                        "running_tokens":         12,
+                        "running_tokens_per_sec": 7.5,
                     }
                 ],
             },
         )
 
         event = ChatMessageEvent.objects.get(pk=response.data["id"])
-        time_series = event.time_series.get()
+        time_frame = event.time_frames.get()
         expected = {
-            "seconds":           0.5,
-            "tokens":            4,
-            "tokens_per_second": 8.0,
+            "seconds":                0.5,
+            "tokens":                 4,
+            "tokens_per_second":      8.0,
+            "running_tokens":         12,
+            "running_tokens_per_sec": 7.5,
         }
 
         self.assertEqual(
-            (time_series.seconds, time_series.tokens, time_series.tokens_per_second),
-            (expected["seconds"], expected["tokens"], expected["tokens_per_second"]),
+            (
+                time_frame.seconds,
+                time_frame.tokens,
+                time_frame.tokens_per_second,
+                time_frame.running_tokens,
+                time_frame.running_tokens_per_sec
+            ),
+            (
+                expected["seconds"],
+                expected["tokens"],
+                expected["tokens_per_second"],
+                expected["running_tokens"],
+                expected["running_tokens_per_sec"]
+            ),
         )
-        self.assertEqual(response.data["time_series"], [expected])
-        self.assertNotIn("chat_message", response.data["time_series"][0])
+        self.assertEqual(response.data["time_frames"], [expected])
+        self.assertNotIn("chat_message", response.data["time_frames"][0])
 
         get_response = self.client.get(reverse(f"{self.route_name}-detail", args=[event.pk]))
         self.assertEqual(get_response.status_code, 200, get_response.data)
-        self.assertEqual(get_response.data["time_series"], [expected])
+        self.assertEqual(get_response.data["time_frames"], [expected])
 
-    def test_patch_replaces_time_series_and_omitting_it_preserves_existing_rows(self):
+    def test_patch_replaces_time_frames_and_omitting_it_preserves_existing_rows(self):
         created = self.create_event(
             self.route_name,
             {
-                "time_series": [
-                    {"seconds": 0.5, "tokens": 4, "tokens_per_second": 8.0},
+                "time_frames": [
+                    {
+                        "seconds":                0.5,
+                        "tokens":                 4,
+                        "tokens_per_second":      8.0,
+                        "running_tokens":         12,
+                        "running_tokens_per_sec": 7.5,
+                    },
                 ],
             },
         )
         event_id = created.data["id"]
-        original_id = ChatMessageEvent.objects.get(pk=event_id).time_series.get().pk
+        original_id = ChatMessageEvent.objects.get(pk=event_id).time_frames.get().pk
 
-        replacement = {"seconds": 1.0, "tokens": 6, "tokens_per_second": 6.0}
+        replacement = {
+            "seconds":                1.0,
+            "tokens":                 6,
+            "tokens_per_second":      6.0,
+            "running_tokens":         15,
+            "running_tokens_per_sec": 7.2,
+        }
+
         response = self.client.patch(
             reverse(f"{self.route_name}-detail", args=[event_id]),
-            {"time_series": [replacement]},
+            {"time_frames": [replacement]},
             format="json",
         )
 
         self.assertEqual(response.status_code, 200, response.data)
         event = ChatMessageEvent.objects.get(pk=event_id)
-        self.assertFalse(event.time_series.filter(pk=original_id).exists())
-        self.assertEqual(response.data["time_series"], [replacement])
+        self.assertFalse(event.time_frames.filter(pk=original_id).exists())
+        self.assertEqual(response.data["time_frames"], [replacement])
 
         response = self.client.patch(
             reverse(f"{self.route_name}-detail", args=[event_id]),
@@ -77,27 +106,33 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
         )
 
         self.assertEqual(response.status_code, 200, response.data)
-        self.assertEqual(event.time_series.count(), 1)
+        self.assertEqual(event.time_frames.count(), 1)
 
-    def test_patch_with_empty_time_series_clears_nested_rows(self):
+    def test_patch_with_empty_time_frames_clears_nested_rows(self):
         created = self.create_event(
             self.route_name,
             {
-                "time_series": [
-                    {"seconds": 0.5, "tokens": 4, "tokens_per_second": 8.0},
+                "time_frames": [
+                    {
+                        "seconds":                0.5,
+                        "tokens":                 4,
+                        "tokens_per_second":      8.0,
+                        "running_tokens":         12,
+                        "running_tokens_per_sec": 7.5,
+                    },
                 ],
             },
         )
 
         response = self.client.patch(
             reverse(f"{self.route_name}-detail", args=[created.data["id"]]),
-            {"time_series": []},
+            {"time_frames": []},
             format="json",
         )
 
         self.assertEqual(response.status_code, 200, response.data)
-        self.assertEqual(response.data["time_series"], [])
+        self.assertEqual(response.data["time_frames"], [])
         self.assertEqual(
-            ChatMessageEvent.objects.get(pk=created.data["id"]).time_series.count(),
+            ChatMessageEvent.objects.get(pk=created.data["id"]).time_frames.count(),
             0,
         )

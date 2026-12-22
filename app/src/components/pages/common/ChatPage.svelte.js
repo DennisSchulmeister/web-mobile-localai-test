@@ -165,6 +165,7 @@ class ChatPageState {
             runtime:         formatDuration(response.stopWatch?.measurements?.[0]?.runtime || 0.0),
             numberTokens:    0,
             tokensPerSecond: 0.0,
+            timeFrames:      [],
         }
 
         for (let value of response?.stats?.values || []) {
@@ -179,6 +180,17 @@ class ChatPageState {
                     measurements.tokensPerSecond = value.value;
                     break;
             }
+        }
+
+        for (let timeFrame of response?.stats?.timeFrames || []) {
+            measurements.timeFrames.push({
+                start_time:             timeFrame.startTime,
+                window_size:            timeFrame.windowSize,
+                tokens:                 timeFrame.numberTokens,
+                tokens_per_second:      timeFrame.tokensPerSec,
+                running_tokens:         timeFrame.runningNumberTokens,
+                running_tokens_per_sec: timeFrame.runningTokensPerSec,
+            });
         }
 
         await eventEmitter.emit("testEvent", {
@@ -201,6 +213,7 @@ class ChatPageState {
                 runtime:           measurements.runtime,
                 tokens:            measurements.numberTokens,
                 tokens_per_second: measurements.tokensPerSecond,
+                time_frames:       measurements.timeFrames,
                 stop_reason:       response?.stopReason || STOP_REASON.ERROR,
             },
         });

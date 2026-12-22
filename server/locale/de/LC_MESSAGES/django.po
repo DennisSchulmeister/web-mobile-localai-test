@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:25+0000\n"
+"POT-Creation-Date: 2026-12-22 23:38+0000\n"
 "PO-Revision-Date: 2026-12-15 02:40+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
@@ -182,7 +182,7 @@ msgstr "Anbieterspezifische Parameter"
 msgid "AI Model"
 msgstr "KI-Modell"
 
-#: wmlt/ai/models.py:71 wmlt/testlogs/models.py:512
+#: wmlt/ai/models.py:71 wmlt/testlogs/models.py:515
 msgid "Quality Assessment"
 msgstr "Qualitätsbewertung"
 
@@ -216,7 +216,7 @@ msgid "Prompt Template"
 msgstr "Prompt-Vorlage"
 
 #: wmlt/ai/models.py:101 wmlt/testlogs/admin.py:977 wmlt/testlogs/models.py:91
-#: wmlt/testlogs/models.py:495 wmlt/testplans/models.py:300
+#: wmlt/testlogs/models.py:498 wmlt/testplans/models.py:300
 msgid "Timestamp"
 msgstr "Zeitstempel"
 
@@ -232,7 +232,7 @@ msgstr "Reasoning-Tokens"
 msgid "Completion Tokens"
 msgstr "Generierungs-Tokens"
 
-#: wmlt/ai/models.py:109 wmlt/ai/models.py:120 wmlt/testlogs/models.py:498
+#: wmlt/ai/models.py:109 wmlt/ai/models.py:120 wmlt/testlogs/models.py:501
 msgid "Message Trace"
 msgstr "Nachrichtenverlauf"
 
@@ -308,7 +308,7 @@ msgstr "Aktiviert"
 msgid "Remarks"
 msgstr "Anmerkungen"
 
-#: wmlt/auth/models.py:46 wmlt/testlogs/models.py:509
+#: wmlt/auth/models.py:46 wmlt/testlogs/models.py:512
 #: wmlt/testplans/models.py:54
 msgid "Additional Notes"
 msgstr "Zusätzliche Notizen"
@@ -738,7 +738,7 @@ msgid "Run Pipeline"
 msgstr "Pipeline ausführen"
 
 #: wmlt/testlogs/models.py:84 wmlt/testlogs/models.py:445
-#: wmlt/testlogs/models.py:494 wmlt/testplans/admin.py:330
+#: wmlt/testlogs/models.py:497 wmlt/testplans/admin.py:330
 #: wmlt/testplans/admin.py:342 wmlt/testplans/models.py:48
 msgid "Chat Message"
 msgstr "Chat-Nachricht"
@@ -1015,127 +1015,143 @@ msgstr "Assistentennachricht"
 msgid "First Token"
 msgstr "Erstes Token"
 
-#: wmlt/testlogs/models.py:415 wmlt/testlogs/models.py:447
+#: wmlt/testlogs/models.py:415 wmlt/testlogs/models.py:448
 msgid "Number of Tokens"
 msgstr "Anzahl der Tokens"
 
-#: wmlt/testlogs/models.py:416 wmlt/testlogs/models.py:448
+#: wmlt/testlogs/models.py:416 wmlt/testlogs/models.py:449
 msgid "Tokens / Second"
-msgstr "Tokens pro Sekunde"
+msgstr "Tokens / Sekunde"
 
 #: wmlt/testlogs/models.py:420 wmlt/testlogs/models.py:421
 msgid "Events – Chat Message"
 msgstr "Ereignisse – Chat-Nachricht"
 
 #: wmlt/testlogs/models.py:446
-msgid "Seconds after First Token"
-msgstr "Sekunden nach dem ersten Token"
+msgid "Start Time (Seconds)"
+msgstr "Startzeit (Sekunden)"
 
-#: wmlt/testlogs/models.py:451 wmlt/testlogs/models.py:452
-msgid "Events – Chat Message – Time Series"
-msgstr "Ereignisse – Chat-Nachricht – Zeitreihe"
+#: wmlt/testlogs/models.py:447
+msgid "Window Size (Seconds)"
+msgstr "Fenstergröße (Sekunden)"
+
+#: wmlt/testlogs/models.py:450
+msgid "Running Number of Tokens"
+msgstr "Laufende Anzahl der Tokens"
+
+#: wmlt/testlogs/models.py:451
+msgid "Running Tokens / Second"
+msgstr "Laufende Tokens / Sekunde"
+
+#: wmlt/testlogs/models.py:454
+msgid "Time Frame"
+msgstr "Zeitfenster"
 
 #: wmlt/testlogs/models.py:455
-#, python-format
-msgid "%(seconds)s Seconds | ∑ %(tokens)s Tokens | ⌀ %(tokens_per_second)s Tokens / Second"
-msgstr "%(seconds)s Sekunden | ∑ %(tokens)s Tokens | ⌀ %(tokens_per_second)s Tokens / Sekunde"
+msgid "Time Frames"
+msgstr "Zeitfenster"
 
-#: wmlt/testlogs/models.py:464
+#: wmlt/testlogs/models.py:458
+#, python-format
+msgid "%(start_time)s Seconds | %(tokens)s Tokens | %(tokens_per_second)s Tokens / Second"
+msgstr "%(start_time)s Sekunden | %(tokens)s Tokens | %(tokens_per_second)s Tokens / Sekunde"
+
+#: wmlt/testlogs/models.py:467
 msgid "Human"
 msgstr "Mensch"
 
-#: wmlt/testlogs/models.py:465
+#: wmlt/testlogs/models.py:468
 msgid "LLM"
 msgstr "LLM"
 
-#: wmlt/testlogs/models.py:468 wmlt/testlogs/models.py:475
-#: wmlt/testlogs/models.py:481 wmlt/testlogs/models.py:488
+#: wmlt/testlogs/models.py:471 wmlt/testlogs/models.py:478
+#: wmlt/testlogs/models.py:484 wmlt/testlogs/models.py:491
 msgid "Not Assessable"
 msgstr "Nicht bewertbar"
 
-#: wmlt/testlogs/models.py:469 wmlt/testlogs/models.py:476
+#: wmlt/testlogs/models.py:472 wmlt/testlogs/models.py:479
 msgid "Completely Wrong"
 msgstr "Vollständig falsch"
 
-#: wmlt/testlogs/models.py:470 wmlt/testlogs/models.py:477
+#: wmlt/testlogs/models.py:473 wmlt/testlogs/models.py:480
 msgid "Minor Flaws"
 msgstr "Kleinere Mängel"
 
-#: wmlt/testlogs/models.py:471
+#: wmlt/testlogs/models.py:474
 msgid "Markdown Not Used"
 msgstr "Markdown nicht genutzt"
 
-#: wmlt/testlogs/models.py:472 wmlt/testlogs/models.py:478
+#: wmlt/testlogs/models.py:475 wmlt/testlogs/models.py:481
 msgid "No Errors Found"
 msgstr "Keine Fehler gefunden"
 
-#: wmlt/testlogs/models.py:482
+#: wmlt/testlogs/models.py:485
 msgid "Response shows no relation to the user input"
 msgstr "Die Antwort hat keinen Bezug zur Benutzereingabe."
 
-#: wmlt/testlogs/models.py:483
+#: wmlt/testlogs/models.py:486
 msgid "Only very little relation to the user input"
 msgstr "Die Antwort hat nur einen sehr geringen Bezug zur Benutzereingabe."
 
-#: wmlt/testlogs/models.py:484
+#: wmlt/testlogs/models.py:487
 msgid "Response goes beyond user input"
 msgstr "Die Antwort geht über die Benutzereingabe hinaus."
 
-#: wmlt/testlogs/models.py:485
+#: wmlt/testlogs/models.py:488
 msgid "Response exactly addresses the user input"
 msgstr "Die Antwort geht genau auf die Benutzereingabe ein."
 
-#: wmlt/testlogs/models.py:489
+#: wmlt/testlogs/models.py:492
 msgid "No response"
 msgstr "Keine Antwort"
 
-#: wmlt/testlogs/models.py:490
+#: wmlt/testlogs/models.py:493
 msgid "Too short, missing information"
 msgstr "Zu kurz, Informationen fehlen"
 
-#: wmlt/testlogs/models.py:491
+#: wmlt/testlogs/models.py:494
 msgid "Too long, more than what was asked"
 msgstr "Zu lang, mehr als angefragt"
 
-#: wmlt/testlogs/models.py:492
+#: wmlt/testlogs/models.py:495
 msgid "Perfect size to answer the question"
 msgstr "Perfekte Länge zur Beantwortung der Frage"
 
-#: wmlt/testlogs/models.py:496
+#: wmlt/testlogs/models.py:499
 msgid "Judge Type"
 msgstr "Bewertungstyp"
 
-#: wmlt/testlogs/models.py:497
+#: wmlt/testlogs/models.py:500
 msgid "Judge Name"
 msgstr "Name des Bewertenden"
 
-#: wmlt/testlogs/models.py:499
+#: wmlt/testlogs/models.py:502
 msgid "Correct Syntax"
 msgstr "Korrekte Syntax"
 
-#: wmlt/testlogs/models.py:500 wmlt/testlogs/models.py:502
-#: wmlt/testlogs/models.py:504 wmlt/testlogs/models.py:506
-#: wmlt/testlogs/models.py:508
+#: wmlt/testlogs/models.py:503 wmlt/testlogs/models.py:505
+#: wmlt/testlogs/models.py:507 wmlt/testlogs/models.py:509
+#: wmlt/testlogs/models.py:511
 msgid "Explanation"
 msgstr "Erklärung"
 
-#: wmlt/testlogs/models.py:501
+#: wmlt/testlogs/models.py:504
 msgid "Correct Lingua"
 msgstr "Korrekte Sprache"
 
-#: wmlt/testlogs/models.py:503
+#: wmlt/testlogs/models.py:506
 msgid "Correct Content"
 msgstr "Korrekte Inhalte"
 
-#: wmlt/testlogs/models.py:505
+#: wmlt/testlogs/models.py:508
 msgid "Thematic Relevance"
 msgstr "Thematische Relevanz"
 
-#: wmlt/testlogs/models.py:507
+#: wmlt/testlogs/models.py:510
 msgid "Message Length"
 msgstr "Nachrichtenlänge"
 
-#: wmlt/testlogs/models.py:513
+#: wmlt/testlogs/models.py:516
 msgid "Quality Assessments"
 msgstr "Qualitätsbewertungen"
 
@@ -1310,6 +1326,15 @@ msgstr "Aufrufstapel"
 #: wmlt/testplans/viewsets.py:57
 msgid "The access code in the request body must match the access code in the authorization header."
 msgstr "Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-Header übereinstimmen."
+
+#~ msgid "Seconds"
+#~ msgstr "Sekunden"
+
+#~ msgid "Seconds after First Token"
+#~ msgstr "Sekunden nach dem ersten Token"
+
+#~ msgid "Events – Chat Message – Time Series"
+#~ msgstr "Ereignisse – Chat-Nachricht – Zeitreihe"
 
 #~ msgid "Valid From"
 #~ msgstr "Gültig ab"

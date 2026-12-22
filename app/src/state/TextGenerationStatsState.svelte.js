@@ -42,6 +42,24 @@ export default class TextGenerationStatsState {
     ]);
 
     /**
+     * Total number of tokens and tokens/second in subsequent, discrete time frames.
+     * Entries are objects of the following shape:
+     *
+     * ```js
+     * {
+     *     timestamp:           0.0,    // Absolute starting time of the time frame
+     *     startTime:           0.0,    // Seconds since start of measurement
+     *     windowSize:          0.0,    // Length of the time frame in seconds
+     *     numberTokens:        0,      // Number of tokens within time frame
+     *     tokensPerSec:        0.0,    // Tokens/second within time frame
+     *     runningNumberTokens: 0,      // Total number of tokens so far
+     *     runningTokensPerSec: 0.0,    // Tokens/second over all time frames
+     * }
+     * ```
+     */
+    timeFrames = [];
+
+    /**
      * Number of generated tokens
      */
     numberTokens = this.values[0];
@@ -58,22 +76,28 @@ export default class TextGenerationStatsState {
     tokensPerSec = this.values[2];
 
     /**
+     * Maximum length of teach time frame in milliseconds.
+     */
+    #timeFrameMaxMs = 2000;
+
+    /**
      * Timestamps and counters for calculating statistics
      */
-    startedAt    = 0;
-    firstTokenAt = 0;
-    finishedAt   = 0;
-    tokenCount   = 0;
+    #startedAt    = 0;
+    #firstTokenAt = 0;
+    #lastTokenAt  = 0;
+    #tokenCount   = 0;
 
     /**
      * Start a new measurement.
      * @returns {this} Fluent API
      */
     start() {
-        this.startedAt    = performance.now();
-        this.firstTokenAt = 0;
-        this.lastTokenAt  = 0;
-        this.tokenCount   = 0;
+        this.#startedAt    = performance.now();
+        this.#firstTokenAt = 0;
+        this.#lastTokenAt  = 0;
+        this.#tokenCount   = 0;
+        this.timeFrames    = [];
 
         for (let value of this.values) {
             value.value     = 0.0;
@@ -96,10 +120,56 @@ export default class TextGenerationStatsState {
         let now = performance.now();
 
         if (numTokens) {
-            if (this.firstTokenAt == 0) this.firstTokenAt = now;
+            if (this.#firstTokenAt == 0) this.#firstTokenAt = now;
 
-            this.lastTokenAt  = now;
-            this.tokenCount  += numTokens;
+            this.#lastTokenAt  = now;
+            this.#tokenCount  += numTokens;
+
+            if (this.#timeFrameMaxMs && this.timeFrames.length < 1) {
+                this.timeFrames.push({
+                    timestamp:           now,
+                    startTime:           (now - this.#startedAt) / 1000.0,
+                    windowSize:          this.#timeFrameMaxMs / 1000.0,
+                    numberTokens:        0,
+                    tokensPerSec:        0.0,
+                    runningNumberTokens: 0,
+                    runningTokensPerSec: 0.0,
+                });
+            }
+        }
+
+        if (this.timeFrames.length > 0) {
+            let timeFrame;
+            let nextTimestamp;
+
+            while (true) {
+                timeFrame     = this.timeFrames.at(-1);
+                nextTimestamp = timeFrame.timestamp + this.#timeFrameMaxMs;
+
+                if (nextTimestamp <= now) {
+                    let duration = nextTimestamp - this.#firstTokenAt;
+
+                    this.timeFrames.push({
+                        timestamp:           nextTimestamp,
+                        startTime:           (nextTimestamp - this.#startedAt) / 1000.0,
+                        windowSize:          this.#timeFrameMaxMs / 1000.0,
+                        numberTokens:        0,
+                        tokensPerSec:        0.0,
+                        runningNumberTokens: timeFrame.runningNumberTokens,
+                        runningTokensPerSec: (duration > 0 ) ? timeFrame.runningNumberTokens / (duration / 1000.0) : 0.0,
+                    });
+                } else {
+                    break;
+                }
+            }
+
+            let duration = this.#lastTokenAt - this.#firstTokenAt;
+
+            timeFrame.windowSize           = (this.#lastTokenAt - timeFrame.timestamp) / 1000.0;
+            timeFrame.numberTokens        += numTokens;
+            timeFrame.runningNumberTokens += numTokens;
+            timeFrame.tokensPerSec         = (timeFrame.windowSize > 0) ? timeFrame.numberTokens / timeFrame.windowSize : 0.0;
+            timeFrame.runningTokensPerSec  = (duration > 0) ? timeFrame.runningNumberTokens / (duration / 1000.0) : 0.0;
         }
 
         if (recalc) this.#recalc();
@@ -119,18 +189,18 @@ export default class TextGenerationStatsState {
      * Recalculate metrics displayed in the UI.
      */
     #recalc() {
-        this.numberTokens.value     = this.tokenCount;
+        this.numberTokens.value     = this.#tokenCount;
         this.numberTokens.formatted = formatInteger(this.numberTokens.value);
 
-        if (this.firstTokenAt) {
-            this.timeToFirstToken.value     = (this.firstTokenAt - this.startedAt);
+        if (this.#firstTokenAt) {
+            this.timeToFirstToken.value     = (this.#firstTokenAt - this.#startedAt);
             this.timeToFirstToken.formatted = formatSeconds(this.timeToFirstToken.value);
         }
 
-        let duration = this.lastTokenAt - this.firstTokenAt;
+        let duration = this.#lastTokenAt - this.#firstTokenAt;
 
-        if (duration && this.tokenCount) {
-            this.tokensPerSec.value     = this.tokenCount / (duration / 1000.0);
+        if (duration && this.#tokenCount) {
+            this.tokensPerSec.value     = this.#tokenCount / (duration / 1000.0);
             this.tokensPerSec.formatted = formatNumber(this.tokensPerSec.value);
         }
     }
