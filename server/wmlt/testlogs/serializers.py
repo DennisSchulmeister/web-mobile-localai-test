@@ -47,11 +47,6 @@ class AbstractEventSerializer(AccessCodeCheckingModelSerializer):
         else:
             return None
 
-class EventSerializer(AbstractEventSerializer):
-    class Meta:
-        model  = models.Event
-        fields = "__all__"
-
 class EventExceptionSerializer(AbstractEventSerializer):
     seqnr = serializers.IntegerField(required=False, allow_null=True)
 
@@ -85,16 +80,22 @@ class EventExceptionSerializer(AbstractEventSerializer):
             return None
 
 class StartTestRunEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.START_TESTRUN)
+
     class Meta:
         model  = models.StartTestRunEvent
         fields = "__all__"
 
 class StopTestRunEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.STOP_TESTRUN)
+
     class Meta:
         model  = models.StopTestRunEvent
         fields = "__all__"
 
 class PageNavigationEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.PAGE_NAVIGATION)
+
     class Meta:
         model  = models.PageNavigationEvent
         fields = "__all__"
@@ -109,6 +110,8 @@ class GetInformationLineSerializer(ModelSerializer):
         read_only_fields = ["id"]
 
 class GetInformationEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.GET_INFORMATION)
+
     class Meta:
         model  = models.GetInformationEvent
         fields = "__all__"
@@ -143,11 +146,15 @@ class GetInformationEventSerializer(AbstractEventSerializer):
         return event
 
 class LoadModelEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.LOAD_MODEL)
+
     class Meta:
         model  = models.LoadModelEvent
         fields = "__all__"
 
 class UnloadModelEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.UNLOAD_MODEL)
+
     class Meta:
         model  = models.UnloadModelEvent
         fields = "__all__"
@@ -162,6 +169,8 @@ class SemanticSearchResultSerializer(ModelSerializer):
         read_only_fields = ["id"]
 
 class SemanticSearchEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.SEMANTIC_SEARCH)
+
     class Meta:
         model  = models.SemanticSearchEvent
         fields = "__all__"
@@ -195,16 +204,22 @@ class SemanticSearchEventSerializer(AbstractEventSerializer):
         return event
 
 class RunPipelineEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.RUN_PIPELINE)
+
     class Meta:
         model  = models.RunPipelineEvent
         fields = "__all__"
 
 class StartChatEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.START_CHAT)
+
     class Meta:
         model  = models.StartChatEvent
         fields = "__all__"
 
 class ChatMessageEventSerializer(AbstractEventSerializer):
+    event_type = serializers.HiddenField(default=models.Event.EventType.CHAT_MESSAGE)
+
     class Meta:
         model  = models.ChatMessageEvent
         fields = "__all__"

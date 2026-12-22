@@ -46,10 +46,6 @@ class AbstractEventViewSet(viewsets.ModelViewSet):
         else:
             return self.queryset.all()
 
-class EventViewSet(AbstractEventViewSet):
-    queryset         = models.Event.objects.all()
-    serializer_class = serializers.EventSerializer
-
 class EventExceptionViewSet(AbstractEventViewSet):
     queryset         = models.EventException.objects.all()
     serializer_class = serializers.EventExceptionSerializer

@@ -12,7 +12,6 @@ if typing.TYPE_CHECKING:
 
 def register_api_routes(router: DefaultRouter, prefix: str) -> None:
     router.register(f"{prefix}/test_runs",              viewsets.TestRunViewSet,             basename="test_run")
-    router.register(f"{prefix}/events",                 viewsets.EventViewSet,               basename="event")
     router.register(f"{prefix}/event_exceptions",       viewsets.EventExceptionViewSet,      basename="event_exception")
     router.register(f"{prefix}/start_test_run_events",  viewsets.StartTestRunEventViewSet,   basename="start_test_run_event")
     router.register(f"{prefix}/stop_test_run_events",   viewsets.StopTestRunEventViewSet,    basename="stop_test_run_event")
