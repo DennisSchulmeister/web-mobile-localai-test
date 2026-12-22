@@ -616,6 +616,7 @@ class SemanticSearchResultInline(TabularInline):
 
 class SemanticSearchEventAdmin(EventAdmin):
     model              = models.SemanticSearchEvent
+    form               = forms.SemanticSearchEventAdminForm
     list_display       = ["testrun", "timestamp", "model", "query", *testrun_display]
     list_display_links = ["testrun", "timestamp", "model", "query", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
@@ -637,7 +638,7 @@ class SemanticSearchEventAdmin(EventAdmin):
         *event_teststep_fieldsets,
         (_("Model"), {
             "fields": (
-                "model__pipeline_display",
+                ("model", "model__pipeline_display"),
                 ("model__engine_id", "model__model_id"),
                 ("model__dtype", "model__device"),
             ),
@@ -708,6 +709,7 @@ class SemanticSearchEventAdmin(EventAdmin):
 
 class RunPipelineEventAdmin(EventAdmin):
     model              = models.RunPipelineEvent
+    form               = forms.RunPipelineEventAdminForm
     list_display       = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
     list_display_links = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
@@ -728,7 +730,7 @@ class RunPipelineEventAdmin(EventAdmin):
         *event_teststep_fieldsets,
         (_("Model"), {
             "fields": (
-                "model__pipeline_display",
+                ("model", "model__pipeline_display"),
                 ("model__engine_id", "model__model_id"),
                 ("model__dtype", "model__device"),
             ),
@@ -876,7 +878,8 @@ class QualityAssessmentInline(StackedInline):
     fieldsets = quality_assessment_fieldsets
 
 class ChatMessageEventAdmin(EventAdmin):
-    model = models.ChatMessageEvent
+    model              = models.ChatMessageEvent
+    form               = forms.ChatMessageEventAdminForm
     list_display       = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
     list_display_links = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
@@ -901,12 +904,12 @@ class ChatMessageEventAdmin(EventAdmin):
         *event_teststep_fieldsets,
         (_("Chat"), {
             "fields": (
-                ("chat__page_file", "chat__timestamp_display"),
+                ("chat", "chat__page_file", "chat__timestamp_display"),
             ),
         }),
         (_("Model"), {
             "fields": (
-                "model__pipeline_display",
+                ("model", "model__pipeline_display"),
                 ("model__engine_id", "model__model_id"),
                 ("model__dtype", "model__device"),
             ),

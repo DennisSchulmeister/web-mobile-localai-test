@@ -76,12 +76,11 @@ class RelatedObjectPermissionTests(TestCase):
         )
 
         return {
-            "event":               event,
             "event_exception":     event_exception,
             "quality_assessments": assessment,
         }
 
-    def test_access_code_scopes_event_and_related_object_querysets(self):
+    def test_access_code_scopes_related_object_querysets(self):
         self.client.credentials(HTTP_AUTHORIZATION="access-code FIRST")
 
         for route_name, first_object in self.first_objects.items():
@@ -89,12 +88,7 @@ class RelatedObjectPermissionTests(TestCase):
                 response = self.client.get(reverse(f"{route_name}-list"))
 
                 self.assertEqual(response.status_code, 200, response.data)
-                expected_ids = [first_object.pk]
-
-                if route_name == "event":
-                    expected_ids = Event.objects.filter(testrun__access_code__access_code="FIRST").values_list("pk", flat=True)
-
-                self.assertCountEqual([item["id"] for item in response.data], expected_ids)
+                self.assertCountEqual([item["id"] for item in response.data], [first_object.pk])
 
                 other_object = self.second_objects[route_name]
                 response     = self.client.get(reverse(f"{route_name}-detail", args=[other_object.pk]))

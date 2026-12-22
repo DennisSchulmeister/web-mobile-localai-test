@@ -4,12 +4,13 @@
 # This source code is licensed under the BSD 3-Clause License found in the
 # LICENSE file in the root directory of this source tree.
 
-from .                   import models
-from ..admin             import admin_site
-from django              import forms
-from django.forms.models import BaseInlineFormSet
-from django.urls         import reverse
-from django.utils.html   import format_html
+from .                      import models
+from ..admin                import admin_site
+from django.core.exceptions import ValidationError
+from django                 import forms
+from django.forms.models    import BaseInlineFormSet
+from django.urls            import reverse
+from django.utils.html      import format_html
 
 class EventTypeWidget(forms.Widget):
     """Custom widget that renders a link to navigate to the events's change view."""
@@ -50,3 +51,52 @@ class EventInlineAdminFormSet(BaseInlineFormSet):
             event.save()
 
         return event
+
+class TestRunScopedAdminForm(forms.ModelForm):
+    """Limit related event choices to the selected test run."""
+    scoped_fields = {}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        testrun_id = self.data.get(self.add_prefix("testrun")) if self.is_bound else self.initial.get("testrun")
+        testrun_id = testrun_id or self.instance.testrun_id
+
+        if testrun_id:
+            try:
+                testrun_id = models.TestRun._meta.pk.to_python(testrun_id)
+            except (TypeError, ValueError, ValidationError):
+                testrun_id = None
+
+        for field_name, related_model in self.scoped_fields.items():
+            if testrun_id is None:
+                self.fields[field_name].queryset = related_model.objects.none()
+            else:
+                self.fields[field_name].queryset = related_model.objects.filter(testrun_id=testrun_id)
+
+class ChatMessageEventAdminForm(TestRunScopedAdminForm):
+    """Limit chat and model choices to the selected test run."""
+    scoped_fields = {
+        "chat":  models.StartChatEvent,
+        "model": models.LoadModelEvent,
+    }
+
+    class Meta:
+        model  = models.ChatMessageEvent
+        fields = "__all__"
+
+class RunPipelineEventAdminForm(TestRunScopedAdminForm):
+    """Limit model choices to the selected test run."""
+    scoped_fields = {"model": models.LoadModelEvent}
+
+    class Meta:
+        model  = models.RunPipelineEvent
+        fields = "__all__"
+
+class SemanticSearchEventAdminForm(TestRunScopedAdminForm):
+    """Limit model choices to the selected test run."""
+    scoped_fields = {"model": models.LoadModelEvent}
+
+    class Meta:
+        model  = models.SemanticSearchEvent
+        fields = "__all__"

@@ -48,15 +48,20 @@ class NestedObjectsAPITestCase(TestCase):
 
     def create_event(self, route_name, payload):
         """Utility method to create new events via the webservice"""
+        expected_event_type = self.EVENT_TYPES_BY_ROUTE[route_name]
         response = self.client.post(
             reverse(f"{route_name}-list"),
             {
                 "testrun": self.testrun.pk,
                 "status": Event.Status.SUCCESS,
-                "event_type": self.EVENT_TYPES_BY_ROUTE[route_name],
                 **payload,
             },
             format="json",
         )
         self.assertEqual(response.status_code, 201, response.data)
+        self.assertNotIn("event_type", response.data)
+        self.assertEqual(
+            Event.objects.get(pk=response.data["id"]).event_type,
+            expected_event_type,
+        )
         return response
