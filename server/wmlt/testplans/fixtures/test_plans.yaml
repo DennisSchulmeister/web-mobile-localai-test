@@ -606,7 +606,7 @@
   fields:
     testplan: 6
     seqnr: 10
-    enabled: true
+    enabled: false
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -626,7 +626,7 @@
   fields:
     testplan: 6
     seqnr: 50
-    enabled: true
+    enabled: false
     step_type: LOAD_MODEL
     notes: ''
     post_delay: 0
@@ -681,7 +681,7 @@
   fields:
     testplan: 6
     seqnr: 20
-    enabled: true
+    enabled: false
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -701,7 +701,7 @@
   fields:
     testplan: 6
     seqnr: 60
-    enabled: true
+    enabled: false
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
@@ -2056,7 +2056,7 @@
   fields:
     testplan: 16
     seqnr: 40
-    enabled: true
+    enabled: false
     step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
