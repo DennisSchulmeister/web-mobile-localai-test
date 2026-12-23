@@ -73,6 +73,8 @@ class TestRunState {
     testPlanId       = $derived(this.#testRunner.testPlanId);
     testPlanName     = $derived(this.#testRunner.testPlanName);
     testPlanStatus   = $derived(this.#testRunner.testPlanStatus);
+    backendId        = $state("");
+    backendName      = $derived(backends.find(e => e.id === this.backendId)?.name || "");
     currentStepName  = $derived(this.#testRunner.currentStepName);
     countdown        = $derived(this.#testRunner.countdown);
     message          = $derived(this.#testRunner.message);
@@ -111,8 +113,9 @@ class TestRunState {
      * @throws On connection error or invalid access code
      */
     async init(accessCode) {
-        this.accessCode = "";
-        this.recording  = false;
+        this.accessCode  = "";
+        this.recording   = false;
+        this.backendId   = "";
 
         if (accessCode) {
             await this.#testClient.connect(accessCode);
@@ -144,6 +147,7 @@ class TestRunState {
     async startTestSession({testType, testPlanId, backendId, testRunData, saveBackendInfo} = {}) {
         location.href = WELL_KNOWN_ROUTES.APP_START_PAGE;
 
+        this.backendId         = backendId;
         this.testType          = testType;
         this.#testRunData.data = testRunData || {};
 
@@ -176,6 +180,7 @@ class TestRunState {
         this.#testRecorder.endTestSession();
 
         this.recording         = false;
+        this.backendId         = "";
         this.testType          = "";
         this.#testRunData.data = {};
 

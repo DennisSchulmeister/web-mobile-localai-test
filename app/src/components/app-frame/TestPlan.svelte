@@ -64,6 +64,14 @@ Top navigation bar
                         </tr>
                         <tr>
                             <th scope="row">
+                                {i18n.text?.testPlan?.backend}:
+                            </th>
+                            <td>
+                                {testRunState.backendName}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
                                 {i18n.text?.testPlan?.step}:
                             </th>
                             <td>

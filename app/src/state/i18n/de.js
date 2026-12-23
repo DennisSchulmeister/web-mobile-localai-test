@@ -245,6 +245,7 @@ export default {
     testPlan: {
         testPlan:         "Testplan",
         step:             "Schritt",
+        backend:          "Backend",
         cancel:           "Abbrechen",
         runtime:          "Laufzeit",
         start:            "Testplan '$TESTPLAN$' gestartet um $NOW$.",
