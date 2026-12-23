@@ -60,6 +60,8 @@ be automatically created on the server before starting the app.
                 testRunData.browser_family  = previousTestRun.browser_family  || "";
                 testRunData.browser_version = previousTestRun.browser_version || "";
                 testRunData.remarks         = previousTestRun.remarks         || "";
+
+                if (testType === TEST_TYPE.MANUAL_TESTING) testRunData.remarks = ""
             }
         } catch (error) {
             console.error(error);

@@ -200,7 +200,7 @@ class TestRunState {
         switch (eventData.step_type) {
             case "START_TESTRUN": {
                 let testRunData = Object.assign({}, this.#testRunData.data || {});
-                if (eventData.remarks) testRunData.remarks = eventData.remarks;
+                testRunData.remarks   = eventData.remarks;
                 testRunData.engine_id = eventData.engine_id;
 
                 await this.#startTestRun({
