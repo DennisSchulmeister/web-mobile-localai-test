@@ -30,6 +30,10 @@ The repository contains:
 * [Initial test results](doc/initial-test-results.md)
 * [Test plan](doc/test-plan.md)
 
+### Data analysis
+
+* [Using the Jupyter Notebooks](doc/jupyter-notebooks.md)
+
 ## Screenshots
 
 <!-- Note: Screenshot size in Firefox responsive mode: 530x900 -->

@@ -45,3 +45,11 @@ optional = true
 [tool.poetry.group.daphne.dependencies]
 daphne  = ">=4.2.3,<5.0.0"
 twisted = {version = ">=26.10.0", extras = ["http2", "tls"]}
+
+[tool.poetry.group.jupyter.dependencies]
+ipykernel = "^7.4.0"
+numpy = "^2.5.5"
+pandas = "^3.1.2"
+matplotlib = "^3.11.2"
+seaborn = "^0.13.2"
+openpyxl = "^3.1.5"

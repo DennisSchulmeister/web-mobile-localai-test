@@ -1,0 +1,70 @@
+- model: wmlt_auth.accesscode
+  pk: 1
+  fields:
+    access_code: UCY63R
+    enabled: true
+    remarks: Notebook | Lenovo ThinkPad E580
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 2
+  fields:
+    access_code: DIHUU9
+    enabled: true
+    remarks: Notebook | Lenovo ThinkPad T495
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 3
+  fields:
+    access_code: LWM5LW
+    enabled: true
+    remarks: Notebook | Lenovo ThinkPad E14
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 4
+  fields:
+    access_code: 2Q2DKE
+    enabled: true
+    remarks: Notebook | Lenovo ThinkPad L15
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 5
+  fields:
+    access_code: W8S8RD
+    enabled: true
+    remarks: Desktop | (Musikcomputer Linux) - TODO
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 6
+  fields:
+    access_code: HB6Y06
+    enabled: true
+    remarks: Desktop | (Musikcomputer Windows) - TODO
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 7
+  fields:
+    access_code: 7L8137
+    enabled: true
+    remarks: Tablet | Samsung Galaxy Tab A
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 8
+  fields:
+    access_code: 5BJ11D
+    enabled: true
+    remarks: Tablet | Amazon Fire HD 8 Plus
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 9
+  fields:
+    access_code: KRQT2Q
+    enabled: true
+    remarks: Phone | Xiaomi 11T
+    notes: ''
+- model: wmlt_auth.accesscode
+  pk: 10
+  fields:
+    access_code: 9NHN7O
+    enabled: true
+    remarks: Phone | Sony Xperia 10 II - Dual SIM (Sailfish OS)
+    notes: ''
