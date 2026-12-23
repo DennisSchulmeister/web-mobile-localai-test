@@ -57,8 +57,8 @@ class TestRunAdmin(admin.CustomModelAdmin):
     model              = models.TestRun
     inlines            = [EventInline]
     list_display       = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
-    list_display_links = ["start_date", "access_code", "remarks", "engine_id", "device_model", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
-    list_editable      = ["testplan"]   # Temporarily to clean up existing data
+    list_display_links = ["start_date", "access_code", "testplan", "engine_id", "device_model", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
+    list_editable      = ["remarks"]   # Temporarily to clean up existing data
     ordering           = ["-start_date", "id"]
     list_filter        = ["start_date", "testplan", "app_type", "device_type", "os_family", "browser_family", "engine_id"]
     search_fields      = ["access_code__access_code", "access_code__remarks", "testplan__name", "remarks", "engine_id", "device_model", "os_family", "browser_family"]
@@ -88,7 +88,8 @@ class TestRunAdmin(admin.CustomModelAdmin):
     ]
 
 testrun_display  = ["testrun__access_code", "testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__os_family", "testrun__engine_id"]
-testrun_filter   = ["testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__os_family", "testrun__engine_id"]
+testrun_filter   = ["testrun__app_type", "testrun__device_type", "testrun__browser_family", "testrun__engine_id"]
+testrun_search   = ["testrun__access_code__access_code", "testrun__remarks", "testrun__browser_family", "testrun__os_family", "testrun__testplan__name"]
 
 testrun_readonly = [
     "testrun__start_date",
@@ -151,6 +152,7 @@ class EventAdmin(admin.CustomModelAdmin):
     list_select_related = True
     ordering            = ["testrun", "timestamp", "id"]
     list_filter         = ["event_type", "status", "timestamp", *testrun_filter]
+    search_fields       = [*testrun_search]
     readonly_fields     = ["event_type", *testrun_readonly]
     date_hierarchy      = "timestamp"
     inlines             = [EventExceptionInline]
@@ -288,7 +290,8 @@ event_notes_fieldsets_add = event_notes_fieldsets
 class EventExceptionAdmin(admin.CustomModelAdmin):
     model              = models.EventException
     list_display       = ["event__testrun", "event__timestamp", "event__event_type", "seqnr", "name", "message"]
-    list_display_links = ["event__testrun", "event__timestamp", "event__event_type", "seqnr", "name", "message"]
+    list_display_links = ["event__testrun", "event__timestamp", "event__event_type", "seqnr"]
+    search_fields      = ["event__testrun__testplan__name", "event__testrun__remarks", "name", "message"]
     ordering           = ["event__testrun", "event__timestamp", "event__event_type", "seqnr"]
     search_fields      = ["name", "message", "stack"]
 
@@ -426,6 +429,7 @@ class StartTestRunEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["timestamp", *testrun_filter]
+    search_fields      = [*testrun_search]
 
     fieldsets = [
         *testrun_fieldsets,
@@ -445,6 +449,7 @@ class StopTestRunEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["timestamp", "reason", *testrun_filter]
+    search_fields      = [*testrun_search]
 
     fieldsets = [
         *testrun_fieldsets,
@@ -474,6 +479,7 @@ class PageNavigationEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "page_url", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["testrun", "timestamp", "page_url", *testrun_filter]
+    search_fields      = [*testrun_search, "page_url"]
 
     fieldsets = [
         *testrun_fieldsets,
@@ -508,6 +514,7 @@ class GetInformationEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "engine_id", "engine_name", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["testrun", "timestamp", "engine_id", "engine_name", *testrun_filter]
+    search_fields      = [*testrun_search, "engine_id", "engine_name"]
     inlines            = [GetInformationLineInline, *EventAdmin.inlines]
 
     fieldsets = [
@@ -537,6 +544,7 @@ class GetInformationLineAdmin(admin.CustomModelAdmin):
     list_display       = ["parent", "seqnr", "icon", "field", "label", "value"]
     list_display_links = ["parent", "seqnr", "icon", "field", "label", "value"]
     ordering           = ["parent", "seqnr"]
+    search_fields      = ["parent__engine_id", "parent__engine_name", "field", "label", "value"]
 
     def has_add_permission(self, request):
         return False
@@ -556,6 +564,7 @@ class LoadModelEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "engine_id", "model_id", "dtype", "device", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["testrun", "timestamp", "engine_id", "model_id", *testrun_filter]
+    search_fields      = [*testrun_search, "engine_id", "model_id", "dtype", "device"]
 
     fieldsets = [
         *testrun_fieldsets,
@@ -599,6 +608,7 @@ class UnloadModelEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["timestamp", *testrun_filter]
+    search_fields      = [*testrun_search]
 
     fieldsets = [
         *testrun_fieldsets,
@@ -624,6 +634,7 @@ class SemanticSearchEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "model", "query", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["testrun", "timestamp", "model", *testrun_filter]
+    search_fields      = [*testrun_search, "model__model_id", "query"]
     inlines            = [SemanticSearchResultInline, *EventAdmin.inlines]
 
     readonly_fields = [
@@ -717,6 +728,7 @@ class RunPipelineEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["testrun", "timestamp", "model__pipeline", "model__model_id", "stop_reason", *testrun_filter]
+    search_fields      = [*testrun_search, "model__pipeline", "model__model_id"]
 
     readonly_fields = [
         *EventAdmin.readonly_fields,
@@ -827,6 +839,7 @@ class StartChatEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "page_file", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["timestamp", "page_file", *testrun_filter]
+    search_fields      = [*testrun_search, "page_file"]
 
     fieldsets = [
         *testrun_fieldsets,
@@ -891,6 +904,7 @@ class ChatMessageEventAdmin(EventAdmin):
     list_display_links = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
     ordering           = ["testrun", "timestamp", "id"]
     list_filter        = ["timestamp", "model__model_id", "stop_reason", *testrun_filter]
+    search_fields      = [*testrun_search, "model__model_id", "user_message", "assistant_message"]
     actions            = ["run_ai_quality_assessment"]
     inlines            = [ChatMessageTimeFrameInline, *EventAdmin.inlines, QualityAssessmentInline]
 
@@ -1046,6 +1060,16 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
     list_filter        = ["timestamp", "message__model__model_id", "judge_type", "judge_name"]
     ordering           = ["timestamp", "id"]
     date_hierarchy     = "timestamp"
+
+    search_fields = [
+        "message__model__model_id",
+        "correct_syntax_note",
+        "correct_lingua_note",
+        "correct_content_note",
+        "thematic_relevance_note",
+        "message_length_note",
+        "notes",
+    ]
 
     list_display = [
         "timestamp",

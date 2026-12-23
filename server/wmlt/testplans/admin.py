@@ -59,6 +59,7 @@ testplan_display  = ["testplan", "seqnr", "enabled", "post_delay"]
 testplan_ordering = ["testplan", "seqnr", "enabled", "post_delay"]
 testplan_filter   = ["testplan", "enabled"]
 testplan_readonly = ["testplan__name", "testplan__notes"]
+testplan_search   = ["testplan__name", "testplan__notes"]
 
 testplan_fieldsets = [
     (_("Test Plan"), {
@@ -88,6 +89,7 @@ common_fieldsets = [
 ]
 
 common_fieldsets_add = common_fieldsets
+common_search = ["notes"]
 
 class TestStepAdmin(admin.CustomModelAdmin):
     @display(description=_("Name"))
@@ -104,6 +106,7 @@ class StartTestRunStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "backend_info", "remarks"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search, "remarks"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -134,6 +137,7 @@ class StopTestRunStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search]
     readonly_fields    = [*testplan_readonly]
     fieldsets          = [*testplan_fieldsets, *common_fieldsets]
     fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
@@ -144,6 +148,7 @@ class RunTestPlanStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter, "override"]
+    search_fields      = [*testplan_search, *common_search]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -186,6 +191,7 @@ class PageNavigationStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "page_url"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search, "page_url"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -214,6 +220,7 @@ class LoadModelStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "pipeline", "model_id", "dtype", "device"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter, "pipeline"]
+    search_fields      = [*testplan_search, *common_search, "pipeline", "model_id", "dtype", "device"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -244,6 +251,7 @@ class UnloadModelStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search]
     readonly_fields    = [*testplan_readonly]
     fieldsets          = [*testplan_fieldsets, *common_fieldsets]
     fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
@@ -254,6 +262,7 @@ class SemanticSearchStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "query", "search_all", "match_text"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search, "query"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -284,6 +293,7 @@ class RunPipelineStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "query", "max_tokens", "target_language", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search, "query"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -314,6 +324,7 @@ class StartChatStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search]
     readonly_fields    = [*testplan_readonly]
     fieldsets          = [*testplan_fieldsets, *common_fieldsets]
     fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
@@ -324,6 +335,7 @@ class ChatMessageStepAdmin(TestStepAdmin):
     list_display_links = [*testplan_display, "user_message", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
     ordering           = [*testplan_ordering]
     list_filter        = [*testplan_filter]
+    search_fields      = [*testplan_search, *common_search, "user_message", "example_response"]
     readonly_fields    = [*testplan_readonly]
 
     fieldsets = [
@@ -362,6 +374,7 @@ class TestStatusAdmin(admin.CustomModelAdmin):
     list_display_links = ["access_code", "testplan", "engine_id", "status", "timestamp"]
     ordering           = ["access_code", "testplan", "engine_id"]
     list_filter        = ["access_code", "testplan", "engine_id", "status"]
+    search_fields      = [*testplan_search, "access_code__access_code", "access_code__remarks"]
     inlines            = [CallStackInline]
 
     fieldsets = [
