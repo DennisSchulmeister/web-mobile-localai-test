@@ -39,6 +39,7 @@ be automatically created on the server before starting the app.
         browser_family:  "",
         browser_version: "",
         remarks:         "",
+        testplan:        0,
     });
 
     let saveBackendInfo = $state(true);
@@ -70,10 +71,18 @@ be automatically created on the server before starting the app.
         event.preventDefault();
         errorMessage = "";
 
-        if (!testRunData.app_type.trim() || !testRunData.device_type.trim() || !testRunData.device_model.trim()) {
+        if (
+            !testRunData.app_type.trim()     ||
+            !testRunData.device_type.trim()  ||
+            !testRunData.device_model.trim() ||
+            !testRunData.os_family.trim()    ||
+            !testRunData.os_version.trim()
+        ) {
             errorMessage = i18n.text.welcomePage?.obligatory;
             return;
         }
+
+        testRunData.testplan = testPlanId;
 
         try {
             await testRunState.startTestSession({testType, testPlanId, backendId, testRunData, saveBackendInfo});
@@ -140,17 +149,18 @@ be automatically created on the server before starting the app.
             </label>
         </div>
         <div class="grid">
-            <label class="obligatory">
+            <label>
                 {i18n.text.welcomePage?.createTestRun.browserFamily}
-                <select bind:value={testRunData.browser_family} aria-invalid={!testRunData.browser_family.trim() || null}>
+                <select bind:value={testRunData.browser_family}>
+                    <option value="">---</option>
                     {#each Object.keys(i18n.text.welcomePage?.createTestRun.browserFamilies) as key}
                         <option value={key}>{i18n.text.welcomePage?.createTestRun.browserFamilies[key]}</option>
                     {/each}
                 </select>
             </label>
-            <label class="obligatory">
+            <label>
                 {i18n.text.welcomePage?.createTestRun.browserVersion}
-                <input bind:value={testRunData.browser_version} aria-invalid={!testRunData.browser_version.trim() || null}/>
+                <input bind:value={testRunData.browser_version}/>
             </label>
         </div>
 

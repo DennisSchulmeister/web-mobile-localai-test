@@ -46,6 +46,7 @@ class TestRun(models.Model):
         SAFARI  = "SAFARI",  _("Safari")
         OTHER   = "OTHER",   _("Other")
 
+    testplan        = models.ForeignKey("wmlt_testplans.TestPlan", verbose_name=_("Test Plan"), on_delete=models.SET_NULL, blank=True, null=True)
     start_date      = models.DateTimeField(_("Started at"), default=timezone.now)
     access_code     = models.ForeignKey("wmlt_auth.AccessCode", verbose_name=_("Access Code"), on_delete=models.CASCADE, null=True)
     app_type        = models.CharField(_("App Type"), max_length=50, choices=AppType)
@@ -55,8 +56,8 @@ class TestRun(models.Model):
     device_cpu      = models.CharField(_("CPU"), max_length=100, blank=True)
     os_family       = models.CharField(_("Operating System Family"), max_length=50, choices=OperatingSystemFamily)
     os_version      = models.CharField(_("Operating System Version"), max_length=50)
-    browser_family  = models.CharField(_("Browser Family"), max_length=50, choices=BrowserFamily)
-    browser_version = models.CharField(_("Browser Version"), max_length=50)
+    browser_family  = models.CharField(_("Browser Family"), max_length=50, choices=BrowserFamily, blank=True, null=True)
+    browser_version = models.CharField(_("Browser Version"), max_length=50, blank=True, default="")
     remarks         = models.CharField(_("Remarks"), max_length=505, blank=True)
     engine_id       = models.CharField(_("Engine Id"), max_length=50, blank=True)
 

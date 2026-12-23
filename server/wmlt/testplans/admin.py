@@ -37,6 +37,7 @@ class TestPlanAdmin(admin.CustomModelAdmin):
     list_display_links = ["name", "protect", "engine_ids"]
     ordering           = ["protect", "name"]
     list_filter        = ["protect"]
+    search_fields      = ["name"]
     inlines            = [TestStepInline]
 
     fieldsets = [

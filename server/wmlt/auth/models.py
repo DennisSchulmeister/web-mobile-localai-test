@@ -55,7 +55,4 @@ class AccessCode(models.Model):
         ]
 
     def __str__(self):
-        return (
-            f"{self.access_code} | "
-            f"{_("Enabled") if self.enabled else _("Disabled")}"
-        )
+        return self.access_code
