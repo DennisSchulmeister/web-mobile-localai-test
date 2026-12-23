@@ -2385,119 +2385,107 @@
   pk: 259
   fields:
     backend_info: false
-    remarks: All Engines | Chat | One Model Only
+    remarks: ''
 - model: wmlt_testplans.starttestrunstep
   pk: 99
   fields:
     backend_info: false
-    remarks: ONNX Android | Chat | text-generation | onnx-community/SmolLM2-135M-Instruct-ONNX
-      | q4 | xnnpack
+    remarks: SmolLM2-135M-Instruct
 - model: wmlt_testplans.starttestrunstep
   pk: 105
   fields:
     backend_info: false
-    remarks: ONNX Android | Chat | text-generation | onnx-community/Qwen3-0.6B-ONNX
-      | q4 | xnnpack
+    remarks: Qwen3-0.6B-ONNX
 - model: wmlt_testplans.starttestrunstep
   pk: 251
   fields:
     backend_info: true
-    remarks: ONNX Android | Compatibility Check
+    remarks: ''
 - model: wmlt_testplans.starttestrunstep
   pk: 88
   fields:
     backend_info: false
-    remarks: ONNX Android | Memory Leaks
+    remarks: ''
 - model: wmlt_testplans.starttestrunstep
   pk: 83
   fields:
     backend_info: false
-    remarks: ONNX Android | Semantic Search | sentence-transformers/all-MiniLM-L6-v2
-      | fp32 | webpgu
+    remarks: all-MiniLM-L6-v2
 - model: wmlt_testplans.starttestrunstep
   pk: 8
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text-generation | onnx-community/SmolLM2-135M-Instruct-ONNX
-      | q4 | webpgu
+    remarks: SmolLM2-135M-Instruct
 - model: wmlt_testplans.starttestrunstep
   pk: 14
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text-generation | onnx-community/Qwen3-0.6B-ONNX
-      | q4 | webpgu
+    remarks: Qwen3-0.6B
 - model: wmlt_testplans.starttestrunstep
   pk: 20
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text-generation | onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
-      | q4 | webpgu
+    remarks: Apertus-v1.1-0.5B-Instruct-QAD-INT4
 - model: wmlt_testplans.starttestrunstep
   pk: 26
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text-generation | onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
-      | q4 | webpgu
+    remarks: Apertus-v1.1-1.5B-Instruct-QAD-INT4
 - model: wmlt_testplans.starttestrunstep
   pk: 32
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text-generation | LiquidAI/LFM2.5-1.2B-Instruct-ONNX
-      | q4 | webpgu
+    remarks: LFM2.5-1.2B-Instruct
 - model: wmlt_testplans.starttestrunstep
   pk: 38
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text-generation | onnx-community/gemma-4-E2B-it-ONNX
-      | q4 | webpgu
+    remarks: gemma-4-E2B-it
 - model: wmlt_testplans.starttestrunstep
   pk: 208
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text2text-generation | Xenova/LaMini-Flan-T5-783M
-      | q4 | webpgu
+    remarks: LaMini-Flan-T5-783M
 - model: wmlt_testplans.starttestrunstep
   pk: 215
   fields:
     backend_info: false
-    remarks: transformers.js | Chat | text2text-generation | teapotai/teapotllm |
-      q4 | webpgu
+    remarks: teapotllm
 - model: wmlt_testplans.starttestrunstep
   pk: 170
   fields:
     backend_info: true
-    remarks: transformers.js | Compatiblity Check
+    remarks: ''
 - model: wmlt_testplans.starttestrunstep
   pk: 222
   fields:
     backend_info: false
-    remarks: transformers.js | Memory Leaks
+    remarks: ''
 - model: wmlt_testplans.starttestrunstep
   pk: 136
   fields:
     backend_info: false
-    remarks: transformers.js | Other Models | Summarization
+    remarks: Summarization
 - model: wmlt_testplans.starttestrunstep
   pk: 143
   fields:
     backend_info: false
-    remarks: transformers.js | Other Models | Question Answering
+    remarks: Question Answering
 - model: wmlt_testplans.starttestrunstep
   pk: 150
   fields:
     backend_info: false
-    remarks: transformers.js | Other Models | Translation
+    remarks: Translation
 - model: wmlt_testplans.starttestrunstep
   pk: 44
   fields:
     backend_info: false
-    remarks: transformers.js | Semantic Search | sentence-transformers/all-MiniLM-L6-v2
-      | fp32 | webpgu
+    remarks: all-MiniLM-L6-v2
 - model: wmlt_testplans.starttestrunstep
   pk: 237
   fields:
     backend_info: false
-    remarks: transformers.js | std::bad_alloc
+    remarks: ''
 - model: wmlt_testplans.stoptestrunstep
   pk: 264
   fields: {}
