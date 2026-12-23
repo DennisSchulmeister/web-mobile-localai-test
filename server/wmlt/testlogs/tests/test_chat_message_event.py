@@ -5,9 +5,7 @@
 # LICENSE file in the root directory of this source tree.
 
 from .base                import NestedObjectsAPITestCase
-
 from django.urls          import reverse
-
 from wmlt.testlogs.models import ChatMessageEvent
 
 class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
@@ -19,7 +17,8 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
             {
                 "time_frames": [
                     {
-                        "seconds":                0.5,
+                        "start_time":             0.0,
+                        "window_size":            0.5,
                         "tokens":                 4,
                         "tokens_per_second":      8.0,
                         "running_tokens":         12,
@@ -32,7 +31,8 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
         event = ChatMessageEvent.objects.get(pk=response.data["id"])
         time_frame = event.time_frames.get()
         expected = {
-            "seconds":                0.5,
+            "start_time":             0.0,
+            "window_size":            0.5,
             "tokens":                 4,
             "tokens_per_second":      8.0,
             "running_tokens":         12,
@@ -41,14 +41,16 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
 
         self.assertEqual(
             (
-                time_frame.seconds,
+                time_frame.start_time,
+                time_frame.window_size,
                 time_frame.tokens,
                 time_frame.tokens_per_second,
                 time_frame.running_tokens,
                 time_frame.running_tokens_per_sec
             ),
             (
-                expected["seconds"],
+                expected["start_time"],
+                expected["window_size"],
                 expected["tokens"],
                 expected["tokens_per_second"],
                 expected["running_tokens"],
@@ -68,7 +70,8 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
             {
                 "time_frames": [
                     {
-                        "seconds":                0.5,
+                        "start_time":             0.0,
+                        "window_size":            0.5,
                         "tokens":                 4,
                         "tokens_per_second":      8.0,
                         "running_tokens":         12,
@@ -81,7 +84,8 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
         original_id = ChatMessageEvent.objects.get(pk=event_id).time_frames.get().pk
 
         replacement = {
-            "seconds":                1.0,
+            "start_time":             1.0,
+            "window_size":            0.5,
             "tokens":                 6,
             "tokens_per_second":      6.0,
             "running_tokens":         15,
@@ -114,7 +118,8 @@ class ChatMessageEventNestedObjectsTests(NestedObjectsAPITestCase):
             {
                 "time_frames": [
                     {
-                        "seconds":                0.5,
+                        "start_time":             0.0,
+                        "window_size":            0.5,
                         "tokens":                 4,
                         "tokens_per_second":      8.0,
                         "running_tokens":         12,

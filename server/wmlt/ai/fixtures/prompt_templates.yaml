@@ -25,8 +25,9 @@
       assessment `-1` for messages too short to evaluate due to time out. If the answer
       contains at least six complete sentences, you can still evaluate syntax, language,
       correctness and thematic relevance. But the message length can only be evaluated
-      if no time out occurred, because otherwise we cannot know if the model would
-      have produced a reasonable long response."
+      if no time out occurred or the response is already too long. Otherwise we cannot
+      know if the model would have produced a reasonable long response."
+    ai_models: []
 - model: wmlt_ai.prompttemplate
   pk: 2
   fields:
@@ -61,3 +62,4 @@
       }}\r\n</example-response>\r\n{% endif %}\r\n\r\n{% if msg.test_step.notes %}\r\n<additional-notes>\r\n{{
       msg.test_step.notes }}\r\n</additional-notes>\r\n{% endif %}\r\n{% endcondense
       %}"
+    ai_models: []

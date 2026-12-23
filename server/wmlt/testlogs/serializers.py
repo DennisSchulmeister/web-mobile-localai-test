@@ -162,7 +162,7 @@ class UnloadModelEventSerializer(AbstractEventSerializer):
 class SemanticSearchResultSerializer(ModelSerializer):
     class Meta:
         model   = models.SemanticSearchResult
-        exclude = ["parent"]
+        exclude = ["id", "parent"]
 
 class SemanticSearchEventSerializer(AbstractEventSerializer):
     event_type = serializers.HiddenField(default=models.Event.EventType.SEMANTIC_SEARCH)
@@ -216,7 +216,7 @@ class StartChatEventSerializer(AbstractEventSerializer):
 class ChatMessageTimeFrameSerializer(ModelSerializer):
     class Meta:
         model   = models.ChatMessageTimeFrame
-        exclude = ["chat_message"]
+        exclude = ["id", "chat_message"]
 
 class ChatMessageEventSerializer(AbstractEventSerializer):
     event_type = serializers.HiddenField(default=models.Event.EventType.CHAT_MESSAGE)
