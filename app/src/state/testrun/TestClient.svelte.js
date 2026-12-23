@@ -45,7 +45,7 @@ export default class TestClient {
     }
 
     /**
-     * Internal wrapper around the raw `fetch()`API. Makes sure that common options
+     * Internal wrapper around the raw `fetch()` API. Makes sure that common options
      * and HTTP headers, e.g. for the access code, are set. The access code is taken
      * from `this.accessCode` but can be overridden with the `accessCode` parameter.
      *
@@ -76,7 +76,29 @@ export default class TestClient {
             options.headers["Authorization"] = `access-code ${accessCode || this.accessCode}`;
         }
 
-        return fetch(`${this.#apiUrl}/api/${url}`, options);
+        let response = await fetch(`${this.#apiUrl}/api/${url}`, options);
+
+        if (response.status >= 300) {
+            let clonedResponse  = response.clone();
+            let requestHeaders  = [...Object.entries(options.headers)].map(e => `${e[0]}: ${e[1]}`).join("\n");
+            let responseHeaders = [...clonedResponse.headers.entries()].map(e => `${e[0]}: ${e[1]}`).join("\n");
+            let responseBody;
+
+            if (clonedResponse.headers.get("content-type")?.includes("json")) {
+                responseBody = JSON.stringify(await clonedResponse.json(), null, 4);
+            } else {
+                responseBody = await clonedResponse.text();
+            }
+
+            let loggedRequest = `${method} ${url}\n${requestHeaders}`;
+            if (body) loggedRequest += `\n\”${JSON.stringify(body, null, 4)}`;
+
+            let loggedResponse = `${clonedResponse.status} ${clonedResponse.statusText}\n${responseHeaders}\n\n${responseBody}`;
+
+            console.warn(`${loggedRequest}\n\n-----\n\n${loggedResponse}`);
+        }
+
+        return response;
     }
 
     /**
