@@ -57,8 +57,7 @@ class TestRunAdmin(admin.CustomModelAdmin):
     model              = models.TestRun
     inlines            = [EventInline]
     list_display       = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
-    list_display_links = ["start_date", "access_code", "testplan", "engine_id", "device_model", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
-    list_editable      = ["remarks"]   # Temporarily to clean up existing data
+    list_display_links = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
     ordering           = ["-start_date", "id"]
     list_filter        = ["start_date", "testplan", "app_type", "device_type", "os_family", "browser_family", "engine_id"]
     search_fields      = ["access_code__access_code", "access_code__remarks", "testplan__name", "remarks", "engine_id", "device_model", "os_family", "browser_family"]
