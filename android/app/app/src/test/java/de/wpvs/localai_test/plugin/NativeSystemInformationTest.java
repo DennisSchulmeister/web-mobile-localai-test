@@ -26,4 +26,18 @@ public class NativeSystemInformationTest {
             Locale.setDefault(original);
         }
     }
+
+    @Test
+    public void reportsGenAiVersionOnlyWhenNativeLibrariesAreAvailable() {
+        assertEquals("0.20.0",
+            NativeSystemInformation.genAiVersion("0.20.0", () -> {}, error -> {}));
+        assertEquals("Not available",
+            NativeSystemInformation.genAiVersion(
+                "0.20.0",
+                () -> {
+                    throw new UnsatisfiedLinkError("missing GenAI JNI library");
+                },
+                error -> {}
+            ));
+    }
 }

@@ -16,9 +16,11 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.WebView;
 import ai.onnxruntime.OrtEnvironment;
+import ai.onnxruntime.genai.GenAI;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 import de.wpvs.localai_test.BuildConfig;
 import de.wpvs.localai_test.inference.InferenceDevice;
@@ -43,7 +45,7 @@ final class NativeSystemInformation {
      */
     private static void addRuntimeInformation(JSArray information) {
         add(information, "onnxRuntimeVersion", "bi-box", "ONNX Runtime",       BuildConfig.ONNXRUNTIME_VERSION);
-        add(information, "onnxRuntimeGenaiVersion", "bi-box", "ONNX Runtime GenAI", BuildConfig.ONNXRUNTIME_GENAI_VERSION);
+        add(information, "onnxRuntimeGenaiVersion", "bi-box", "ONNX Runtime GenAI", getGenAiVersion());
 
         try {
             add(information, "executionProviders", "bi-gpu-card", "Execution Provider", OrtEnvironment.getAvailableProviders().toString());
@@ -60,6 +62,28 @@ final class NativeSystemInformation {
         }
 
         add(information, "inferenceDevices", "bi-cpu", "Native Inference Devices", devices.toString());
+    }
+
+    private static String getGenAiVersion() {
+        return genAiVersion(
+            BuildConfig.ONNXRUNTIME_GENAI_VERSION,
+            () -> GenAI.setTelemetry(false),
+            error -> Log.w(TAG, "ONNX Runtime GenAI is not available.", error)
+        );
+    }
+
+    static String genAiVersion(
+        String version,
+        Runnable availabilityCheck,
+        Consumer<LinkageError> onUnavailable
+    ) {
+        try {
+            availabilityCheck.run();
+            return version;
+        } catch (LinkageError error) {
+            onUnavailable.accept(error);
+            return "Not available";
+        }
     }
 
     /**

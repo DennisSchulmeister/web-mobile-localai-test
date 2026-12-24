@@ -25,7 +25,8 @@ The repository contains:
 
 ### Findings and tests
 
-* [Platform learnings](doc/platform-learnings.md)
+* [Browser platform learnings](doc/browser-learnings.md)
+* [Android platform learnings](doc/android-learnings.md)
 * [AI model and use-case learnings](doc/model-learnings.md)
 * [Initial test results](doc/initial-test-results.md)
 * [Test plan](doc/test-plan.md)

@@ -1,11 +1,10 @@
-# Learnings About the Platforms
+# Learnings About the Browser Platform
 
 These are observations from the prototype and its tested environments, not guarantees
 for every browser or device.
 
 * [Future Web APIs](#future-web-apis)
 * [Web platform](#web-platform)
-* [Android](#android)
 * [Browser and operating-system differences](#browser-and-operating-system-differences)
 * [Optimizing download times](#optimizing-download-times)
 * [General constraints and outlook](#general-constraints-and-outlook)
@@ -42,38 +41,6 @@ locally. However, this could change in the future:
 
 * The browser may fail to allocate enough memory, for example:
   `Error: Can't create a session. ERROR_CODE: 6, ERROR_MESSAGE: std::bad_alloc`.
-
-## Android
-
-* The Android Emulator with 2 GB RAM terminates the app while loading the Qwen model
-  (about 885.2 MB). ONNX Runtime briefly needs about 2.2 GB to load it. Without graph
-  optimizations, it would need about 1.5 GB, but generation is roughly six times slower.
-
-* WebGPU was detected in the Android Emulator, but model loading failed with:
-
-  ```text
-  Error: no available backend found.
-  ERR: [webgpu] Error: Failed to get GPU adapter.
-  You may need to enable flag "--enable-unsafe-webgpu" if you are using Chrome.
-  ```
-
-  The same message also appeared when attempting to load a model for CPU execution with
-  WebAssembly.
-
-* The Android ONNX Runtime does not yet have stable GPU/TPU support. On Qualcomm
-  Snapdragon devices, `onnxruntime-android-qnn` and models compiled specifically for it
-  may help, but this is not a general solution.
-
-  More specifically, ONNX Runtime on Android supports Android's NNAPI which provides
-  and abstraction over CPU, GPU, NPU hardware. But [NNAPI is deprecated](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide)
-  since Android 15 in favor of library specific implementations like TF Lite or
-  [AICore](https://developer.android.com/ml/aicore) which provides foundation models
-  based on Gemini Nano as part of the Android OS itself.
-
-* ONNX GenAI currently has to be built from source, and its API is still evolving.
-
-* The ONNX Runtime GenAI Java interface crashes if `null` is passed as the template to
-  `applyChatTemplate()`. Passing an empty string uses the model's template.
 
 ## Browser and operating-system differences
 

@@ -45,6 +45,202 @@ dependencies {
     androidTestImplementation "androidx.test.espresso:espresso-core:${rootProject.ext.androidxEspressoCoreVersion}"
 }
 
+def buildArmv7GenAI = providers.gradleProperty("buildArmv7GenAI")
+    .map { it.toBoolean() }
+    .getOrElse(false)
+
+if (buildArmv7GenAI) {
+    def genaiVersion = rootProject.ext.onnxruntimeGenAIVersion
+    def ortVersion = rootProject.ext.onnxruntimeVersion
+    def genaiJavaHome = providers.gradleProperty("genaiJavaHome").orNull
+    def androidApi = 24
+    def localProperties = new Properties()
+    def localPropertiesFile = rootProject.file("local.properties")
+
+    if (localPropertiesFile.isFile()) {
+        localPropertiesFile.withInputStream { localProperties.load(it) }
+    }
+
+    def androidSdkPath = localProperties.getProperty("sdk.dir")
+        ?: System.getenv("ANDROID_HOME")
+        ?: System.getenv("ANDROID_SDK_ROOT")
+    def androidNdkHome = System.getenv("ANDROID_NDK_HOME")
+    def installedNdkDirectories = androidSdkPath == null
+        ? []
+        : (new File(androidSdkPath, "ndk").listFiles()?.findAll { it.isDirectory() } ?: [])
+    def compareNdkVersions = { File left, File right ->
+        def leftParts = left.name.tokenize(".").collect { it.toInteger() }
+        def rightParts = right.name.tokenize(".").collect { it.toInteger() }
+        for (int index = 0; index < Math.max(leftParts.size(), rightParts.size()); index++) {
+            def leftPart = index < leftParts.size() ? leftParts[index] : 0
+            def rightPart = index < rightParts.size() ? rightParts[index] : 0
+            if (leftPart != rightPart) {
+                return leftPart <=> rightPart
+            }
+        }
+        return 0
+    }
+    def androidNdkPath = androidNdkHome != null
+        ? new File(androidNdkHome)
+        : installedNdkDirectories.max(compareNdkVersions)
+    def armv7BuildRoot = layout.buildDirectory.dir("onnxruntime-genai-armv7").get().asFile
+    def genaiSourceDir = new File(armv7BuildRoot, "source")
+    def genaiCheckoutMarker = new File(armv7BuildRoot, "source-checkout")
+    def ortHomeDir = new File(armv7BuildRoot, "onnxruntime")
+    def generatedJniLibsDir = new File(armv7BuildRoot, "jniLibs")
+    def genaiArmv7Patch = rootProject.file("patches/onnxruntime-genai-armv7.patch")
+    def genaiAarFile = new File(
+        genaiSourceDir,
+        "build/Android/Release/src/java/build/android/outputs/aar/onnxruntime-genai-release.aar"
+    )
+    def ortAarConfiguration = configurations.create("onnxruntimeAarForGenAiArmv7") {
+        transitive = false
+    }
+
+    dependencies.add(
+        ortAarConfiguration.name,
+        "com.microsoft.onnxruntime:onnxruntime-android:${ortVersion}@aar"
+    )
+
+    def checkoutGenaiSource = tasks.register("checkoutOnnxRuntimeGenAiArmv7", Exec) {
+        inputs.property("genaiVersion", genaiVersion)
+        outputs.file(genaiCheckoutMarker)
+        doFirst {
+            project.delete(genaiSourceDir)
+            genaiSourceDir.parentFile.mkdirs()
+        }
+        doLast {
+            genaiCheckoutMarker.text = "v${genaiVersion}"
+        }
+        commandLine(
+            "git", "clone", "--depth", "1", "--branch", "v${genaiVersion}",
+            "https://github.com/microsoft/onnxruntime-genai.git",
+            genaiSourceDir.absolutePath
+        )
+    }
+
+    def resetGenaiArmv7Patch = tasks.register("resetOnnxRuntimeGenAiArmv7Patch", Exec) {
+        dependsOn(checkoutGenaiSource)
+        workingDir(genaiSourceDir)
+        commandLine(
+            "git", "checkout", "--",
+            "cmake/target_platform.cmake",
+            "src/java/CMakeLists.txt"
+        )
+    }
+
+    def patchGenaiSource = tasks.register("patchOnnxRuntimeGenAiForArmv7", Exec) {
+        dependsOn(resetGenaiArmv7Patch)
+        inputs.file(genaiArmv7Patch)
+        workingDir(genaiSourceDir)
+        commandLine("git", "apply", "--whitespace=error", genaiArmv7Patch.absolutePath)
+    }
+
+    def prepareOrtForGenai = tasks.register("prepareOnnxRuntimeForGenAiArmv7") {
+        inputs.files(ortAarConfiguration)
+        outputs.dir(ortHomeDir)
+        doLast {
+            project.delete(ortHomeDir)
+            project.copy {
+                from(project.zipTree(ortAarConfiguration.singleFile)) {
+                    include "headers/**"
+                    include "jni/armeabi-v7a/**"
+                }
+                into(ortHomeDir)
+            }
+
+            ["headers/onnxruntime_c_api.h", "jni/armeabi-v7a/libonnxruntime.so"].each { relativePath ->
+                if (!new File(ortHomeDir, relativePath).isFile()) {
+                    throw new GradleException("ONNX Runtime AAR is missing ${relativePath}")
+                }
+            }
+        }
+    }
+
+    def buildGenaiArmv7 = tasks.register("buildOnnxRuntimeGenAiArmv7", Exec) {
+        dependsOn(patchGenaiSource, prepareOrtForGenai)
+        inputs.files(project.fileTree(genaiSourceDir) {
+            exclude "build/**"
+        })
+        inputs.dir(ortHomeDir)
+        inputs.property("genaiVersion", genaiVersion)
+        inputs.property("ortVersion", ortVersion)
+        inputs.property("androidNdkPath", androidNdkPath?.absolutePath ?: "")
+        inputs.property("androidApi", androidApi)
+        inputs.property("genaiJavaHome", genaiJavaHome ?: "")
+        outputs.file(genaiAarFile)
+
+        doFirst {
+            if (androidSdkPath == null || !new File(androidSdkPath).isDirectory()) {
+                throw new GradleException(
+                    "Set sdk.dir in local.properties or ANDROID_HOME before building GenAI for ARMv7."
+                )
+            }
+            if (androidNdkPath == null || !androidNdkPath.isDirectory()) {
+                throw new GradleException(
+                    "Install an Android NDK through the SDK Manager or set ANDROID_NDK_HOME."
+                )
+            }
+        }
+
+        if (genaiJavaHome != null) {
+            environment("JAVA_HOME", genaiJavaHome)
+        }
+        workingDir(rootProject.file("../../server"))
+        commandLine(
+            "python3",
+            new File(genaiSourceDir, "build.py").absolutePath,
+            "--build_java",
+            "--android",
+            "--android_home", androidSdkPath ?: "",
+            "--android_ndk_path", androidNdkPath?.absolutePath ?: "",
+            "--android_abi", "armeabi-v7a",
+            "--android_api", androidApi.toString(),
+            "--build_dir", new File(genaiSourceDir, "build/Android").absolutePath,
+            "--ort_home", ortHomeDir.absolutePath,
+            "--config", "Release",
+            "--skip_tests",
+            "--skip_examples",
+            "--skip_wheel",
+            "--parallel"
+        )
+    }
+
+    def stageGenaiArmv7 = tasks.register("stageOnnxRuntimeGenAiArmv7") {
+        dependsOn(buildGenaiArmv7)
+        inputs.file(genaiAarFile)
+        outputs.dir(generatedJniLibsDir)
+        doLast {
+            project.delete(generatedJniLibsDir)
+            project.copy {
+                from(project.zipTree(genaiAarFile)) {
+                    include "jni/armeabi-v7a/*.so"
+                    eachFile { fileDetails ->
+                        fileDetails.path = fileDetails.path.substring("jni/".length())
+                    }
+                    includeEmptyDirs = false
+                }
+                into(generatedJniLibsDir)
+            }
+
+            [
+                "armeabi-v7a/libmat.so",
+                "armeabi-v7a/libonnxruntime-genai.so",
+                "armeabi-v7a/libonnxruntime-genai-jni.so"
+            ].each { relativePath ->
+                if (!new File(generatedJniLibsDir, relativePath).isFile()) {
+                    throw new GradleException("GenAI ARMv7 AAR is missing ${relativePath}")
+                }
+            }
+        }
+    }
+
+    android.sourceSets.main.jniLibs.srcDir(generatedJniLibsDir)
+    tasks.named("preBuild").configure {
+        dependsOn(stageGenaiArmv7)
+    }
+}
+
 apply from: 'capacitor.build.gradle'
 
 try {

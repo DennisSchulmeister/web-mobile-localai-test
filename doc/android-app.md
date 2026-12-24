@@ -7,6 +7,7 @@ in `android/`.
 * [Prerequisites](#prerequisites)
 * [Prepare and synchronize the app](#prepare-and-synchronize-the-app)
 * [Build and open in Android Studio](#build-and-open-in-android-studio)
+* [Optional ARMv7 GenAI build](#optional-armv7-genai-build)
 * [Native inference](#native-inference)
 
 ## Prerequisites
@@ -18,7 +19,39 @@ Install the Android-side dependencies from the repository root:
 npm --prefix android ci
 ```
 
-The Android SDK and Android Studio are also required to build and install the app.
+Additionally, Android Studio, Android SDK and Android NDK (optional, for building
+ONNX GenAI from source for 32-bir ARM) must be available. The SDK and NDK can be
+installed in Android Studio via `Tools → SDK Manager`.
+
+To build ONNX GenAI for 32-bit ARM targets, the following build tools are needed
+according to the [ONNX Build Guide](https://onnxruntime.ai/docs/genai/howto/build-from-source.html)
+and [Development Guide](https://github.com/microsoft/onnxruntime-genai/blob/v0.20.0/docs/DEVELOPMENT.md):
+
+* Python 3.10 or later to run `build.py`. Python 3.14 is within the published wheel
+  support range; Python 3.15 is not yet listed there.
+
+* CMake 3.26 or later.
+
+* Git and a C++20-capable toolchain. The Android target itself is compiled with the
+  Android NDK toolchain.
+
+* An Android SDK and NDK. Install the NDK through Android Studio's **SDK Manager →
+  SDK Tools → NDK (Side by side)**. The optional source build uses
+  `ANDROID_NDK_HOME` if set; otherwise, it selects the highest-version installed NDK.
+
+* A JDK to build the Java bindings. The source guide lists JDK 8 or later; the app's
+  Gradle Android plugin may require a newer JDK.
+
+* A CMake generator. On Linux, the build script can use Ninja or Unix Makefiles.
+
+CUDA and .NET are not needed for this CPU Android Java build.
+
+Set the Android SDK path in [`local.properties`](../android/app/local.properties) or
+through the environment if it differs from the default:
+
+```sh
+export ANDROID_HOME="$HOME/Android/Sdk"
+```
 
 ## Prepare and synchronize the app
 
@@ -53,14 +86,49 @@ if those downloads should not be available.
 ## Build and open in Android Studio
 
 Open `android/app/` in Android Studio, then select **Build → Generate App Bundles or
-APKs**. The project can also be opened from the command line:
+APKs**. This builds the app **without** compiling ONNX GenAI for 32-bit ARM targets.
+
+The project can also be opened from the command line:
 
 ```sh
 npm --prefix android run android:open
+```
+
+## Optional ARMv7 GenAI build
+
+The prebuilt ONNX Runtime GenAI AAR does not include 32-bit ARM native libraries. To
+build them from the matching GenAI source and package them with the app, run the Gradle
+build with `-PbuildArmv7GenAI=true`. To this end, run the following command in Android
+Studio's terminal:
+
+```sh
+cd android/app
+./gradlew assembleDebug -PbuildArmv7GenAI=true
+```
+
+The task uses `ANDROID_NDK_HOME` if set; otherwise, it selects the highest-version
+installed side-by-side NDK. The build targets Android API 24 to match the app's minimum
+SDK.
+
+The flag is off by default, so ordinary builds use the prebuilt GenAI AAR without
+checking out or compiling its source. When enabled, Gradle downloads the matching GenAI
+source tag, builds against the app's ONNX Runtime AAR, applies the local ARMv7
+compatibility patch, and adds only the generated `armeabi-v7a` libraries.
+
+The nested GenAI Gradle wrapper needed a separate JDK 13 in the tested setup. If an error
+like "Unsupported class file major version 69" occurs, pass a compatible JDK path for
+that nested build:
+
+```sh
+./gradlew :app:assembleDebug \
+  -PbuildArmv7GenAI=true \
+  -PgenaiJavaHome=/path/to/compatible/jdk
 ```
 
 ## Native inference
 
 For native inference, the Android app uses ONNX Runtime directly to reproduce the
 behavior of the relevant transformers.js pipelines. This is a separate implementation;
-there is currently no HuggingFace Transformers port for Android.
+there is currently no HuggingFace Transformers port for Android. See
+[Android platform learnings](android-learnings.md) for native-library ABI coverage and
+building ONNX Runtime GenAI from source.
