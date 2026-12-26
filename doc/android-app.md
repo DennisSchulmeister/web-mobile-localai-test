@@ -88,10 +88,17 @@ if those downloads should not be available.
 Open `android/app/` in Android Studio, then select **Build → Generate App Bundles or
 APKs**. This builds the app **without** compiling ONNX GenAI for 32-bit ARM targets.
 
-The project can also be opened from the command line:
+To run the app from the command line:
 
 ```sh
-npm --prefix android run android:open
+cd android/app
+adb install -r -t app/build/outputs/apk/debug/app-debug.apk
+```
+
+Logs can be viewed with:
+
+```sh
+adb logcat
 ```
 
 ## Optional ARMv7 GenAI build
@@ -115,15 +122,18 @@ checking out or compiling its source. When enabled, Gradle downloads the matchin
 source tag, builds against the app's ONNX Runtime AAR, applies the local ARMv7
 compatibility patch, and adds only the generated `armeabi-v7a` libraries.
 
-The nested GenAI Gradle wrapper needed a separate JDK 13 in the tested setup. If an error
-like "Unsupported class file major version 69" occurs, pass a compatible JDK path for
-that nested build:
+The nested GenAI build uses an older Gradle and Android plugin than the app. With newer
+host JDKs it can fail during Java formatting (for example, with a
+`DeferredDiagnosticHandler.getDiagnostics()` error) or report an unsupported class-file
+version. Pass a compatible JDK path for the nested build; JDK 21 works with the current
+setup, e.g.:
 
 ```sh
-./gradlew :app:assembleDebug \
-  -PbuildArmv7GenAI=true \
-  -PgenaiJavaHome=/path/to/compatible/jdk
+./gradlew assembleDebug -PbuildArmv7GenAI=true -PgenaiJavaHome=/home/dennis/.jdks/jbr-21.0.11
 ```
+
+The build skips GenAI's separate Android test app when `--skip_tests` is enabled; the
+app's own debug build still packages and validates the generated ARMv7 native libraries.
 
 ## Native inference
 

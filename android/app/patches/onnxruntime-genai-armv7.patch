@@ -23,3 +23,17 @@ diff --git a/src/java/CMakeLists.txt b/src/java/CMakeLists.txt
  else()
    message(FATAL_ERROR "GenAI with Java is not currently supported on this platform")
  endif()
+diff --git a/src/java/CMakeLists.txt b/src/java/CMakeLists.txt
+--- a/src/java/CMakeLists.txt
++++ b/src/java/CMakeLists.txt
+@@ -277,3 +277,4 @@ if (ANDROID)
+   # unit tests
++  if(ENABLE_TESTS)
+   set(ANDROID_TEST_SRC_ROOT ${JAVA_SRC_ROOT}/src/test/android)
+   set(ANDROID_TEST_PACKAGE_DIR ${JAVA_OUTPUT_DIR}/androidtest)
+@@ -306,4 +307,5 @@ if (ANDROID)
+                      COMMAND ${POST_BUILD_GRADLE_EXECUTABLE} clean assembleDebug assembleDebugAndroidTest
+                        -DminSdkVer=${ANDROID_MIN_SDK} --stacktrace
+                      WORKING_DIRECTORY ${ANDROID_TEST_PACKAGE_DIR})
++  endif()
+ endif()
