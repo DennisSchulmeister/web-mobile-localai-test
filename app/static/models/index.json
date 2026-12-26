@@ -44,7 +44,7 @@
                 },
                 "onnx-android": {
                     "supported": true,
-                    "include": true
+                    "include": false
                 }
             }
         },
@@ -59,7 +59,7 @@
                 },
                 "onnx-android": {
                     "supported": true,
-                    "include": false
+                    "include": true
                 }
             }
         },
@@ -73,7 +73,7 @@
                     "supported": true
                 },
                 "onnx-android": {
-                    "supported": true,
+                    "supported": false,
                     "include": false
                 }
             }
@@ -103,7 +103,7 @@
                     "supported": true
                 },
                 "onnx-android": {
-                    "supported": true,
+                    "supported": false,
                     "include": false
                 }
             }

@@ -66,10 +66,14 @@ The sync script builds the web app, prepares the Android staging directory, and 
 `npx cap sync android`. Run it again whenever web sources or files in `app/static/`
 change.
 
-To keep the APK within ZIP32 size limits, the script stages the web assets in
-`android/.capacitor/www/`. The directory is configured as `webDir` in
-[`android/capacitor.config.ts`](../android/capacitor.config.ts). It contains all web
-assets and only the pre-downloaded models marked
+Two possible file size limits must be considered when including models in the APK.
+The 4GB limit due to the ZIP32 file format. And a 2GB limit that has been observed
+on the "Amazon Fire Tab 8HD". The latter seems to be vendor or device-specific, but
+suggests that the APK should remain below 2GB for maximum compatibility.
+
+To this end, the sync script stages the web assets in `android/.capacitor/www/`.
+The directory is configured as `webDir` in [`android/capacitor.config.ts`](../android/capacitor.config.ts).
+It contains all web assets and only the pre-downloaded models marked
 `"engines": {"onnx-android": {"include": true}}` in
 [`app/static/models/index.json`](../app/static/models/index.json). The staging directory
 is recreated during every sync to avoid retaining outdated models.
