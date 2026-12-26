@@ -16,9 +16,11 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.WebView;
 import ai.onnxruntime.OrtEnvironment;
+import ai.onnxruntime.OrtProvider;
 import ai.onnxruntime.genai.GenAI;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
+import java.util.EnumSet;
 import java.util.Locale;
 import java.util.function.Consumer;
 
@@ -45,23 +47,40 @@ final class NativeSystemInformation {
      */
     private static void addRuntimeInformation(JSArray information) {
         add(information, "onnxRuntimeVersion", "bi-box", "ONNX Runtime",       BuildConfig.ONNXRUNTIME_VERSION);
-        add(information, "onnxRuntimeGenaiVersion", "bi-box", "ONNX Runtime GenAI", getGenAiVersion());
+        String genAiVersion = getGenAiVersion();
+        add(information, "onnxRuntimeGenaiVersion", "bi-box", "ONNX Runtime GenAI", genAiVersion);
 
         try {
-            add(information, "executionProviders", "bi-gpu-card", "Execution Provider", OrtEnvironment.getAvailableProviders().toString());
-        } catch (Throwable throwable) {
-            Log.w(TAG, "Unable to determine execution providers.", throwable);
-            add(information, "executionProviders", "bi-gpu-card", "Execution Providers", "Unavailable: " + throwable.getMessage());
+            EnumSet<OrtProvider> providers = OrtEnvironment.getAvailableProviders();
+            add(information, "executionProviders", "bi-gpu-card", "Execution Provider", providers.toString());
+            add(information, "inferenceDevices", "bi-cpu", "Native Inference Devices", formatDevices(providers));
+            add(information, "genAiInferenceDevices", "bi-cpu", "GenAI Inference Devices",
+                genAiDevices(genAiVersion, providers));
+        } catch (RuntimeException | LinkageError error) {
+            Log.w(TAG, "Unable to determine execution providers.", error);
+            String unavailable = "Unavailable: " + error;
+            add(information, "executionProviders", "bi-gpu-card", "Execution Provider", unavailable);
+            add(information, "inferenceDevices", "bi-cpu", "Native Inference Devices", unavailable);
+            add(information, "genAiInferenceDevices", "bi-cpu", "GenAI Inference Devices",
+                genAiDevices(genAiVersion, null));
         }
+    }
 
+    private static String formatDevices(EnumSet<OrtProvider> providers) {
         StringBuilder devices = new StringBuilder();
 
-        for (InferenceDevice device : InferenceDevice.available()) {
+        for (InferenceDevice device : InferenceDevice.available(providers)) {
             if (devices.length() > 0) devices.append(", ");
             devices.append(device.label);
         }
 
-        add(information, "inferenceDevices", "bi-cpu", "Native Inference Devices", devices.toString());
+        return devices.toString();
+    }
+
+    static String genAiDevices(String version, EnumSet<OrtProvider> providers) {
+        if ("Not available".equals(version)) return "Not available";
+        if (providers == null) return "Unavailable: execution providers could not be determined";
+        return formatDevices(providers);
     }
 
     private static String getGenAiVersion() {
@@ -306,7 +325,7 @@ final class NativeSystemInformation {
             if (!context.equals(EGL14.EGL_NO_CONTEXT)) {
                 checkCleanup(EGL14.eglDestroyContext(display, context), "eglDestroyContext");
             }
-            
+
             if (initialized) {
                 checkCleanup(EGL14.eglTerminate(display), "eglTerminate");
             }

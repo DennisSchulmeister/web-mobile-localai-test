@@ -142,3 +142,21 @@ behavior of the relevant transformers.js pipelines. This is a separate implement
 there is currently no HuggingFace Transformers port for Android. See
 [Android platform learnings](android-learnings.md) for native-library ABI coverage and
 building ONNX Runtime GenAI from source.
+
+WebGPU is preferred for native embeddings and text generation when included in ONNX
+Runtime. It requires a compatible Vulkan device and driver, but availability does not
+guarantee that a particular model will load or run on the GPU.
+
+An opt-in device test runs an embedding comparison against CPU and generates text
+with WebGPU using the bundled MiniLM and SmolLM2 models. Prepare the models and
+Android assets first as described above, then connect a compatible device and run:
+
+```sh
+cd android/app
+./gradlew connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=de.wpvs.localai_test.inference.NativeWebGpuTest \
+  -Pandroid.testInstrumentationRunnerArguments.testNativeWebGpu=true
+```
+
+Add `-PbuildArmv7GenAI=true` and, if needed, `-PgenaiJavaHome=...` for ARMv7.
+Still, successful tests do not rule out CPU fallback for parts of a model.

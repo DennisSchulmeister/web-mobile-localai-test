@@ -3,12 +3,11 @@
 These are observations from the prototype and its tested environments, not guarantees
 for every device.
 
-* [Android inference observations](#android-inference-observations)
-* [Android native-library ABIs](#android-native-library-abis)
-* [Building ONNX Runtime GenAI for Android](#building-onnx-runtime-genai-for-android)
-* [Build-tool setup on this machine](#build-tool-setup-on-this-machine)
+* [Web-based inference on Android](#web-based-inference-on-android)
+* [Native inference on Android](#native-inference-on-android)
+* [Availability of ONNX Runtime providers](#availability-of-onnx-runtime-providers)
 
-## Android inference observations
+## Web-based inference on Android
 
 * The Android Emulator with 2 GB RAM terminates the app while loading the Qwen model
   (about 885.2 MB). ONNX Runtime briefly needs about 2.2 GB to load it. Without graph
@@ -25,25 +24,44 @@ for every device.
   The same message also appeared when attempting to load a model for CPU execution with
   WebAssembly.
 
-* The Android ONNX Runtime does not yet have stable GPU/TPU support. On Qualcomm
-  Snapdragon devices, `onnxruntime-android-qnn` and models compiled specifically for it
-  may help, but this is not a general solution.
-
-  More specifically, ONNX Runtime on Android supports Android's NNAPI which provides
-  and abstraction over CPU, GPU, NPU hardware. But [NNAPI is deprecated](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide)
-  since Android 15 in favor of library specific implementations like TF Lite or
-  [AICore](https://developer.android.com/ml/aicore) which provides foundation models
-  based on Gemini Nano as part of the Android OS itself.
+## Native inference on Android
 
 * The ONNX Runtime GenAI Java interface crashes if `null` is passed as the template to
   `applyChatTemplate()`. Passing an empty string uses the model's template.
 
-## Android native-library ABIs
+* Text generation works even on 32-bit devices with self-compiled ONNX GenAI. But as
+  expected, running in CPU (even with XNNPACK optimizations) is very slow with less
+  then 1 token/second.
+
+* On an Android 9 KFONWI (`armeabi-v7a`), native WebGPU ran the bundled MiniLM
+  embedding and SmolLM2 text-generation models. ONNX Runtime assigned operations
+  to WebGPU as well as CPU; the embedding matched the CPU result within 0.001.
+
+## Availability of ONNX Runtime providers
+
+* The native Android backend offers WebGPU, XNNPACK, and CPU when included in ONNX
+  Runtime. WebGPU is preferred in the device selector and uses native Dawn/Vulkan,
+  independently of the WebView. Provider availability does not guarantee that a GPU,
+  driver, or model is compatible: model loading may fail, and unsupported operations
+  may run on CPU. Select CPU or XNNPACK explicitly if WebGPU does not work.
+
+  The system information reports the devices supported by the app for ONNX Runtime
+  GenAI when its native libraries are available. This is based on the compiled ORT
+  providers and is not a model or hardware compatibility test.
+
+  On Qualcomm Snapdragon devices, `onnxruntime-android-qnn` and models compiled
+  specifically for it may help, but this is not a general solution.
+
+* The base ONNX Runtime on Android (but not ONNX GenAI!) additionally supports Android's
+  NNAPI which provides and abstraction over CPU, GPU, NPU hardware. However,
+  [NNAPI is deprecated](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide)
+  since Android 15 in favor of library specific implementations like TF Lite or
+  [AICore](https://developer.android.com/ml/aicore) which provides foundation models
+  based on Gemini Nano as part of the Android OS itself.
 
 * Android packages native libraries by ABI. The relevant ABI names are `armeabi-v7a`
   (32-bit ARM), `arm64-v8a` (64-bit ARM), `x86` (32-bit x86), and `x86_64` (64-bit x86).
-
-* The Android ONNX Runtime AAR as of version `1.32.0` contains native libraries for all
+  The Android ONNX Runtime AAR as of version `1.32.0` contains native libraries for all
   four ABIs. The ONNX Runtime GenAI `0.20.0` AAR, however, contains its libraries only for
   `arm64-v8a` and `x86_64`. As a consequence, GenAI works in the Android emulator but not
   on 32-bit only devices, as a 32-bit ARM process cannot find the GenAI JNI library.

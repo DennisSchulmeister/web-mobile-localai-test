@@ -2,6 +2,8 @@ package de.wpvs.localai_test.plugin;
 
 import static org.junit.Assert.assertEquals;
 
+import ai.onnxruntime.OrtProvider;
+import java.util.EnumSet;
 import java.util.Locale;
 import org.junit.Test;
 
@@ -39,5 +41,18 @@ public class NativeSystemInformationTest {
                 },
                 error -> {}
             ));
+    }
+
+    @Test
+    public void reportsGenAiDevicesOnlyWhenGenAiAndProvidersAreAvailable() {
+        EnumSet<OrtProvider> all = EnumSet.of(OrtProvider.WEBGPU, OrtProvider.XNNPACK);
+        assertEquals("WebGPU, CPU (XNNPACK), CPU",
+            NativeSystemInformation.genAiDevices("0.20.0", all));
+        assertEquals("CPU", NativeSystemInformation.genAiDevices(
+            "0.20.0", EnumSet.noneOf(OrtProvider.class)));
+        assertEquals("Not available", NativeSystemInformation.genAiDevices("Not available", all));
+        assertEquals("Not available", NativeSystemInformation.genAiDevices("Not available", null));
+        assertEquals("Unavailable: execution providers could not be determined",
+            NativeSystemInformation.genAiDevices("0.20.0", null));
     }
 }

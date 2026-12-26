@@ -2,6 +2,8 @@ package de.wpvs.localai_test.plugin;
 
 import static org.junit.Assert.*;
 
+import ai.onnxruntime.OrtEnvironment;
+import ai.onnxruntime.OrtProvider;
 import android.content.Context;
 import android.opengl.EGL14;
 import android.opengl.EGLContext;
@@ -18,6 +20,31 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class NativeSystemInformationTest {
+    @Test
+    public void reportsGenAiDevicesAlongsideItsAvailability() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        JSArray information = NativeSystemInformation.collect(context);
+        String version = null;
+        String devices = null;
+
+        for (int i = 0; i < information.length(); i++) {
+            JSONObject entry = information.getJSONObject(i);
+            if (entry.getString("field").equals("onnxRuntimeGenaiVersion")) version = entry.getString("text");
+            if (entry.getString("field").equals("genAiInferenceDevices")) devices = entry.getString("text");
+        }
+
+        assertNotNull(version);
+        assertNotNull(devices);
+        if (version.equals("Not available")) {
+            assertEquals("Not available", devices);
+        } else {
+            assertTrue(devices.contains("CPU"));
+            if (OrtEnvironment.getAvailableProviders().contains(OrtProvider.WEBGPU)) {
+                assertTrue(devices.contains("WebGPU"));
+            }
+        }
+    }
+
     @Test
     public void reportsSystemInformationAndGpuResultWithConsistentShape() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();

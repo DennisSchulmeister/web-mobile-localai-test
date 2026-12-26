@@ -19,7 +19,10 @@ public enum InferenceDevice {
     CPU("cpu", "CPU"),
 
     /** XNNPACK provider optimized for ARM and x86 CPUs */
-    XNNPACK("xnnpack", "CPU (XNNPACK)");
+    XNNPACK("xnnpack", "CPU (XNNPACK)"),
+
+    /** Native WebGPU provider backed by Vulkan on Android */
+    WEBGPU("webgpu", "WebGPU");
 
     public final String id;
     public final String label;
@@ -35,31 +38,37 @@ public enum InferenceDevice {
      * @return Available devices, including at least {@link #CPU}
      */
     public static List<InferenceDevice> available() {
+        return available(OrtEnvironment.getAvailableProviders());
+    }
+
+    /**
+     * List supported devices in preference order for the given ORT providers.
+     * Provider availability does not guarantee that a model can run on a device.
+     */
+    public static List<InferenceDevice> available(EnumSet<OrtProvider> providers) {
         List<InferenceDevice> result = new ArrayList<>();
 
-        try {
-            EnumSet<OrtProvider> providers = OrtEnvironment.getAvailableProviders();
-            if (providers.contains(OrtProvider.XNNPACK)) result.add(XNNPACK);
-        } catch (Throwable ignored) {
-            // Native library could not be loaded: report CPU only.
-        }
-
+        if (providers.contains(OrtProvider.WEBGPU)) result.add(WEBGPU);
+        if (providers.contains(OrtProvider.XNNPACK)) result.add(XNNPACK);
         result.add(CPU);
         return result;
     }
 
     /**
-     * Find a device by ID. Unknown or empty values resolve to {@link #CPU}.
+     * Find a device by ID. Missing or empty values throw an exception.
      *
      * @param id Device ID from the web interface
      * @return Device
+     * @throws IllegalArgumentException if the ID is unknown
      */
     public static InferenceDevice fromId(String id) {
+        if (id == null || id.isEmpty()) return CPU;
+
         for (InferenceDevice device : values()) {
             if (device.id.equals(id)) return device;
         }
 
-        return CPU;
+        throw new IllegalArgumentException("Unknown inference device: " + id);
     }
 
     /**
@@ -77,18 +86,28 @@ public enum InferenceDevice {
      */
     public OrtSession.SessionOptions createSessionOptions() throws OrtException {
         OrtSession.SessionOptions options = new OrtSession.SessionOptions();
-        options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
+        try {
+            options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
 
-        if (this == XNNPACK) {
-            // XNNPACK uses its own thread pool, so ORT itself should not parallelize.
-            Map<String, String> xnnpackOptions = new HashMap<>();
-            xnnpackOptions.put("intra_op_num_threads", Integer.toString(threadCount()));
-            options.addXnnpack(xnnpackOptions);
-            options.setIntraOpNumThreads(1);
-        } else {
-            options.setIntraOpNumThreads(threadCount());
+            if (this == XNNPACK) {
+                // XNNPACK uses its own thread pool, so ORT itself should not parallelize.
+                Map<String, String> xnnpackOptions = new HashMap<>();
+                xnnpackOptions.put("intra_op_num_threads", Integer.toString(threadCount()));
+                options.addXnnpack(xnnpackOptions);
+                options.setIntraOpNumThreads(1);
+            } else {
+                if (this == WEBGPU) options.addWebGPU(Map.of());
+                options.setIntraOpNumThreads(threadCount());
+            }
+
+            return options;
+        } catch (OrtException | RuntimeException | Error failure) {
+            try {
+                options.close();
+            } catch (RuntimeException | Error closeFailure) {
+                failure.addSuppressed(closeFailure);
+            }
+            throw failure;
         }
-
-        return options;
     }
 }

@@ -133,6 +133,7 @@ public final class TextGenerationPipeline implements AutoCloseable {
         try {
             createdConfig.clearProviders();
             if (device == InferenceDevice.XNNPACK) createdConfig.appendProvider("XNNPACK");
+            if (device == InferenceDevice.WEBGPU) createdConfig.appendProvider("WebGPU");
 
             createdModel = new Model(createdConfig);
             tokenizer    = new Tokenizer(createdModel);

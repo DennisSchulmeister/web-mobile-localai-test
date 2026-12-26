@@ -99,18 +99,23 @@ public class NativeInferencePlugin extends Plugin {
      */
     @PluginMethod
     public void getDevices(PluginCall call) {
-        JSArray devices = new JSArray();
+        try {
+            JSArray devices = new JSArray();
 
-        for (InferenceDevice device : InferenceDevice.available()) {
-            JSObject entry = new JSObject();
-            entry.put("device", device.id);
-            entry.put("label", device.label);
-            devices.put(entry);
+            for (InferenceDevice device : InferenceDevice.available()) {
+                JSObject entry = new JSObject();
+                entry.put("device", device.id);
+                entry.put("label", device.label);
+                devices.put(entry);
+            }
+
+            JSObject result = new JSObject();
+            result.put("devices", devices);
+            call.resolve(result);
+        } catch (RuntimeException | LinkageError error) {
+            Log.e(TAG, "Unable to determine inference devices.", error);
+            call.reject("Unable to determine inference devices: " + describe(error), toException(error));
         }
-
-        JSObject result = new JSObject();
-        result.put("devices", devices);
-        call.resolve(result);
     }
 
     /**
@@ -118,7 +123,7 @@ public class NativeInferencePlugin extends Plugin {
      * Check whether the backend supports a particular model type.
      * Model types can include:
      * </p>
-     * 
+     *
      * <ul>
      *   <li><code>summarization</code></li>
      *   <li><code>translation</code></li>
@@ -127,7 +132,7 @@ public class NativeInferencePlugin extends Plugin {
      *   <li><code>text-generation</code></li>
      *   <li><code>text2text-generation</code></li>
      * </ul>
-     * 
+     *
      * <p>Only {@code feature-extraction} and {@code text-generation} are supported.</p>
      *
      * @param call Capacitor call with {@code task} (String): model type;
@@ -211,7 +216,13 @@ public class NativeInferencePlugin extends Plugin {
         String dtype = call.getString("dtype");
         if (dtype == null || dtype.isEmpty()) dtype = "fp32";
 
-        InferenceDevice device = InferenceDevice.fromId(call.getString("device"));
+        InferenceDevice device;
+        try {
+            device = InferenceDevice.fromId(call.getString("device"));
+        } catch (IllegalArgumentException exception) {
+            call.reject(exception.getMessage(), exception);
+            return;
+        }
         JSONObject modelConfig = call.getObject("modelConfig");
         JSONObject config      = call.getObject("config");
         String downloadDir     = DEFAULT_DOWNLOAD_DIR;
