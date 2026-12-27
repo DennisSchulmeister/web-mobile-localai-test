@@ -127,7 +127,7 @@ class StopTestRunStep(TestStepMixin, TestStep):
 
 class RunTestPlanStep(TestStepMixin, TestStep):
     """Steps – Run Test Plan"""
-    callee        = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.PROTECT, related_name="+", null=True, blank=True)
+    callee        = models.ForeignKey(TestPlan, verbose_name=_("Test Plan"), on_delete=models.CASCADE, related_name="+", null=True, blank=True)
     override      = models.BooleanField(_("Override pipeline or chat message options"), default=False)
     temperature   = models.DecimalField(_("Temperature"), max_digits=4, decimal_places=2, default=0.0)
     no_repetition = models.DecimalField(_("Repetition Penalty"), max_digits=4, decimal_places=2, default=0.0)
