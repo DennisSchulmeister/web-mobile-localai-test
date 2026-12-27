@@ -7,11 +7,16 @@
     "type": "module",
     "scripts": {
         "add": "npx cap init 'Local AI Test' 'de.wpvs.localai_test' --web-dir .capacitor/www && npx cap add android",
-        "sync": "npm --prefix ../app run build && node bin/prepare.js && npx cap sync android",
+        "assets": "npx capacitor-assets generate --android --androidProject app",
+        "sync": "npm run assets && npm --prefix ../app run build && node bin/prepare.js && npx cap sync android",
+        "build": "npm run sync && cd app && ./gradlew assembleDebug -PbuildArmv7GenAI=true -PgenaiJavaHome=/home/dennis/.jdks/jbr-21.0.11",
+        "upload": "cd app && adb install -r -t app/build/outputs/apk/debug/app-debug.apk",
+        "logcat": "adb logcat -s Capacitor/Console",
         "open": "npx cap open android"
     },
     "devDependencies": {
         "@capacitor/android": "^9.2.0",
+        "@capacitor/assets": "^4.0.0",
         "@capacitor/cli": "^9.2.0",
         "@capacitor/core": "^9.2.0",
         "typescript": "^7.1.2"
