@@ -6,6 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {Capacitor}           from "@capacitor/core";
+
 import i18n                  from "../i18n.svelte.js";
 import {getLocalStorageItem} from "../../utils/LocalStorage.js";
 import {setLocalStorageItem} from "../../utils/LocalStorage.js";
@@ -113,7 +115,10 @@ export default class TestClient {
         // Check access code exists and is valid (actually checked by the server)
         let urlFile = "api.url";
 
-        if (["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
+        if (
+            !Capacitor.isNativePlatform() &&
+            ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)
+        ) {
             urlFile = "api-localhost.url";
         }
 
