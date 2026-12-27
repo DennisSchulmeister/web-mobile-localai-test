@@ -49,9 +49,9 @@
     name: All Engines | text-generation (short)
     notes: "This is a reduced version of the long text-generation test. The test uses
       the WebGPU driver of transformers.js on the Web and ONNX Runtime for Android
-      for:\r\n\r\n- A short compatibility test with model SmolLM2-135M-Instruct.\r\n-
-      Context-free chat with model Apertus-v1.1-0.5B-Instruct-QAD-INT4.\r\n- Context-free
-      chat with model LFM2.5-1.2B-Instruct."
+      for:\r\n\r\n- SmolLM2-135M-Instruct: Short compatibility test\r\n- Apertus-v1.1-0.5B-Instruct-QAD-INT4:
+      Context-free chat & chat with page\r\n- LFM2.5-1.2B-Instruct: Context-free chat
+      & chat with page"
     protect: false
     engine_ids: ''
 - model: wmlt_testplans.testplan
@@ -2288,3 +2288,1402 @@
     notes: ''
     post_delay: 0
     new_status: RUNNING
+- model: wmlt_testplans.starttestrunstep
+  pk: 259
+  fields:
+    backend_info: false
+    remarks: ''
+- model: wmlt_testplans.starttestrunstep
+  pk: 44
+  fields:
+    backend_info: false
+    remarks: all-MiniLM-L6-v2
+- model: wmlt_testplans.starttestrunstep
+  pk: 8
+  fields:
+    backend_info: false
+    remarks: SmolLM2-135M-Instruct
+- model: wmlt_testplans.starttestrunstep
+  pk: 14
+  fields:
+    backend_info: false
+    remarks: Qwen3-0.6B
+- model: wmlt_testplans.starttestrunstep
+  pk: 20
+  fields:
+    backend_info: false
+    remarks: Apertus-v1.1-0.5B-Instruct-QAD-INT4
+- model: wmlt_testplans.starttestrunstep
+  pk: 26
+  fields:
+    backend_info: false
+    remarks: Apertus-v1.1-1.5B-Instruct-QAD-INT4
+- model: wmlt_testplans.starttestrunstep
+  pk: 32
+  fields:
+    backend_info: false
+    remarks: LFM2.5-1.2B-Instruct
+- model: wmlt_testplans.starttestrunstep
+  pk: 38
+  fields:
+    backend_info: false
+    remarks: gemma-4-E2B-it
+- model: wmlt_testplans.starttestrunstep
+  pk: 99
+  fields:
+    backend_info: false
+    remarks: SmolLM2-135M-Instruct
+- model: wmlt_testplans.starttestrunstep
+  pk: 105
+  fields:
+    backend_info: false
+    remarks: Apertus-v1.1-0.5B-Instruct-QAD-INT4
+- model: wmlt_testplans.starttestrunstep
+  pk: 266
+  fields:
+    backend_info: false
+    remarks: LFM2.5-1.2B-Instruct
+- model: wmlt_testplans.starttestrunstep
+  pk: 251
+  fields:
+    backend_info: true
+    remarks: ''
+- model: wmlt_testplans.starttestrunstep
+  pk: 170
+  fields:
+    backend_info: true
+    remarks: ''
+- model: wmlt_testplans.starttestrunstep
+  pk: 222
+  fields:
+    backend_info: false
+    remarks: ''
+- model: wmlt_testplans.starttestrunstep
+  pk: 136
+  fields:
+    backend_info: false
+    remarks: Summarization
+- model: wmlt_testplans.starttestrunstep
+  pk: 143
+  fields:
+    backend_info: false
+    remarks: Question Answering
+- model: wmlt_testplans.starttestrunstep
+  pk: 150
+  fields:
+    backend_info: false
+    remarks: Translation
+- model: wmlt_testplans.starttestrunstep
+  pk: 237
+  fields:
+    backend_info: false
+    remarks: ''
+- model: wmlt_testplans.starttestrunstep
+  pk: 208
+  fields:
+    backend_info: false
+    remarks: LaMini-Flan-T5-783M
+- model: wmlt_testplans.starttestrunstep
+  pk: 215
+  fields:
+    backend_info: false
+    remarks: teapotllm
+- model: wmlt_testplans.stoptestrunstep
+  pk: 264
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 48
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 13
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 19
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 25
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 31
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 37
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 43
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 104
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 110
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 272
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 256
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 174
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 226
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 142
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 149
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 156
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 248
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 214
+  fields: {}
+- model: wmlt_testplans.stoptestrunstep
+  pk: 221
+  fields: {}
+- model: wmlt_testplans.runtestplanstep
+  pk: 262
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 47
+  fields:
+    callee: 2
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.runtestplanstep
+  pk: 11
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 12
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 17
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 18
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 23
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 24
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 29
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 30
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 35
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 36
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 41
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 42
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 108
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 109
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 269
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 270
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 77
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 78
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 79
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 80
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 81
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 82
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 224
+  fields:
+    callee: 6
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.runtestplanstep
+  pk: 225
+  fields:
+    callee: 6
+    override: false
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: false
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.runtestplanstep
+  pk: 250
+  fields:
+    callee: 10
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 100
+    timeout: 15
+- model: wmlt_testplans.runtestplanstep
+  pk: 211
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 212
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 218
+  fields:
+    callee: 3
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 219
+  fields:
+    callee: 4
+    override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.pagenavigationstep
+  pk: 260
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 45
+  fields:
+    page_url: /search
+- model: wmlt_testplans.pagenavigationstep
+  pk: 9
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 15
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 21
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 27
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 33
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 39
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 100
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 106
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 267
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 126
+  fields:
+    page_url: /page/english/internet-of-things.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 130
+  fields:
+    page_url: /page/english/embedded-system.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 132
+  fields:
+    page_url: /page/english/computer-architecture.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 134
+  fields:
+    page_url: /page/english/www-idea.md/chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 252
+  fields:
+    page_url: /search
+- model: wmlt_testplans.pagenavigationstep
+  pk: 277
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 171
+  fields:
+    page_url: /search
+- model: wmlt_testplans.pagenavigationstep
+  pk: 223
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 137
+  fields:
+    page_url: /page/iot/architektur.md/summary
+- model: wmlt_testplans.pagenavigationstep
+  pk: 144
+  fields:
+    page_url: /page/iot/architektur.md/qa
+- model: wmlt_testplans.pagenavigationstep
+  pk: 151
+  fields:
+    page_url: /page/iot/architektur.md/translation
+- model: wmlt_testplans.pagenavigationstep
+  pk: 238
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 209
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.pagenavigationstep
+  pk: 216
+  fields:
+    page_url: /chat
+- model: wmlt_testplans.loadmodelstep
+  pk: 261
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 46
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 10
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 16
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 22
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 28
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 34
+  fields:
+    pipeline: text-generation
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 40
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/gemma-4-E2B-it-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 101
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 107
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 268
+  fields:
+    pipeline: text-generation
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 63
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 65
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 67
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Apertus-v1.1-0.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 69
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Apertus-v1.1-1.5B-Instruct-QAD-INT4-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 71
+  fields:
+    pipeline: text-generation
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 74
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/gemma-4-E2B-it-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 265
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 254
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 253
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: cpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 278
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 279
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: xnnpack
+- model: wmlt_testplans.loadmodelstep
+  pk: 280
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: cpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 172
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: wasm
+- model: wmlt_testplans.loadmodelstep
+  pk: 173
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 182
+  fields:
+    pipeline: feature-extraction
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    dtype: fp32
+    device: webnn
+- model: wmlt_testplans.loadmodelstep
+  pk: 138
+  fields:
+    pipeline: summarization
+    model_id: onnx-community/t5-small-german-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 140
+  fields:
+    pipeline: summarization
+    model_id: onnx-community/bart-german-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 145
+  fields:
+    pipeline: question-answering
+    model_id: onnx-community/all-MiniLM-L12-v2-qa-all-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 147
+  fields:
+    pipeline: question-answering
+    model_id: dewdev/mdeberta-v3-base-squad2-onnx
+    dtype: int8
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 152
+  fields:
+    pipeline: translation
+    model_id: huggingworld/m2m100_418M
+    dtype: q8
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 154
+  fields:
+    pipeline: translation
+    model_id: casawolice/small100-onnx
+    dtype: fp32
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 239
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 241
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/SmolLM2-135M-Instruct-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 242
+  fields:
+    pipeline: text-generation
+    model_id: onnx-community/Qwen3-0.6B-ONNX
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 210
+  fields:
+    pipeline: text2text-generation
+    model_id: Xenova/LaMini-Flan-T5-783M
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.loadmodelstep
+  pk: 217
+  fields:
+    pipeline: text2text-generation
+    model_id: teapotai/teapotllm
+    dtype: q4
+    device: webgpu
+- model: wmlt_testplans.unloadmodelstep
+  pk: 263
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 202
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 194
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 195
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 196
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 197
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 198
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 193
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 189
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 190
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 271
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 255
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 281
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 257
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 199
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 200
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 201
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 213
+  fields: {}
+- model: wmlt_testplans.unloadmodelstep
+  pk: 258
+  fields: {}
+- model: wmlt_testplans.semanticsearchstep
+  pk: 157
+  fields:
+    query: Wie funktioniert ein Computer?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 158
+  fields:
+    query: Wie funktioniert ein Computer?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 159
+  fields:
+    query: How does a computer work?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 160
+  fields:
+    query: Was ist das WWW?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 161
+  fields:
+    query: What is the WWW?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 162
+  fields:
+    query: Was ist das World Wide Web?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 163
+  fields:
+    query: What is the world wide web?
+    search_all: false
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 164
+  fields:
+    query: Wie funktioniert ein Computer?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 165
+  fields:
+    query: How does a computer work?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 166
+  fields:
+    query: Was ist das WWW?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 167
+  fields:
+    query: What is the WWW?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 168
+  fields:
+    query: Was ist das World Wide Web?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.semanticsearchstep
+  pk: 169
+  fields:
+    query: What is the world wide web?
+    search_all: true
+    match_text: false
+- model: wmlt_testplans.runpipelinestep
+  pk: 139
+  fields:
+    query: ''
+    target_language: ''
+    max_tokens: 75
+    timeout: 60
+- model: wmlt_testplans.runpipelinestep
+  pk: 141
+  fields:
+    query: ''
+    target_language: ''
+    max_tokens: 75
+    timeout: 60
+- model: wmlt_testplans.runpipelinestep
+  pk: 146
+  fields:
+    query: Wie funktioniert der Nachrichtenaustausch?
+    target_language: ''
+    max_tokens: 0
+    timeout: 60
+- model: wmlt_testplans.runpipelinestep
+  pk: 148
+  fields:
+    query: Wie funktioniert der Nachrichtenaustausch?
+    target_language: ''
+    max_tokens: 0
+    timeout: 60
+- model: wmlt_testplans.runpipelinestep
+  pk: 153
+  fields:
+    query: ''
+    target_language: en
+    max_tokens: 0
+    timeout: 60
+- model: wmlt_testplans.runpipelinestep
+  pk: 155
+  fields:
+    query: ''
+    target_language: en
+    max_tokens: 0
+    timeout: 60
+- model: wmlt_testplans.startchatstep
+  pk: 204
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 205
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 206
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 207
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 112
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 117
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 121
+  fields: {}
+- model: wmlt_testplans.startchatstep
+  pk: 111
+  fields: {}
+- model: wmlt_testplans.chatmessagestep
+  pk: 275
+  fields:
+    user_message: This is a test.
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    example_response: Test successful.
+    max_tokens: 25
+    timeout: 30
+- model: wmlt_testplans.chatmessagestep
+  pk: 276
+  fields:
+    user_message: Hello!
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    example_response: Hi there!
+    max_tokens: 25
+    timeout: 30
+- model: wmlt_testplans.chatmessagestep
+  pk: 128
+  fields:
+    user_message: Please summarize.
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "The Internet of Things (IoT) refers to a network of physical
+      objects equipped with embedded computer systems, sensors, and actuators that
+      communicate over the Internet. These devices can be uniquely identified, monitored,
+      and controlled remotely.\r\n\r\nThe concept originated with Ubiquitous Computing
+      in 1991 and evolved through early RFID applications around 2000. Today, IoT
+      encompasses not only connected devices but also the infrastructure, cloud platforms,
+      and backend services that enable communication and management.\r\n\r\nIts development
+      is driven by standardized components, secure and widely available network connectivity,
+      reduced hardware and integration costs, and affordable automated digital services."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 129
+  fields:
+    user_message: Are IoT devices and embedded devices the same?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "No, IoT devices and embedded devices are not exactly the same,
+      although they are closely related. An **embedded device** is an electronic system
+      designed to perform specific tasks within a larger system. It typically consists
+      of a microcontroller or microprocessor, memory, and dedicated software. An **IoT
+      device** is an embedded device (or another computing device) equipped with network
+      connectivity that allows it to communicate with other devices, cloud platforms,
+      or backend services over the Internet.\r\n\r\nThe main difference is connectivity
+      and communication. For example, a traditional washing machine controller is
+      an embedded system that operates independently. A smart washing machine with
+      Wi-Fi connectivity, remote monitoring, and smartphone control is an IoT device.
+      Both contain embedded computing components, but only the latter participates
+      in the Internet of Things.\r\n\r\n**In summary:** Most IoT devices contain embedded
+      systems, but not all embedded devices are IoT devices. Embedded systems describe
+      how a device is designed and what it does, whereas IoT describes its connectivity
+      and participation in a network of connected devices."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 131
+  fields:
+    user_message: Translate to German.
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "**Eingebettete Systeme**\r\n\r\nEingebettete Systeme sind kleine
+      Mikrocomputer, die in der Regel unsichtbar in größere Geräte integriert sind,
+      um deren Funktionen zu steuern und zu überwachen.\r\n\r\nIhre grundlegende Architektur
+      entspricht der herkömmlicher Computer. Allerdings verfügen sie über deutlich
+      weniger Ressourcen, die genau auf ihren jeweiligen Einsatzzweck abgestimmt sind.
+      Dabei stehen ein minimaler Kosten-, Platz- und Energiebedarf im Vordergrund.
+      Das Leitprinzip lautet: „So viel wie nötig, so wenig wie möglich.“\r\n\r\nEingebettete
+      Systeme sind in der Regel eigenständige Systeme mit deterministischem Verhalten.
+      Sie laufen rund um die Uhr und erfüllen genau eine bestimmte Aufgabe."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 133
+  fields:
+    user_message: How does this relate to a generic laptop or PC?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "A generic laptop or PC contains the same basic components,
+      but most are integrated into larger chips and circuits rather than being separate
+      components. The **microprocessor** is the CPU, which executes instructions.
+      **Program memory** corresponds to storage devices such as SSDs, which hold the
+      operating system and applications. **Main memory** is RAM, which temporarily
+      stores data and programs currently in use.\r\n\r\nThe remaining components are
+      also present, although implemented differently. **I/O ports** include USB, HDMI,
+      audio and network interfaces. The **clock generator** is integrated into the
+      motherboard and processor circuitry. The **reset switch** corresponds to the
+      power or reset button and associated reset circuitry. The **power supply** is
+      either an internal PSU in a desktop or a power-management circuit and battery
+      in a laptop. **Address decoding** is handled by the processor, chipset and memory
+      controllers, which determine where data is read from or written to.\r\n\r\nIn
+      essence, the architecture remains fundamentally the same. Modern computers simply
+      integrate many formerly separate components into highly complex chips, reducing
+      physical size, power consumption and manufacturing costs while increasing performance."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 135
+  fields:
+    user_message: Which HTML version was used for Beethoven's 5th symphony?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: The provided text does not mention Beethoven's 5th Symphony
+      or any HTML version. It discusses the origins of the World Wide Web, hypertext,
+      and Tim Berners-Lee's proposal in 1989. Therefore, the question cannot be answered
+      based on the given context.
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 113
+  fields:
+    user_message: What is HTML?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "HTML (HyperText Markup Language) is the standard markup language
+      used to create and structure content on web pages. It defines the elements of
+      a webpage, such as headings, paragraphs, images, links, tables, and forms, using
+      tags enclosed in angle brackets.\r\n\r\nHTML documents consist of nested elements
+      that tell web browsers how to organize and display content. For example, `<h1>`
+      defines a main heading, `<p>` defines a paragraph, and `<a>` creates a hyperlink.
+      HTML is typically used together with CSS (Cascading Style Sheets) for visual
+      presentation and JavaScript for interactive functionality.\r\n\r\nHTML is not
+      a programming language because it does not implement logic or algorithms. Instead,
+      it provides the structural foundation of websites and web applications and is
+      supported by all modern web browsers."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 114
+  fields:
+    user_message: What is HTML?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "HTML (HyperText Markup Language) is the standard markup language
+      used to create and structure content on web pages. It defines the elements of
+      a webpage, such as headings, paragraphs, images, links, tables, and forms, using
+      tags enclosed in angle brackets.\r\n\r\nHTML documents consist of nested elements
+      that tell web browsers how to organize and display content. For example, `<h1>`
+      defines a main heading, `<p>` defines a paragraph, and `<a>` creates a hyperlink.
+      HTML is typically used together with CSS (Cascading Style Sheets) for visual
+      presentation and JavaScript for interactive functionality.\r\n\r\nHTML is not
+      a programming language because it does not implement logic or algorithms. Instead,
+      it provides the structural foundation of websites and web applications and is
+      supported by all modern web browsers."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 115
+  fields:
+    user_message: What is CSS?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "CSS (Cascading Style Sheets) is a stylesheet language used
+      to control the visual presentation and layout of web pages. While HTML defines
+      the structure and content of a webpage, CSS determines how that content looks,
+      including colors, fonts, spacing, borders, and positioning.\r\n\r\nCSS works
+      by applying rules to HTML elements through selectors and declarations. For example,
+      a CSS rule can change the text color of all paragraph elements or adjust the
+      layout of a navigation bar. CSS also supports responsive design, allowing websites
+      to adapt their appearance to different screen sizes and devices.\r\n\r\nCSS
+      is a fundamental technology of web development, alongside HTML and JavaScript.
+      It helps developers create consistent, maintainable, and visually appealing
+      user interfaces across browsers and devices."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 116
+  fields:
+    user_message: What is JavaScript?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "JavaScript is a high-level, dynamically typed programming language
+      primarily used to create interactive and dynamic content on websites. It runs
+      directly in web browsers and can also execute outside the browser using environments
+      such as Node.js.\r\n\r\nJavaScript supports programming paradigms such as object-oriented,
+      functional, and event-driven programming. Common applications include manipulating
+      web page content (DOM), handling user interactions, communicating with web servers
+      through APIs, and developing server-side applications.\r\n\r\nJavaScript is
+      one of the core technologies of modern web development, alongside HTML (structure)
+      and CSS (presentation). It is standardized as ECMAScript and is widely used
+      across web, desktop, and mobile application development."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 118
+  fields:
+    user_message: What are parallel major/minor chords?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "Parallel major and minor chords are pairs of chords that share
+      the same root note but differ in quality: one is major, the other minor. For
+      example, C major (C–E–G) and C minor (C–E♭–G) are parallel chords because both
+      are built on C. The difference lies in the third: a major chord has a major
+      third (four semitones above the root), while a minor chord has a minor third
+      (three semitones above the root). The root and fifth remain unchanged.\r\n\r\nParallel
+      major and minor chords are commonly used in music to create contrast in mood,
+      color, and emotional expression. For example, switching between C major and
+      C minor can create a dramatic shift from a brighter, more consonant sound to
+      a darker, more melancholic one. This technique is known as *modal mixture* or
+      *mode mixture* when chords are borrowed between parallel major and minor keys."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 119
+  fields:
+    user_message: What are relative major/minor chords?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "Relative major and minor chords are pairs of chords that share
+      the same notes but have different root notes and harmonic functions. A relative
+      major chord and its relative minor chord are always separated by a minor third
+      (three semitones). For example, C major (C–E–G) and A minor (A–C–E) are relative
+      chords because they share the notes C and E, with the remaining notes being
+      G and A, respectively.\r\n\r\nEvery major key has a relative minor key, and
+      vice versa. The relative minor is found by moving down three semitones from
+      the major tonic, while the relative major is found by moving up three semitones
+      from the minor tonic. For example, C major and A minor share the same key signature
+      (no sharps or flats). Similarly, G major and E minor share one sharp (F♯).\r\n\r\nAlthough
+      relative major and minor chords share two notes, they sound different because
+      their roots and harmonic functions differ. Major chords generally have a brighter
+      or more stable character, while minor chords tend to sound darker or more introspective."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 120
+  fields:
+    user_message: Explain the 2-5-1 chord progression using an example.
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "The **2-5-1 chord progression** (ii–V–I) is one of the most
+      common chord progressions in jazz, pop, and soul music. The numbers refer to
+      the chords built on the second, fifth, and first notes of a major scale. In
+      the key of C major, the scale is C–D–E–F–G–A–B, so the progression consists
+      of D minor 7 (Dm7), G dominant 7 (G7), and C major 7 (Cmaj7).\r\n\r\n**Example
+      in C major:**\r\n\r\n- **Dm7 (ii):** D–F–A–C\r\n- **G7 (V):** G–B–D–F\r\n- **Cmaj7
+      (I):** C–E–G–B\r\n\r\nThe progression creates a sense of musical movement and
+      resolution. Dm7 establishes tension, G7 increases that tension, and Cmaj7 resolves
+      it, giving the listener a feeling of arriving home. This makes the ii–V–I progression
+      a fundamental building block of jazz harmony and improvisation."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 122
+  fields:
+    user_message: How are leap years calculated?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "A leap year is a year that contains 366 days instead of the
+      usual 365. The additional day, February 29, compensates for the fact that Earth
+      takes approximately 365.2422 days to complete one orbit around the Sun. Without
+      this adjustment, the calendar would gradually drift out of alignment with the
+      seasons.\r\n\r\nThe Gregorian calendar uses three rules to determine leap years:\r\n\r\n1.
+      A year is a leap year if it is divisible by 4.\r\n2. However, if the year is
+      divisible by 100, it is not a leap year.\r\n3. An exception to the second rule:
+      if the year is also divisible by 400, it is a leap year after all.\r\n\r\nFor
+      example, **2024** is a leap year because it is divisible by 4. **1900** was
+      not a leap year because it is divisible by 100 but not by 400. **2000** was
+      a leap year because it is divisible by 400. This system keeps the calendar closely
+      synchronized with Earth's orbital period."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 123
+  fields:
+    user_message: When did humans first land on the moon?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "Humans first landed on the Moon on **July 20, 1969**, during
+      NASA's Apollo 11 mission. American astronauts Neil Armstrong and Buzz Aldrin
+      became the first and second humans to walk on the lunar surface, respectively,
+      while Michael Collins remained in lunar orbit aboard the command module.\r\n\r\nNeil
+      Armstrong was the first person to step onto the Moon, at approximately 02:56
+      UTC on July 21, 1969 (10:56 p.m. EDT on July 20). His historic first words were:
+      \"That's one small step for [a] man, one giant leap for mankind.\""
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 124
+  fields:
+    user_message: How did the Yamaha DX7 work?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "The **Yamaha DX7**, released in 1983, was a digital synthesizer
+      that used a technique called **Frequency Modulation (FM) synthesis** to generate
+      sound. Unlike traditional analog synthesizers, which typically create sound
+      using oscillators, filters, and amplifiers, the DX7 generated sound by modulating
+      the frequency of one digital oscillator (called a *modulator*) with another
+      (called a *carrier*). This interaction produced complex waveforms and harmonics,
+      allowing the synthesizer to create everything from electric piano and bell sounds
+      to metallic and evolving textures.\r\n\r\nThe DX7 used six operators (individual
+      digital sine-wave oscillators) that could be arranged into 32 predefined configurations
+      called *algorithms*. Depending on the algorithm, operators could act as carriers,
+      modulators, or both. The amount of frequency modulation determined the harmonic
+      complexity of the resulting sound, while each operator had its own envelope
+      generator to control how its output changed over time. This gave sound designers
+      precise control over the timbre and evolution of a sound.\r\n\r\nOne of the
+      DX7's defining characteristics was its ability to produce realistic electric
+      piano, bass, and bell sounds that were difficult to achieve with contemporary
+      analog synthesizers. Its 16-voice polyphony, velocity-sensitive keyboard, and
+      digitally stored patches made it highly influential in 1980s music production.
+      The DX7 helped establish FM synthesis as a major approach to electronic sound
+      design."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 125
+  fields:
+    user_message: What happened to the rock band Dire Straits?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "Dire Straits did not break up because of a single dramatic
+      event. The British rock band, formed in London in 1977, achieved enormous international
+      success during the 1980s, particularly with their 1985 album *Brothers in Arms*,
+      which featured hits such as *Money for Nothing*, *Walk of Life* and *So Far
+      Away*. However, the band's growing popularity brought considerable pressure,
+      exhaustion and a loss of privacy, particularly for its frontman, guitarist and
+      principal songwriter, Mark Knopfler.\r\n\r\nAfter an extended world tour ending
+      in 1992, the band became increasingly inactive. Knopfler eventually decided
+      to dissolve Dire Straits in 1995, preferring to pursue a quieter musical career
+      on his own terms. He released his first solo album, *Golden Heart*, in 1996.
+      Other members, particularly bassist John Illsley and keyboardist Guy Fletcher,
+      continued their musical careers.\r\n\r\nDespite occasional collaborations and
+      reunion speculation, Dire Straits never officially reunited as a working band.
+      They were inducted into the Rock and Roll Hall of Fame in 2018. Mark Knopfler
+      has repeatedly expressed little interest in a reunion, preferring his solo career.
+      The band's music, however, remains popular across generations."
+    max_tokens: 0
+    timeout: 0
+- model: wmlt_testplans.chatmessagestep
+  pk: 76
+  fields:
+    user_message: Was Einstein good at maths?
+    temperature: '0.00'
+    no_repetition: '0.00'
+    sampling: true
+    example_response: "Yes. Albert Einstein was exceptionally good at mathematics
+      from a young age. He showed a strong aptitude for mathematics as a child and
+      taught himself advanced mathematical concepts, including calculus, before his
+      teenage years.\r\n\r\nHowever, the popular myth that Einstein struggled with
+      mathematics or failed maths at school is false. He consistently achieved excellent
+      results in mathematics. In fact, his mathematical abilities were essential to
+      developing his theories of special and general relativity.\r\n\r\nAlthough Einstein
+      was a gifted mathematician, he was not necessarily the greatest mathematician
+      of his time. He sometimes collaborated with professional mathematicians, particularly
+      Marcel Grossmann, who helped him with the advanced mathematical framework needed
+      for general relativity."
+    max_tokens: 0
+    timeout: 0
