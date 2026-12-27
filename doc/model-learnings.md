@@ -18,6 +18,12 @@ small language models. Model support and runtime behavior can change between ver
   Each inference runtime defines its own model format, and conversion must be verified
   for each model.
 
+* transformers.js implements its own text-generation loop on top of ONNX Runtime, while
+  the native Android backend uses ONNX Runtime GenAI. They handle tasks such as model
+  inputs, KV caches, and token generation independently. Consequently, an ONNX model
+  that works with transformers.js is not necessarily compatible with ONNX Runtime GenAI,
+  even when both use ONNX Runtime to execute the model.
+
 * To find compatible models on HuggingFace, search the "Libraries" filters for both
   ONNX and transformers.js. Selecting both filters returns models whose metadata
   declares both.

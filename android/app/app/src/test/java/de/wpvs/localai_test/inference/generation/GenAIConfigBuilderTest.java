@@ -36,6 +36,27 @@ public class GenAIConfigBuilderTest {
     }
 
     @Test
+    public void genaiConfigForApertusUsesGenericDecoder() throws Exception {
+        JSONObject config = new JSONObject()
+            .put("model_type", "apertus").put("vocab_size", 131072).put("max_position_embeddings", 4096)
+            .put("hidden_size", 1024).put("num_attention_heads", 16).put("num_hidden_layers", 20)
+            .put("num_key_value_heads", 4).put("bos_token_id", 1)
+            .put("eos_token_id", new JSONArray().put(68)).put("pad_token_id", 10);
+
+        JSONObject model = GenAIConfigBuilder.build(config, new JSONObject(), "onnx/model_q4.onnx")
+            .getJSONObject("model");
+        JSONObject decoder = model.getJSONObject("decoder");
+
+        assertEquals("apertus", config.getString("model_type"));
+        assertEquals("decoder", model.getString("type"));
+        assertEquals(20, decoder.getInt("num_hidden_layers"));
+        assertEquals(4, decoder.getInt("num_key_value_heads"));
+        assertEquals(64, decoder.getInt("head_size"));
+        assertEquals("past_key_values.%d.key", decoder.getJSONObject("inputs").getString("past_key_names"));
+        assertEquals("present.%d.key", decoder.getJSONObject("outputs").getString("present_key_names"));
+    }
+
+    @Test
     public void genaiConfigPrefersGenerationConfig() throws Exception {
         JSONObject config = new JSONObject()
             .put("model_type", "qwen3").put("vocab_size", 151936).put("max_position_embeddings", 40960)

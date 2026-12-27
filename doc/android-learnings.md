@@ -37,6 +37,11 @@ for every device.
   embedding and SmolLM2 text-generation models. ONNX Runtime assigned operations
   to WebGPU as well as CPU; the embedding matched the CPU result within 0.001.
 
+* Text-generation models often need special support by the ONNX GenAI generation
+  loop handle tasks such as model inputs, KV caches, and token generation, if it
+  cannot use the generic `decoder` loop. If the model works with transformers.js
+  (web), it can easily ported to our Android implementation.
+
 ## Availability of ONNX Runtime providers
 
 * The native Android backend offers WebGPU, XNNPACK, and CPU when included in ONNX

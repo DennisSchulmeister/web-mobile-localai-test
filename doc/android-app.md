@@ -151,6 +151,11 @@ WebGPU is preferred for native embeddings and text generation when included in O
 Runtime. It requires a compatible Vulkan device and driver, but availability does not
 guarantee that a particular model will load or run on the GPU.
 
+For Apertus models, the generated GenAI configuration selects its generic decoder
+instead of the unrecognized `apertus` type (similar to what transformers.js does).
+Loading and generation with Apertus v1.1 0.5B Instruct QAD INT4 have been confirmed on
+an Android device; compatibility with other models and devices may vary.
+
 An opt-in device test runs an embedding comparison against CPU and generates text
 with WebGPU using the bundled MiniLM and SmolLM2 models. Prepare the models and
 Android assets first as described above, then connect a compatible device and run:

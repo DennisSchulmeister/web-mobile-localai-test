@@ -11,6 +11,7 @@ import android.util.Log;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
@@ -262,7 +263,7 @@ public class NativeInferencePlugin extends Plugin {
             } catch (Throwable throwable) {
                 unloadModel();
                 Log.e(TAG, "Unable to load model: " + modelId, throwable);
-                call.reject("Unable to load model: " + modelId + describe(throwable), toException(throwable));
+                call.reject(String.format(Locale.ROOT, "Unable to load model: %s %s", modelId, describe(throwable)), toException(throwable));
             }
         });
     }

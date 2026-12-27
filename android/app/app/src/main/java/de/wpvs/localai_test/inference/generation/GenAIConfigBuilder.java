@@ -89,7 +89,7 @@ final class GenAIConfigBuilder {
         }
 
         JSONObject model = new JSONObject()
-            .put("type", modelType)
+            .put("type", modelType.equals("apertus") ? "decoder" : modelType)
             .put("vocab_size", config.getInt("vocab_size"))
             .put("context_length", contextLength)
             .put("bos_token_id", config.optInt("bos_token_id", 0))
