@@ -37,10 +37,23 @@ for every device.
   embedding and SmolLM2 text-generation models. ONNX Runtime assigned operations
   to WebGPU as well as CPU; the embedding matched the CPU result within 0.001.
 
+  The learning is this: WebGPU is a viable acceleration option in the native ONNX
+  Runtime in favor  of the deprecated NNAPI, which cannot be used by ONNX GenAI,
+  anyway. This is independent of WebGPU-support in the web view or browsers. Still,
+  availability of the WebGPU driver is no guarantee that a model will not – at least
+  partially – run on the CPU.
+
 * Text-generation models often need special support by the ONNX GenAI generation
   loop handle tasks such as model inputs, KV caches, and token generation, if it
   cannot use the generic `decoder` loop. If the model works with transformers.js
   (web), it can easily ported to our Android implementation.
+
+* Android might terminate the app anytime under memory pressure. On underpowered
+  devices like the "Amazon Fire Tab HD 8" this occurred e.g. when text-generation
+  was run with a text page as context. In that case, restarting the app could not
+  recover the error until the device was rebooted. Loading a model would always
+  yield "std::bad_alloc", even when the app was manually terminated via the app
+  manager before.
 
 ## Availability of ONNX Runtime providers
 
