@@ -19,10 +19,12 @@ import modelState                              from "./ModelState.svelte.js";
 import {TEST_TYPE        as TEST_TYPE_}        from "./testrun/const.js";
 import {TEST_STATUS      as TEST_STATUS_}      from "./testrun/const.js";
 import {TEST_STOP_REASON as TEST_STOP_REASON_} from "./testrun/const.js";
+import {STEP_STATUS      as STEP_STATUS_}      from "./testrun/const.js";
 
 export const TEST_TYPE        = TEST_TYPE_;
 export const TEST_STATUS      = TEST_STATUS_;
 export const TEST_STOP_REASON = TEST_STOP_REASON_;
+export const STEP_STATUS      = STEP_STATUS_;
 
 /**
  * Global interface for logging test events and running test plans. This encapsulates

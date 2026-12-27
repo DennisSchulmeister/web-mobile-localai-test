@@ -10,6 +10,7 @@ import i18n                     from "../../../state/i18n.svelte.js";
 import modelState               from "../../../state/ModelState.svelte";
 import StopWatchState           from "../../../state/StopWatchState.svelte.js";
 import testRunState             from "../../../state/TestRunState.svelte.js";
+import {STEP_STATUS}            from "../../../state/TestRunState.svelte.js";
 import TextGenerationStatsState from "../../../state/TextGenerationStatsState.svelte.js";
 import textPageState            from "../../../state/TextPageState.svelte.js";
 
@@ -72,6 +73,7 @@ class ChatPageState {
     #startChatEventIdHome     = $state(0);
     #startChatEventIdTextPage = $derived.by(() => {textPageState.currentPage.file; return 0});
     #startChatEventId         = $derived(this.textPage ? this.#startChatEventIdTextPage : this.#startChatEventIdHome);
+    #chatMessageEventId       = $state(0);
 
     #testStepId               = 0;
 
@@ -88,9 +90,9 @@ class ChatPageState {
      * Generate text for the current task.
      */
     async execute() {
-        let errors = [];
-        let question;
-        let context;
+        let question = this.question.trim();
+        let context  = this.textPage ? textPageState.currentPage.content : "";
+        let errors   = [];
         let response;
 
         try {
@@ -100,11 +102,27 @@ class ChatPageState {
             this.working       = true;
             this.error.message = "";
 
+            await eventEmitter.emit("testEvent", {
+                event:  "chat_message",
+                data: {
+                    status:            STEP_STATUS.RUNNING,
+                    test_step:         this.#testStepId || null,
+                    chat:              this.#startChatEventId || null,
+                    model:             modelState.loadedModel.event?.id || null,
+                    user_message:      question,
+                    system_prompt:     modelState.loadedModel.backend.getSystemPrompt(),
+                    context:           context,
+                    temperature:       this.temperature,
+                    no_repetition:     this.repetitionPenalty,
+                    sampling:          this.doSample,
+                    max_tokens:        this.maxNewTokens,
+                    timeout:           this.timeoutSeconds,
+                    stop_reason:       STOP_REASON.FINISHED,
+                },
+            });
+
             // Briefly yield so the loading state can appear in the UI.
             await new Promise(resolve => window.setTimeout(resolve, 500));
-
-            question = this.question.trim();
-            context  = this.textPage ? textPageState.currentPage.content : "";
 
             this.messages.push({
                 id:         randomId(),
@@ -195,11 +213,12 @@ class ChatPageState {
 
         await eventEmitter.emit("testEvent", {
             event:  "chat_message",
+            id:     this.#chatMessageEventId || 0,
             errors: errors,
             data: {
-                test_step:         this.#testStepId,
-                chat:              this.#startChatEventId,
-                model:             modelState.loadedModel.event?.id || 0,
+                test_step:         this.#testStepId || null,
+                chat:              this.#startChatEventId || null,
+                model:             modelState.loadedModel.event?.id || null,
                 user_message:      question,
                 system_prompt:     modelState.loadedModel.backend.getSystemPrompt(),
                 context:           context,
@@ -253,15 +272,23 @@ class ChatPageState {
      * @param {object} eventData Saved test event data
      */
     onTestEventSaved(eventName, eventData) {
-        if (eventData.event !== "start_chat") return;
+        switch (eventData.event) {
+            case "start_chat": {
+                this.#startChatEventIdTextPage = 0;
+                this.#startChatEventIdHome     = 0;
 
-        this.#startChatEventIdTextPage = 0;
-        this.#startChatEventIdHome     = 0;
+                if (eventData.data.page_file) {
+                    this.#startChatEventIdTextPage = eventData?.data.id || 0;
+                } else {
+                    this.#startChatEventIdHome = eventData?.data.id || 0;
+                }
 
-        if (eventData.data.page_file) {
-            this.#startChatEventIdTextPage = eventData?.data.id || 0;
-        } else {
-            this.#startChatEventIdHome = eventData?.data.id || 0;
+                break;
+            }
+            case "chat_message": {
+                this.#chatMessageEventId = eventData?.data.id || 0;
+                break;
+            }
         }
     }
 

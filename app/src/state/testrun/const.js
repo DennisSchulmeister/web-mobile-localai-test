@@ -73,3 +73,23 @@ export const TEST_STOP_REASON = {
      */
     APP_CLOSED: "APP_CLOSED"
 }
+
+/**
+ * Constants for test step status
+ */
+export const STEP_STATUS = {
+    /**
+     * Step is currently running
+     */
+    RUNNING: "RUNNING",
+
+    /**
+     * Step successfully finished,
+     */
+    SUCCESS: "SUCCESS",
+
+    /**
+     * Step aborted due to error.
+     */
+    ERROR: "ERROR",
+};

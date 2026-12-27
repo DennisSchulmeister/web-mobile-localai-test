@@ -184,6 +184,28 @@ export default class TestClient {
     }
 
     /**
+     * Update an existing event. Has no effect if either `this.accessCode` is empty or
+     * `this.recording` is `false`. `startTestRun()` must have been called before,
+     * so that the test run ID is known.
+     *
+     * @param {string} event Event name in snake-case ("start_test_run", "stop_test_run", …)
+     * @param {number} eventId Event ID
+     * @param {object} data Event data
+     * @returns {Promise<object>} Saved event data
+     */
+    async updateEvent(event, eventId, data) {
+        if (!this.#enabled) return;
+
+        let response = await this.fetch("PATCH", `testlogs/${encodeURI(event)}_events/${encodeURI(eventId)}/`, data);
+
+        if (response.status < 200 || response.status > 299) {
+            throw new Error(`${i18n.text.api?.testRun?.saveFailed}`.replaceAll("$STATUS$", response.status.toString()));
+        }
+
+        return await response.json();
+    }
+
+    /**
      * Attach a caught exception to a previously saved event. Like `saveEvent()` has
      * no effect, when no access code is given or recording is disabled.
      *

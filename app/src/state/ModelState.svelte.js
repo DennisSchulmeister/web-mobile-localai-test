@@ -7,6 +7,7 @@
  */
 
 import backends         from "../backends/index.js";
+import {STEP_STATUS}    from "./TestRunState.svelte.js";
 import eventEmitter     from "../utils/EventEmitter.js";
 import {formatDuration} from "../utils/formatter.js";
 import i18n             from "./i18n.svelte.js";
@@ -112,6 +113,20 @@ class ModelState {
         let errors   = [];
         let loadtime = new Date();
 
+        this.loadedModel.event = null;
+
+        await eventEmitter.emit("testEvent", {
+            event:  "load_model",
+            data: {
+                status:    STEP_STATUS.RUNNING,
+                pipeline:  task,
+                engine_id: backendId,
+                model_id:  modelId,
+                dtype:     dtype,
+                device:    device,
+            },
+        });
+
         try {
             if (modelId) {
                 this.loadedModel.status  = "loading";
@@ -144,6 +159,7 @@ class ModelState {
 
         await eventEmitter.emit("testEvent", {
             event:  "load_model",
+            id:     this.loadedModel.event.id || null,
             errors: errors,
             data: {
                 pipeline:  task,

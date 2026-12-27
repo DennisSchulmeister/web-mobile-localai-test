@@ -85,6 +85,7 @@ class Event(models.Model):
         CHAT_MESSAGE     = "CHAT_MESSAGE",     _("Chat Message")
 
     class Status(models.TextChoices):
+        RUNNING = "RUNNING", _("Running")
         SUCCESS = "SUCCESS", _("Success")
         ERROR   = "ERROR",   _("Error")
 

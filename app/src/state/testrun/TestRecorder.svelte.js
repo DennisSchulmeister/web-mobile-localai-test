@@ -6,6 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {STEP_STATUS}         from "./const.js";
 import eventEmitter          from "../../utils/EventEmitter.js";
 import {getLocalStorageItem} from "../../utils/LocalStorage.js";
 import {setLocalStorageItem} from "../../utils/LocalStorage.js";
@@ -84,12 +85,21 @@ export default class TestRecorder {
         }
 
         if (!this.#testRunId) return;
+        let event;
 
-        let event = await this.#testClient.saveEvent(eventData.event, {
-            testrun: this.#testRunId,
-            status:  (eventData.errors?.length > 0) ? "ERROR" : "SUCCESS",
-            ...(eventData.data || {}),
-        });
+        if (eventData.id) {
+            event = await this.#testClient.updateEvent(eventData.event, eventData.id, {
+                testrun: this.#testRunId,
+                status:  (eventData.errors?.length > 0) ? STEP_STATUS.ERROR : STEP_STATUS.SUCCESS,
+                ...(eventData.data || {}),
+            });
+        } else {
+            event = await this.#testClient.saveEvent(eventData.event, {
+                testrun: this.#testRunId,
+                status:  (eventData.errors?.length > 0) ? STEP_STATUS.ERROR : STEP_STATUS.SUCCESS,
+                ...(eventData.data || {}),
+            });
+        }
 
         let savedErrors = [];
 
