@@ -2122,7 +2122,7 @@
   pk: 263
   fields:
     testplan: 19
-    seqnr: 50
+    seqnr: 60
     enabled: true
     step_type: UNLOAD_MODEL
     notes: ''
@@ -2132,7 +2132,7 @@
   pk: 264
   fields:
     testplan: 19
-    seqnr: 60
+    seqnr: 70
     enabled: true
     step_type: STOP_TESTRUN
     notes: ''
@@ -2285,6 +2285,16 @@
     seqnr: 110
     enabled: true
     step_type: UNLOAD_MODEL
+    notes: ''
+    post_delay: 0
+    new_status: RUNNING
+- model: wmlt_testplans.teststep
+  pk: 282
+  fields:
+    testplan: 19
+    seqnr: 50
+    enabled: true
+    step_type: RUN_TESTPLAN
     notes: ''
     post_delay: 0
     new_status: RUNNING
@@ -2453,6 +2463,16 @@
   fields:
     callee: 3
     override: true
+    temperature: '0.30'
+    no_repetition: '1.10'
+    sampling: true
+    max_tokens: 500
+    timeout: 60
+- model: wmlt_testplans.runtestplanstep
+  pk: 282
+  fields:
+    callee: 4
+    override: false
     temperature: '0.30'
     no_repetition: '1.10'
     sampling: true
