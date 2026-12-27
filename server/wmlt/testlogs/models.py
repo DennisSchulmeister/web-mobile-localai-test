@@ -67,7 +67,7 @@ class TestRun(models.Model):
         ordering            = ["-start_date"]
 
     def __str__(self):
-        start_date = date_format(self.start_date, "DATETIME_FORMAT")
+        start_date = date_format(timezone.template_localtime(self.start_date), "DATETIME_FORMAT")
         return f"{start_date} | {self.access_code}" if self.access_code else start_date
 
 class Event(models.Model):
@@ -107,7 +107,7 @@ class Event(models.Model):
 
     def __str__(self):
         testrun   = f"{self.testrun}" if self.testrun else ""
-        timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
+        timestamp = date_format(timezone.template_localtime(self.timestamp), "DATETIME_FORMAT")
 
         if testrun:
             return f"{_("Test Run")} {testrun} | {timestamp} | {self.get_event_type_display()}"
@@ -389,7 +389,7 @@ class StartChatEvent(EventMixin, Event):
         verbose_name_plural = _("Events – Start Chat")
 
     def __str__(self):
-        timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
+        timestamp = date_format(timezone.template_localtime(self.timestamp), "DATETIME_FORMAT")
 
         if self.page_file:
             return f"{self.page_file} | {timestamp}"
@@ -521,7 +521,7 @@ class QualityAssessment(models.Model):
         get_latest_by       = "timestamp"
 
     def __str__(self):
-        timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
+        timestamp = date_format(timezone.template_localtime(self.timestamp), "DATETIME_FORMAT")
         return f"{timestamp} | {self.judge_name}"
 
 EVENT_MODELS_BY_TYPE = {

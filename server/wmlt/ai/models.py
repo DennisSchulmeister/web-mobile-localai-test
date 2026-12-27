@@ -90,7 +90,7 @@ class PromptTemplate(models.Model):
     def apply_template(self, context):
         """Use the Django template engine to build the LLM message: ``{"role": "", "content": ""}``"""
         template = Template(self.content)
-        
+
         return {
             "role":    self.role,
             "content": template.render(Context(context)).strip(),
@@ -112,7 +112,7 @@ class Trace(models.Model):
         get_latest_by       = "timestamp"
 
     def __str__(self):
-        timestamp = date_format(self.timestamp, "DATETIME_FORMAT")
+        timestamp = date_format(timezone.template_localtime(self.timestamp), "DATETIME_FORMAT")
         return f"{timestamp} | {self.description}"
 
 class Message(models.Model):
