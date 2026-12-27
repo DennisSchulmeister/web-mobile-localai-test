@@ -13,6 +13,11 @@ import i18n from "../state/i18n.svelte.js";
  */
 export const STOP_REASON = {
     /**
+     * Text generation is still running
+     */
+    RUNNING: "RUNNING",
+
+    /**
      * Generation successfully finished
      */
     FINISHED: "FINISHED",

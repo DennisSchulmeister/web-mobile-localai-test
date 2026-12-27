@@ -117,7 +117,7 @@ class ChatPageState {
                     sampling:          this.doSample,
                     max_tokens:        this.maxNewTokens,
                     timeout:           this.timeoutSeconds,
-                    stop_reason:       STOP_REASON.FINISHED,
+                    stop_reason:       STOP_REASON.RUNNING,
                 },
             });
 
