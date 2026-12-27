@@ -28,20 +28,40 @@ additional database driver is required for local development.
 
 ## Initialize and run
 
-Run database migrations, load fixtures and start Django's development server:
+Run database migrations and load fixtures:
 
 ```sh
 poetry run python manage.py migrate
-poetry run python manage.py loaddata prompt_templates test_plans admin_interface_theme_foundation
-poetry run python manage.py runserver
+poetry run python manage.py loaddata admin_interface_theme_foundation prompt_templates
 ```
 
-By default, the server listens at <http://127.0.0.1:8000/>. Create an administrator
-account to access to admin interface at <http://127.0.0.1:8000/admin>:
+At this point you need to decide which test data to import:
+
+1. Nothing to create test plans and test runs from scratch
+2. Test plans without the actual test runs
+3. Full available test data including all test runs
+
+To import test plans and AI prompts, only:
+
+```sh
+poetry run python manage.py test_plans
+```
+
+To import all data:
+
+```sh
+poetry run python manage.py full_data_dump
+```
+
+Then create an administrator account and run the development server:
 
 ```sh
 poetry run python manage.py createsuperuser
+poetry run python manage.py runserver
 ```
+
+By default, the server listens at <http://127.0.0.1:8000/>. The admin interface can
+be reached at <http://127.0.0.1:8000/admin>.
 
 ## Customize the admin layout
 

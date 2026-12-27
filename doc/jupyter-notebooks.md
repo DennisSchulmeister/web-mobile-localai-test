@@ -51,9 +51,32 @@ Python installation.
 The notebooks use the Django ORM to connect to the local database. This works fine
 during development, where you are recording the tests on the local machine, anyway.
 But for the actual tests you want to install the server on a remote machine, that
-can be easily accessed by the tested devices. In that case you must either dump the
-data from that machine and import it locally or change the local Django settings to
-connect to the remote database.
+can be easily accessed by the tested devices. In that case there are two options:
+
+1. Import data on the local machine
+2. Connect to the remote database
+
+To connect to the remote database, a `local_settings.py` file can be created in
+the `server/wmlt` directory. This has the advantage that all data is available
+in real-time, but the database connection must be secured. The more secure approach
+is to export the data on the server with the following command:
+
+```sh
+cd server
+./dump-test-data.sh
+```
+
+This updates the file `server/full_data_dump.yaml` which can be copied on the local
+machine and then imported with (assuming the file lies in the `server` directory
+locally, too):
+
+```sh
+cd server
+poetry run ./manage.py import full_data_dump
+```
+
+The test data includes all access codes, test plans and test runs. To avoid stale
+test events etc. you might want to reset the local database prior to the import.
 
 Once the data is available locally, your can run the notebooks to analyze the test
 results and create print-ready tables, charts and figures. It is not necessary to
