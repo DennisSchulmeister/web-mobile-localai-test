@@ -105,6 +105,9 @@ Logs can be viewed with:
 adb logcat
 ```
 
+A useful setting to enable in the Android developer options is to keep the screen active
+while the device is connected via USB.
+
 ## Optional ARMv7 GenAI build
 
 The prebuilt ONNX Runtime GenAI AAR does not include 32-bit ARM native libraries. To
