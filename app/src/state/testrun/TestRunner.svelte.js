@@ -22,7 +22,7 @@ import StopWatchState        from "../StopWatchState.svelte.js";
 export default class TestRunner {
     testType             = $state(getLocalStorageItem("TestRunner.testType", ""));
     testPlanId           = $state(parseInt(getLocalStorageItem("TestRunner.testPlanId", "0")));
-    backendId            = $state(parseInt(getLocalStorageItem("TestRunner.backendId", "0")));
+    backendId            = $state(getLocalStorageItem("TestRunner.backendId", ""));
     testPlanName         = $state(getLocalStorageItem("TestRunner.testPlanName", ""));
     currentStepName      = $state(getLocalStorageItem("TestRunner.currentTestStepName", ""));
     testPlanStatus       = $state(getLocalStorageItem("TestRunner.testPlanStatus", TEST_STATUS.PAUSED));
