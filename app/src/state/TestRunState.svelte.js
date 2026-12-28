@@ -179,7 +179,7 @@ class TestRunState {
         }
 
         this.#testClient.disconnect();
-        this.#testRecorder.endTestSession();
+        await this.#testRecorder.endTestSession();
 
         this.recording         = false;
         this.backendId         = "";

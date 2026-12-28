@@ -44,6 +44,7 @@ export default class TestRunner {
     constructor(testRunState, testClient) {
         this.#testRunState = testRunState;
         this.#testClient   = testClient;
+        alert("TestRunner.constructor");
 
         $effect.root(() => {
             $effect(async () => {
@@ -56,6 +57,7 @@ export default class TestRunner {
                 setLocalStorageItem("TestRunner.testPlanStack",   JSON.stringify(this.#testPlanStack));
 
                 if (this.testType && this.testPlanId && this.#pageReloaded) {
+                    alert("PAGE RELOADED");
                     try {
                         // Application closed before a previously running test plan was finished.
                         // Log "Stop Test Run" event and set test plan execution status to aborted.
@@ -65,7 +67,6 @@ export default class TestRunner {
                         }
 
                         await this.#testRunState.endTestSession({appClosed: true, stayOnPage: true});
-                        await this.endTestSession();
                     } catch (error) {
                         console.error(error);
 
