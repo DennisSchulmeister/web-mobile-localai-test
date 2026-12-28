@@ -98,6 +98,7 @@ export default class TestClient {
             let loggedResponse = `${clonedResponse.status} ${clonedResponse.statusText}\n${responseHeaders}\n\n${responseBody}`;
 
             console.warn(`${loggedRequest}\n\n-----\n\n${loggedResponse}`);
+            alert(`${loggedRequest}`);
         }
 
         return response;
