@@ -270,6 +270,10 @@ export default class TestClient {
             response = await this.fetch("POST", "testplans/test_statuses/", {...status, timestamp: now, access_code: this.accessCode});
         }
 
+        if (response.status < 200 || response.status > 299) {
+            throw new Error(`${i18n.text.api?.testRun?.saveFailed}`.replaceAll("$STATUS$", response.status.toString()));
+        }
+
         return await response.json();
     }
 }
