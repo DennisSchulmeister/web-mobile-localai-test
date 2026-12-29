@@ -82,7 +82,21 @@ research papers).
   will be interesting to repeat the tests once WebNN will become available in major
   browser engines.
 
-* **Benchmark questions:** The benchmark questions were chosen according to the intended
+* **Performance benchmarks:** Analysis is made from the point of view of an application
+  developer. Observations and conclusions are drawn with good understanding of developing
+  GenAI end-user applications. But the model architectures, inference engine architecture
+  and optimizations are largely treated as black-boxes. While deeper analysis based on
+  thorough understanding of these could help to pinpoint performance bottlenecks more
+  accurately, this goes beyond the intended goal of generating practical knowledge for
+  application developers.
+
+* **Model optimizations:** Following the previous point, no explicit optimizations were
+  applied to the models for specific inference engines or runtime environments. Instead,
+  the default optimizations applied by ONNX while loading the models (e.g. fusing multiple
+  operations into merged single nodes) where believed to be “good enough“ for exploring
+  the general performance on different devices.
+
+* **Quality assessment:** The benchmark questions were chosen according to the intended
   use case (supporting self-learning in higher education) and to cover a range of common
   knowledge in different domains (web development, music, space exploration) that on one
   hand are generic enough to be fairly well covered in the training data, but expose

@@ -38,8 +38,9 @@ application on various Android devices.
   WebAssembly.
 
 * Under heavy load, before the first token is generated, transformers.js fails to respond
-  to `InterruptableStoppingCriteria` to abort generation. This has especially been observed
-  on Android with the `LFM2.5-1.2B-Instruct` model.
+  to `InterruptableStoppingCriteria` to abort generation within a reasonable time-frame.
+  Often times the signal was only honoured after five minutes or more, if at all. This
+  has especially been observed on Android with the `LFM2.5-1.2B-Instruct` model.
 
 ## Native inference on Android
 
