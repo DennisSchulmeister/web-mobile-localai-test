@@ -248,3 +248,14 @@ specialized summarization, translation, and question-answering models tested wer
 slow or unsatisfactory. The tested small chat LLMs were generally faster and more useful,
 but quality varied and German-language capability was limited. Most smaller open models
 were trained in English.
+
+`LFM2.5-1.2B-Instruct` ran on the widest range of devices with acceptable performance
+of about 10 Tokens/second or more. Answer quality is not entirely bad but it should only
+by used inside limited application domains with corresponding fine-tuning. For more powerful
+devices (Mac mini, high-end PCs) `gemma-4-E2B-it` is prefered, as the responses are much
+more accurate with less (obvious) haluciinations. But as of today (end of December 2026)
+only a few devices can run it locally and it would still benefit from fine tuning.
+
+Therefor, application developers should be prepared to integrate different models for
+different device families, fine-tuning each model, testing on real devices with real
+use cases, with lower-end devices possibly unable to cover all cases equally well.

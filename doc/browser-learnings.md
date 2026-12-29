@@ -70,8 +70,12 @@ locally. However, this could change in the future:
   * WASM: Unable to allocate enough memory
   * WebGPU: GPU adaptor not supported
 
+* Also, as of end of December 2026, Chrome and Safari seem to be the only browsers,
+  (with their Blink and WebKit engine), supporting WebGPU on mobile devices.
+
 * Browsers on mobile devices tend to crash under memory pressure, which is extremely
-  likely on older devices.
+  likely on older devices. But also Safari on modern Apple silicon forcibly reloads
+  the page when memory consumption goes up.
 
 * Unlike mobile devices, older notebooks and desktop computers going back to at least
   2018 can load and run models even with WebGPU. Performance differs, though from shy
@@ -79,15 +83,14 @@ locally. However, this could change in the future:
 
 * Conclusion: Until now it was easily possible to run modern software even on older
   computers from 10 years ago with moderate performance. GenAI and LLMs shift the
-  picture where older devices, depending on type, may only run the smallest models,
-  if any at all, and even those often with poor performance. Unlike before, only the
-  most recent, most powerful systems and most expensive systems are able to deliver
-  better results.
+  picture where older devices, depending on type, may only run the smallest models
+  with so-so performance.
 
 ## Optimizing download times
 
 For web applications, downloading the huge model data files is a real issue, even more
-so on mobile devices. The obvious elephant in the room is client and server bandwidth.
+so on mobile devices. The obvious elephant in the room is client and server bandwidth,
+with client bandwidth being to most limiting factor observed during test tests.
 Addition strategies to consider:
 
 1. Disable HTTP transport compression for ONNX data files: The bandwidth saving is

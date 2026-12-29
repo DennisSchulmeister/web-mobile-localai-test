@@ -37,6 +37,10 @@ application on various Android devices.
   The same message also appeared when attempting to load a model for CPU execution with
   WebAssembly.
 
+* Under heavy load, before the first token is generated, transformers.js fails to respond
+  to `InterruptableStoppingCriteria` to abort generation. This has especially been observed
+  on Android with the `LFM2.5-1.2B-Instruct` model.
+
 ## Native inference on Android
 
 * The ONNX Runtime GenAI Java interface crashes if `null` is passed as the template to

@@ -55,9 +55,15 @@ These are observations from testing the browser application on various Apple dev
     reloaded at random intervals. Most of the time the models work, but only for small
     requests without context.
 
-* Request with context (as in "chat with page") fail in Desktop Safari with the following
+* Request with context (as in "chat with page") fails in Desktop Safari with the following
   error message: "Failed to download data from buffer. map async was not successful"
   Only context-free chat could be successfully tested.
+
+* RAM on the 10th generation iPad is very limited with only 4 GB in total and only
+  0.67 GB reported as maximum buffer size. In consequence only a few models like
+  `SmolLM2-135M-Instruct` and `LFM2.5-1.2B-Instruct` can be loaded and executed.
+  Others fail to load due to memory constraints. Generation speed is acceptable though
+  with &gt;10 Tokens/second.
 
 ## Web-based inference in Firefox
 
@@ -77,4 +83,6 @@ These are observations from testing the browser application on various Apple dev
 * Chrome on the iPhone could not be tested, yet, as it is not provided by default on
   AWS Device Farm.
 
-* Chrome on Mac Desktop will soon be tested.
+* Chrome on Mac Desktop currently seems to be the best option for running local GenAI
+  in the browser. Performance is only slightly less than in Safari (exceptionally good)
+  without the memory problems.
