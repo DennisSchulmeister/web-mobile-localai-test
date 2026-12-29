@@ -182,7 +182,6 @@ class TestRunState {
         await this.#testRecorder.endTestSession();
 
         this.recording         = false;
-        this.backendId         = "";
         this.testType          = "";
         this.#testRunData.data = {};
 

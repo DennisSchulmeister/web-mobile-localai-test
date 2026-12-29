@@ -61,12 +61,19 @@ export default class TestRunner {
                     try {
                         // Application closed before a previously running test plan was finished.
                         // Log "Stop Test Run" event and set test plan execution status to aborted.
+                        let messageType;
+                        let messageText;
+
                         if (this.testPlanStatus === TEST_STATUS.RUNNING) {
-                            this.message.type = "warning";
-                            this.message.text = i18n.text?.testPlan?.appRestarted || "";
+                            messageType = "warning";
+                            messageText = i18n.text?.testPlan?.appRestarted || "";
                         }
 
                         await this.#testRunState.endTestSession({appClosed: true, stayOnPage: true});
+                        await this.endTestSession();    // To make sure that the internal state is fully reset
+
+                        this.message.type = messageType;
+                        this.message.text = messageText;
                     } catch (error) {
                         console.error(error);
 
