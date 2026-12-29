@@ -1,13 +1,26 @@
 # Learnings About Android
 
-These are observations from the prototype and its tested environments, not guarantees
-for every device.
+These are observations from testing the browser application and the Capacitor
+application on various Android devices.
 
-* [Web-based inference on Android](#web-based-inference-on-android)
+* [Web-based inference in Chrome and Firefox](#web-based-inference-in-chrome-and-firefox)
+* [Web-based inference in the Capacitor app](#web-based-inference-in-the-capacitor-app)
 * [Native inference on Android](#native-inference-on-android)
 * [Availability of ONNX Runtime providers](#availability-of-onnx-runtime-providers)
 
-## Web-based inference on Android
+## Web-based inference in Chrome and Firefox
+
+* Chrome: Text-generation runs with 6~10 tokens/second on supported devices with
+  modern Android 17. Interestingly, even older devices like the “Google Pixel 6 Pro”
+  from 2021 doesn't run much slower then the current “Pixel 18 Pro Max” from 2026.
+
+* Presumably, the quality of the GPU drivers is the most important factor as the hardware
+  didn't change that much in the past years. But there are many cheap Android devices
+  with both weak hardware and poor GPU drivers.
+
+* Firefox: Didn't support WebGPU on any tested Android device.
+
+## Web-based inference in the Capacitor app
 
 * The Android Emulator with 2 GB RAM terminates the app while loading the Qwen model
   (about 885.2 MB). ONNX Runtime briefly needs about 2.2 GB to load it. Without graph
@@ -91,3 +104,17 @@ for every device.
   lack a Java packaging mapping. The optional app build applies a small local patch
   for those mappings before compiling.
   See [Building and Running the Capacitor Android App](android-app.md) for build instructions.
+
+* Maybe we need to compile all ONNX libraries ourselves to prevent the following warning
+  when starting the debug APK on newer devices:
+
+  > This app isn't 16 KB compatible. ELF alignment check failed. Please follow the steps
+  > on https://developer.android.com/16-kb-page-size.
+  >
+  > The following libraries are not 16 KB aligned:
+  >
+  > lib/arm64-v8a/libonnxruntime.so: Unknown error
+  > lib/arm64-v8a/libonnxruntime-genai.so: Unknown error
+  > lib/arm64-v8a/libonnxruntime4j_jni.so: Unknown error
+  > lib/arm64-v8a/libmat.so: LOAD segment not aligned
+  > lib/arm64-v8a/libonnxruntime-genai-jni.so: Unknown error

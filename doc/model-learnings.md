@@ -84,8 +84,8 @@ small language models. Model support and runtime behavior can change between ver
   Without a write token, converted models are uploaded under `onnx-community`.
 
 * The test plan `transformers.js: std::bad_alloc` tests for a crash in transformers.js,
-  that can be easily reproduced on different browsers and operating systems. At least
-  Firefox and Chrome on Linux and Windows produce the expected error, where it becomes
+  that can be easily reproduced on different browsers and operating systems. Firefox and
+  Chrome on Linux, Windows and macOS produce the expected error, where it becomes
   impossible to run any inference even after loading another model. As a workaround,
   inference can be run in a separate web worker, that is terminated and recreated for
   each loaded model.
@@ -177,20 +177,27 @@ small language models. Model support and runtime behavior can change between ver
 
 * `onnx-community/Qwen3-0.6B-ONNX` and `LiquidAI/LFM2.5-1.2B-Instruct-ONNX` support
   German. Qwen's German answers were substantially worse than its English answers;
-  LiquidAI's German answers seemed better, though this was not systematically assessed.
-  Both produced more detailed answers than the other tested models. Qwen gave the best
-  contextual answers among the tested mini-LLMs.
+  LiquidAI's German answers seemed better, though this was not systematically assessed
+  at this stage (see [Jupyter notebooks](./jupyter-notebooks.md), instead). Both produced
+  more detailed answers than the other tested models. Qwen gave the best contextual answers
+  among the tested mini-LLMs.
 
 * `onnx-community/SmolLM2-135M-Instruct-ONNX` was fast and small (about 200 MB), but
-  answer quality varied from good to nonsensical.
+  answer quality varied from good to nonsensical. This is included as a baseline test
+  since it is the smalles model overall.
 
-* `Xenova/LaMini-Flan-T5-783M` was very slow and generated short answers.
-  `teapotai/teapotllm` works best with a context followed by a blank line and a question;
-  without context, it answered from internal knowledge but briefly. With context its
-  answers were longer and better, but still not satisfactory overall.
+* `Xenova/LaMini-Flan-T5-783M` was very slow and generated short answers – mostly
+  unusable due to the shrotness and halucinations.
 
-* In these tests, text2text-generation models were slower and less useful than the
-  LLM-style text-generation models. Answers were typically one or two sentences.
+* `teapotai/teapotllm` works best with a context followed by a blank line and a question;
+  without context, it often answers from internal knowledge even though it shouldn't.
+  Unfortunately it is not very bright. The prompt “Please summarize” given with a page
+  context worked best (even better then most text generation models). But performance is
+  is still not good.
+
+* As a consequence, in these tests, text2text-generation models were slower and less useful
+  than the LLM-style text-generation models (except for summarization tasks). Answers were
+  typically shorter, too.
 
 * Small models are generally not good at processing or generating Markdown syntax;
   among the tested chat LLMs, `teapotai/teapotllm` was the exception.
@@ -201,9 +208,25 @@ small language models. Model support and runtime behavior can change between ver
 
   e.g. it is the only model that correctly recognizes the Yamaha DX7 as an groundbreaking
   FM synthesizer or that names Mark Knopfler as the front man of the band Dire Straits.
-  But then it claim that the band broke up after his passing in 2017, which is plain wrong.
+  Unfortunately it halucinates more convincingly (for the unknowning person):
+
+  * Sometimes: Dire Straits broke up some time after Mark Knopfler died in 1996 or 2017.
+    In reality, Mark Knopfler is alive and still releasing solo albums.
+
+  * Sometimes: The DX7 employed an intuitive “virtual patchbay“ style user interface. In
+    reality the user interace was novell (16x2 LCD with buttons and nested menus) but hard
+    to master for most keyboardists at the time.
+
+  * Always: Humans never landed on the moon, but Apollo 11 was the first manned mission
+    to land on the moon. Find the contradiction. :-)
+
   Half-truths are still plenty, but are obviously harder to detect without the necessary
   background knowledge.
+
+  **CONCLUSION:** This model produces the best responses by far, but is only usable on
+  Apple desktops (11 Tokens/Second). On average PCs under Windows or Linux (no high-end
+  machines) and Android it runs unbearingly slow (1–3 Tokens/Second). Would it only run
+  faster on average devices, an application fine-tuned version could perform very well.
 
 ## Model architecture and execution
 

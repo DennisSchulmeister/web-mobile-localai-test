@@ -25,15 +25,22 @@ The repository contains:
 
 ### Findings and tests
 
+Note: The findings presented here are based on my observations during development
+and testing. These are more or less random notes I made during the whole project
+before analyzing the data in detail. See the Jupyter notebooks at the bottom for
+the hard evidence.
+
 * [Browser platform learnings](doc/browser-learnings.md)
 * [Android platform learnings](doc/android-learnings.md)
+* [Apple device learnings](doc/apple-learnings.md)
 * [AI model and use-case learnings](doc/model-learnings.md)
 * [Initial test results](doc/initial-test-results.md)
 * [Test plan](doc/test-plan.md)
+* [Test limitations](doc/test-limitations.md)
 
 ### Data analysis
 
-* [Using the Jupyter Notebooks](doc/jupyter-notebooks.md)
+* [Using the Jupyter notebooks](doc/jupyter-notebooks.md)
 
 ## Screenshots
 
