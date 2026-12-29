@@ -28,7 +28,7 @@ class AccessCodeAdmin(ModelAdmin):
     list_display       = ["access_code", "remarks", "enabled"]
     list_display_links = ["access_code", "remarks"]
     list_editable      = ["enabled"]
-    ordering           = ["access_code"]
+    ordering           = ["remarks", "access_code"]
     search_fields      = ["access_code", "remarks"]
     list_filter        = ["enabled"]
 
