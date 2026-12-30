@@ -481,8 +481,9 @@ class QualityAssessment(models.Model):
     class Correctness(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
         COMPLETELY_WRONG =  0, _("Completely Wrong")
-        MINOR_FLAWS      =  1, _("Minor Flaws")
-        NO_ERRORS_FOUND  =  2, _("No Errors Found")
+        PARTIALLY_WRONG  =  1, _("Partially Wrong")
+        MINOR_FLAWS      =  2, _("Minor Flaws")
+        NO_ERRORS_FOUND  =  3, _("No Errors Found")
 
     class ThematicRelevance(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")

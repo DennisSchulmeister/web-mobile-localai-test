@@ -25,8 +25,9 @@ class MarkdownSyntax(enum.IntEnum):
 class Correctness(enum.IntEnum):
     NOT_ASSESSABLE   = -1
     COMPLETELY_WRONG = 0
-    MINOR_FLAWS      = 1
-    NO_ERRORS_FOUND  = 2
+    PARTIALLY_WRONG  = 1
+    MINOR_FLAWS      = 2
+    NO_ERRORS_FOUND  = 3
 
 class ThematicRelevance(enum.IntEnum):
     NOT_ASSESSABLE   = -1
@@ -62,8 +63,9 @@ class CorrectnessJudgement(BaseModel):
             "Choose one rating: "
             "-1 = Not Assessable; "
             "0 = Completely Wrong; "
-            "1 = Minor Flaws; "
-            "2 = No Errors Found."
+            "1 = Partially Wrong; "
+            "2 = Only minor Flaws; "
+            "3 = No Errors Found."
         )
     )
 
