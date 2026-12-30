@@ -115,9 +115,11 @@ export default {
                 BROWSER: "Browser",
             },
             deviceTypes: {
-                PHONE:  "Smartphone",
-                TABLET: "Tablet",
-                PC:     "Personal Computer",
+                PHONE:    "Smartphone",
+                TABLET:   "Tablet",
+                PC:       "Personal Computer",
+                SMART_TV: "Smart TV",
+                OTHER:    "Other",
             },
             operatingSystemFamilies: {
                 ANDROID:  "Android",

@@ -23,10 +23,11 @@ class TestRun(models.Model):
         BROWSER = "BROWSER", _("Browser")
 
     class DeviceType(models.TextChoices):
-        PHONE  = "PHONE",  _("Smartphone")
-        TABLET = "TABLET", _("Tablet")
-        PC     = "PC",     _("Personal Computer")
-        OTHER  = "OTHER",  _("Other")
+        PHONE    = "PHONE",    _("Smartphone")
+        TABLET   = "TABLET",   _("Tablet")
+        PC       = "PC",       _("Personal Computer")
+        SMART_TV = "SMART_TV", _("Smart TV")
+        OTHER    = "OTHER",    _("Other")
 
     class OperatingSystemFamily(models.TextChoices):
         ANDROID  = "ANDROID",  _("Android")

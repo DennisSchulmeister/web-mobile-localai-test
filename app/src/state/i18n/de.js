@@ -114,10 +114,11 @@ export default {
                 BROWSER: "Browser",
             },
             deviceTypes: {
-                PHONE:  "Smartphone",
-                TABLET: "Tablet",
-                PC:     "Personal Computer",
-                OTHER:  "Sonstige",
+                PHONE:    "Smartphone",
+                TABLET:   "Tablet",
+                PC:       "Personal Computer",
+                SMART_TV: "Smart TV",
+                OTHER:    "Sonstige",
             },
             operatingSystemFamilies: {
                 ANDROID:  "Android",
