@@ -174,12 +174,12 @@ class TestRunState {
         if (this.testType === TEST_TYPE.MANUAL_TESTING) {
             await this.#stopTestRun();
         } else if (this.testPlanStatus === TEST_STATUS.RUNNING) {
-            await this.#testRunner.endTestSession();
             await this.#stopTestRun(appClosed ? TEST_STOP_REASON.APP_CLOSED : TEST_STOP_REASON.ABORTED);
+            await this.#testRunner.endTestSession();
         }
 
-        this.#testClient.disconnect();
         await this.#testRecorder.endTestSession();
+        this.#testClient.disconnect();
 
         this.recording         = false;
         this.testType          = "";
