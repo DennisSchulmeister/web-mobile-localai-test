@@ -37,6 +37,7 @@ the hard evidence.
 * [Initial test results](doc/initial-test-results.md)
 * [Test plan](doc/test-plan.md)
 * [Test limitations](doc/test-limitations.md)
+* [UX Considerations](doc/ux-considerations.md)
 
 ### Data analysis
 
