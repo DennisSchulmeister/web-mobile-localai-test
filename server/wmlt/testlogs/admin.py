@@ -897,6 +897,7 @@ quality_assessment_fieldsets = [
             ("correct_syntax_grade", "correct_syntax_note"),
             ("correct_lingua_grade", "correct_lingua_note"),
             ("correct_content_grade", "correct_content_note"),
+            ("profoundness_grade", "profoundness_note"),
             ("thematic_relevance_grade", "thematic_relevance_note"),
             ("message_length_grade", "message_length_note"),
         ),
@@ -1087,6 +1088,7 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
         "correct_syntax_note",
         "correct_lingua_note",
         "correct_content_note",
+        "profoundness_note",
         "thematic_relevance_note",
         "message_length_note",
         "notes",
@@ -1099,6 +1101,7 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
         "correct_syntax_grade",
         "correct_lingua_grade",
         "correct_content_grade",
+        "profoundness_grade",
         "thematic_relevance_grade",
         "message_length_grade",
     ]

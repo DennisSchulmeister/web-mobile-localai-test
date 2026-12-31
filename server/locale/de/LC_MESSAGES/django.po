@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:20+0000\n"
+"POT-Creation-Date: 2026-12-31 01:14+0000\n"
 "PO-Revision-Date: 2026-12-15 02:40+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
@@ -133,7 +133,7 @@ msgstr "OpenAI-Responses-API-Tools"
 
 #: wmlt/ai/models.py:29 wmlt/testlogs/admin.py:717 wmlt/testlogs/admin.py:733
 #: wmlt/testlogs/admin.py:829 wmlt/testlogs/admin.py:845
-#: wmlt/testlogs/admin.py:1019 wmlt/testlogs/admin.py:1035
+#: wmlt/testlogs/admin.py:1020 wmlt/testlogs/admin.py:1036
 #: wmlt/testlogs/models.py:247 wmlt/testplans/models.py:177
 msgid "Model ID"
 msgstr "Modell-ID"
@@ -182,7 +182,7 @@ msgstr "Anbieterspezifische Parameter"
 msgid "AI Model"
 msgstr "KI-Modell"
 
-#: wmlt/ai/models.py:71 wmlt/testlogs/models.py:520
+#: wmlt/ai/models.py:71 wmlt/testlogs/models.py:529
 msgid "Quality Assessment"
 msgstr "Qualitätsbewertung"
 
@@ -215,8 +215,8 @@ msgstr "Django-Template-Syntax: Verwenden Sie {{ msg }}, um auf das Chatnachrich
 msgid "Prompt Template"
 msgstr "Prompt-Vorlage"
 
-#: wmlt/ai/models.py:101 wmlt/testlogs/admin.py:1015 wmlt/testlogs/models.py:94
-#: wmlt/testlogs/models.py:503 wmlt/testplans/models.py:300
+#: wmlt/ai/models.py:101 wmlt/testlogs/admin.py:1016 wmlt/testlogs/models.py:94
+#: wmlt/testlogs/models.py:510 wmlt/testplans/models.py:300
 msgid "Timestamp"
 msgstr "Zeitstempel"
 
@@ -232,7 +232,7 @@ msgstr "Reasoning-Tokens"
 msgid "Completion Tokens"
 msgstr "Generierungs-Tokens"
 
-#: wmlt/ai/models.py:109 wmlt/ai/models.py:120 wmlt/testlogs/models.py:506
+#: wmlt/ai/models.py:109 wmlt/ai/models.py:120 wmlt/testlogs/models.py:513
 msgid "Message Trace"
 msgstr "Nachrichtenverlauf"
 
@@ -308,7 +308,7 @@ msgstr "Aktiviert"
 msgid "Remarks"
 msgstr "Anmerkungen"
 
-#: wmlt/auth/models.py:46 wmlt/testlogs/models.py:517
+#: wmlt/auth/models.py:46 wmlt/testlogs/models.py:526
 #: wmlt/testplans/models.py:54
 msgid "Additional Notes"
 msgstr "Zusätzliche Notizen"
@@ -373,12 +373,12 @@ msgstr "Englisch"
 msgid "German"
 msgstr "Deutsch"
 
-#: wmlt/testlogs/actions.py:167
+#: wmlt/testlogs/actions.py:185
 #, python-format
 msgid "Quality Assessment for Chat Message %(chat_message)s"
 msgstr "Qualitätsbewertung für Chat-Nachricht %(chat_message)s"
 
-#: wmlt/testlogs/actions.py:208
+#: wmlt/testlogs/actions.py:228
 msgid "Error during AI quality assessment"
 msgstr "Fehler bei der KI-Qualitätsbewertung"
 
@@ -465,11 +465,11 @@ msgstr "Browserversion"
 
 #: wmlt/testlogs/admin.py:238 wmlt/testlogs/admin.py:439
 #: wmlt/testlogs/admin.py:729 wmlt/testlogs/admin.py:841
-#: wmlt/testlogs/admin.py:1031 wmlt/testlogs/models.py:246
+#: wmlt/testlogs/admin.py:1032 wmlt/testlogs/models.py:246
 msgid "Engine ID"
 msgstr "Engine-ID"
 
-#: wmlt/testlogs/admin.py:291 wmlt/testlogs/admin.py:904
+#: wmlt/testlogs/admin.py:291 wmlt/testlogs/admin.py:905
 #: wmlt/testplans/admin.py:84
 msgid "Additional Information"
 msgstr "Zusätzliche Informationen"
@@ -502,12 +502,12 @@ msgstr "Modell laden"
 #: wmlt/testlogs/admin.py:600 wmlt/testlogs/admin.py:618
 #: wmlt/testlogs/admin.py:687 wmlt/testlogs/admin.py:709
 #: wmlt/testlogs/admin.py:792 wmlt/testlogs/admin.py:821
-#: wmlt/testlogs/admin.py:972 wmlt/testlogs/admin.py:1002
+#: wmlt/testlogs/admin.py:973 wmlt/testlogs/admin.py:1003
 msgid "Measurement"
 msgstr "Messung"
 
 #: wmlt/testlogs/admin.py:674 wmlt/testlogs/admin.py:698
-#: wmlt/testlogs/admin.py:767 wmlt/testlogs/admin.py:952
+#: wmlt/testlogs/admin.py:767 wmlt/testlogs/admin.py:953
 #: wmlt/testlogs/models.py:289 wmlt/testlogs/models.py:348
 #: wmlt/testlogs/models.py:407
 msgid "Model"
@@ -520,19 +520,19 @@ msgstr "Suchanfrage"
 
 #: wmlt/testlogs/admin.py:721 wmlt/testlogs/admin.py:725
 #: wmlt/testlogs/admin.py:833 wmlt/testlogs/admin.py:837
-#: wmlt/testlogs/admin.py:1023 wmlt/testlogs/admin.py:1027
+#: wmlt/testlogs/admin.py:1024 wmlt/testlogs/admin.py:1028
 #: wmlt/testlogs/models.py:245 wmlt/testplans/models.py:176
 msgid "Pipeline"
 msgstr "Pipeline"
 
 #: wmlt/testlogs/admin.py:737 wmlt/testlogs/admin.py:849
-#: wmlt/testlogs/admin.py:1039 wmlt/testlogs/models.py:248
+#: wmlt/testlogs/admin.py:1040 wmlt/testlogs/models.py:248
 #: wmlt/testplans/models.py:178
 msgid "Quantization"
 msgstr "Quantisierung"
 
 #: wmlt/testlogs/admin.py:741 wmlt/testlogs/admin.py:853
-#: wmlt/testlogs/admin.py:1043 wmlt/testlogs/models.py:249
+#: wmlt/testlogs/admin.py:1044 wmlt/testlogs/models.py:249
 #: wmlt/testplans/models.py:179
 msgid "Device"
 msgstr "Gerät"
@@ -543,13 +543,13 @@ msgid "Context"
 msgstr "Kontext"
 
 #: wmlt/testlogs/admin.py:780 wmlt/testlogs/admin.py:809
-#: wmlt/testlogs/admin.py:959 wmlt/testlogs/admin.py:989
+#: wmlt/testlogs/admin.py:960 wmlt/testlogs/admin.py:990
 #: wmlt/testplans/admin.py:301 wmlt/testplans/admin.py:312
 msgid "Model Input"
 msgstr "Modelleingabe"
 
 #: wmlt/testlogs/admin.py:787 wmlt/testlogs/admin.py:816
-#: wmlt/testlogs/admin.py:967 wmlt/testlogs/admin.py:997
+#: wmlt/testlogs/admin.py:968 wmlt/testlogs/admin.py:998
 msgid "Model Output"
 msgstr "Modellausgabe"
 
@@ -570,38 +570,38 @@ msgstr "Metadaten"
 msgid "Assessment"
 msgstr "Bewertung"
 
-#: wmlt/testlogs/admin.py:947 wmlt/testlogs/models.py:406
+#: wmlt/testlogs/admin.py:948 wmlt/testlogs/models.py:406
 msgid "Chat"
 msgstr "Chat"
 
-#: wmlt/testlogs/admin.py:984
+#: wmlt/testlogs/admin.py:985
 msgid "Chat and Model"
 msgstr "Chat und Modell"
 
-#: wmlt/testlogs/admin.py:1011 wmlt/testlogs/models.py:329
+#: wmlt/testlogs/admin.py:1012 wmlt/testlogs/models.py:329
 #: wmlt/testlogs/models.py:347 wmlt/testlogs/models.py:386
 msgid "Page File"
 msgstr "Seiten-Datei"
 
-#: wmlt/testlogs/admin.py:1050
+#: wmlt/testlogs/admin.py:1051
 msgid "Run AI Quality Assessment"
 msgstr "KI-Qualitätsbewertung ausführen"
 
-#: wmlt/testlogs/admin.py:1051
+#: wmlt/testlogs/admin.py:1052
 msgid "Run AI Quality Assessments"
 msgstr "KI-Qualitätsbewertungen ausführen"
 
-#: wmlt/testlogs/admin.py:1058
+#: wmlt/testlogs/admin.py:1059
 msgid "Running AI quality assessments for the following chat messages:"
 msgstr "KI-Qualitätsbewertungen für folgende Chat-Nachrichten werden ausgeführt:"
 
-#: wmlt/testlogs/admin.py:1066
+#: wmlt/testlogs/admin.py:1067
 #: wmlt/testlogs/management/commands/run_ai_assessments.py:61
 #, python-format
 msgid "Created Quality Assessments: %(created)i, Errors: %(errors)i"
 msgstr "Erstellte Qualitätsbewertungen: %(created)i, Fehler: %(errors)i"
 
-#: wmlt/testlogs/admin.py:1074
+#: wmlt/testlogs/admin.py:1075
 #, python-format
 msgid "Error while running AI quality assessments: %(error)s"
 msgstr "Fehler beim Ausführen der KI-Qualitätsbewertungen: %(error)s"
@@ -747,7 +747,7 @@ msgid "Run Pipeline"
 msgstr "Pipeline ausführen"
 
 #: wmlt/testlogs/models.py:86 wmlt/testlogs/models.py:449
-#: wmlt/testlogs/models.py:502 wmlt/testplans/admin.py:343
+#: wmlt/testlogs/models.py:509 wmlt/testplans/admin.py:343
 #: wmlt/testplans/admin.py:355 wmlt/testplans/models.py:48
 msgid "Chat Message"
 msgstr "Chat-Nachricht"
@@ -1083,6 +1083,7 @@ msgstr "LLM"
 
 #: wmlt/testlogs/models.py:475 wmlt/testlogs/models.py:482
 #: wmlt/testlogs/models.py:489 wmlt/testlogs/models.py:496
+#: wmlt/testlogs/models.py:503
 msgid "Not Assessable"
 msgstr "Nicht bewertbar"
 
@@ -1107,72 +1108,92 @@ msgid "Partially Wrong"
 msgstr "Teilweise falsch"
 
 #: wmlt/testlogs/models.py:490
+msgid "Rather superficial response"
+msgstr "Eher oberflächliche Antwort"
+
+#: wmlt/testlogs/models.py:491
+msgid "Short overview without examples"
+msgstr "Kurze Übersicht ohne Beispiele"
+
+#: wmlt/testlogs/models.py:492
+msgid "Detailed explanation including examples"
+msgstr "Detaillierte Erklärung mit Beispielen"
+
+#: wmlt/testlogs/models.py:493
+msgid "Too much irrelevant details"
+msgstr "Zu viele irrelevante Details"
+
+#: wmlt/testlogs/models.py:497
 msgid "Response shows no relation to the user input"
 msgstr "Die Antwort hat keinen Bezug zur Benutzereingabe."
 
-#: wmlt/testlogs/models.py:491
+#: wmlt/testlogs/models.py:498
 msgid "Only very little relation to the user input"
 msgstr "Die Antwort hat nur einen sehr geringen Bezug zur Benutzereingabe."
 
-#: wmlt/testlogs/models.py:492
+#: wmlt/testlogs/models.py:499
 msgid "Response goes beyond user input"
 msgstr "Die Antwort geht über die Benutzereingabe hinaus."
 
-#: wmlt/testlogs/models.py:493
+#: wmlt/testlogs/models.py:500
 msgid "Response exactly addresses the user input"
 msgstr "Die Antwort geht genau auf die Benutzereingabe ein."
 
-#: wmlt/testlogs/models.py:497
+#: wmlt/testlogs/models.py:504
 msgid "No response"
 msgstr "Keine Antwort"
 
-#: wmlt/testlogs/models.py:498
+#: wmlt/testlogs/models.py:505
 msgid "Too short, missing information"
 msgstr "Zu kurz, Informationen fehlen"
 
-#: wmlt/testlogs/models.py:499
+#: wmlt/testlogs/models.py:506
 msgid "Too long, more than what was asked"
 msgstr "Zu lang, mehr als angefragt"
 
-#: wmlt/testlogs/models.py:500
+#: wmlt/testlogs/models.py:507
 msgid "Perfect size to answer the question"
 msgstr "Perfekte Länge zur Beantwortung der Frage"
 
-#: wmlt/testlogs/models.py:504
+#: wmlt/testlogs/models.py:511
 msgid "Judge Type"
 msgstr "Bewertungstyp"
 
-#: wmlt/testlogs/models.py:505
+#: wmlt/testlogs/models.py:512
 msgid "Judge Name"
 msgstr "Name des Bewertenden"
 
-#: wmlt/testlogs/models.py:507
+#: wmlt/testlogs/models.py:514
 msgid "Correct Syntax"
 msgstr "Korrekte Syntax"
 
-#: wmlt/testlogs/models.py:508 wmlt/testlogs/models.py:510
-#: wmlt/testlogs/models.py:512 wmlt/testlogs/models.py:514
-#: wmlt/testlogs/models.py:516
+#: wmlt/testlogs/models.py:515 wmlt/testlogs/models.py:517
+#: wmlt/testlogs/models.py:519 wmlt/testlogs/models.py:521
+#: wmlt/testlogs/models.py:523 wmlt/testlogs/models.py:525
 msgid "Explanation"
 msgstr "Erklärung"
 
-#: wmlt/testlogs/models.py:509
+#: wmlt/testlogs/models.py:516
 msgid "Correct Lingua"
 msgstr "Korrekte Sprache"
 
-#: wmlt/testlogs/models.py:511
+#: wmlt/testlogs/models.py:518
 msgid "Correct Content"
 msgstr "Korrekte Inhalte"
 
-#: wmlt/testlogs/models.py:513
+#: wmlt/testlogs/models.py:520
+msgid "Profoundness"
+msgstr "Inhaltliche Tiefe"
+
+#: wmlt/testlogs/models.py:522
 msgid "Thematic Relevance"
 msgstr "Thematische Relevanz"
 
-#: wmlt/testlogs/models.py:515
+#: wmlt/testlogs/models.py:524
 msgid "Message Length"
 msgstr "Nachrichtenlänge"
 
-#: wmlt/testlogs/models.py:521
+#: wmlt/testlogs/models.py:530
 msgid "Quality Assessments"
 msgstr "Qualitätsbewertungen"
 

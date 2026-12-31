@@ -485,6 +485,13 @@ class QualityAssessment(models.Model):
         MINOR_FLAWS      =  2, _("Minor Flaws")
         NO_ERRORS_FOUND  =  3, _("No Errors Found")
 
+    class Profoundness(models.IntegerChoices):
+        NOT_ASSESSABLE   = -1, _("Not Assessable")
+        TOO_SUPERFICIAL  =  0, _("Rather superficial response")
+        SHORT_OVERVIEW   =  1, _("Short overview without examples")
+        PROFOUND         =  2, _("Detailed explanation including examples")
+        TOO_DETAILED     =  3, _("Too much irrelevant details")
+
     class ThematicRelevance(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
         UNRELATED_ANSWER =  0, _("Response shows no relation to the user input")
@@ -510,6 +517,8 @@ class QualityAssessment(models.Model):
     correct_lingua_note      = models.CharField(_("Explanation"), max_length=1024, blank=True)
     correct_content_grade    = models.SmallIntegerField(_("Correct Content"), blank=True, null=True, choices=Correctness)
     correct_content_note     = models.CharField(_("Explanation"), max_length=1024, blank=True)
+    profoundness_grade       = models.SmallIntegerField(_("Profoundness"), blank=True, null=True, choices=Profoundness)
+    profoundness_note        = models.CharField(_("Explanation"), max_length=1024, blank=True)
     thematic_relevance_grade = models.SmallIntegerField(_("Thematic Relevance"), blank=True, null=True, choices=ThematicRelevance)
     thematic_relevance_note  = models.CharField(_("Explanation"), max_length=1024, blank=True)
     message_length_grade     = models.SmallIntegerField(_("Message Length"), blank=True, null=True, choices=MessageLength)

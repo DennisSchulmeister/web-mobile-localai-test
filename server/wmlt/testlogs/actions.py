@@ -71,6 +71,20 @@ class CorrectnessJudgement(BaseModel):
 
     note: str = Field(description="Short explanation with findings and reason for the judgement")
 
+class ProfoundnessJudgement(BaseModel):
+    grade: Correctness = Field(
+        description = (
+            "Choose one rating: "
+            "-1 = Not Assessable; "
+            "0 = Rather superficial response; "
+            "1 = Short overview without examples; "
+            "2 = Detailed explanation including examples; "
+            "3 = Too much irrelevant details."
+        )
+    )
+
+    note: str = Field(description="Short explanation with findings and reason for the judgement")
+
 class RelevanceJudgement(BaseModel):
     grade: ThematicRelevance = Field(
         description = (
@@ -111,6 +125,10 @@ class QualityAssessment(BaseModel):
 
     content: CorrectnessJudgement = Field(
         description = "Quality of content: Is the answer factually correct, complete and easy to understand?"
+    )
+
+    profoundness: ProfoundnessJudgement = Field(
+        description = "Profoundness of the explanation: Is the level of detail of the response adequate?"
     )
 
     relevance: RelevanceJudgement = Field(
@@ -191,6 +209,8 @@ def iter_ai_quality_assessment(queryset):
                     correct_lingua_note      = response.lingua.note[0:1024],
                     correct_content_grade    = response.content.grade,
                     correct_content_note     = response.content.note[0:1024],
+                    profoundness_grade       = response.profoundness.grade,
+                    profoundness_note        = response.profoundness.note[0:1024],
                     thematic_relevance_grade = response.relevance.grade,
                     thematic_relevance_note  = response.relevance.note[0:1024],
                     message_length_grade     = response.length.grade,
