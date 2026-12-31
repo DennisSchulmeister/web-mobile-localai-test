@@ -46,6 +46,13 @@ research papers).
   Qwen (China), Apertus (Switzerland) and Gemma (US) were covered, most models were well
   below 2B parameters.
 
+* **Model size:** The tested models vary substantially in size, ranging from 0.1B to 4.0B
+  parameters, which limits direct comparisons between them. It was not always possible to
+  find models of comparable size that could run on the development machine. Therefore,
+  smaller or larger alternatives were sometimes selected to test model families at all.
+  Consequently, the benchmark is most useful for comparing capabilities within the same
+  size class, rather than across model families.
+
 * **Generation parameters:** Temperature, repetition penalty and sampling were set to
   fixed values for all tests:
 
