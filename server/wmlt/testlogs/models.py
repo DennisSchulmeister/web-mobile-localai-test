@@ -488,9 +488,9 @@ class QualityAssessment(models.Model):
     class Profoundness(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
         TOO_SUPERFICIAL  =  0, _("Rather superficial response")
-        SHORT_OVERVIEW   =  1, _("Short overview without examples")
-        PROFOUND         =  2, _("Detailed explanation including examples")
-        TOO_DETAILED     =  3, _("Too much irrelevant details")
+        TOO_DETAILED     =  1, _("Too much irrelevant details")
+        SHORT_OVERVIEW   =  2, _("Short overview without examples")
+        PROFOUND         =  3, _("Detailed explanation including examples")
 
     class ThematicRelevance(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")

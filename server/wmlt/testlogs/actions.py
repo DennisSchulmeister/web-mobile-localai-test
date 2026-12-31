@@ -77,9 +77,9 @@ class ProfoundnessJudgement(BaseModel):
             "Choose one rating: "
             "-1 = Not Assessable; "
             "0 = Rather superficial response; "
-            "1 = Short overview without examples; "
-            "2 = Detailed explanation including examples; "
-            "3 = Too much irrelevant details."
+            "1 = Too much irrelevant details; "
+            "2 = Short overview without examples; "
+            "3 = Detailed explanation including examples."
         )
     )
 
