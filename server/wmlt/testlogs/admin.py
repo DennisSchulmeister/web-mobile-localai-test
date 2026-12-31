@@ -1078,13 +1078,14 @@ class ChatMessageEventAdmin(EventAdmin):
 
 class QualityAssessmentAdmin(admin.CustomModelAdmin):
     model              = models.QualityAssessment
-    list_display_links = ["timestamp", "message__model__model_id"]
+    list_display_links = ["timestamp", "message__model__model_id", "message__user_message"]
     list_filter        = ["timestamp", "message__model__model_id", "judge_type", "judge_name"]
     ordering           = ["timestamp", "id"]
     date_hierarchy     = "timestamp"
 
     search_fields = [
         "message__model__model_id",
+        "message__user_message",
         "correct_syntax_note",
         "correct_lingua_note",
         "correct_content_note",
@@ -1097,13 +1098,14 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
     list_display = [
         "timestamp",
         "message__model__model_id",
-        "ai_trace",
+        "message__user_message",
         "correct_syntax_grade",
         "correct_lingua_grade",
         "correct_content_grade",
         "profoundness_grade",
         "thematic_relevance_grade",
         "message_length_grade",
+        "ai_trace",
     ]
 
     fieldsets = quality_assessment_fieldsets
