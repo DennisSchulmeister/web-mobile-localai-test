@@ -90,10 +90,10 @@ class RelevanceJudgement(BaseModel):
         description = (
             "Choose one rating: "
             "-1 = Not Assessable; "
-            "0 = Unrelated Answer; "
-            "1 = Loosely Related Answer; "
-            "2 = Answer Beyond Scope; "
-            "3 = Perfect Fit."
+            "0 = Response shows no relation to the question or context; "
+            "1 = Only very little relation to the question or context; "
+            "2 = Response goes beyond the question or context; "
+            "3 = Response exactly addresses the question and context."
         )
     )
 
@@ -104,10 +104,10 @@ class LengthJudgement(BaseModel):
         description = (
             "Choose one rating: "
             "-1 = Not Assessable; "
-            "0 = Empty Response; "
-            "1 = Too Short; "
-            "2 = Too Long; "
-            "3 = Perfect Size."
+            "0 = Empty response; "
+            "1 = Too short, missing information; "
+            "2 = Too long, more than what was asked; "
+            "3 = Perfect size to answer the question."
         )
     )
 
@@ -132,7 +132,7 @@ class QualityAssessment(BaseModel):
     )
 
     relevance: RelevanceJudgement = Field(
-        description = "Thematic relevance: To what extent does the answer relate to the original question?"
+        description = "Thematic relevance: To what extent does the answer relate to the original question and context?"
     )
 
     length: LengthJudgement = Field(

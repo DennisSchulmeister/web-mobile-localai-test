@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 01:14+0000\n"
+"POT-Creation-Date: 2026-12-31 11:54+0000\n"
 "PO-Revision-Date: 2026-12-15 02:40+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
@@ -1112,36 +1112,41 @@ msgid "Rather superficial response"
 msgstr "Eher oberflächliche Antwort"
 
 #: wmlt/testlogs/models.py:491
-msgid "Short overview without examples"
-msgstr "Kurze Übersicht ohne Beispiele"
-
-#: wmlt/testlogs/models.py:492
-msgid "Detailed explanation including examples"
-msgstr "Detaillierte Erklärung mit Beispielen"
-
-#: wmlt/testlogs/models.py:493
 msgid "Too much irrelevant details"
 msgstr "Zu viele irrelevante Details"
 
+#: wmlt/testlogs/models.py:492
+msgid "Short overview without examples"
+msgstr "Kurze Übersicht ohne Beispiele"
+
+#: wmlt/testlogs/models.py:493
+msgid "Detailed explanation including examples"
+msgstr "Detaillierte Erklärung mit Beispielen"
+
 #: wmlt/testlogs/models.py:497
-msgid "Response shows no relation to the user input"
-msgstr "Die Antwort hat keinen Bezug zur Benutzereingabe."
+#| msgid "Response shows no relation to the user input"
+msgid "Response shows no relation to the question or context"
+msgstr "Die Antwort hat keinen Bezug zu Frage oder Kontext"
 
 #: wmlt/testlogs/models.py:498
-msgid "Only very little relation to the user input"
-msgstr "Die Antwort hat nur einen sehr geringen Bezug zur Benutzereingabe."
+#| msgid "Only very little relation to the user input"
+msgid "Only very little relation to the question or context"
+msgstr "Die Antwort hat nur einen sehr geringen Bezug zu Frage oder Kontext"
 
 #: wmlt/testlogs/models.py:499
-msgid "Response goes beyond user input"
-msgstr "Die Antwort geht über die Benutzereingabe hinaus."
+#| msgid "Response goes beyond user input"
+msgid "Response goes beyond the question or context"
+msgstr "Die Antwort geht über Frage oder Kontext hinaus"
 
 #: wmlt/testlogs/models.py:500
-msgid "Response exactly addresses the user input"
-msgstr "Die Antwort geht genau auf die Benutzereingabe ein."
+#| msgid "Response exactly addresses the user input"
+msgid "Response exactly addresses the question and context"
+msgstr "Die Antwort geht genau auf Frage und Kontext ein"
 
 #: wmlt/testlogs/models.py:504
-msgid "No response"
-msgstr "Keine Antwort"
+#| msgid "Example Response"
+msgid "Empty response"
+msgstr "Leere Antwort"
 
 #: wmlt/testlogs/models.py:505
 msgid "Too short, missing information"
@@ -1361,6 +1366,9 @@ msgstr "Aufrufstapel"
 #: wmlt/testplans/viewsets.py:57
 msgid "The access code in the request body must match the access code in the authorization header."
 msgstr "Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-Header übereinstimmen."
+
+#~ msgid "No response"
+#~ msgstr "Keine Antwort"
 
 #~ msgid "Seconds"
 #~ msgstr "Sekunden"

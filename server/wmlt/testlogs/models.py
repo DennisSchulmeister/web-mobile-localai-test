@@ -494,14 +494,14 @@ class QualityAssessment(models.Model):
 
     class ThematicRelevance(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
-        UNRELATED_ANSWER =  0, _("Response shows no relation to the user input")
-        LOOSELY_RELATED  =  1, _("Only very little relation to the user input")
-        BEYOND_SCOPE     =  2, _("Response goes beyond user input")
-        PERFECT_FIT      =  3, _("Response exactly addresses the user input")
+        UNRELATED_ANSWER =  0, _("Response shows no relation to the question or context")
+        LOOSELY_RELATED  =  1, _("Only very little relation to the question or context")
+        BEYOND_SCOPE     =  2, _("Response goes beyond the question or context")
+        PERFECT_FIT      =  3, _("Response exactly addresses the question and context")
 
     class MessageLength(models.IntegerChoices):
         NOT_ASSESSABLE = -1, _("Not Assessable")
-        NO_RESPONSE    =  0, _("No response")
+        NO_RESPONSE    =  0, _("Empty response")
         TOO_SHORT      =  1, _("Too short, missing information")
         TOO_LONG       =  2, _("Too long, more than what was asked")
         PERFECT_SIZE   =  3, _("Perfect size to answer the question")
