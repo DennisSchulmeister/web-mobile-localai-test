@@ -1,0 +1,9 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block object-tools-items %}
+    {% if can_delete_assessments %}
+        <li><a href="{% url 'admin:wmlt_testlogs_qualityassessment_delete_by_date' %}">{% translate "Delete time range" %}</a></li>
+    {% endif %}
+    {{ block.super }}
+{% endblock %}

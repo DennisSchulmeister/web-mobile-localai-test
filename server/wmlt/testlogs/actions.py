@@ -6,14 +6,102 @@
 
 import enum, logging
 
-from .                        import models
+from .                        import forms, models
 from ..ai.client              import get_all_ai_clients
 from ..ai.models              import PromptTemplate
+from django.contrib           import messages
+from django.core              import signing
+from django.core.exceptions   import PermissionDenied
+from django.http              import HttpResponseBadRequest
+from django.shortcuts         import redirect
+from django.template.response import TemplateResponse
+from django.urls              import reverse
+from django.utils             import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from pydantic                 import BaseModel
 from pydantic                 import Field
 
 logger = logging.getLogger(__name__)
+
+def delete_quality_assessments_in_timespan(model_admin, request):
+    """Confirm and delete assessments matching a date/time range and optional filters.
+
+    Supplied start and end minutes are inclusive; omitted bounds are unrestricted.
+    Requires delete permission and ignores list filters and selected rows.
+
+    Parameters:
+        model_admin: Quality assessment model admin instance
+        request: Current HTTP request
+    """
+    if not model_admin.has_delete_permission(request):
+        raise PermissionDenied
+
+    if request.method == "POST" and request.POST.get("confirm") == "yes":
+        try:
+            ids = signing.loads(request.POST.get("selection", ""), salt="wmlt.testlogs.delete_assessments")
+        except signing.BadSignature:
+            return HttpResponseBadRequest(_("Invalid deletion confirmation."))
+
+        entries = model_admin.get_queryset(request).filter(pk__in=ids)
+        count   = entries.count()
+
+        entries.delete()
+
+        model_admin.message_user(
+            request,
+            ngettext(
+                "Deleted %(count)d quality assessment.",
+                "Deleted %(count)d quality assessments.",
+                count,
+            ) % {"count": count},
+            messages.SUCCESS,
+        )
+
+        return redirect(reverse("admin:wmlt_testlogs_qualityassessment_changelist", current_app=model_admin.admin_site.name))
+
+    queryset = model_admin.get_queryset(request)
+
+    form = forms.QualityAssessmentDeleteForm(
+        request.POST if request.method == "POST" else None,
+        queryset=queryset,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        entries = form.filter_timestamps(queryset)
+
+        if form.cleaned_data["judge_type"]:
+            entries = entries.filter(judge_type=form.cleaned_data["judge_type"])
+        if form.cleaned_data["judge_name"]:
+            entries = entries.filter(judge_name=form.cleaned_data["judge_name"][1:])
+        if form.cleaned_data["model_id"] == "n":
+            entries = entries.filter(message__model__isnull=True)
+        elif form.cleaned_data["model_id"]:
+            entries = entries.filter(message__model__model_id=form.cleaned_data["model_id"][1:])
+
+        entries = list(entries.select_related("message__model"))
+        request.current_app = model_admin.admin_site.name
+
+        return TemplateResponse(request, "wmlt_testlogs/qualityassessment/confirm_delete_by_date.html", {
+            **model_admin.admin_site.each_context(request),
+            "title":       _("Are you sure?"),
+            "opts":        model_admin.opts,
+            "assessments": entries,
+            "selection":   signing.dumps(
+                [assessment.pk for assessment in entries],
+                salt     = "wmlt.testlogs.delete_assessments",
+                compress = True,
+            ),
+        })
+
+    request.current_app = model_admin.admin_site.name
+    return TemplateResponse(request, "wmlt_testlogs/qualityassessment/delete_by_date.html", {
+        **model_admin.admin_site.each_context(request),
+        "title":     _("Delete quality assessments in date/time range"),
+        "opts":      model_admin.opts,
+        "form":      form,
+        "time_zone": timezone.get_current_timezone_name(),
+    })
 
 class MarkdownSyntax(enum.IntEnum):
     NOT_ASSESSABLE   = -1

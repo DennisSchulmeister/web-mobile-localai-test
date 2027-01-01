@@ -6,11 +6,13 @@
 
 from .                      import models
 from ..admin                import admin_site
+from ..forms                import DateTimeRangeForm
 from django.core.exceptions import ValidationError
 from django                 import forms
 from django.forms.models    import BaseInlineFormSet
 from django.urls            import reverse
 from django.utils.html      import format_html
+from django.utils.translation import gettext_lazy as _
 
 class EventTypeWidget(forms.Widget):
     """Custom widget that renders a link to navigate to the events's change view."""
@@ -100,3 +102,34 @@ class SemanticSearchEventAdminForm(TestRunScopedAdminForm):
     class Meta:
         model  = models.SemanticSearchEvent
         fields = "__all__"
+
+class QualityAssessmentDeleteForm(DateTimeRangeForm):
+    judge_type = forms.ChoiceField(
+        label    = _("Judge Type"),
+        required = False,
+        choices  = [("", _("All")), *models.QualityAssessment.JudgeType.choices],
+    )
+
+    judge_name = forms.ChoiceField(label=_("Judge Name"), required=False)
+    model_id   = forms.ChoiceField(label=_("Model ID"), required=False)
+
+    def __init__(self, *args, queryset, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        judge_names = queryset.order_by("judge_name").values_list("judge_name", flat=True).distinct()
+
+        model_ids = queryset.order_by("message__model__model_id").values_list(
+            "message__model__model_id", flat=True,
+        ).distinct()
+
+        # Prefix values to distinguish "All" from empty names and missing models.
+        self.fields["judge_name"].choices = [
+            ("", _("All")),
+            *((f"v{name}", name or _("(Empty)")) for name in judge_names),
+        ]
+
+        self.fields["model_id"].choices = [
+            ("", _("All")),
+            *(("n", _("(No model)")) if model_id is None else (f"v{model_id}", model_id or _("(Empty)"))
+              for model_id in model_ids),
+        ]

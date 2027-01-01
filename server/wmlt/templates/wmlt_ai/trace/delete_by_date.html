@@ -10,9 +10,20 @@
 {% endblock %}
 
 {% block content %}
-    <p>
-        {% blocktranslate %}All message traces from the start time through the end minute will be deleted, including their messages. Times are interpreted in {{ time_zone }}. List filters and selections do not apply.{% endblocktranslate %}
-    </p>
+    <ul>
+        <li>
+            {% translate 'Message traces from the start time through the end minute will be deleted, including their messages.' %}
+        </li>
+        <li>
+            {% translate 'Blank dates leave that side of the range unrestricted; leaving both blank includes all message traces.' %}
+        </li>
+        <li>
+            {% blocktranslate %}Times are interpreted in {{ time_zone }}.{% endblocktranslate %}
+        </li>
+        <li>
+            {% translate 'List filters and selections do not apply.' %}
+        </li>
+    </ul>
     <form method="post">
         {% csrf_token %}
 

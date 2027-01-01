@@ -15,10 +15,12 @@ from django.contrib.admin     import ActionLocation
 from django.contrib.admin     import display
 from django.contrib.admin     import StackedInline
 from django.contrib.admin     import TabularInline
+from django.urls              import path
 from django.urls              import reverse
 from django.utils.html        import format_html
 from django.utils.formats     import date_format
 from django.utils.translation import gettext_lazy as _
+from functools                import partial
 
 logger = logging.getLogger(__name__)
 
@@ -1076,10 +1078,11 @@ class ChatMessageEventAdmin(EventAdmin):
             )
 
 class QualityAssessmentAdmin(admin.CustomModelAdmin):
-    model              = models.QualityAssessment
-    list_display_links = ["timestamp", "message__model__model_id", "message__user_message"]
-    ordering           = ["timestamp", "id"]
-    date_hierarchy     = "timestamp"
+    model                = models.QualityAssessment
+    change_list_template = "wmlt_testlogs/qualityassessment/change_list.html"
+    list_display_links   = ["timestamp", "message__model__model_id", "message__user_message"]
+    ordering             = ["timestamp", "id"]
+    date_hierarchy       = "timestamp"
 
     list_filter = [
         "message__model__model_id",
@@ -1118,6 +1121,22 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
     ]
 
     fieldsets = quality_assessment_fieldsets
+
+    def get_urls(self):
+        return [
+            path(
+                "delete-by-date/",
+                self.admin_site.admin_view(partial(actions.delete_quality_assessments_in_timespan, self)),
+                name="wmlt_testlogs_qualityassessment_delete_by_date",
+            ),
+            *super().get_urls(),
+        ]
+
+    def changelist_view(self, request, extra_context=None):
+        return super().changelist_view(request, {
+            **(extra_context or {}),
+            "can_delete_assessments": self.has_delete_permission(request),
+        })
 
     def has_add_permission(self, request):
         return False

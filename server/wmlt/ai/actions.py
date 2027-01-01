@@ -6,7 +6,6 @@
 
 from .                        import client, forms
 
-from datetime                 import timedelta
 from django.contrib           import messages
 from django.core              import signing
 from django.core.exceptions   import PermissionDenied
@@ -65,8 +64,8 @@ def test_ai_models(queryset):
 def delete_traces_in_timespan(model_admin, request):
     """Display a date/time range form and confirm deletion of matching traces and messages.
 
-    The start and end minutes are inclusive. Requires delete permission and uses
-    the admin's queryset regardless of the current list filters or selected rows.
+    Supplied start and end minutes are inclusive; omitted bounds are unrestricted.
+    Requires delete permission and ignores list filters and selected rows.
 
     Parameters:
         model_admin: Trace model admin instance
@@ -77,13 +76,14 @@ def delete_traces_in_timespan(model_admin, request):
 
     if request.method == "POST" and request.POST.get("confirm") == "yes":
         try:
-            trace_ids = signing.loads(request.POST.get("selection", ""), salt="wmlt.ai.delete_traces")
+            ids = signing.loads(request.POST.get("selection", ""), salt="wmlt.ai.delete_traces")
         except signing.BadSignature:
             return HttpResponseBadRequest(_("Invalid deletion confirmation."))
 
-        traces = model_admin.get_queryset(request).filter(pk__in=trace_ids)
-        count = traces.count()
-        traces.delete()
+        entries = model_admin.get_queryset(request).filter(pk__in=ids)
+        count   = entries.count()
+
+        entries.delete()
 
         model_admin.message_user(
             request,
@@ -100,18 +100,15 @@ def delete_traces_in_timespan(model_admin, request):
     form = forms.TraceDateRangeForm(request.POST if request.method == "POST" else None)
 
     if request.method == "POST" and form.is_valid():
-        traces = list(model_admin.get_queryset(request).filter(
-            timestamp__gte = form.cleaned_data["start_date"],
-            timestamp__lt  = form.cleaned_data["end_date"] + timedelta(minutes=1),
-        ))
+        entries = list(form.filter_timestamps(model_admin.get_queryset(request)))
 
         request.current_app = model_admin.admin_site.name
         return TemplateResponse(request, "wmlt_ai/trace/confirm_delete_by_date.html", {
             **model_admin.admin_site.each_context(request),
             "title":     _("Are you sure?"),
             "opts":      model_admin.opts,
-            "traces":    traces,
-            "selection": signing.dumps([trace.pk for trace in traces], salt="wmlt.ai.delete_traces", compress=True),
+            "traces":    entries,
+            "selection": signing.dumps([trace.pk for trace in entries], salt="wmlt.ai.delete_traces", compress=True),
         })
 
     request.current_app = model_admin.admin_site.name

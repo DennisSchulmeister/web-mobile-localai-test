@@ -532,7 +532,16 @@ class QualityAssessment(models.Model):
 
     def __str__(self):
         timestamp = date_format(timezone.template_localtime(self.timestamp), "DATETIME_FORMAT")
-        return f"{timestamp} | {self.judge_name}"
+
+        result = [
+            date_format(timezone.template_localtime(self.timestamp), "DATETIME_FORMAT"),
+            self.get_judge_type_display() if self.judge_type else "",
+            self.judge_name               if self.judge_name else "",
+            str(self.message)             if self.message    else "",
+        ]
+
+        result = filter(lambda i: i != "", result)
+        return " | ".join(result)
 
 EVENT_MODELS_BY_TYPE = {
     Event.EventType.START_TESTRUN:   StartTestRunEvent,
