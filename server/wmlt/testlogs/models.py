@@ -490,7 +490,7 @@ class QualityAssessment(models.Model):
         TOO_SUPERFICIAL  =  0, _("Insufficient level of detail")
         TOO_DETAILED     =  1, _("Mostly off-topic, irrelevant or beyond question")
         SHORT_OVERVIEW   =  2, _("Adequate answer for brief overview")
-        PROFOUND         =  3, _("Adequate answer with examples and details")
+        PROFOUND         =  3, _("Adequate answer with examples and full details")
 
     class ThematicRelevance(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")

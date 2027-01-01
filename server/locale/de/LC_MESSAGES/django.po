@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 19:35+0000\n"
+"POT-Creation-Date: 2027-01-01 19:53+0000\n"
 "PO-Revision-Date: 2027-01-01 20:34+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
@@ -42,83 +42,75 @@ msgstr "Sind Sie sicher?"
 msgid "Delete message traces in date/time range"
 msgstr "Nachrichtenverläufe im Zeitraum löschen"
 
-#: wmlt/ai/admin.py:48
+#: wmlt/ai/admin.py:49
 msgid "Connection"
 msgstr "Verbindung"
 
-#: wmlt/ai/admin.py:54
+#: wmlt/ai/admin.py:55
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: wmlt/ai/admin.py:60
+#: wmlt/ai/admin.py:61
 msgid "Assigned Prompt Templates"
 msgstr "Zugeordnete Prompt-Vorlagen"
 
-#: wmlt/ai/admin.py:65 wmlt/ai/models.py:84
+#: wmlt/ai/admin.py:66 wmlt/ai/models.py:84
 msgid "Prompt Templates"
 msgstr "Prompt-Vorlagen"
 
-#: wmlt/ai/admin.py:68 wmlt/ai/admin.py:84
+#: wmlt/ai/admin.py:69 wmlt/ai/admin.py:85
 msgid "No prompt templates assigned."
 msgstr "Keine Prompt-Vorlagen zugeordnet."
 
-#: wmlt/ai/admin.py:89
+#: wmlt/ai/admin.py:90
 msgid "Test selected AI Model"
 msgstr "Ausgewähltes KI-Modell testen"
 
-#: wmlt/ai/admin.py:90
+#: wmlt/ai/admin.py:91
 msgid "Test selected AI Models"
 msgstr "Ausgewählte KI-Modelle testen"
 
-#: wmlt/ai/admin.py:96
+#: wmlt/ai/admin.py:97
 msgid "Testing the following AI models:"
 msgstr "Folgende KI-Modelle werden getestet:"
 
-#: wmlt/ai/admin.py:108
+#: wmlt/ai/admin.py:109
 #, python-format
 msgid "The AI Model was successfully tested. Its response is: %(last_text)s"
-msgid_plural ""
-"%(count)d AI Models were successfully tested. The last response is: "
-"%(last_text)s"
-msgstr[0] ""
-"Das KI-Modell wurde erfolgreich getestet. Seine Antwort lautet: %(last_text)s"
-msgstr[1] ""
-"%(count)d KI-Modelle wurden erfolgreich getestet. Die letzte Antwort lautet: "
-"%(last_text)s"
+msgid_plural "%(count)d AI Models were successfully tested. The last response is: %(last_text)s"
+msgstr[0] "Das KI-Modell wurde erfolgreich getestet. Seine Antwort lautet: %(last_text)s"
+msgstr[1] "%(count)d KI-Modelle wurden erfolgreich getestet. Die letzte Antwort lautet: %(last_text)s"
 
-#: wmlt/ai/admin.py:115
+#: wmlt/ai/admin.py:116
 msgid "Test failed. No response was generated."
 msgstr "Der Test ist fehlgeschlagen. Es wurde keine Antwort generiert."
 
-#: wmlt/ai/admin.py:120
+#: wmlt/ai/admin.py:121
 #, python-format
 msgid "Error while testing AI Model: %(error)s"
 msgstr "Fehler beim Testen des KI-Modells: %(error)s"
 
-#: wmlt/ai/admin.py:136
+#: wmlt/ai/admin.py:137
 msgid "Prompt"
 msgstr "Prompt"
 
-#: wmlt/ai/admin.py:143
+#: wmlt/ai/admin.py:144
 msgid "Assigned AI Models"
 msgstr "Zugeordnete KI-Modelle"
 
-#: wmlt/ai/admin.py:147
-msgid ""
-"Make sure to assign each use case and role at most once to each AI Model."
-msgstr ""
-"Weisen Sie jedem KI-Modell jeden Anwendungsfall und jede Rolle höchstens "
-"einmal zu."
+#: wmlt/ai/admin.py:148
+msgid "Make sure to assign each use case and role at most once to each AI Model."
+msgstr "Weisen Sie jedem KI-Modell jeden Anwendungsfall und jede Rolle höchstens einmal zu."
 
-#: wmlt/ai/admin.py:151 wmlt/ai/models.py:56
+#: wmlt/ai/admin.py:152 wmlt/ai/models.py:56
 msgid "AI Models"
 msgstr "KI-Modelle"
 
-#: wmlt/ai/admin.py:179
+#: wmlt/ai/admin.py:181
 msgid "Meta-Data"
 msgstr "Metadaten"
 
-#: wmlt/ai/admin.py:185
+#: wmlt/ai/admin.py:187
 msgid "Token Usage"
 msgstr "Token-Verbrauch"
 
@@ -131,12 +123,8 @@ msgid "Leave blank to keep the existing API Key."
 msgstr "Leer lassen, um den vorhandenen API-Schlüssel beizubehalten."
 
 #: wmlt/ai/forms.py:55
-msgid ""
-"Each AI model can be assigned at most one prompt template for the same use "
-"case and role."
-msgstr ""
-"Jedem KI-Modell kann für denselben Anwendungsfall und dieselbe Rolle "
-"höchstens eine Prompt-Vorlage zugeordnet werden."
+msgid "Each AI model can be assigned at most one prompt template for the same use case and role."
+msgstr "Jedem KI-Modell kann für denselben Anwendungsfall und dieselbe Rolle höchstens eine Prompt-Vorlage zugeordnet werden."
 
 #: wmlt/ai/models.py:18
 msgid "The field must be empty or a JSON object."
@@ -162,9 +150,9 @@ msgstr "Parallele Tool-Aufrufe"
 msgid "OpenAI Responses API Tools"
 msgstr "OpenAI-Responses-API-Tools"
 
-#: wmlt/ai/models.py:29 wmlt/testlogs/admin.py:719 wmlt/testlogs/admin.py:735
-#: wmlt/testlogs/admin.py:831 wmlt/testlogs/admin.py:847
-#: wmlt/testlogs/admin.py:1021 wmlt/testlogs/admin.py:1037
+#: wmlt/ai/models.py:29 wmlt/testlogs/admin.py:723 wmlt/testlogs/admin.py:739
+#: wmlt/testlogs/admin.py:836 wmlt/testlogs/admin.py:852
+#: wmlt/testlogs/admin.py:1027 wmlt/testlogs/admin.py:1043
 #: wmlt/testlogs/forms.py:114 wmlt/testlogs/models.py:247
 #: wmlt/testplans/models.py:177
 msgid "Model ID"
@@ -172,9 +160,7 @@ msgstr "Modell-ID"
 
 #: wmlt/ai/models.py:29
 msgid "See https://python.useinstructor.com/integrations/model-selection/"
-msgstr ""
-"Weitere Informationen: https://python.useinstructor.com/integrations/model-"
-"selection/"
+msgstr "Weitere Informationen: https://python.useinstructor.com/integrations/model-selection/"
 
 #: wmlt/ai/models.py:30
 msgid "API Key"
@@ -202,8 +188,7 @@ msgstr "Größe des Antwort-Caches"
 
 #: wmlt/ai/models.py:33
 msgid "Setting this value enables the built-in response cache."
-msgstr ""
-"Wenn Sie diesen Wert festlegen, wird der integrierte Antwort-Cache aktiviert."
+msgstr "Wenn Sie diesen Wert festlegen, wird der integrierte Antwort-Cache aktiviert."
 
 #: wmlt/ai/models.py:34
 msgid "Maximum Retries"
@@ -243,18 +228,14 @@ msgid "Content"
 msgstr "Inhalt"
 
 #: wmlt/ai/models.py:80
-msgid ""
-"Django template syntax: Use {{ msg }} to access the chat message event, e.g. "
-"{{ msg.user_message }}"
-msgstr ""
-"Django-Template-Syntax: Verwenden Sie {{ msg }}, um auf das "
-"Chatnachrichtenereignis zuzugreifen, z. B. {{ msg.user_message }}"
+msgid "Django template syntax: Use {{ msg }} to access the chat message event, e.g. {{ msg.user_message }}"
+msgstr "Django-Template-Syntax: Verwenden Sie {{ msg }}, um auf das Chatnachrichtenereignis zuzugreifen, z. B. {{ msg.user_message }}"
 
 #: wmlt/ai/models.py:83
 msgid "Prompt Template"
 msgstr "Prompt-Vorlage"
 
-#: wmlt/ai/models.py:101 wmlt/testlogs/admin.py:1017 wmlt/testlogs/models.py:94
+#: wmlt/ai/models.py:101 wmlt/testlogs/admin.py:1023 wmlt/testlogs/models.py:94
 #: wmlt/testlogs/models.py:510 wmlt/testplans/models.py:300
 msgid "Timestamp"
 msgstr "Zeitstempel"
@@ -325,15 +306,11 @@ msgid "Groups"
 msgstr "Gruppen"
 
 #: wmlt/auth/models.py:36
-msgid ""
-"The groups this user belongs to. A user will get all permissions granted to "
-"each of their groups."
-msgstr ""
-"Die Gruppen, denen dieser Benutzer angehört. Benutzer erhalten alle "
-"Berechtigungen, die ihren Gruppen gewährt wurden."
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Die Gruppen, denen dieser Benutzer angehört. Benutzer erhalten alle Berechtigungen, die ihren Gruppen gewährt wurden."
 
-#: wmlt/auth/models.py:43 wmlt/auth/models.py:49 wmlt/testlogs/admin.py:184
-#: wmlt/testlogs/admin.py:385 wmlt/testlogs/models.py:52
+#: wmlt/auth/models.py:43 wmlt/auth/models.py:49 wmlt/testlogs/admin.py:186
+#: wmlt/testlogs/admin.py:388 wmlt/testlogs/models.py:52
 #: wmlt/testplans/models.py:297
 msgid "Access Code"
 msgstr "Zugangscode"
@@ -347,7 +324,7 @@ msgstr "Es wird empfohlen, je Gerät einen Zugangscode zu erstellen"
 msgid "Enabled"
 msgstr "Aktiviert"
 
-#: wmlt/auth/models.py:45 wmlt/testlogs/admin.py:244 wmlt/testlogs/admin.py:445
+#: wmlt/auth/models.py:45 wmlt/testlogs/admin.py:246 wmlt/testlogs/admin.py:448
 #: wmlt/testlogs/models.py:62
 msgid "Remarks"
 msgstr "Anmerkungen"
@@ -370,12 +347,8 @@ msgid "No access code received."
 msgstr "Kein Zugangscode empfangen."
 
 #: wmlt/auth/serializers.py:35
-msgid ""
-"The access code in the request header must match the access code for the "
-"requested object."
-msgstr ""
-"Der Zugangscode im Anfrage-Header muss mit dem Zugangscode des angeforderten "
-"Objekts übereinstimmen."
+msgid "The access code in the request header must match the access code for the requested object."
+msgstr "Der Zugangscode im Anfrage-Header muss mit dem Zugangscode des angeforderten Objekts übereinstimmen."
 
 #: wmlt/forms.py:15
 msgid "From date and time"
@@ -447,12 +420,8 @@ msgid "Delete time range"
 msgstr "Zeitraum löschen"
 
 #: wmlt/templates/wmlt_ai/trace/confirm_delete_by_date.html:7
-msgid ""
-"Are you sure you want to delete these message traces and their related "
-"messages?"
-msgstr ""
-"Möchten Sie diese Nachrichtenverläufe und die zugehörigen Nachrichten "
-"wirklich löschen?"
+msgid "Are you sure you want to delete these message traces and their related messages?"
+msgstr "Möchten Sie diese Nachrichtenverläufe und die zugehörigen Nachrichten wirklich löschen?"
 
 #: wmlt/templates/wmlt_ai/trace/confirm_delete_by_date.html:22
 #: wmlt/templates/wmlt_testlogs/qualityassessment/confirm_delete_by_date.html:23
@@ -479,20 +448,12 @@ msgid "Home"
 msgstr "Startseite"
 
 #: wmlt/templates/wmlt_ai/trace/delete_by_date.html:21
-msgid ""
-"Message traces from the start time through the end minute will be deleted, "
-"including their messages."
-msgstr ""
-"Nachrichtenverläufe ab der Startzeit bis einschließlich der Endminute werden "
-"einschließlich ihrer Nachrichten gelöscht."
+msgid "Message traces from the start time through the end minute will be deleted, including their messages."
+msgstr "Nachrichtenverläufe ab der Startzeit bis einschließlich der Endminute werden einschließlich ihrer Nachrichten gelöscht."
 
 #: wmlt/templates/wmlt_ai/trace/delete_by_date.html:24
-msgid ""
-"Blank dates leave that side of the range unrestricted; leaving both blank "
-"includes all message traces."
-msgstr ""
-"Leere Datumsfelder schränken die jeweilige Seite des Zeitraums nicht ein; "
-"bleiben beide leer, werden alle Nachrichtenverläufe einbezogen."
+msgid "Blank dates leave that side of the range unrestricted; leaving both blank includes all message traces."
+msgstr "Leere Datumsfelder schränken die jeweilige Seite des Zeitraums nicht ein; bleiben beide leer, werden alle Nachrichtenverläufe einbezogen."
 
 #: wmlt/templates/wmlt_ai/trace/delete_by_date.html:27
 #: wmlt/templates/wmlt_testlogs/qualityassessment/delete_by_date.html:27
@@ -523,20 +484,12 @@ msgid "No quality assessments found matching these filters."
 msgstr "Keine Qualitätsbewertungen gefunden, die diesen Filtern entsprechen."
 
 #: wmlt/templates/wmlt_testlogs/qualityassessment/delete_by_date.html:21
-msgid ""
-"Quality assessments from the start time through the end minute matching the "
-"selected filters will be deleted."
-msgstr ""
-"Qualitätsbewertungen, die den ausgewählten Filtern entsprechen und ab der "
-"Startzeit bis einschließlich der Endminute liegen, werden gelöscht."
+msgid "Quality assessments from the start time through the end minute matching the selected filters will be deleted."
+msgstr "Qualitätsbewertungen, die den ausgewählten Filtern entsprechen und ab der Startzeit bis einschließlich der Endminute liegen, werden gelöscht."
 
 #: wmlt/templates/wmlt_testlogs/qualityassessment/delete_by_date.html:24
-msgid ""
-"Blank dates leave that side of the range unrestricted; leaving both blank "
-"includes all dates."
-msgstr ""
-"Leere Datumsfelder schränken die jeweilige Seite des Zeitraums nicht ein; "
-"bleiben beide leer, werden alle Datumsangaben einbezogen."
+msgid "Blank dates leave that side of the range unrestricted; leaving both blank includes all dates."
+msgstr "Leere Datumsfelder schränken die jeweilige Seite des Zeitraums nicht ein; bleiben beide leer, werden alle Datumsangaben einbezogen."
 
 #: wmlt/templates/wmlt_testlogs/qualityassessment/delete_by_date.html:30
 msgid "Filters set to All do not restrict the results."
@@ -570,223 +523,222 @@ msgstr "Fehler bei der KI-Qualitätsbewertung"
 msgid "Parameters"
 msgstr "Parameter"
 
-#: wmlt/testlogs/admin.py:69 wmlt/testlogs/admin.py:117
-#: wmlt/testlogs/admin.py:131 wmlt/testlogs/admin.py:333
-#: wmlt/testlogs/admin.py:373 wmlt/testlogs/models.py:66
+#: wmlt/testlogs/admin.py:70 wmlt/testlogs/admin.py:118
+#: wmlt/testlogs/admin.py:132 wmlt/testlogs/admin.py:336
+#: wmlt/testlogs/admin.py:376 wmlt/testlogs/models.py:66
 #: wmlt/testlogs/models.py:93 wmlt/testlogs/models.py:114
-#: wmlt/testplans/admin.py:114 wmlt/testplans/admin.py:125
+#: wmlt/testplans/admin.py:116 wmlt/testplans/admin.py:127
 msgid "Test Run"
 msgstr "Testlauf"
 
-#: wmlt/testlogs/admin.py:76
+#: wmlt/testlogs/admin.py:77
 msgid "Device Information"
 msgstr "Geräteinformationen"
 
-#: wmlt/testlogs/admin.py:84
+#: wmlt/testlogs/admin.py:85
 msgid "Others"
 msgstr "Sonstiges"
 
-#: wmlt/testlogs/admin.py:166 wmlt/testlogs/admin.py:272
-#: wmlt/testlogs/admin.py:281 wmlt/testlogs/admin.py:344
-#: wmlt/testlogs/admin.py:359 wmlt/testlogs/models.py:100
+#: wmlt/testlogs/admin.py:168 wmlt/testlogs/admin.py:274
+#: wmlt/testlogs/admin.py:283 wmlt/testlogs/admin.py:347
+#: wmlt/testlogs/admin.py:362 wmlt/testlogs/models.py:100
 #: wmlt/testlogs/models.py:148
 msgid "Event"
 msgstr "Ereignis"
 
-#: wmlt/testlogs/admin.py:176 wmlt/testlogs/admin.py:180
-#: wmlt/testlogs/admin.py:377 wmlt/testlogs/admin.py:381
+#: wmlt/testlogs/admin.py:178 wmlt/testlogs/admin.py:182
+#: wmlt/testlogs/admin.py:380 wmlt/testlogs/admin.py:384
 msgid "Start Date"
 msgstr "Startdatum"
 
-#: wmlt/testlogs/admin.py:188 wmlt/testlogs/admin.py:192
-#: wmlt/testlogs/admin.py:389 wmlt/testlogs/admin.py:393
+#: wmlt/testlogs/admin.py:190 wmlt/testlogs/admin.py:194
+#: wmlt/testlogs/admin.py:392 wmlt/testlogs/admin.py:396
 #: wmlt/testlogs/models.py:53
 msgid "App Type"
 msgstr "App-Typ"
 
-#: wmlt/testlogs/admin.py:196 wmlt/testlogs/admin.py:200
-#: wmlt/testlogs/admin.py:397 wmlt/testlogs/admin.py:401
+#: wmlt/testlogs/admin.py:198 wmlt/testlogs/admin.py:202
+#: wmlt/testlogs/admin.py:400 wmlt/testlogs/admin.py:404
 #: wmlt/testlogs/models.py:54
 msgid "Device Type"
 msgstr "Gerätetyp"
 
-#: wmlt/testlogs/admin.py:204 wmlt/testlogs/admin.py:405
+#: wmlt/testlogs/admin.py:206 wmlt/testlogs/admin.py:408
 #: wmlt/testlogs/models.py:55
 msgid "Device Model"
 msgstr "Gerätemodell"
 
-#: wmlt/testlogs/admin.py:208 wmlt/testlogs/admin.py:409
+#: wmlt/testlogs/admin.py:210 wmlt/testlogs/admin.py:412
 #: wmlt/testlogs/models.py:56
 msgid "Model Year"
 msgstr "Modelljahr"
 
-#: wmlt/testlogs/admin.py:212 wmlt/testlogs/admin.py:413
+#: wmlt/testlogs/admin.py:214 wmlt/testlogs/admin.py:416
 #: wmlt/testlogs/models.py:57
 msgid "CPU"
 msgstr "CPU"
 
-#: wmlt/testlogs/admin.py:216 wmlt/testlogs/admin.py:220
-#: wmlt/testlogs/admin.py:417 wmlt/testlogs/admin.py:421
+#: wmlt/testlogs/admin.py:218 wmlt/testlogs/admin.py:222
+#: wmlt/testlogs/admin.py:420 wmlt/testlogs/admin.py:424
 #: wmlt/testlogs/models.py:58
 msgid "Operating System Family"
 msgstr "Betriebssystemfamilie"
 
-#: wmlt/testlogs/admin.py:224 wmlt/testlogs/admin.py:425
+#: wmlt/testlogs/admin.py:226 wmlt/testlogs/admin.py:428
 #: wmlt/testlogs/models.py:59
 msgid "Operating System Version"
 msgstr "Betriebssystemversion"
 
-#: wmlt/testlogs/admin.py:228 wmlt/testlogs/admin.py:232
-#: wmlt/testlogs/admin.py:429 wmlt/testlogs/admin.py:433
+#: wmlt/testlogs/admin.py:230 wmlt/testlogs/admin.py:234
+#: wmlt/testlogs/admin.py:432 wmlt/testlogs/admin.py:436
 #: wmlt/testlogs/models.py:60
 msgid "Browser Family"
 msgstr "Browserfamilie"
 
-#: wmlt/testlogs/admin.py:236 wmlt/testlogs/admin.py:437
+#: wmlt/testlogs/admin.py:238 wmlt/testlogs/admin.py:440
 #: wmlt/testlogs/models.py:61
 msgid "Browser Version"
 msgstr "Browserversion"
 
-#: wmlt/testlogs/admin.py:240 wmlt/testlogs/admin.py:441
-#: wmlt/testlogs/admin.py:731 wmlt/testlogs/admin.py:843
-#: wmlt/testlogs/admin.py:1033 wmlt/testlogs/models.py:246
+#: wmlt/testlogs/admin.py:242 wmlt/testlogs/admin.py:444
+#: wmlt/testlogs/admin.py:735 wmlt/testlogs/admin.py:848
+#: wmlt/testlogs/admin.py:1039 wmlt/testlogs/models.py:246
 msgid "Engine ID"
 msgstr "Engine-ID"
 
-#: wmlt/testlogs/admin.py:293 wmlt/testlogs/admin.py:906
+#: wmlt/testlogs/admin.py:295 wmlt/testlogs/admin.py:911
 #: wmlt/testplans/admin.py:84
 msgid "Additional Information"
 msgstr "Zusätzliche Informationen"
 
-#: wmlt/testlogs/admin.py:349 wmlt/testlogs/admin.py:364
+#: wmlt/testlogs/admin.py:352 wmlt/testlogs/admin.py:367
 msgid "Exception"
 msgstr "Ausnahme"
 
-#: wmlt/testlogs/admin.py:480 wmlt/testlogs/admin.py:491
+#: wmlt/testlogs/admin.py:483 wmlt/testlogs/admin.py:494
 #: wmlt/testlogs/models.py:78 wmlt/testplans/models.py:40
 msgid "Stop Test Run"
 msgstr "Testlauf beenden"
 
-#: wmlt/testlogs/admin.py:510 wmlt/testlogs/admin.py:521
-#: wmlt/testplans/admin.py:199 wmlt/testplans/admin.py:209
+#: wmlt/testlogs/admin.py:513 wmlt/testlogs/admin.py:524
+#: wmlt/testplans/admin.py:202 wmlt/testplans/admin.py:212
 msgid "Navigation"
 msgstr "Navigation"
 
-#: wmlt/testlogs/admin.py:546 wmlt/testlogs/admin.py:557
+#: wmlt/testlogs/admin.py:549 wmlt/testlogs/admin.py:560
 #: wmlt/testlogs/models.py:80
 msgid "Get Information"
 msgstr "Informationen abrufen"
 
-#: wmlt/testlogs/admin.py:595 wmlt/testlogs/admin.py:613
-#: wmlt/testlogs/models.py:81 wmlt/testplans/admin.py:228
-#: wmlt/testplans/admin.py:239 wmlt/testplans/models.py:43
+#: wmlt/testlogs/admin.py:598 wmlt/testlogs/admin.py:616
+#: wmlt/testlogs/models.py:81 wmlt/testplans/admin.py:231
+#: wmlt/testplans/admin.py:242 wmlt/testplans/models.py:43
 msgid "Load Model"
 msgstr "Modell laden"
 
-#: wmlt/testlogs/admin.py:602 wmlt/testlogs/admin.py:620
-#: wmlt/testlogs/admin.py:689 wmlt/testlogs/admin.py:711
-#: wmlt/testlogs/admin.py:794 wmlt/testlogs/admin.py:823
-#: wmlt/testlogs/admin.py:974 wmlt/testlogs/admin.py:1004
+#: wmlt/testlogs/admin.py:605 wmlt/testlogs/admin.py:623
+#: wmlt/testlogs/admin.py:693 wmlt/testlogs/admin.py:715
+#: wmlt/testlogs/admin.py:799 wmlt/testlogs/admin.py:828
+#: wmlt/testlogs/admin.py:980 wmlt/testlogs/admin.py:1010
 msgid "Measurement"
 msgstr "Messung"
 
-#: wmlt/testlogs/admin.py:676 wmlt/testlogs/admin.py:700
-#: wmlt/testlogs/admin.py:769 wmlt/testlogs/admin.py:954
+#: wmlt/testlogs/admin.py:680 wmlt/testlogs/admin.py:704
+#: wmlt/testlogs/admin.py:774 wmlt/testlogs/admin.py:960
 #: wmlt/testlogs/models.py:289 wmlt/testlogs/models.py:348
 #: wmlt/testlogs/models.py:407
 msgid "Model"
 msgstr "Modell"
 
-#: wmlt/testlogs/admin.py:683 wmlt/testlogs/admin.py:705
-#: wmlt/testplans/admin.py:270 wmlt/testplans/admin.py:281
+#: wmlt/testlogs/admin.py:687 wmlt/testlogs/admin.py:709
+#: wmlt/testplans/admin.py:273 wmlt/testplans/admin.py:284
 msgid "Search Request"
 msgstr "Suchanfrage"
 
-#: wmlt/testlogs/admin.py:723 wmlt/testlogs/admin.py:727
-#: wmlt/testlogs/admin.py:835 wmlt/testlogs/admin.py:839
-#: wmlt/testlogs/admin.py:1025 wmlt/testlogs/admin.py:1029
+#: wmlt/testlogs/admin.py:727 wmlt/testlogs/admin.py:731
+#: wmlt/testlogs/admin.py:840 wmlt/testlogs/admin.py:844
+#: wmlt/testlogs/admin.py:1031 wmlt/testlogs/admin.py:1035
 #: wmlt/testlogs/models.py:245 wmlt/testplans/models.py:176
 msgid "Pipeline"
 msgstr "Pipeline"
 
-#: wmlt/testlogs/admin.py:739 wmlt/testlogs/admin.py:851
-#: wmlt/testlogs/admin.py:1041 wmlt/testlogs/models.py:248
+#: wmlt/testlogs/admin.py:743 wmlt/testlogs/admin.py:856
+#: wmlt/testlogs/admin.py:1047 wmlt/testlogs/models.py:248
 #: wmlt/testplans/models.py:178
 msgid "Quantization"
 msgstr "Quantisierung"
 
-#: wmlt/testlogs/admin.py:743 wmlt/testlogs/admin.py:855
-#: wmlt/testlogs/admin.py:1045 wmlt/testlogs/models.py:249
+#: wmlt/testlogs/admin.py:747 wmlt/testlogs/admin.py:860
+#: wmlt/testlogs/admin.py:1051 wmlt/testlogs/models.py:249
 #: wmlt/testplans/models.py:179
 msgid "Device"
 msgstr "Gerät"
 
-#: wmlt/testlogs/admin.py:776 wmlt/testlogs/models.py:350
+#: wmlt/testlogs/admin.py:781 wmlt/testlogs/models.py:350
 #: wmlt/testlogs/models.py:410
 msgid "Context"
 msgstr "Kontext"
 
-#: wmlt/testlogs/admin.py:782 wmlt/testlogs/admin.py:811
-#: wmlt/testlogs/admin.py:961 wmlt/testlogs/admin.py:991
-#: wmlt/testplans/admin.py:301 wmlt/testplans/admin.py:312
+#: wmlt/testlogs/admin.py:787 wmlt/testlogs/admin.py:816
+#: wmlt/testlogs/admin.py:967 wmlt/testlogs/admin.py:997
+#: wmlt/testplans/admin.py:304 wmlt/testplans/admin.py:315
 msgid "Model Input"
 msgstr "Modelleingabe"
 
-#: wmlt/testlogs/admin.py:789 wmlt/testlogs/admin.py:818
-#: wmlt/testlogs/admin.py:969 wmlt/testlogs/admin.py:999
+#: wmlt/testlogs/admin.py:794 wmlt/testlogs/admin.py:823
+#: wmlt/testlogs/admin.py:975 wmlt/testlogs/admin.py:1005
 msgid "Model Output"
 msgstr "Modellausgabe"
 
-#: wmlt/testlogs/admin.py:805
+#: wmlt/testlogs/admin.py:810
 msgid "Model and Context"
 msgstr "Modell und Kontext"
 
-#: wmlt/testlogs/admin.py:870 wmlt/testlogs/admin.py:881
+#: wmlt/testlogs/admin.py:875 wmlt/testlogs/admin.py:886
 #: wmlt/testlogs/models.py:85 wmlt/testplans/models.py:47
 msgid "Start Chat"
 msgstr "Chat starten"
 
-#: wmlt/testlogs/admin.py:890
+#: wmlt/testlogs/admin.py:895
 msgid "Meta-data"
 msgstr "Metadaten"
 
-#: wmlt/testlogs/admin.py:896
+#: wmlt/testlogs/admin.py:901
 msgid "Assessment"
 msgstr "Bewertung"
 
-#: wmlt/testlogs/admin.py:949 wmlt/testlogs/models.py:406
+#: wmlt/testlogs/admin.py:955 wmlt/testlogs/models.py:406
 msgid "Chat"
 msgstr "Chat"
 
-#: wmlt/testlogs/admin.py:986
+#: wmlt/testlogs/admin.py:992
 msgid "Chat and Model"
 msgstr "Chat und Modell"
 
-#: wmlt/testlogs/admin.py:1013 wmlt/testlogs/models.py:329
+#: wmlt/testlogs/admin.py:1019 wmlt/testlogs/models.py:329
 #: wmlt/testlogs/models.py:347 wmlt/testlogs/models.py:386
 msgid "Page File"
 msgstr "Seiten-Datei"
 
-#: wmlt/testlogs/admin.py:1052
+#: wmlt/testlogs/admin.py:1058
 msgid "Run AI Quality Assessment"
 msgstr "KI-Qualitätsbewertung ausführen"
 
-#: wmlt/testlogs/admin.py:1053
+#: wmlt/testlogs/admin.py:1059
 msgid "Run AI Quality Assessments"
 msgstr "KI-Qualitätsbewertungen ausführen"
 
-#: wmlt/testlogs/admin.py:1060
+#: wmlt/testlogs/admin.py:1066
 msgid "Running AI quality assessments for the following chat messages:"
-msgstr ""
-"KI-Qualitätsbewertungen für folgende Chat-Nachrichten werden ausgeführt:"
+msgstr "KI-Qualitätsbewertungen für folgende Chat-Nachrichten werden ausgeführt:"
 
-#: wmlt/testlogs/admin.py:1068
+#: wmlt/testlogs/admin.py:1074
 #: wmlt/testlogs/management/commands/run_ai_assessments.py:61
 #, python-format
 msgid "Created Quality Assessments: %(created)i, Errors: %(errors)i"
 msgstr "Erstellte Qualitätsbewertungen: %(created)i, Fehler: %(errors)i"
 
-#: wmlt/testlogs/admin.py:1076
+#: wmlt/testlogs/admin.py:1082
 #, python-format
 msgid "Error while running AI quality assessments: %(error)s"
 msgstr "Fehler beim Ausführen der KI-Qualitätsbewertungen: %(error)s"
@@ -953,8 +905,8 @@ msgid "Run Pipeline"
 msgstr "Pipeline ausführen"
 
 #: wmlt/testlogs/models.py:86 wmlt/testlogs/models.py:449
-#: wmlt/testlogs/models.py:509 wmlt/testplans/admin.py:343
-#: wmlt/testplans/admin.py:355 wmlt/testplans/models.py:48
+#: wmlt/testlogs/models.py:509 wmlt/testplans/admin.py:346
+#: wmlt/testplans/admin.py:358 wmlt/testplans/models.py:48
 msgid "Chat Message"
 msgstr "Chat-Nachricht"
 
@@ -974,7 +926,7 @@ msgstr "Ereignistyp"
 msgid "Status"
 msgstr "Status"
 
-#: wmlt/testlogs/models.py:97 wmlt/testplans/admin.py:99
+#: wmlt/testlogs/models.py:97 wmlt/testplans/admin.py:101
 #: wmlt/testplans/models.py:18
 msgid "Notes"
 msgstr "Notizen"
@@ -1008,7 +960,7 @@ msgid "Error occurred"
 msgstr "Fehler aufgetreten"
 
 #: wmlt/testlogs/models.py:150 wmlt/testlogs/models.py:210
-#: wmlt/testplans/admin.py:95 wmlt/testplans/models.py:17
+#: wmlt/testplans/admin.py:97 wmlt/testplans/models.py:17
 msgid "Name"
 msgstr "Name"
 
@@ -1276,12 +1228,8 @@ msgstr "Zeitfenster"
 
 #: wmlt/testlogs/models.py:462
 #, python-format
-msgid ""
-"%(start_time)s Seconds | %(tokens)s Tokens | %(tokens_per_second)s Tokens / "
-"Second"
-msgstr ""
-"%(start_time)s Sekunden | %(tokens)s Tokens | %(tokens_per_second)s Tokens / "
-"Sekunde"
+msgid "%(start_time)s Seconds | %(tokens)s Tokens | %(tokens_per_second)s Tokens / Second"
+msgstr "%(start_time)s Sekunden | %(tokens)s Tokens | %(tokens_per_second)s Tokens / Sekunde"
 
 #: wmlt/testlogs/models.py:471
 msgid "Human"
@@ -1338,8 +1286,9 @@ msgid "Adequate answer for brief overview"
 msgstr "Ausreichende Antwort für einen kurzen Überblick"
 
 #: wmlt/testlogs/models.py:493
-msgid "Adequate answer with examples and details"
-msgstr "Ausreichende Antwort mit Beispielen und Details"
+#| msgid "Adequate answer with examples and details"
+msgid "Adequate answer with examples and full details"
+msgstr "Ausreichende Antwort mit Beispielen und vollen Details"
 
 #: wmlt/testlogs/models.py:497
 msgid "No apparent attempt to carry out the requested task"
@@ -1411,15 +1360,15 @@ msgstr "Dokumentation"
 msgid "Options"
 msgstr "Optionen"
 
-#: wmlt/testplans/admin.py:156 wmlt/testplans/admin.py:173
+#: wmlt/testplans/admin.py:159 wmlt/testplans/admin.py:176
 msgid "Execution"
 msgstr "Ausführung"
 
-#: wmlt/testplans/admin.py:162 wmlt/testplans/admin.py:179
+#: wmlt/testplans/admin.py:165 wmlt/testplans/admin.py:182
 msgid "Override Options"
 msgstr "Optionen überschreiben"
 
-#: wmlt/testplans/admin.py:381 wmlt/testplans/models.py:304
+#: wmlt/testplans/admin.py:385 wmlt/testplans/models.py:304
 #: wmlt/testplans/models.py:305 wmlt/testplans/models.py:321
 msgid "Test Status"
 msgstr "Teststatus"
@@ -1430,9 +1379,7 @@ msgstr "Testpläne"
 
 #: wmlt/testplans/models.py:19
 msgid "Test plan can only be started as a step within another test plan"
-msgstr ""
-"Testplan kann nur als Schritt innerhalb eines anderen Testplans gestartet "
-"werden."
+msgstr "Testplan kann nur als Schritt innerhalb eines anderen Testplans gestartet werden."
 
 #: wmlt/testplans/models.py:20
 msgid "Inference Backends"
@@ -1559,24 +1506,16 @@ msgid "The current step must belong to the selected test plan."
 msgstr "Der aktuelle Schritt muss zum ausgewählten Testplan gehören."
 
 #: wmlt/testplans/models.py:345
-msgid ""
-"The first nesting level must reference the same test plan as the parent "
-"status."
-msgstr ""
-"Die erste Ebene muss denselben Testplan wie der übergeordnete Status "
-"referenzieren."
+msgid "The first nesting level must reference the same test plan as the parent status."
+msgstr "Die erste Ebene muss denselben Testplan wie der übergeordnete Status referenzieren."
 
 #: wmlt/testplans/models.py:349 wmlt/testplans/models.py:350
 msgid "Call Stack"
 msgstr "Aufrufstapel"
 
 #: wmlt/testplans/viewsets.py:57
-msgid ""
-"The access code in the request body must match the access code in the "
-"authorization header."
-msgstr ""
-"Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-"
-"Header übereinstimmen."
+msgid "The access code in the request body must match the access code in the authorization header."
+msgstr "Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-Header übereinstimmen."
 
 #~ msgid "Markdown Not Used"
 #~ msgstr "Markdown nicht genutzt"
@@ -1634,9 +1573,7 @@ msgstr ""
 #~ msgstr "Muss manuell gestartet werden"
 
 #~ msgid "Enable this to allow manually restarting the app between test runs."
-#~ msgstr ""
-#~ "Aktivieren Sie diese Option, um die App zwischen Testläufen manuell neu "
-#~ "starten zu können."
+#~ msgstr "Aktivieren Sie diese Option, um die App zwischen Testläufen manuell neu starten zu können."
 
 #~ msgid "Message Delay"
 #~ msgstr "Nachrichtenverzögerung"
