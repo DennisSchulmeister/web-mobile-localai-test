@@ -8,10 +8,28 @@
         font-size: 115%;
     }
 
-    /* Add missing gap between action select and form */
+    /* Fix messed up actions */
     #changelist {
         .actions {
             gap: 0.5em;
+        }
+    }
+
+    #content-main {
+        .actions {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            line-height: 1.5rem;
+
+            gap: 0.5em;
+            margin-bottom: 1em;
+        }
+
+        select {
+            width: initial !important;
+            height: initial !important;
+            vertical-align: middle;
         }
     }
 

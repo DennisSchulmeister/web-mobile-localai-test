@@ -85,7 +85,7 @@ class AIModelAdmin(admin.CustomModelAdmin):
 
     @action(
         permissions        = ["change"],
-        location           = ActionLocation.CHANGE_LIST,
+        location           = [ActionLocation.CHANGE_LIST, ActionLocation.CHANGE_FORM],
         description        = _("Test selected AI Model"),
         description_plural = _("Test selected AI Models"),
     )

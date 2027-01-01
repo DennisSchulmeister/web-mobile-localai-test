@@ -1048,7 +1048,7 @@ class ChatMessageEventAdmin(EventAdmin):
 
     @action(
         permissions        = ["change"],
-        location           = ActionLocation.CHANGE_LIST,
+        location           = [ActionLocation.CHANGE_LIST, ActionLocation.CHANGE_FORM],
         description        = _("Run AI Quality Assessment"),
         description_plural = _("Run AI Quality Assessments"),
     )
