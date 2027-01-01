@@ -61,7 +61,7 @@ class AIClient:
         """Start a new message trace. Returns the yet unsaved ``Trace`` instance."""
         self._trace = models.Trace(
             model             = self._ai_model,
-            description       = description or None,
+            description       = description[0:512] or None,
             prompt_tokens     = 0,
             reasoning_tokens  = 0,
             completion_tokens = 0,
