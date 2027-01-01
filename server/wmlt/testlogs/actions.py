@@ -117,7 +117,7 @@ class Correctness(enum.IntEnum):
     MINOR_FLAWS      = 2
     NO_ERRORS_FOUND  = 3
 
-class ThematicRelevance(enum.IntEnum):
+class TaskUnderstanding(enum.IntEnum):
     NOT_ASSESSABLE   = -1
     UNRELATED_ANSWER = 0
     LOOSELY_RELATED  = 1
@@ -166,22 +166,21 @@ class ProfoundnessJudgement(BaseModel):
             " -1 = Not Assessable;"
             "  0 = Insufficient level of detail;"
             "  1 = Mostly off-topic, irrelevant or beyond question;"
-            "  2 = Adequate answer for brief overview;"
-            "  3 = Adequate answer with examples and full details."
+            "  2 = Brief but still adequate answer;"
+            "  3 = Complete and detailed answer, nothing missing."
         )
     )
 
     note: str = Field(description="Short explanation with findings and reason for the judgement")
 
-class RelevanceJudgement(BaseModel):
-    grade: ThematicRelevance = Field(
+class TaskJudgement(BaseModel):
+    grade: TaskUnderstanding = Field(
         description = (
             "Choose one rating:"
             " -1 = Not Assessable;"
-            "  0 = No apparent attempt to carry out the requested task;"
-            "  1 = Intent poorly understood or task not fully carried out;"
-            "  2 = Intent understood with some parts beyond requested scope;"
-            "  3 = Intent fully understood (errors in content allowed)."
+            "  0 = Response fails to capture the nature of the task;"
+            "  1 = Response goes beyond the nature of the task;"
+            "  2 = Response fits the nature of the task (even if content is wrong)."
         )
     )
 
@@ -219,8 +218,8 @@ class QualityAssessment(BaseModel):
         description = "Profoundness of the explanation: Is the level of detail of the response adequate?"
     )
 
-    relevance: RelevanceJudgement = Field(
-        description = "Thematic relevance: To what extent is the intent of the question understood and followed?"
+    task: TaskJudgement = Field(
+        description = "Task understanding: To what extent is the nature of the task understood and followed (despite any errors in content)?"
     )
 
     length: LengthJudgement = Field(
@@ -298,8 +297,8 @@ def iter_ai_quality_assessment(queryset):
                     correct_content_note     = response.content.note[0:1024],
                     profoundness_grade       = response.profoundness.grade,
                     profoundness_note        = response.profoundness.note[0:1024],
-                    thematic_relevance_grade = response.relevance.grade,
-                    thematic_relevance_note  = response.relevance.note[0:1024],
+                    task_understanding_grade = response.task.grade,
+                    task_understanding_note  = response.task.note[0:1024],
                     message_length_grade     = response.length.grade,
                     message_length_note      = response.length.note[0:1024],
                     notes                    = response.notes,

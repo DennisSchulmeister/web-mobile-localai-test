@@ -71,7 +71,7 @@ class RelatedObjectPermissionTests(TestCase):
             correct_syntax_grade     = QualityAssessment.Correctness.NO_ERRORS_FOUND,
             correct_lingua_grade     = QualityAssessment.Correctness.NO_ERRORS_FOUND,
             correct_content_grade    = QualityAssessment.Correctness.NO_ERRORS_FOUND,
-            thematic_relevance_grade = QualityAssessment.ThematicRelevance.PERFECT_FIT,
+            task_understanding_grade = QualityAssessment.TaskUnderstanding.PERFECT_FIT,
             message_length_grade     = QualityAssessment.MessageLength.PERFECT_SIZE,
         )
 

@@ -3,7 +3,7 @@
 
 {% block object-tools-items %}
     {% if can_delete_traces %}
-        <li><a href="{% url 'admin:wmlt_ai_trace_delete_by_date' %}">{% translate "Delete time range" %}</a></li>
+        <li><a href="{% url 'admin:wmlt_ai_trace_delete_by_date' %}">{% translate "Bulk Deletion" %}</a></li>
     {% endif %}
     {{ block.super }}
 {% endblock %}

@@ -489,15 +489,14 @@ class QualityAssessment(models.Model):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
         TOO_SUPERFICIAL  =  0, _("Insufficient level of detail")
         TOO_DETAILED     =  1, _("Mostly off-topic, irrelevant or beyond question")
-        SHORT_OVERVIEW   =  2, _("Adequate answer for brief overview")
-        PROFOUND         =  3, _("Adequate answer with examples and full details")
+        SHORT_OVERVIEW   =  2, _("Brief but still adequate answer")
+        PROFOUND         =  3, _("Complete and detailed answer, nothing missing")
 
-    class ThematicRelevance(models.IntegerChoices):
+    class TaskUnderstanding(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
-        UNRELATED_ANSWER =  0, _("No apparent attempt to carry out the requested task")
-        LOOSELY_RELATED  =  1, _("Intent poorly understood or task not fully carried out")
-        BEYOND_SCOPE     =  2, _("Intent understood with some parts beyond requested scope")
-        PERFECT_FIT      =  3, _("Intent fully understood (errors in content allowed)")
+        UNRELATED_ANSWER =  0, _("Response fails to capture the nature of the task")
+        BEYOND_SCOPE     =  1, _("Response goes beyond the nature of the task")
+        PERFECT_FIT      =  2, _("Response fits the nature of the task (even if content is wrong)")
 
     class MessageLength(models.IntegerChoices):
         NOT_ASSESSABLE = -1, _("Not Assessable")
@@ -518,8 +517,8 @@ class QualityAssessment(models.Model):
     correct_content_note     = models.CharField(_("Explanation"), max_length=1024, blank=True)
     profoundness_grade       = models.SmallIntegerField(_("Profoundness"), blank=True, null=True, choices=Profoundness)
     profoundness_note        = models.CharField(_("Explanation"), max_length=1024, blank=True)
-    thematic_relevance_grade = models.SmallIntegerField(_("Thematic Relevance"), blank=True, null=True, choices=ThematicRelevance)
-    thematic_relevance_note  = models.CharField(_("Explanation"), max_length=1024, blank=True)
+    task_understanding_grade = models.SmallIntegerField(_("Task Understanding"), blank=True, null=True, choices=TaskUnderstanding)
+    task_understanding_note  = models.CharField(_("Explanation"), max_length=1024, blank=True)
     message_length_grade     = models.SmallIntegerField(_("Message Length"), blank=True, null=True, choices=MessageLength)
     message_length_note      = models.CharField(_("Explanation"), max_length=1024, blank=True)
     notes                    = models.TextField(_("Additional Notes"), blank=True, default="")
