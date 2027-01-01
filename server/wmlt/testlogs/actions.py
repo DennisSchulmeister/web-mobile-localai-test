@@ -269,7 +269,7 @@ def iter_ai_quality_assessment(queryset):
                     "error":        None
                 }
 
-                ai_trace = ai_client.start_trace(
+                ai_client.start_trace(
                     description=_("Quality Assessment for Chat Message [%(chat_message_id)s]")
                     % {"chat_message_id": chat_message.id}
                 )
@@ -290,7 +290,6 @@ def iter_ai_quality_assessment(queryset):
                     message                  = chat_message,
                     judge_type               = models.QualityAssessment.JudgeType.LLM,
                     judge_name               = ai_client.model_id,
-                    ai_trace                 = ai_trace,
                     correct_syntax_grade     = response.syntax.grade,
                     correct_syntax_note      = response.syntax.note[0:1024],
                     correct_lingua_grade     = response.lingua.grade,
