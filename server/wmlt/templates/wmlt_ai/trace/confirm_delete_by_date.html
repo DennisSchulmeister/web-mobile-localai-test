@@ -1,0 +1,32 @@
+{% extends "admin/delete_selected_confirmation.html" %}
+{% load i18n %}
+
+{% block content %}
+    {% if traces %}
+        <p>
+            {% translate "Are you sure you want to delete these message traces and their related messages?" %}
+        </p>
+
+        <h2>{% translate "Message Traces" %}</h2>
+        <ul>
+            {% for trace in traces %}
+                <li>{{ trace }}</li>
+            {% endfor %}
+        </ul>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="selection" value="{{ selection }}">
+            <input type="hidden" name="confirm" value="yes">
+
+            <input type="submit" value="{% translate 'Yes, I’m sure' %}">
+            <a role="button" class="button cancel-link" href="{% url 'admin:wmlt_ai_trace_delete_by_date' %}">{% translate "No, take me back" %}</a>
+        </form>
+    {% else %}
+        <p>
+            {% translate "No message traces found in this date/time range." %}
+        </p>
+
+        <a role="button" class="button cancel-link" href="{% url 'admin:wmlt_ai_trace_delete_by_date' %}">{% translate "Go back" %}</a>
+    {% endif %}
+{% endblock %}

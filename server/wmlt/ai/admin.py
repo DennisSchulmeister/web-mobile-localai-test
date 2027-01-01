@@ -5,6 +5,7 @@
 # LICENSE file in the root directory of this source tree.
 
 import logging
+from functools                import partial
 
 from .                        import actions, forms, models
 from ..                       import admin
@@ -15,6 +16,7 @@ from django.contrib.admin     import ActionLocation
 from django.contrib.admin     import display
 from django.contrib.admin     import StackedInline
 from django.contrib.admin     import TabularInline
+from django.urls              import path
 from django.utils.html        import format_html
 from django.utils.html        import format_html_join
 from django.utils.translation import gettext_lazy as _
@@ -164,13 +166,14 @@ class MessageInline(StackedInline):
     ]
 
 class TraceAdmin(admin.CustomModelAdmin):
-    model              = models.Trace
-    list_display       = ["timestamp", "model", "description"]
-    list_display_links = ["timestamp", "model", "description"]
-    ordering           = ["-timestamp", "model"]
-    list_filter        = ["model"]
-    date_hierarchy     = "timestamp"
-    inlines            = [MessageInline]
+    model                = models.Trace
+    change_list_template = "wmlt_ai/trace/change_list.html"
+    list_display         = ["timestamp", "model", "description"]
+    list_display_links   = ["timestamp", "model", "description"]
+    ordering             = ["-timestamp", "model"]
+    list_filter          = ["model"]
+    date_hierarchy       = "timestamp"
+    inlines              = [MessageInline]
 
     fieldsets = [
         (_("Meta-Data"), {
@@ -185,6 +188,22 @@ class TraceAdmin(admin.CustomModelAdmin):
             ),
         }),
     ]
+
+    def get_urls(self):
+        return [
+            path(
+                "delete-by-date/",
+                self.admin_site.admin_view(partial(actions.delete_traces_in_timespan, self)),
+                name="wmlt_ai_trace_delete_by_date",
+            ),
+            *super().get_urls(),
+        ]
+
+    def changelist_view(self, request, extra_context=None):
+        return super().changelist_view(request, {
+            **(extra_context or {}),
+            "can_delete_traces": self.has_delete_permission(request),
+        })
 
 admin.admin_site.register(models.AIModel,        AIModelAdmin)
 admin.admin_site.register(models.PromptTemplate, PromptTemplateAdmin)

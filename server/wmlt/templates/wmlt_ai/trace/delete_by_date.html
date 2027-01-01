@@ -1,0 +1,25 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+    <div class="breadcrumbs">
+        <a href="{% url 'admin:index' %}">{% translate "Home" %}</a>
+        &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+        &rsaquo; {{ title }}
+    </div>
+{% endblock %}
+
+{% block content %}
+    <p>
+        {% blocktranslate %}All message traces from the start time through the end minute will be deleted, including their messages. Times are interpreted in {{ time_zone }}. List filters and selections do not apply.{% endblocktranslate %}
+    </p>
+    <form method="post">
+        {% csrf_token %}
+
+        <table style="margin-bottom: 1em;">
+            {{ form.as_table }}
+        </table>
+
+        <input type="submit" value="{% translate 'Review message traces' %}">
+    </form>
+{% endblock %}
