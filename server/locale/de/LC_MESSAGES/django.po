@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wmlt-server 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 19:53+0000\n"
+"POT-Creation-Date: 2027-01-01 23:39+0000\n"
 "PO-Revision-Date: 2027-01-01 20:34+0100\n"
 "Last-Translator: Copilot\n"
 "Language-Team: German\n"
@@ -202,7 +202,7 @@ msgstr "Anbieterspezifische Parameter"
 msgid "AI Model"
 msgstr "KI-Modell"
 
-#: wmlt/ai/models.py:71 wmlt/testlogs/models.py:528
+#: wmlt/ai/models.py:71 wmlt/testlogs/models.py:527
 msgid "Quality Assessment"
 msgstr "Qualitätsbewertung"
 
@@ -236,7 +236,7 @@ msgid "Prompt Template"
 msgstr "Prompt-Vorlage"
 
 #: wmlt/ai/models.py:101 wmlt/testlogs/admin.py:1023 wmlt/testlogs/models.py:94
-#: wmlt/testlogs/models.py:510 wmlt/testplans/models.py:300
+#: wmlt/testlogs/models.py:509 wmlt/testplans/models.py:300
 msgid "Timestamp"
 msgstr "Zeitstempel"
 
@@ -329,7 +329,7 @@ msgstr "Aktiviert"
 msgid "Remarks"
 msgstr "Anmerkungen"
 
-#: wmlt/auth/models.py:46 wmlt/testlogs/models.py:525
+#: wmlt/auth/models.py:46 wmlt/testlogs/models.py:524
 #: wmlt/testplans/models.py:54
 msgid "Additional Notes"
 msgstr "Zusätzliche Notizen"
@@ -416,8 +416,8 @@ msgstr "Deutsch"
 
 #: wmlt/templates/wmlt_ai/trace/change_list.html:6
 #: wmlt/templates/wmlt_testlogs/qualityassessment/change_list.html:6
-msgid "Delete time range"
-msgstr "Zeitraum löschen"
+msgid "Bulk Deletion"
+msgstr "Massenlöschung"
 
 #: wmlt/templates/wmlt_ai/trace/confirm_delete_by_date.html:7
 msgid "Are you sure you want to delete these message traces and their related messages?"
@@ -475,7 +475,7 @@ msgid "Are you sure you want to delete these quality assessments?"
 msgstr "Möchten Sie diese Qualitätsbewertungen wirklich löschen?"
 
 #: wmlt/templates/wmlt_testlogs/qualityassessment/confirm_delete_by_date.html:10
-#: wmlt/testlogs/models.py:529
+#: wmlt/testlogs/models.py:528
 msgid "Quality Assessments"
 msgstr "Qualitätsbewertungen"
 
@@ -510,12 +510,12 @@ msgstr[1] "Es wurden %(count)d Qualitätsbewertungen gelöscht."
 msgid "Delete quality assessments in date/time range"
 msgstr "Qualitätsbewertungen im Zeitraum löschen"
 
-#: wmlt/testlogs/actions.py:273
+#: wmlt/testlogs/actions.py:272
 #, python-format
 msgid "Quality Assessment for Chat Message [%(chat_message_id)s]"
 msgstr "Qualitätsbewertung für Chat-Nachricht [%(chat_message_id)s]"
 
-#: wmlt/testlogs/actions.py:315
+#: wmlt/testlogs/actions.py:314
 msgid "Error during AI quality assessment"
 msgstr "Fehler bei der KI-Qualitätsbewertung"
 
@@ -747,7 +747,7 @@ msgstr "Fehler beim Ausführen der KI-Qualitätsbewertungen: %(error)s"
 msgid "Test Logs"
 msgstr "Testprotokolle"
 
-#: wmlt/testlogs/forms.py:108 wmlt/testlogs/models.py:511
+#: wmlt/testlogs/forms.py:108 wmlt/testlogs/models.py:510
 msgid "Judge Type"
 msgstr "Bewertungstyp"
 
@@ -756,7 +756,7 @@ msgstr "Bewertungstyp"
 msgid "All"
 msgstr "Alle"
 
-#: wmlt/testlogs/forms.py:113 wmlt/testlogs/models.py:512
+#: wmlt/testlogs/forms.py:113 wmlt/testlogs/models.py:511
 msgid "Judge Name"
 msgstr "Name des Bewertenden"
 
@@ -905,7 +905,7 @@ msgid "Run Pipeline"
 msgstr "Pipeline ausführen"
 
 #: wmlt/testlogs/models.py:86 wmlt/testlogs/models.py:449
-#: wmlt/testlogs/models.py:509 wmlt/testplans/admin.py:346
+#: wmlt/testlogs/models.py:508 wmlt/testplans/admin.py:346
 #: wmlt/testplans/admin.py:358 wmlt/testplans/models.py:48
 msgid "Chat Message"
 msgstr "Chat-Nachricht"
@@ -1241,7 +1241,7 @@ msgstr "LLM"
 
 #: wmlt/testlogs/models.py:475 wmlt/testlogs/models.py:482
 #: wmlt/testlogs/models.py:489 wmlt/testlogs/models.py:496
-#: wmlt/testlogs/models.py:503
+#: wmlt/testlogs/models.py:502
 msgid "Not Assessable"
 msgstr "Nicht bewertbar"
 
@@ -1282,73 +1282,68 @@ msgid "Mostly off-topic, irrelevant or beyond question"
 msgstr "Weitgehend nicht zum Thema passend, irrelevant oder über die Frage hinausgehend"
 
 #: wmlt/testlogs/models.py:492
-msgid "Adequate answer for brief overview"
-msgstr "Ausreichende Antwort für einen kurzen Überblick"
+msgid "Brief but still adequate answer"
+msgstr "Kurze aber adäquate Antwort"
 
 #: wmlt/testlogs/models.py:493
-#| msgid "Adequate answer with examples and details"
-msgid "Adequate answer with examples and full details"
-msgstr "Ausreichende Antwort mit Beispielen und vollen Details"
+msgid "Complete and detailed answer, nothing missing"
+msgstr "Vollständige und detailierte Antwort, nichts fehlt"
 
 #: wmlt/testlogs/models.py:497
-msgid "No apparent attempt to carry out the requested task"
-msgstr "Kein erkennbarer Versuch, die angeforderte Aufgabe auszuführen"
+msgid "Response fails to capture the nature of the task"
+msgstr "Die Antwort entspricht nicht der Art der Aufgabe"
 
 #: wmlt/testlogs/models.py:498
-msgid "Intent poorly understood or task not fully carried out"
-msgstr "Absicht nur unzureichend verstanden oder Aufgabe nicht vollständig ausgeführt"
+msgid "Response goes beyond the nature of the task"
+msgstr "Die Antwort geht über die Art der Aufgabe hinaus"
 
 #: wmlt/testlogs/models.py:499
-msgid "Intent understood with some parts beyond requested scope"
-msgstr "Absicht verstanden, einige Teile gehen jedoch über den angeforderten Umfang hinaus"
+msgid "Response fits the nature of the task (even if content is wrong)"
+msgstr "Die Antwort entspricht der Art der Aufgabe (auch bei inhaltlichen Fehlern)"
 
-#: wmlt/testlogs/models.py:500
-msgid "Intent fully understood (errors in content allowed)"
-msgstr "Absicht vollständig verstanden (inhaltliche Fehler sind zulässig)"
-
-#: wmlt/testlogs/models.py:504
+#: wmlt/testlogs/models.py:503
 msgid "Empty response"
 msgstr "Leere Antwort"
 
-#: wmlt/testlogs/models.py:505
+#: wmlt/testlogs/models.py:504
 msgid "Too short, missing information"
 msgstr "Zu kurz, Informationen fehlen"
 
-#: wmlt/testlogs/models.py:506
+#: wmlt/testlogs/models.py:505
 msgid "Too long, more than what was asked"
 msgstr "Zu lang, mehr als angefragt"
 
-#: wmlt/testlogs/models.py:507
+#: wmlt/testlogs/models.py:506
 msgid "Perfect size to answer the question"
 msgstr "Perfekte Länge zur Beantwortung der Frage"
 
-#: wmlt/testlogs/models.py:513
+#: wmlt/testlogs/models.py:512
 msgid "Correct Syntax"
 msgstr "Korrekte Syntax"
 
-#: wmlt/testlogs/models.py:514 wmlt/testlogs/models.py:516
-#: wmlt/testlogs/models.py:518 wmlt/testlogs/models.py:520
-#: wmlt/testlogs/models.py:522 wmlt/testlogs/models.py:524
+#: wmlt/testlogs/models.py:513 wmlt/testlogs/models.py:515
+#: wmlt/testlogs/models.py:517 wmlt/testlogs/models.py:519
+#: wmlt/testlogs/models.py:521 wmlt/testlogs/models.py:523
 msgid "Explanation"
 msgstr "Erklärung"
 
-#: wmlt/testlogs/models.py:515
+#: wmlt/testlogs/models.py:514
 msgid "Correct Lingua"
 msgstr "Korrekte Sprache"
 
-#: wmlt/testlogs/models.py:517
+#: wmlt/testlogs/models.py:516
 msgid "Correct Content"
 msgstr "Korrekte Inhalte"
 
-#: wmlt/testlogs/models.py:519
+#: wmlt/testlogs/models.py:518
 msgid "Profoundness"
 msgstr "Inhaltliche Tiefe"
 
-#: wmlt/testlogs/models.py:521
-msgid "Thematic Relevance"
-msgstr "Thematische Relevanz"
+#: wmlt/testlogs/models.py:520
+msgid "Task Understanding"
+msgstr "Aufgabenverständnis"
 
-#: wmlt/testlogs/models.py:523
+#: wmlt/testlogs/models.py:522
 msgid "Message Length"
 msgstr "Nachrichtenlänge"
 
@@ -1517,6 +1512,31 @@ msgstr "Aufrufstapel"
 msgid "The access code in the request body must match the access code in the authorization header."
 msgstr "Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisierungs-Header übereinstimmen."
 
+#~ msgid "Delete time range"
+#~ msgstr "Zeitraum löschen"
+
+#~ msgid "Adequate answer for brief overview"
+#~ msgstr "Ausreichende Antwort für einen kurzen Überblick"
+
+#~| msgid "Adequate answer with examples and details"
+#~ msgid "Adequate answer with examples and full details"
+#~ msgstr "Ausreichende Antwort mit Beispielen und vollen Details"
+
+#~ msgid "No apparent attempt to carry out the requested task"
+#~ msgstr "Kein erkennbarer Versuch, die angeforderte Aufgabe auszuführen"
+
+#~ msgid "Intent poorly understood or task not fully carried out"
+#~ msgstr "Absicht nur unzureichend verstanden oder Aufgabe nicht vollständig ausgeführt"
+
+#~ msgid "Intent understood with some parts beyond requested scope"
+#~ msgstr "Absicht verstanden, einige Teile gehen jedoch über den angeforderten Umfang hinaus"
+
+#~ msgid "Intent fully understood (errors in content allowed)"
+#~ msgstr "Absicht vollständig verstanden (inhaltliche Fehler sind zulässig)"
+
+#~ msgid "Thematic Relevance"
+#~ msgstr "Thematische Relevanz"
+
 #~ msgid "Markdown Not Used"
 #~ msgstr "Markdown nicht genutzt"
 
@@ -1539,10 +1559,6 @@ msgstr "Der Zugangscode im Anfrageinhalt muss mit dem Zugangscode im Autorisieru
 #~| msgid "Only very little relation to the user input"
 #~ msgid "Only very little relation to the question or context"
 #~ msgstr "Die Antwort hat nur einen sehr geringen Bezug zu Frage oder Kontext"
-
-#~| msgid "Response goes beyond user input"
-#~ msgid "Response goes beyond the question or context"
-#~ msgstr "Die Antwort geht über Frage oder Kontext hinaus"
 
 #~| msgid "Response exactly addresses the user input"
 #~ msgid "Response exactly addresses the question and context"
