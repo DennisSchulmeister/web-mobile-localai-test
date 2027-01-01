@@ -59,7 +59,7 @@ class TestRunAdmin(admin.CustomModelAdmin):
     list_display       = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "device_year", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
     list_display_links = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "device_year", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
     ordering           = ["-start_date", "id"]
-    list_filter        = ["start_date", "testplan", "app_type", "device_type", "os_family", "browser_family", "engine_id", "device_year"]
+    list_filter        = ["testplan", "app_type", "device_type", "os_family", "browser_family", "engine_id", "device_year"]
     search_fields      = ["access_code__access_code", "access_code__remarks", "testplan__name", "remarks", "engine_id", "device_model", "os_family", "browser_family"]
     date_hierarchy     = "start_date"
 
@@ -153,7 +153,7 @@ class EventAdmin(admin.CustomModelAdmin):
     list_display_links  = ["testrun", "timestamp", "event_type", "status", *testrun_display]
     list_select_related = True
     ordering            = ["testrun", "timestamp", "id"]
-    list_filter         = ["event_type", "status", "timestamp", *testrun_filter]
+    list_filter         = ["event_type", "status", *testrun_filter]
     search_fields       = [*testrun_search]
     readonly_fields     = ["event_type", *testrun_readonly]
     date_hierarchy      = "timestamp"
@@ -1078,9 +1078,20 @@ class ChatMessageEventAdmin(EventAdmin):
 class QualityAssessmentAdmin(admin.CustomModelAdmin):
     model              = models.QualityAssessment
     list_display_links = ["timestamp", "message__model__model_id", "message__user_message"]
-    list_filter        = ["timestamp", "message__model__model_id", "judge_type", "judge_name"]
     ordering           = ["timestamp", "id"]
     date_hierarchy     = "timestamp"
+
+    list_filter = [
+        "message__model__model_id",
+        "judge_type",
+        "judge_name",
+        "correct_syntax_grade",
+        "correct_lingua_grade",
+        "correct_content_grade",
+        "profoundness_grade",
+        "thematic_relevance_grade",
+        "message_length_grade",
+    ]
 
     search_fields = [
         "message__model__model_id",

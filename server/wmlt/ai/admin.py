@@ -168,7 +168,7 @@ class TraceAdmin(admin.CustomModelAdmin):
     list_display       = ["timestamp", "model", "description"]
     list_display_links = ["timestamp", "model", "description"]
     ordering           = ["-timestamp", "model"]
-    list_filter        = ["timestamp", "model"]
+    list_filter        = ["model"]
     date_hierarchy     = "timestamp"
     inlines            = [MessageInline]
 
