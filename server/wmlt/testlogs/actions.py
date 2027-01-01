@@ -166,8 +166,8 @@ class ProfoundnessJudgement(BaseModel):
             " -1 = Not Assessable;"
             "  0 = Insufficient level of detail;"
             "  1 = Mostly off-topic, irrelevant or beyond question;"
-            "  2 = Adequate albeit short answer;"
-            "  3 = Adequate detailed answer."
+            "  2 = Adequate answer for brief overview;"
+            "  3 = Adequate answer with examples and details."
         )
     )
 
