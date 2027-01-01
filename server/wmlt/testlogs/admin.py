@@ -56,14 +56,15 @@ class EventInline(TabularInline):
         return ""
 
 class TestRunAdmin(admin.CustomModelAdmin):
-    model              = models.TestRun
-    inlines            = [EventInline]
-    list_display       = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "device_year", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
-    list_display_links = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "device_year", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
-    ordering           = ["-start_date", "id"]
-    list_filter        = ["testplan", "app_type", "device_type", "os_family", "browser_family", "engine_id", "device_year"]
-    search_fields      = ["access_code__access_code", "access_code__remarks", "testplan__name", "remarks", "engine_id", "device_model", "os_family", "browser_family"]
-    date_hierarchy     = "start_date"
+    model               = models.TestRun
+    inlines             = [EventInline]
+    list_display        = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "device_year", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
+    list_display_links  = ["start_date", "access_code", "testplan", "remarks", "engine_id", "device_model", "device_year", "app_type", "browser_family", "browser_version", "device_type", "os_family", "os_version"]
+    ordering            = ["-start_date", "id"]
+    list_filter         = ["testplan", "app_type", "device_type", "os_family", "browser_family", "engine_id", "device_year"]
+    search_fields       = ["access_code__access_code", "access_code__remarks", "testplan__name", "remarks", "engine_id", "device_model", "os_family", "browser_family"]
+    autocomplete_fields = ["access_code", "testplan"]
+    date_hierarchy      = "start_date"
 
     fieldsets = [
         (_("Test Run"), {
@@ -158,6 +159,7 @@ class EventAdmin(admin.CustomModelAdmin):
     list_filter         = ["event_type", "status", *testrun_filter]
     search_fields       = [*testrun_search]
     readonly_fields     = ["event_type", *testrun_readonly]
+    autocomplete_fields = ["testrun"]
     date_hierarchy      = "timestamp"
     inlines             = [EventExceptionInline]
 
@@ -300,12 +302,13 @@ event_notes_fieldsets = [
 event_notes_fieldsets_add = event_notes_fieldsets
 
 class EventExceptionAdmin(admin.CustomModelAdmin):
-    model              = models.EventException
-    list_display       = ["event__testrun", "event__timestamp", "event__event_type", "seqnr", "name", "message"]
-    list_display_links = ["event__testrun", "event__timestamp", "event__event_type", "seqnr"]
-    search_fields      = ["event__testrun__testplan__name", "event__testrun__remarks", "name", "message"]
-    ordering           = ["event__testrun", "event__timestamp", "event__event_type", "seqnr"]
-    search_fields      = ["name", "message", "stack"]
+    model               = models.EventException
+    list_display        = ["event__testrun", "event__timestamp", "event__event_type", "seqnr", "name", "message"]
+    list_display_links  = ["event__testrun", "event__timestamp", "event__event_type", "seqnr"]
+    search_fields       = ["event__testrun__testplan__name", "event__testrun__remarks", "name", "message"]
+    ordering            = ["event__testrun", "event__timestamp", "event__event_type", "seqnr"]
+    search_fields       = ["name", "message", "stack"]
+    autocomplete_fields = ["event"]
 
     readonly_fields = [
         "event__testrun",
@@ -651,14 +654,15 @@ class SemanticSearchResultInline(TabularInline):
     extra  = 0
 
 class SemanticSearchEventAdmin(EventAdmin):
-    model              = models.SemanticSearchEvent
-    form               = forms.SemanticSearchEventAdminForm
-    list_display       = ["testrun", "timestamp", "model", "query", *testrun_display]
-    list_display_links = ["testrun", "timestamp", "model", "query", *testrun_display]
-    ordering           = ["testrun", "timestamp", "id"]
-    list_filter        = ["testrun", "timestamp", "model", *testrun_filter]
-    search_fields      = [*testrun_search, "model__model_id", "query"]
-    inlines            = [SemanticSearchResultInline, *EventAdmin.inlines]
+    model               = models.SemanticSearchEvent
+    form                = forms.SemanticSearchEventAdminForm
+    list_display        = ["testrun", "timestamp", "model", "query", *testrun_display]
+    list_display_links  = ["testrun", "timestamp", "model", "query", *testrun_display]
+    ordering            = ["testrun", "timestamp", "id"]
+    list_filter         = ["testrun", "timestamp", "model", *testrun_filter]
+    search_fields       = [*testrun_search, "model__model_id", "query"]
+    inlines             = [SemanticSearchResultInline, *EventAdmin.inlines]
+    autocomplete_fields = [*EventAdmin.autocomplete_fields, "test_step"]
 
     readonly_fields = [
         *EventAdmin.readonly_fields,
@@ -745,13 +749,14 @@ class SemanticSearchEventAdmin(EventAdmin):
         return obj.model.device
 
 class RunPipelineEventAdmin(EventAdmin):
-    model              = models.RunPipelineEvent
-    form               = forms.RunPipelineEventAdminForm
-    list_display       = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
-    list_display_links = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
-    ordering           = ["testrun", "timestamp", "id"]
-    list_filter        = ["testrun", "timestamp", "model__pipeline", "model__model_id", "stop_reason", *testrun_filter]
-    search_fields      = [*testrun_search, "model__pipeline", "model__model_id"]
+    model               = models.RunPipelineEvent
+    form                = forms.RunPipelineEventAdminForm
+    list_display        = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
+    list_display_links  = ["testrun", "timestamp", "model__pipeline", "model__model_id", "query", "stop_reason", *testrun_display]
+    ordering            = ["testrun", "timestamp", "id"]
+    list_filter         = ["testrun", "timestamp", "model__pipeline", "model__model_id", "stop_reason", *testrun_filter]
+    search_fields       = [*testrun_search, "model__pipeline", "model__model_id"]
+    autocomplete_fields = [*EventAdmin.autocomplete_fields, "test_step"]
 
     readonly_fields = [
         *EventAdmin.readonly_fields,
@@ -921,15 +926,16 @@ class QualityAssessmentInline(StackedInline):
     fieldsets = quality_assessment_fieldsets
 
 class ChatMessageEventAdmin(EventAdmin):
-    model              = models.ChatMessageEvent
-    form               = forms.ChatMessageEventAdminForm
-    list_display       = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
-    list_display_links = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
-    ordering           = ["testrun", "timestamp", "id"]
-    list_filter        = ["timestamp", "model__model_id", "stop_reason", *testrun_filter]
-    search_fields      = [*testrun_search, "model__model_id", "user_message", "assistant_message"]
-    actions            = ["run_ai_quality_assessment"]
-    inlines            = [ChatMessageTimeFrameInline, *EventAdmin.inlines, QualityAssessmentInline]
+    model               = models.ChatMessageEvent
+    form                = forms.ChatMessageEventAdminForm
+    list_display        = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
+    list_display_links  = ["testrun", "timestamp", "chat", "model", "user_message", "stop_reason", *testrun_display]
+    ordering            = ["testrun", "timestamp", "id"]
+    list_filter         = ["timestamp", "model__model_id", "stop_reason", *testrun_filter]
+    search_fields       = [*testrun_search, "model__model_id", "user_message", "assistant_message"]
+    actions             = ["run_ai_quality_assessment"]
+    inlines             = [ChatMessageTimeFrameInline, *EventAdmin.inlines, QualityAssessmentInline]
+    autocomplete_fields = [*EventAdmin.autocomplete_fields, "test_step"]
 
     readonly_fields = [
         *EventAdmin.readonly_fields,
@@ -1083,6 +1089,7 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
     list_display_links   = ["timestamp", "message__model__model_id", "message__user_message"]
     ordering             = ["timestamp", "id"]
     date_hierarchy       = "timestamp"
+    autocomplete_fields  = ["message"]
 
     list_filter = [
         "message__model__model_id",

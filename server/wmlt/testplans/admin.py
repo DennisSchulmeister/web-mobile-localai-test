@@ -92,6 +92,8 @@ common_fieldsets_add = common_fieldsets
 common_search = ["notes"]
 
 class TestStepAdmin(admin.CustomModelAdmin):
+    autocomplete_fields = ["testplan"]
+
     @display(description=_("Name"))
     def testplan__name(self, obj):
         return obj.testplan.name
@@ -143,13 +145,14 @@ class StopTestRunStepAdmin(TestStepAdmin):
     fieldsets_add      = [*testplan_fieldsets_add, *common_fieldsets_add]
 
 class RunTestPlanStepAdmin(TestStepAdmin):
-    model              = models.RunTestPlanStep
-    list_display       = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
-    list_display_links = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
-    ordering           = [*testplan_ordering]
-    list_filter        = [*testplan_filter, "override"]
-    search_fields      = [*testplan_search, *common_search]
-    readonly_fields    = [*testplan_readonly]
+    model               = models.RunTestPlanStep
+    list_display        = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
+    list_display_links  = [*testplan_display, "callee", "override", "max_tokens", "temperature", "no_repetition", "sampling", "timeout"]
+    ordering            = [*testplan_ordering]
+    list_filter         = [*testplan_filter, "override"]
+    search_fields       = [*testplan_search, *common_search]
+    readonly_fields     = [*testplan_readonly]
+    autocomplete_fields = [*TestStepAdmin.autocomplete_fields, "callee"]
 
     fieldsets = [
         *testplan_fieldsets,
@@ -369,13 +372,14 @@ class CallStackInline(TabularInline):
     extra           = 0
 
 class TestStatusAdmin(admin.CustomModelAdmin):
-    model              = models.TestStatus
-    list_display       = ["access_code", "testplan", "engine_id", "status", "timestamp"]
-    list_display_links = ["access_code", "testplan", "engine_id", "status", "timestamp"]
-    ordering           = ["access_code", "testplan", "engine_id"]
-    list_filter        = ["access_code", "testplan", "engine_id", "status"]
-    search_fields      = [*testplan_search, "access_code__access_code", "access_code__remarks"]
-    inlines            = [CallStackInline]
+    model               = models.TestStatus
+    list_display        = ["access_code", "testplan", "engine_id", "status", "timestamp"]
+    list_display_links  = ["access_code", "testplan", "engine_id", "status", "timestamp"]
+    ordering            = ["access_code", "testplan", "engine_id"]
+    list_filter         = ["access_code", "testplan", "engine_id", "status"]
+    search_fields       = [*testplan_search, "access_code__access_code", "access_code__remarks"]
+    autocomplete_fields = ["access_code", "testplan"]
+    inlines             = [CallStackInline]
 
     fieldsets = [
         (_("Test Status"), {

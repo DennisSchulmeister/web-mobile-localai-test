@@ -40,6 +40,7 @@ class AIModelAdmin(admin.CustomModelAdmin):
     list_display       = ["model_id", "base_url"]
     list_display_links = ["model_id", "base_url"]
     ordering           = ["model_id"]
+    search_fields      = ["model_id"]
     actions            = ["test_model"]
     inlines            = [TraceInline]
     readonly_fields    = ["prompt_templates_display"]
@@ -172,6 +173,7 @@ class TraceAdmin(admin.CustomModelAdmin):
     list_display_links   = ["timestamp", "model", "description"]
     ordering             = ["-timestamp", "model"]
     list_filter          = ["model"]
+    autocomplete_fields  = ["model"]
     date_hierarchy       = "timestamp"
     inlines              = [MessageInline]
 
