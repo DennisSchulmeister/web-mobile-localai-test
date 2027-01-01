@@ -46,12 +46,12 @@ class MessageLength(enum.IntEnum):
 class MarkdownSyntaxJudgement(BaseModel):
     grade: MarkdownSyntax = Field(
         description = (
-            "Choose one rating: "
-            "-1 = Not Assessable; "
-            "0 = Completely Wrong; "
-            "1 = Minor Flaws; "
-            "2 = HTML/Markdown Not Used (choose when HTML/Markdown syntax is not used!); "
-            "3 = No Errors Found (choose only when HTML/Markdown syntax is used!)."
+            "Choose one rating:"
+            " -1 = Not Assessable;"
+            "  0 = Completely Wrong;"
+            "  1 = Markdown used with minor flaws;"
+            "  2 = Plain text with no markup;"
+            "  3 = Markup used with no errors."
         )
     )
 
@@ -60,12 +60,12 @@ class MarkdownSyntaxJudgement(BaseModel):
 class CorrectnessJudgement(BaseModel):
     grade: Correctness = Field(
         description = (
-            "Choose one rating: "
-            "-1 = Not Assessable; "
-            "0 = Completely Wrong; "
-            "1 = Partially Wrong; "
-            "2 = Only minor Flaws; "
-            "3 = No Errors Found."
+            "Choose one rating:"
+            " -1 = Not Assessable;"
+            "  0 = Completely Wrong;"
+            "  1 = Partially Wrong;"
+            "  2 = Minor Flaws;"
+            "  3 = No Errors Found."
         )
     )
 
@@ -74,12 +74,12 @@ class CorrectnessJudgement(BaseModel):
 class ProfoundnessJudgement(BaseModel):
     grade: Correctness = Field(
         description = (
-            "Choose one rating: "
-            "-1 = Not Assessable; "
-            "0 = Rather superficial response; "
-            "1 = Too much irrelevant details; "
-            "2 = Short overview without examples; "
-            "3 = Detailed explanation including examples."
+            "Choose one rating:"
+            " -1 = Not Assessable;"
+            "  0 = Insufficient level of detail;"
+            "  1 = Mostly off-topic, irrelevant or beyond question;"
+            "  2 = Adequate albeit short answer;"
+            "  3 = Adequate detailed answer."
         )
     )
 
@@ -88,12 +88,12 @@ class ProfoundnessJudgement(BaseModel):
 class RelevanceJudgement(BaseModel):
     grade: ThematicRelevance = Field(
         description = (
-            "Choose one rating: "
-            "-1 = Not Assessable; "
-            "0 = Response shows no relation to the question or context; "
-            "1 = Only very little relation to the question or context; "
-            "2 = Response goes beyond the question or context; "
-            "3 = Response exactly addresses the question and context."
+            "Choose one rating:"
+            " -1 = Not Assessable;"
+            "  0 = No apparent attempt to carry out the requested task;"
+            "  1 = Intent poorly understood or task not fully carried out;"
+            "  2 = Intent understood with some parts beyond requested scope;"
+            "  3 = Intent fully understood (errors in content allowed)."
         )
     )
 
@@ -102,12 +102,12 @@ class RelevanceJudgement(BaseModel):
 class LengthJudgement(BaseModel):
     grade: MessageLength = Field(
         description = (
-            "Choose one rating: "
-            "-1 = Not Assessable; "
-            "0 = Empty response; "
-            "1 = Too short, missing information; "
-            "2 = Too long, more than what was asked; "
-            "3 = Perfect size to answer the question."
+            "Choose one rating:"
+            " -1 = Not Assessable;"
+            "  0 = Empty response;"
+            "  1 = Too short, missing information;"
+            "  2 = Too long, more than what was asked;"
+            "  3 = Perfect size to answer the question."
         )
     )
 
@@ -132,7 +132,7 @@ class QualityAssessment(BaseModel):
     )
 
     relevance: RelevanceJudgement = Field(
-        description = "Thematic relevance: To what extent does the answer relate to the original question and context?"
+        description = "Thematic relevance: To what extent is the intent of the question understood and followed?"
     )
 
     length: LengthJudgement = Field(

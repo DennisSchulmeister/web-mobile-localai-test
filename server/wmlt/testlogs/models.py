@@ -474,9 +474,9 @@ class QualityAssessment(models.Model):
     class MarkdownSyntax(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
         COMPLETELY_WRONG =  0, _("Completely Wrong")
-        MINOR_FLAWS      =  1, _("Minor Flaws")
-        MD_NOT_USED      =  2, _("Markdown Not Used")
-        NO_ERRORS_FOUND  =  3, _("No Errors Found")
+        MINOR_FLAWS      =  1, _("Markdown used with minor flaws")
+        MD_NOT_USED      =  2, _("Plain text with no markup")
+        NO_ERRORS_FOUND  =  3, _("Markup used with no errors")
 
     class Correctness(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
@@ -487,17 +487,17 @@ class QualityAssessment(models.Model):
 
     class Profoundness(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
-        TOO_SUPERFICIAL  =  0, _("Rather superficial response")
-        TOO_DETAILED     =  1, _("Too much irrelevant details")
-        SHORT_OVERVIEW   =  2, _("Short overview without examples")
-        PROFOUND         =  3, _("Detailed explanation including examples")
+        TOO_SUPERFICIAL  =  0, _("Insufficient level of detail")
+        TOO_DETAILED     =  1, _("Mostly off-topic, irrelevant or beyond question")
+        SHORT_OVERVIEW   =  2, _("Adequate albeit short answer")
+        PROFOUND         =  3, _("Adequate detailed answer")
 
     class ThematicRelevance(models.IntegerChoices):
         NOT_ASSESSABLE   = -1, _("Not Assessable")
-        UNRELATED_ANSWER =  0, _("Response shows no relation to the question or context")
-        LOOSELY_RELATED  =  1, _("Only very little relation to the question or context")
-        BEYOND_SCOPE     =  2, _("Response goes beyond the question or context")
-        PERFECT_FIT      =  3, _("Response exactly addresses the question and context")
+        UNRELATED_ANSWER =  0, _("No apparent attempt to carry out the requested task")
+        LOOSELY_RELATED  =  1, _("Intent poorly understood or task not fully carried out")
+        BEYOND_SCOPE     =  2, _("Intent understood with some parts beyond requested scope")
+        PERFECT_FIT      =  3, _("Intent fully understood (errors in content allowed)")
 
     class MessageLength(models.IntegerChoices):
         NOT_ASSESSABLE = -1, _("Not Assessable")

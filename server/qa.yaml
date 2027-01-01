@@ -1,4 +1,4 @@
-# TODO: Fix typos, test reimport locally, reimport on server, then create new full dump!
+# TODO: reimport on server, then create new full dump!
 - model: wmlt_testlogs.qualityassessment
   pk: 9
   fields:
@@ -61,7 +61,7 @@
     thematic_relevance_grade: 3
     thematic_relevance_note: ''
     message_length_grade: 3
-    message_length_note: Short enough for local genaration. Long enough to be useful.
+    message_length_note: Short enough for local generation. Long enough to be useful.
     notes: ''
 - model: wmlt_testlogs.qualityassessment
   pk: 12
@@ -76,7 +76,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 2
-    correct_content_note: Second sentence doesn't fit thematicly. Characteristics
+    correct_content_note: Second sentence doesn't fit thematically. Characteristics
       of the language not described.
     profoundness_grade: 2
     profoundness_note: ''
@@ -143,7 +143,7 @@
     correct_lingua_note: ''
     correct_content_grade: 1
     correct_content_note: Basic concept roughly explained. Chord examples are wrong.
-      Braket values make no sense.
+      Bracket values make no sense.
     profoundness_grade: 2
     profoundness_note: ''
     thematic_relevance_grade: 3
@@ -229,7 +229,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 1
-    correct_content_note: Halucinated historic events and names.
+    correct_content_note: Hallucinated historic events and names.
     profoundness_grade: 2
     profoundness_note: ''
     thematic_relevance_grade: 3
@@ -359,7 +359,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 2
-    correct_content_note: Doesnt mention relation with CSS and JS and the underlying
+    correct_content_note: Doesn't mention relation with CSS and JS and the underlying
       separation of content and styling.
     profoundness_grade: 2
     profoundness_note: ''
@@ -889,7 +889,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 2
-    correct_content_note: Insists that landing implies conolization and thus initially
+    correct_content_note: Insists that landing implies colonization and thus initially
       denies the question. Otherwise perfect answer.
     profoundness_grade: 3
     profoundness_note: ''
@@ -911,7 +911,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 2
-    correct_content_note: Almost perfect answer but a little imprecisse regarding
+    correct_content_note: Almost perfect answer but a little imprecise regarding
       the modulation, implying the operators could modulate parameters like LFO.
     profoundness_grade: 3
     profoundness_note: ''
@@ -1147,7 +1147,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 2
-    correct_content_note: Relative major and minor and minor chards differ in the
+    correct_content_note: Relative major and minor and minor chords differ in the
       third. First paragraph says, other tones could be changed instead.
     profoundness_grade: 3
     profoundness_note: ''
@@ -1212,7 +1212,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 1
-    correct_content_note: Confuses landing with colonizzing. False claim that only
+    correct_content_note: Confuses landing with colonizing. False claim that only
       robotic probes were landed on the moon.
     profoundness_grade: 3
     profoundness_note: ''
@@ -1236,7 +1236,7 @@
     correct_lingua_note: ''
     correct_content_grade: 1
     correct_content_note: FM explained rather confusingly and incomplete. False regarding
-      existance of "tuning knobs". The DX7 had over 100 parameters to program, so
+      existence of "tuning knobs". The DX7 had over 100 parameters to program, so
       no "small set" as mentioned.
     profoundness_grade: 2
     profoundness_note: ''
@@ -1371,7 +1371,7 @@
     thematic_relevance_grade: 3
     thematic_relevance_note: ''
     message_length_grade: 1
-    message_length_note: Should also mention the relationshipt to CSS and JavaScript.
+    message_length_note: Should also mention the relationship to CSS and JavaScript.
     notes: ''
 - model: wmlt_testlogs.qualityassessment
   pk: 72
@@ -1392,7 +1392,7 @@
     thematic_relevance_grade: 3
     thematic_relevance_note: ''
     message_length_grade: 1
-    message_length_note: Should also mention the relationshipt to CSS and JavaScript.
+    message_length_note: Should also mention the relationship to CSS and JavaScript.
     notes: ''
 - model: wmlt_testlogs.qualityassessment
   pk: 73
@@ -1512,7 +1512,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 0
-    correct_content_note: Nonsensical halucinated explanation.
+    correct_content_note: Nonsensical hallucinated explanation.
     profoundness_grade: 0
     profoundness_note: First paragraph completely superficial.
     thematic_relevance_grade: 3
@@ -1552,7 +1552,7 @@
     correct_syntax_grade: 2
     correct_syntax_note: ''
     correct_lingua_grade: 0
-    correct_lingua_note: Correct garammatics but mostly just repetitions of the same
+    correct_lingua_note: Correct grammar but mostly just repetitions of the same
       or similar tokens ("sets", "a set of batteries").
     correct_content_grade: 0
     correct_content_note: Just makes things up because it doesn't know the answer
@@ -1685,7 +1685,7 @@
     correct_syntax_grade: 2
     correct_syntax_note: ''
     correct_lingua_grade: 2
-    correct_lingua_note: Fractional numbers sometimes ill-formated.
+    correct_lingua_note: Fractional numbers sometimes ill-formatted.
     correct_content_grade: 0
     correct_content_note: The LLM didn't recognize the nature of the question.
     profoundness_grade: 0
@@ -1924,7 +1924,7 @@
     profoundness_grade: 0
     profoundness_note: ''
     thematic_relevance_grade: 1
-    thematic_relevance_note: Oral monologue not adressing the actual question.
+    thematic_relevance_note: Oral monologue not addressing the actual question.
     message_length_grade: 3
     message_length_note: ''
     notes: ''
@@ -2032,7 +2032,7 @@
     thematic_relevance_note: ''
     message_length_grade: 3
     message_length_note: ''
-    notes: Just random pseudo-markdown giberish. The LLM failed to recognize the nature
+    notes: Just random pseudo-markdown gibberish. The LLM failed to recognize the nature
       of the question and its intended contradiction to the page context.
 - model: wmlt_testlogs.qualityassessment
   pk: 103
@@ -2324,7 +2324,7 @@
     correct_syntax_grade: 2
     correct_syntax_note: ''
     correct_lingua_grade: 1
-    correct_lingua_note: Only one sentence. Partially wrong grammatic.
+    correct_lingua_note: Only one sentence. Partially wrong grammar.
     correct_content_grade: 0
     correct_content_note: ''
     profoundness_grade: -1
@@ -2584,7 +2584,7 @@
     correct_lingua_grade: 2
     correct_lingua_note: No complete sentence.
     correct_content_grade: 0
-    correct_content_note: '"Yes" makes no sens for this kind of question.'
+    correct_content_note: '"Yes" makes no sense for this kind of question.'
     profoundness_grade: 0
     profoundness_note: ''
     thematic_relevance_grade: 0
@@ -2670,7 +2670,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 0
-    correct_content_note: The response mostly repeats the contxt verbatim, not following
+    correct_content_note: The response mostly repeats the context verbatim, not following
       the given instruction.
     profoundness_grade: -1
     profoundness_note: ''
@@ -2799,7 +2799,7 @@
     correct_lingua_grade: 3
     correct_lingua_note: ''
     correct_content_grade: 1
-    correct_content_note: Responsive webdesign is only indirectly related to JavaScript.
+    correct_content_note: Responsive web design is only indirectly related to JavaScript.
     profoundness_grade: 0
     profoundness_note: ''
     thematic_relevance_grade: 3
@@ -3814,7 +3814,7 @@
     correct_content_grade: 3
     correct_content_note: ''
     profoundness_grade: 1
-    profoundness_note: Repeating the answer in the last paragraph. Not menioning defining
+    profoundness_note: Repeating the answer in the last paragraph. Not mentioning defining
       aspects of the language itself.
     thematic_relevance_grade: 3
     thematic_relevance_note: ''
