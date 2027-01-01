@@ -100,7 +100,7 @@ class Trace(models.Model):
     """Logged message traces"""
     timestamp         = models.DateTimeField(_("Timestamp"), default=timezone.now)
     model             = models.ForeignKey(AIModel, verbose_name=_("AI Model"), on_delete=models.CASCADE)
-    description       = models.CharField(_("Description"), max_length=512, blank=True)
+    description       = models.CharField(_("Description"), max_length=100, blank=True)
     prompt_tokens     = models.IntegerField(_("Prompt Tokens"), null=True)
     reasoning_tokens  = models.IntegerField(_("Reasoning Tokens"), null=True)
     completion_tokens = models.IntegerField(_("Completion Tokens"), null=True)

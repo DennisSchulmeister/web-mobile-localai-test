@@ -510,7 +510,6 @@ class QualityAssessment(models.Model):
     timestamp                = models.DateTimeField(_("Timestamp"), default=timezone.now)
     judge_type               = models.CharField(_("Judge Type"), max_length=15, choices=JudgeType)
     judge_name               = models.CharField(_("Judge Name"), max_length=50, blank=True)
-    ai_trace                 = models.ForeignKey("wmlt_ai.Trace", verbose_name=_("Message Trace"), on_delete=models.SET_NULL, null=True, blank=True)
     correct_syntax_grade     = models.SmallIntegerField(_("Correct Syntax"), blank=True, null=True, choices=MarkdownSyntax)
     correct_syntax_note      = models.CharField(_("Explanation"), max_length=1024, blank=True)
     correct_lingua_grade     = models.SmallIntegerField(_("Correct Lingua"), blank=True, null=True, choices=Correctness)

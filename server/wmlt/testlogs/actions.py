@@ -182,8 +182,8 @@ def iter_ai_quality_assessment(queryset):
                 }
 
                 ai_trace = ai_client.start_trace(
-                    description=_("Quality Assessment for Chat Message %(chat_message)s")
-                    % {"chat_message": chat_message}
+                    description=_("Quality Assessment for Chat Message [%(chat_message_id)s]")
+                    % {"chat_message_id": chat_message.id}
                 )
 
                 templates = PromptTemplate.objects.for_use_case(

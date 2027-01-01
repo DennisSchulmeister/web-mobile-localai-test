@@ -887,9 +887,8 @@ class StartChatEventAdmin(EventAdmin):
 quality_assessment_fieldsets = [
     (_("Meta-data"), {
         "fields": (
-            "timestamp",
+            ("timestamp", "message"),
             ("judge_type", "judge_name"),
-            ("message", "ai_trace"),
         ),
     }),
     (_("Assessment"), {
@@ -1105,7 +1104,6 @@ class QualityAssessmentAdmin(admin.CustomModelAdmin):
         "profoundness_grade",
         "thematic_relevance_grade",
         "message_length_grade",
-        "ai_trace",
     ]
 
     fieldsets = quality_assessment_fieldsets
